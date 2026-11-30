@@ -109,7 +109,7 @@ def footer(lang, page=''):
             else f'<a class="btn btn-primary" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>')
     # On the worker audit page the other button books a consultation instead of linking to the audit.
     second = (f'<a class="btn btn-ghost" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>' if page == 'auditWorker'
-              else f'<a class="btn btn-ghost" href="{u["services"]}#audit">{t["mobileAudit"]}</a>')
+              else f'<a class="btn btn-ghost" href="{"#audit" if page == "services" else u["auditWorker"]}">{t["mobileAudit"]}</a>')
     links = '\n'.join(f'        <a href="{u[k]}">{t["nav"][k]}</a>' for k in PAGES)
     return f'''<footer class="site-footer">
   <div class="wrap">
@@ -262,7 +262,7 @@ def home(lang):
       <p class="lead">{t["tagline"]}</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="{u["services"]}#consultations">{t["heroPrimary"]}</a>
-        <a class="btn btn-outline btn-lg" href="{u["services"]}#audit">{t["heroSecondary"]}</a>
+        <a class="btn btn-outline btn-lg" href="{u["auditWorker"]}">{t["heroSecondary"]}</a>
       </div>
     </div>
     <figure class="hero-photo">
@@ -692,7 +692,7 @@ def contact(lang):
         <a class="book-item" href="{CALENDLY_FLASH}" rel="noopener">
           <span><strong>{t["flash"]}</strong>{price(t["flashPrice"], t["taxes"])}</span>{ico("arrow", 20)}
         </a>
-        <a class="book-item" href="{u["services"]}#audit">
+        <a class="book-item" href="{u["auditWorker"]}">
           <span><strong>{t["audit"]}</strong>{price(t["auditPrice"], t["auditUnit"])}</span>{ico("arrow", 20)}
         </a>
         <a class="book-item" href="{u["services"]}#audit-etudiant">
@@ -819,16 +819,27 @@ def structured_data(lang, page):
             {'@type': 'ListItem', 'position': 2, 'name': plain(t['nav'].get(page) or t['legalNav'][page]), 'item': SITE + u[page]},
         ]})
     if page == 'services':
-        priced = [('audit', 'auditPrice', '#audit'), ('student', 'auditPrice', '#audit-etudiant'), ('consult', 'consultPrice', '#consultations'), ('flash', 'flashPrice', '#flash')]
+        priced = [('audit', 'auditPrice', u['auditWorker']), ('student', 'auditPrice', u['services'] + '#audit-etudiant'),
+                  ('consult', 'consultPrice', u['services'] + '#consultations'), ('flash', 'flashPrice', u['services'] + '#flash')]
         firm['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': plain(t['servicesTitle']), 'itemListElement': [
             {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': plain(t[name]), 'provider': {'@id': f'{SITE}/#firm'}},
-             'price': amount(t[cost]), 'priceCurrency': 'CAD', 'url': SITE + u['services'] + anchor}
-            for name, cost, anchor in priced]}
+             'price': amount(t[cost]), 'priceCurrency': 'CAD', 'url': SITE + target}
+            for name, cost, target in priced]}
     if page in ('services', 'auditWorker'):
         graph.append({'@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ' '.join(plain(a).split())}} for q, a in t['faq']]})
     data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'<script type="application/ld+json">{data}</script>'
+
+
+def old_audit_redirect(lang):
+    """The owner's old worker audit link (/services/#audit, shared in ManyChat, emails, Instagram) now leads to the
+    dedicated page. A fragment never reaches the server, so this runs in the browser, first thing in <head>; only on
+    a fresh load (not on in-page hash changes, reloads or back/forward), keeping the query string (UTM)."""
+    here, target = URL[lang]['services'], URL[lang]['auditWorker']
+    rel = posixpath.relpath(target, here) + '/'
+    return ("<script>(function(){var n=window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];"
+            f"if(location.hash==='#audit'&&!(n&&n.type!=='navigate'))location.replace('{rel}'+location.search)}})()</script>\n")
 
 
 def render(lang, page):
@@ -849,7 +860,7 @@ def render(lang, page):
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
-{extra}<meta name="format-detection" content="telephone=no">
+{extra}{old_audit_redirect(lang) if page == 'services' else ''}<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{t["descs"][page]}">

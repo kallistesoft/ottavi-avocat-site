@@ -32,6 +32,10 @@ python3 -m http.server 8000
 
 ## Links
 
+- Worker audit page (the link to share in ManyChat, emails, Instagram): `https://www.ottavilawfirm.com/audit-eclair-travailleur/`
+  (EN `https://www.ottavilawfirm.com/en/express-audit-worker/`). The old link `https://www.ottavilawfirm.com/services/#audit`
+  (and `/en/services/#audit`) still works: a small script at the top of the Services page redirects it to the new page
+  (a `#` fragment never reaches the server, so `.htaccess` can't). Other anchors (`#audit-etudiant`, …) are untouched.
 - Consultation: the Calendly link used by the province quiz
 - Worker audit (order page, used by every worker audit link): `https://a5c6-contact.systeme.io/commande-22ec70a7`
 - Student audit (order page): `https://a5c6-contact.systeme.io/d4acbe58-5b116c48`
