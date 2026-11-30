@@ -324,3 +324,55 @@ T['en'].update(
         ("Do you guarantee a result?", "<p>No. No one can guarantee the outcome of an immigration application: the decision always rests with IRCC. My role is to help you choose the right path and present a strong application.</p>"),
     ],
 )
+
+# Dedicated worker audit page (/audit-eclair-travailleur/, owner 2026-11-30): built from the audit texts above; the texts
+# below are new (to be reread by Me Poughon, see FOLLOW-UP.md). Not in the main nav (DECISIONS.md).
+OFFER_PAGES = ['auditWorker']
+URL['fr']['auditWorker'] = '/audit-eclair-travailleur/'
+URL['en']['auditWorker'] = '/en/express-audit-worker/'
+T['fr']['titles']['auditWorker'] = "Audit Éclair Travailleur : bilan de votre profil d'immigration"
+T['fr']['descs']['auditWorker'] = ("Audit Éclair Travailleur, 49 $ CAD : une avocate du Barreau du Québec analyse votre profil et vous envoie "
+                                   "un bilan écrit sous 48 h ouvrables : points forts, points faibles, programmes à cibler.")
+T['en']['titles']['auditWorker'] = 'Worker Express Audit: a review of your immigration profile'
+T['en']['descs']['auditWorker'] = ('Worker Express Audit, CAD $49: a member of the Barreau du Québec reviews your profile and sends you '
+                                   'a written report within 48 business hours: strengths, weaknesses, programs to target.')
+T['fr'].update(
+    awMore="Tout savoir sur l'Audit Éclair Travailleur",
+    awForEyebrow='Pour qui', awForTitle="À qui s'adresse cet audit ?",
+    awFor=[('globe', "Vous travaillez à l'étranger", "et vous souhaitez immigrer au Canada pour y travailler ou vous y établir."),
+           ('pin', 'Vous êtes travailleur temporaire au Canada', "et vous envisagez la résidence permanente."),
+           ('search', 'Vous hésitez entre plusieurs programmes', "(Entrée express, programmes provinciaux, Mobilité francophone…) et vous voulez savoir lesquels correspondent à votre profil."),
+           ('money', 'Vous voulez y voir clair avant de dépenser', "en tests de langue, en évaluation de diplômes ou en démarches."),
+           ],
+    awStudentNote="Votre projet porte sur des études au Canada ? L'Audit Éclair — Étudiant est fait pour vous.",
+    awGetEyebrow='Votre bilan', awGetTitle='Ce que contient votre bilan',
+    awGetLead="Un bilan écrit, rédigé personnellement par Me Poughon à partir de vos réponses au questionnaire, et envoyé par courriel.",
+    awGet=[('Vos points forts', "les éléments de votre profil qui jouent en votre faveur."),
+           ('Vos points faibles', "les éléments qui peuvent freiner votre projet."),
+           ('Les programmes à cibler', "les voies d'immigration qui semblent correspondre à votre situation, et celles qui ne lui correspondent pas.")],
+    awHowEyebrow='En 4 étapes', awWhyEyebrow='Pourquoi',
+    awAfterTitle='Et après votre audit ?',
+    awAfter="Votre bilan en main, vous décidez de la suite&nbsp;: avancer par vous-même, réserver une consultation stratégique complète pour un avis sur pièces, ou nous confier votre dossier.",
+    awFinalTitle="Faites le point sur votre profil avant d'investir.",
+    awFinalLead="49 $ CAD + taxes applicables, crédités sur votre consultation stratégique si vous poursuivez avec nous.",
+)
+T['en'].update(
+    awMore='Everything about the Worker Express Audit',
+    awForEyebrow="Who it's for", awForTitle='Who is this audit for?',
+    awFor=[('globe', 'You work abroad', 'and want to immigrate to Canada to work or settle there.'),
+           ('pin', 'You are a temporary worker in Canada', 'and are considering permanent residence.'),
+           ('search', 'You are hesitating between several programs', '(Express Entry, provincial programs, Francophone Mobility…) and want to know which ones fit your profile.'),
+           ('money', 'You want a clear picture before spending', 'on language tests, credential assessments or applications.'),
+           ],
+    awStudentNote='Planning to study in Canada? The Express Audit — Student is made for you.',
+    awGetEyebrow='Your report', awGetTitle='What your report covers',
+    awGetLead='A written report, personally prepared by Vanessa Poughon from your answers to the questionnaire, and sent by email.',
+    awGet=[('Your strengths', 'the parts of your profile that work in your favour.'),
+           ('Your weaknesses', 'the parts that may hold your project back.'),
+           ('The programs to target', 'the immigration pathways that seem to fit your situation, and those that do not.')],
+    awHowEyebrow='In 4 steps', awWhyEyebrow='Why',
+    awAfterTitle='What happens after your audit?',
+    awAfter='With your report in hand, you decide what comes next: move forward on your own, book a full strategy consultation for an opinion based on your documents, or entrust us with your application.',
+    awFinalTitle='Take stock of your profile before you invest.',
+    awFinalLead='CAD $49 + applicable taxes, credited toward your strategy consultation if you continue with us.',
+)
