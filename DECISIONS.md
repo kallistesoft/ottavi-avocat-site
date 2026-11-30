@@ -6,6 +6,7 @@ here with the default taken and keep working; ask only when it blocks.
 | Date | Decision | Default taken | Status |
 |---|---|---|---|
 | 2026-11-30 | Worker audit page (`/audit-eclair-travailleur/`, `/en/express-audit-worker/`): main nav | not in the nav or the footer links (nav kept as is); reached from the home audit card, a link in the Services audit section, and the sitemap. On that page the phone bar shows Consultation + « Réserver mon audit » | to validate |
+| 2026-11-30 | Services page: band rhythm after moving the FAQ under the worker Audit Éclair | student offer no longer tinted (audit light, FAQ tint, student light, consult dark, flash light, mandate tint, ebook light) so no two dark bands touch | to validate |
 | 2026-11-25 | Permanent residence questionnaire: merging the two Word questionnaires | one question file `assets/formulaire/form-def-rp.js`, each question asked once; Me Poughon's Express Entry questions + the detailed background questionnaire (addresses, family, offices, organizations, military, 12 background questions); no other firm's name anywhere; the « trajet » table became one optional text box under « séjours au Canada » | to validate |
 | 2026-11-25 | Permanent residence: IRCC tool | none: the Express Entry profile and the PR application are filled online, so the PDF is for Me Poughon to read (no /outil page) | to validate |
 | 2026-11-25 | Permanent residence: periods | jobs and diplomas' dates to the day (her questionnaire), addresses, stays, offices, organizations and military to the month | to validate |
