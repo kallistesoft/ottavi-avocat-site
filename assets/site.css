@@ -506,3 +506,20 @@ a.way:hover { border-color: var(--plum); color: var(--ink); }
 :is(.site-header, .hero, .section.tint, .section.dark, .page-head, .chips-bar, .mobile-bar) .res-thumb.guide.install { background: var(--dark); }
 :is(.site-header, .hero, .section.tint, .section.dark, .page-head, .chips-bar, .mobile-bar) :focus-visible { outline-color: var(--plum-on-dark); }
 .site-header + .page-head, .site-header + main > .page-head:first-child { border-top: 1px solid #3A3036; }
+
+/* Worker audit page (/audit-eclair-travailleur/, 2026-11-30): profiles as cards, report list, 4 steps in a row */
+.aw-hero .hero-text { gap: 20px; }
+.aw-hero .audit-photo { align-self: center; }
+.aw-hero .after-buy { max-width: 520px; }
+.aw-for { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.aw-for li { align-items: flex-start; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.aw-note { margin: 28px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--ink-2); }
+.aw-report { gap: 16px; }
+.aw-report strong { color: var(--ink); }
+.aw-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.aw-steps li { flex-direction: column; align-items: flex-start; }
+.aw-steps .n { flex: 0 0 auto; width: 32px; }
+@media (max-width: 960px) { .aw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .aw-for { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .aw-steps { grid-template-columns: 1fr; } .aw-steps li { flex-direction: row; align-items: center; } }
+@media (max-width: 760px) { .page-auditWorker .lawyer-photo { max-width: 220px; } }

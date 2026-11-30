@@ -105,3 +105,11 @@ The full DNS list before any change is saved in the session notes (27 records, 2
 - Anonymized sample audit report: waiting for Me Poughon's file; then add it under the audit (no client testimonials, ever: ethics rule).
 - Checkout checkbox on the systeme.io order pages: make its wording match CGV section 5 (refund only if the report is never sent).
 - "OttaviLaw Firm Inc." / "vpavocat.com" variants are on the systeme.io pages (checkout, thank-you, injected header/footer), not in this repo: rename to "Ottavi Law Firm" in Chrome.
+
+## Audit Éclair Travailleur page (2026-11-30) — PR feature/page-audit-travailleur
+- [ ] Me Poughon rereads the new wording of the Audit Éclair Travailleur page (`/audit-eclair-travailleur/`). Everything else on the
+      page is her existing audit text. New texts (`tools/content.py`, keys `aw*` and `titles`/`descs['auditWorker']`, FR and EN):
+      SEO title and description; « Pour qui » title and the 4 profiles; the note pointing students to the student audit;
+      « Ce que contient votre bilan » title, lead and the 3 items (points forts, points faibles, programmes à cibler);
+      the eyebrows « En 4 étapes » and « Pourquoi »; « Et après votre audit ? » and its paragraph;
+      the final call to action title and line; the Services link « Tout savoir sur l'Audit Éclair Travailleur ».

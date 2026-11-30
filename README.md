@@ -9,6 +9,7 @@ version followed the mockup in [`design/`](design/README.md).
 | --- | --- | --- |
 | `/` | `/en/` | Home |
 | `/services/` | `/en/services/` | Audit, consultation, Alberta ebook |
+| `/audit-eclair-travailleur/` | `/en/express-audit-worker/` | Worker express audit (sales page, not in the nav) |
 | `/ressources/` | `/en/resources/` | Free guide and CV template |
 | `/cabinet/` | `/en/firm/` | The firm and the lawyer |
 | `/contact/` | `/en/contact/` | Email and Calendly booking |

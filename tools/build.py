@@ -13,7 +13,7 @@ import posixpath
 import re
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
-from content import (ADDRESS, AUDIT, AUDIT_STUDENT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, PAGES,
+from content import (ADDRESS, AUDIT, AUDIT_STUDENT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, URL)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -104,9 +104,12 @@ def footer(lang, page=''):
     if page in FORM_PAGES:
         return ''  # questionnaires: no footer and no phone bar (owner)
     t, u = T[lang], URL[lang]
-    # On the services page the phone bar sells the audit; elsewhere it books a consultation.
-    book = (f'<a class="btn btn-primary" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>' if page == 'services'
+    # On the services and worker audit pages the phone bar sells the audit; elsewhere it books a consultation.
+    book = (f'<a class="btn btn-primary" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>' if page in ('services', 'auditWorker')
             else f'<a class="btn btn-primary" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>')
+    # On the worker audit page the other button books a consultation instead of linking to the audit.
+    second = (f'<a class="btn btn-ghost" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>' if page == 'auditWorker'
+              else f'<a class="btn btn-ghost" href="{u["services"]}#audit">{t["mobileAudit"]}</a>')
     links = '\n'.join(f'        <a href="{u[k]}">{t["nav"][k]}</a>' for k in PAGES)
     return f'''<footer class="site-footer">
   <div class="wrap">
@@ -134,7 +137,7 @@ def footer(lang, page=''):
   </div>
 </footer>
 <div class="mobile-bar">
-  <a class="btn btn-ghost" href="{u["services"]}#audit">{t["mobileAudit"]}</a>
+  {second}
   {book}
 </div>'''
 
@@ -189,7 +192,7 @@ def offers(lang):
     return [
         dict(key='audit', need=t['needs']['audit'], title=t['audit'], blurb=t['auditBlurb'],
              price=price(t['auditPrice'], t['auditUnit'], t['auditEuro']),
-             href=u['services'] + '#audit', cta=t['auditCardCta']),
+             href=u['auditWorker'], cta=t['auditCardCta']),
         dict(key='student', need=t['needs']['student'], title=t['student'], blurb=t['studentBlurb'],
              price=price(t['auditPrice'], t['auditUnit']),
              href=u['services'] + '#audit-etudiant', cta=t['studentCardCta']),
@@ -402,6 +405,7 @@ def services(lang):
         <p class="callout">{t["auditBonus"]}</p>
         <a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>
         {audit_after(lang)}
+        <a class="link-arrow" href="{u["auditWorker"]}">{t["awMore"]}{ico("arrow", 18)}</a>
       </aside>
     </div>
     {short_bio(lang)}
@@ -464,6 +468,116 @@ def services(lang):
 </section>
 
 {final_cta(lang)}'''
+
+
+def audit_worker(lang):
+    """Dedicated worker audit sales page. Bands alternate light / dark; the buy button appears three times."""
+    t, u = T[lang], URL[lang]
+    me = 'Me ' if lang == 'fr' else ''
+    buy = f'<a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>'
+    audience = ''.join(f'<li>{ico(kind, 28)}<span><strong>{lead}</strong> {rest}</span></li>' for kind, lead, rest in t['awFor'])
+    report = ''.join(f'<li>{ico("check", 18)}<span><strong>{lead}&nbsp;:</strong> {rest}</span></li>' if lang == 'fr'
+                     else f'<li>{ico("check", 18)}<span><strong>{lead}:</strong> {rest}</span></li>' for lead, rest in t['awGet'])
+    steps = ''.join(f'<li><span class="n">{i}</span><span>{s}</span></li>' for i, s in enumerate(t['auditSteps'], 1))
+    why = ''.join(f'<li>{ico(kind, 28)}<span><strong>{lead}</strong> {rest}</span></li>' for kind, lead, rest in t['auditWhy'])
+    areas = ''.join(f'<li>{a}</li>' for a in t['areas'])
+    faq = ''.join(f'<details><summary>{q}</summary><div class="faq-a">{a}</div></details>' for q, a in t['faq'])
+    return f'''<section class="hero aw-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">{t["audit"]}</span>
+      <h1>{t["auditHook"]}</h1>
+      <p class="audit-pitch">{t["auditPitch"]}</p>
+      <p class="lead">{t["auditBlurb"]}</p>
+      {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
+      <div class="btn-row">{buy}</div>
+      {audit_after(lang)}
+    </div>
+    <img class="audit-photo" src="/assets/audit-brochure.jpg" alt="{t["auditImg"]}" width="1000" height="746" fetchpriority="high">
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {section_head(t["awForEyebrow"], t["awForTitle"], t["auditStakes"][0])}
+    <ul class="why aw-for">{audience}</ul>
+    <p class="aw-note">{t["awStudentNote"]} <a class="link-arrow" href="{u["services"]}#audit-etudiant">{t["student"]}{ico("arrow", 18)}</a></p>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap offer-grid">
+    <div class="offer-main">
+      {section_head(t["awGetEyebrow"], t["awGetTitle"], t["awGetLead"])}
+      <ul class="checks aw-report">{report}</ul>
+      <p class="fine">{t["auditDisclaimer"]}</p>
+    </div>
+    <aside class="price-card audit-card">
+      {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
+      {buy}
+      {audit_after(lang)}
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {section_head(t["awHowEyebrow"], t["howTitle"], t["auditStakes"][1])}
+    <ol class="steps steps-grid aw-steps">{steps}</ol>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="wrap offer-grid">
+    <div class="offer-main">
+      {section_head(t["awWhyEyebrow"], t["auditWhyTitle"])}
+      <ul class="why">{why}</ul>
+    </div>
+    <div class="offer-main">
+      <h3>{t["awAfterTitle"]}</h3>
+      <p class="callout">{t["auditBonus"]}</p>
+      <p>{t["awAfter"]}</p>
+      <a class="link-arrow" href="{u["services"]}#consultations">{t["consult"]}{ico("arrow", 18)}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap lawyer">
+    <figure class="lawyer-photo round">
+      <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" loading="lazy">
+    </figure>
+    <div class="lawyer-text">
+      <span class="eyebrow">{t["shortBioTitle"]}</span>
+      <h2>{me}Vanessa Poughon</h2>
+      <p>{t["shortBio"]}</p>
+      <p>{t["bio"][3]}</p>
+      <ul class="pills">{areas}</ul>
+      <p class="fine">{t["bar"]}<br>{t["notAlberta"]}</p>
+      <a class="link-arrow" href="{u["cabinet"]}">{t["shortBioCta"]}{ico("arrow", 18)}</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section tint">
+  <div class="wrap faq-wrap">
+    {section_head(t["faqEyebrow"], t["faqTitle"])}
+    <div class="faq">{faq}</div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap final-inner">
+    <div>
+      <h2>{t["awFinalTitle"]}</h2>
+      <p>{t["awFinalLead"]}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-light btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>
+      <a class="btn btn-ghost-light btn-lg" href="{u["services"]}#consultations">{t["heroPrimary"]}</a>
+    </div>
+  </div>
+</section>'''
 
 
 def ressources(lang):
@@ -622,7 +736,7 @@ def outil(lang):
 </section>'''
 
 
-BODY = {'home': home, 'services': services, 'ressources': ressources, 'cabinet': cabinet, 'contact': contact, 'form': form, 'formRP': lambda lang: form(lang, 'formRP'), 'outil': outil}
+BODY = {'home': home, 'services': services, 'auditWorker': audit_worker, 'ressources': ressources, 'cabinet': cabinet, 'contact': contact, 'form': form, 'formRP': lambda lang: form(lang, 'formRP'), 'outil': outil}
 
 # Scripts and styles of the hidden pages, after site.css/site.js.
 PAGE_ASSETS = {
@@ -685,11 +799,20 @@ def structured_data(lang, page):
         'memberOf': [{'@type': 'Organization', 'name': name} for name in ('Barreau du Québec', 'AQAADI', 'Canadian Immigration Lawyers Association')],
     }
     graph = []
-    if page in PAGES:
+    if page in PAGES + OFFER_PAGES:
         graph += [firm, lawyer]
     if page == 'home':
         graph.append({'@type': 'WebSite', '@id': f'{SITE}/#website', 'name': 'Ottavi Law Firm', 'url': SITE + u['home'], 'inLanguage': lang,
                       'publisher': {'@id': f'{SITE}/#firm'}})
+    elif page == 'auditWorker':
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': t['nav']['services'], 'item': SITE + u['services']},
+            {'@type': 'ListItem', 'position': 3, 'name': plain(t['audit']), 'item': SITE + u[page]},
+        ]})
+        graph.append({'@type': 'Service', '@id': f'{SITE}{u[page]}#service', 'name': plain(t['audit']), 'description': t['descs'][page],
+                      'serviceType': plain(t['specialty']), 'provider': {'@id': f'{SITE}/#firm'}, 'areaServed': {'@type': 'Country', 'name': 'Canada'},
+                      'offers': {'@type': 'Offer', 'price': amount(t['auditPrice']), 'priceCurrency': 'CAD', 'url': SITE + u[page]}})
     else:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
@@ -701,7 +824,7 @@ def structured_data(lang, page):
             {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': plain(t[name]), 'provider': {'@id': f'{SITE}/#firm'}},
              'price': amount(t[cost]), 'priceCurrency': 'CAD', 'url': SITE + u['services'] + anchor}
             for name, cost, anchor in priced]}
-    if page == 'services':
+    if page in ('services', 'auditWorker'):
         graph.append({'@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ' '.join(plain(a).split())}} for q, a in t['faq']]})
     data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -782,7 +905,7 @@ def sitemap():
     """Every page in both languages, each listing its translation."""
     entries = ''
     for lang in ('fr', 'en'):
-        for page in PAGES + LEGAL_PAGES:
+        for page in PAGES + OFFER_PAGES + LEGAL_PAGES:
             links = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{code}" href="{SITE}{URL[code][page]}"/>' for code in ('fr', 'en'))
             links += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{URL["fr"][page]}"/>'
             entries += f'  <url>\n    <loc>{SITE}{URL[lang][page]}</loc>{links}\n  </url>\n'
@@ -795,7 +918,7 @@ def main():
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
         f.write(sitemap())
     for lang in ('fr', 'en'):
-        for page in PAGES + LEGAL_PAGES + HIDDEN_PAGES:
+        for page in PAGES + OFFER_PAGES + LEGAL_PAGES + HIDDEN_PAGES:
             if lang != 'fr' and page in FR_ONLY:
                 continue
             here = URL[lang][page]
