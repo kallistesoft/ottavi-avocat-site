@@ -40,7 +40,7 @@ device, and the PDF is made in the browser and emailed by the client. Nothing re
 
 ## 2. Content to confirm with her
 
-- [ ] Address: the site shows Montréal (204, rue du Saint-Sacrement), but her bio says she lives in Alberta
+- [x] Address: keep Montréal (204, rue du Saint-Sacrement), owner confirmed 2026-11-30 (her bio says she lives in Alberta)
 - [x] Photo: replaced by the photo she sent (2026-11-30)
 - [ ] Review the English translations
 
