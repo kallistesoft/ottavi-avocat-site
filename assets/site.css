@@ -472,3 +472,37 @@ a.way:hover { border-color: var(--plum); color: var(--ink); }
 .faq-a p, .faq-a ol { margin: 0; }
 .faq-a ol { padding-left: 20px; }
 .faq-a a { color: var(--plum); }
+
+/* More black (owner, 2026-11-30): the header, the home hero, the tinted bands and the phone bars turn dark.
+   Inside them the colour tokens are swapped, so text, cards and borders follow. Accent text uses the light plum
+   (readable on black); filled buttons and badges keep the brand plum #9B3F78. */
+.site-header, .hero, .section.tint, .section.dark, .page-head, .chips-bar, .mobile-bar {
+  --bg: var(--dark);
+  --surface: var(--dark-2);
+  --tint: #352B30;
+  --ink: #FFFFFF;
+  --ink-2: var(--on-dark-2);
+  --ink-3: #ABA0A5;
+  --line: #3A3036;
+  --line-2: #54484E;
+  --plum: var(--plum-on-dark);
+  --plum-dark: #F0C6DF;
+  --plum-tint: rgba(217, 141, 188, .14);
+  --plum-soft: rgba(217, 141, 188, .38);
+  --shadow: none;
+  color: var(--ink);
+}
+.section.tint { background: radial-gradient(900px 420px at 12% 0%, rgba(155, 63, 120, .30), transparent 65%), var(--dark); }
+.hero { background: radial-gradient(1000px 500px at 85% 0%, rgba(155, 63, 120, .40), transparent 60%), var(--dark); }
+.hero h1, .hero h2, .section.tint h2, .section.tint h3 { color: #fff; }
+.site-header { background: rgba(31, 26, 28, .94); }
+.site-header .brand-rule::before, .site-header .brand-rule::after { background: #C77BA9; }
+.chips-bar { background: rgba(31, 26, 28, .95); }
+.mobile-bar { background: rgba(31, 26, 28, .96); box-shadow: 0 -6px 20px rgba(0, 0, 0, .25); }
+:is(.site-header, .hero, .section.tint, .section.dark, .page-head, .chips-bar, .mobile-bar) :is(.btn-primary, .steps .n, .chips a[aria-current="true"], .res-thumb.guide) { background: #9B3F78; border-color: #9B3F78; color: #fff; }
+:is(.site-header, .hero, .section.tint, .section.dark, .page-head, .chips-bar, .mobile-bar) .btn-primary:hover { background: #7C2F5F; color: #fff; }
+:is(.site-header, .hero, .section.tint, .section.dark, .page-head, .chips-bar, .mobile-bar) .btn-light { color: #9B3F78; }
+:is(.site-header, .hero, .section.tint, .section.dark, .page-head, .chips-bar, .mobile-bar) .btn-light:hover { background: #F5EAF0; color: #7C2F5F; }
+:is(.site-header, .hero, .section.tint, .section.dark, .page-head, .chips-bar, .mobile-bar) .res-thumb.guide.install { background: var(--dark); }
+:is(.site-header, .hero, .section.tint, .section.dark, .page-head, .chips-bar, .mobile-bar) :focus-visible { outline-color: var(--plum-on-dark); }
+.site-header + .page-head, .site-header + main > .page-head:first-child { border-top: 1px solid #3A3036; }

@@ -67,6 +67,7 @@ LEGAL = {
             ("2. Renseignements recueillis", [
                 "Selon votre démarche : nom, prénom, courriel, numéro de téléphone, code postal, pays, informations de facturation, réponses aux questionnaires d'audit et renseignements fournis pour votre projet d'immigration.",
                 "Les données de carte sont saisies directement chez le prestataire de paiement. Le cabinet n'y a pas accès.",
+                "Les questionnaires que le cabinet vous transmet par lien privé (permis de travail, résidence permanente) enregistrent vos réponses uniquement dans votre navigateur, sur votre appareil. Rien n'est envoyé à un serveur : le PDF de vos réponses est créé sur votre appareil, et c'est vous qui le transmettez au cabinet par courriel.",
             ]),
             ("3. Pourquoi nous les utilisons", ["Traiter votre commande, réaliser votre audit, vous envoyer vos documents et les renseignements liés à votre achat, répondre à vos questions, gérer vos rendez-vous, et remplir nos obligations légales et comptables. Vous recevez notre infolettre uniquement si vous y avez consenti, et vous pouvez vous désinscrire à tout moment."]),
             ("4. Fournisseurs de services", [
@@ -131,6 +132,7 @@ LEGAL = {
             ("2. Information we collect", [
                 "Depending on what you do: first and last name, email, phone number, postal code, country, billing information, audit questionnaire answers and information provided for your immigration project.",
                 "Card details are entered directly with the payment provider. The firm has no access to them.",
+                "The questionnaires the firm sends you by private link (work permit, permanent residence) save your answers only in your browser, on your device. Nothing is sent to a server: the PDF of your answers is created on your device, and you send it to the firm by email yourself.",
             ]),
             ("3. Why we use it", ["To process your order, carry out your audit, send your documents and purchase-related information, answer your questions, manage appointments, and meet our legal and accounting obligations. You receive our newsletter only if you consented, and you can unsubscribe at any time."]),
             ("4. Service providers", [

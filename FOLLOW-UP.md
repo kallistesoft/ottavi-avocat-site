@@ -30,7 +30,7 @@ device, and the PDF is made in the browser and emailed by the client. Nothing re
 - [ ] Re-run « Valider » on the first real client files (other statuses, permit types, US/phone cases not covered by the test client)
 - [ ] When IRCC publishes a new IMM 5710 or IMM 1295: replace the PDF in `tools/ircc/`, run `tools/ircc/prepare.py`, check the field paths in `assets/ircc/imm5710-map.js` / `imm1295-map.js`
 - [x] Address that receives the PDFs: `contact@vpavocat.com` (owner, 2026-11-23)
-- [ ] Privacy page: add a line saying the questionnaire keeps answers on the client's device and sends nothing (ask before legal wording)
+- [x] Privacy page: line saying the questionnaires keep answers on the client's device and send nothing (2026-11-30)
 - [ ] Test on a phone (iPhone Safari + Android Chrome): resume after closing the browser, progress file, PDF download
 - [ ] Later: read `reponses.json` from received PDFs in LawyerTool's import, so nothing is retyped
 
@@ -41,7 +41,7 @@ device, and the PDF is made in the browser and emailed by the client. Nothing re
 ## 2. Content to confirm with her
 
 - [ ] Address: the site shows Montréal (204, rue du Saint-Sacrement), but her bio says she lives in Alberta
-- [ ] Photo: the portrait has a Gemini ✦ mark (looks AI-generated). A real photo is better for a lawyer's site
+- [x] Photo: replaced by the photo she sent (2026-11-30)
 - [ ] Review the English translations
 
 ## Legal pages (draft)

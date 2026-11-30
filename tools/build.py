@@ -174,7 +174,7 @@ def short_bio(lang):
     """Round photo and two lines on who reviews the audit."""
     t, u = T[lang], URL[lang]
     return f'''<div class="short-bio">
-      <img src="/assets/vanessa-poughon.jpg" alt="{t["photoLabel"]}" width="800" height="800" loading="lazy">
+      <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" loading="lazy">
       <div>
         <h3 class="mini-title">{t["shortBioTitle"]}</h3>
         <p>{t["shortBio"]}</p>
@@ -263,7 +263,7 @@ def home(lang):
       </div>
     </div>
     <figure class="hero-photo">
-      <img src="/assets/vanessa-poughon.jpg" alt="{t["photoLabel"]}" width="800" height="800" fetchpriority="high">
+      <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" fetchpriority="high">
     </figure>
   </div>
   <div class="wrap">
@@ -524,7 +524,7 @@ def cabinet(lang):
 <section class="section">
   <div class="wrap lawyer">
     <figure class="lawyer-photo round">
-      <img src="/assets/vanessa-poughon.jpg" alt="{t["photoLabel"]}" width="800" height="800" fetchpriority="high">
+      <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" fetchpriority="high">
     </figure>
     <div class="lawyer-text">
       <span class="eyebrow">{t["specialty"]}</span>
@@ -680,7 +680,7 @@ def structured_data(lang, page):
     }
     lawyer = {
         '@type': 'Person', '@id': f'{SITE}/#lawyer', 'name': 'Vanessa Poughon', 'jobTitle': t['eyebrow'].split(', ')[-1].capitalize(),
-        'url': SITE + u['cabinet'], 'image': f'{SITE}/assets/vanessa-poughon.jpg', 'worksFor': {'@id': f'{SITE}/#firm'},
+        'url': SITE + u['cabinet'], 'image': f'{SITE}/assets/vanessa-poughon-toge.jpg', 'worksFor': {'@id': f'{SITE}/#firm'},
         'knowsAbout': t['areas'], 'sameAs': [html.unescape(t['affiliations'][0][5])],
         'memberOf': [{'@type': 'Organization', 'name': name} for name in ('Barreau du Québec', 'AQAADI', 'Canadian Immigration Lawyers Association')],
     }
