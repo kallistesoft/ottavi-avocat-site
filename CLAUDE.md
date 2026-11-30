@@ -12,7 +12,7 @@ hosted on HER GoDaddy cPanel (not the Kallistesoft hosting); vpavocat.com and ww
   `FTP_*` secrets (the other sites). Branches don't deploy.
 
 ## Rules (owner)
-- Theme "Ivoire"; plum `#9B3F78` is the one thing that must stay. Fraunces + Inter.
+- Theme "Ivoire"; plum `#9B3F78` kept only on primary buttons and the logo; gold is the main accent (owner, 2026-11-30). Fraunces + Inter.
 - Booking and buy links stay exactly her systeme.io (a5c6-contact.systeme.io) and Calendly links (list in README).
 - Never target "avocat Alberta" keywords: she isn't a Law Society of Alberta member.
 - Her DNS is in her GoDaddy (delegate access, the owner types the SMS code). Never delete the Search Console TXT record.
