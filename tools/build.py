@@ -13,7 +13,7 @@ import posixpath
 import re
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
-from content import (ADDRESS, AUDIT, AUDIT_STUDENT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
+from content import (ADDRESS, AUDIT, AUDIT_STUDENT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, GUIDE_FREE, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, URL)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,10 +57,6 @@ BRAND = ('<span class="brand-rule" aria-hidden="true"></span>'
          '<span class="brand-text"><span class="brand-name">Ottavi</span><span class="brand-sub">Law Firm</span></span>')
 
 
-# Client questionnaires under /formulaire/.
-FORM_PAGES = ('form', 'formRP')
-
-
 def header(lang, page):
     t, u = T[lang], URL[lang]
     nav = '\n'.join(
@@ -72,14 +68,6 @@ def header(lang, page):
             return f'<span lang="{code}" aria-current="true">{code.upper()}</span>'
         return f'<a href="{URL[code][page]}" lang="{code}" hreflang="{code}">{code.upper()}</a>'
 
-    if page in FORM_PAGES:
-        # Questionnaires (/formulaire/…): the firm's name only, no menu, language switch or booking button.
-        return f'''<a class="skip" href="#main">{t["skip"]}</a>
-<header class="site-header">
-  <div class="wrap header-row">
-    <span class="brand">{BRAND}</span>
-  </div>
-</header>'''
     return f'''<a class="skip" href="#main">{t["skip"]}</a>
 <header class="site-header">
   <div class="wrap header-row">
@@ -101,8 +89,6 @@ def header(lang, page):
 
 
 def footer(lang, page=''):
-    if page in FORM_PAGES:
-        return ''  # questionnaires: no footer and no phone bar (owner)
     t, u = T[lang], URL[lang]
     # On the services and worker audit pages the phone bar sells the audit; elsewhere it books a consultation.
     book = (f'<a class="btn btn-primary" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>' if page in ('services', 'auditWorker')
@@ -709,47 +695,7 @@ def contact(lang):
 </section>'''
 
 
-def form(lang, page='form'):
-    """Intake form: the page only holds the mount point; assets/formulaire/form.js builds the form from the page's form-def file."""
-    t = T[lang]
-    assets = posixpath.relpath('/assets/formulaire', URL[lang][page]) + '/'
-    return f'''{page_head(t["formEyebrow"], t["formTitle"], t["formLead"])}
-
-<section class="intake-section">
-  <div class="wrap intake-wrap">
-    <div id="intake" data-email="{EMAIL}" data-assets="{assets}">
-      <noscript><p class="intake-noscript">{t["formNoscript"]} <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></noscript>
-    </div>
-  </div>
-</section>'''
-
-
-def outil(lang):
-    """Private tool: assets/ircc/outil.js fills IRCC's IMM 5710 (client in Canada) or IMM 1295 (outside) from a client's questionnaire PDF."""
-    t = T[lang]
-    return f'''{page_head(t["outilEyebrow"], t["outilTitle"], t["outilLead"])}
-
-<section class="imm-section">
-  <div class="wrap imm-wrap">
-    <div id="imm-tool"><noscript><p class="intake-noscript">Cet outil a besoin de JavaScript.</p></noscript></div>
-  </div>
-</section>'''
-
-
-BODY = {'home': home, 'services': services, 'auditWorker': audit_worker, 'ressources': ressources, 'cabinet': cabinet, 'contact': contact, 'form': form, 'formRP': lambda lang: form(lang, 'formRP'), 'outil': outil}
-
-# Scripts and styles of the hidden pages, after site.css/site.js.
-PAGE_ASSETS = {
-    'form': ['assets/formulaire/form.css', 'assets/formulaire/ircc-lists.js', 'assets/formulaire/form-def.js', 'assets/formulaire/form.js'],
-    # Permanent residence: same engine, its own questions (own storage key, so both forms can be in progress).
-    'formRP': ['assets/formulaire/form.css', 'assets/formulaire/ircc-lists.js', 'assets/formulaire/form-def-rp.js', 'assets/formulaire/form.js'],
-    'outil': ['assets/ircc/outil.css', 'assets/formulaire/vendor/pdf-lib.min.js', 'assets/formulaire/ircc-lists.js', 'assets/formulaire/form-def.js', 'assets/ircc/imm5710f.js',
-              'assets/ircc/imm1295f.js', 'assets/ircc/imm5710-map.js', 'assets/ircc/imm1295-map.js', 'assets/ircc/outil.js'],
-}
-
-# Form page only: nothing on it can send data (fetch, XHR, beacons, form posts), so the answers can't leave the device.
-FORM_CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; "
-            "img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'")
+BODY = {'home': home, 'services': services, 'auditWorker': audit_worker, 'ressources': ressources, 'cabinet': cabinet, 'contact': contact}
 
 
 def legal_page(page):
@@ -844,23 +790,14 @@ def old_audit_redirect(lang):
 
 def render(lang, page):
     t = T[lang]
-    hidden = page in HIDDEN_PAGES
-    extra = assets = ''
-    if hidden:
-        # The CSP meta must come first: it only covers what loads after it.
-        extra = (f'<meta http-equiv="Content-Security-Policy" content="{FORM_CSP}">\n'
-                 '<meta name="robots" content="noindex, nofollow">\n'
-                 '<meta name="referrer" content="no-referrer">\n')
-        assets = ''.join(f'\n<link rel="stylesheet" href="/{a}?v={asset_version(a)}">' if a.endswith('.css')
-                         else f'\n<script src="/{a}?v={asset_version(a)}" defer></script>' for a in PAGE_ASSETS[page])
     title = t['titles'][page] if page == 'home' else f'{t["titles"][page]} — Ottavi Law Firm'
-    alts = '' if page in HIDDEN_PAGES else '\n'.join(f'<link rel="alternate" hreflang="{code}" href="{SITE}{URL[code][page]}">' for code in ('fr', 'en'))
+    alts = '\n'.join(f'<link rel="alternate" hreflang="{code}" href="{SITE}{URL[code][page]}">' for code in ('fr', 'en'))
     other = 'en' if lang == 'fr' else 'fr'
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
-{extra}{old_audit_redirect(lang) if page == 'services' else ''}<meta name="format-detection" content="telephone=no">
+{old_audit_redirect(lang) if page == 'services' else ''}<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{t["descs"][page]}">
@@ -878,16 +815,16 @@ def render(lang, page):
 <meta property="og:locale:alternate" content="{'fr_CA' if other == 'fr' else 'en_CA'}">
 <meta name="twitter:card" content="summary_large_image">
 {alts}
-{'' if page in HIDDEN_PAGES else f'<link rel="alternate" hreflang="x-default" href="{SITE}{URL["fr"][page]}">'}
+<link rel="alternate" hreflang="x-default" href="{SITE}{URL["fr"][page]}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={asset_version("assets/site.css")}">
-<script src="/assets/site.js?v={asset_version("assets/site.js")}" defer></script>{assets}
-{'' if hidden else structured_data(lang, page)}
+<script src="/assets/site.js?v={asset_version("assets/site.js")}" defer></script>
+{structured_data(lang, page)}
 </head>
-<body class="page-{'form' if page == 'formRP' else page}">
+<body class="page-{page}">
 {header(lang, page)}
 <main id="main">
 {BODY[page](lang)}
@@ -929,9 +866,7 @@ def main():
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
         f.write(sitemap())
     for lang in ('fr', 'en'):
-        for page in PAGES + OFFER_PAGES + LEGAL_PAGES + HIDDEN_PAGES:
-            if lang != 'fr' and page in FR_ONLY:
-                continue
+        for page in PAGES + OFFER_PAGES + LEGAL_PAGES:
             here = URL[lang][page]
             path = os.path.join(ROOT, here.strip('/'), 'index.html')
             os.makedirs(os.path.dirname(path), exist_ok=True)

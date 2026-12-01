@@ -17,26 +17,7 @@ Guide, CV and newsletter are done: their buttons open her systeme.io pages (`/gu
 
 Her old forms and thank-you pages only exist on `www.vpavocat.com`, so they stop working when `www` switches.
 
-## Intake form (`/formulaire/mobilite-francophone/`, French only for now)
-
-Private link Me Poughon sends to clients: answers save in the client's browser, a progress file moves them to another
-device, and the PDF is made in the browser and emailed by the client. Nothing reaches a server.
-
-- [x] Questions = IMM 5710 (work permit inside Canada), in IRCC's wording (2026-11-23); questionnaire version 2
-- [x] Francophone Mobility (2026-11-24): first question = where the client is; in Canada → IMM 5710, outside → IMM 1295; questionnaire version 3
-- [ ] IMM 5707 (family information) set aside by the owner: PDF + `assets/ircc/imm5707-map.js` kept; re-add to `tools/ircc/prepare.py` FORMS and the questionnaire when needed
-- [ ] Me Poughon reviews the questionnaire wording and the English translations of the questions
-- [x] « Valider » passes in Acrobat on an IMM 5710 (client in Canada) and an IMM 1295 (client in France) made by the tool (owner, 2026-11-24)
-- [ ] Re-run « Valider » on the first real client files (other statuses, permit types, US/phone cases not covered by the test client)
-- [ ] When IRCC publishes a new IMM 5710 or IMM 1295: replace the PDF in `tools/ircc/`, run `tools/ircc/prepare.py`, check the field paths in `assets/ircc/imm5710-map.js` / `imm1295-map.js`
-- [x] Address that receives the PDFs: `contact@vpavocat.com` (owner, 2026-11-23)
-- [x] Privacy page: line saying the questionnaires keep answers on the client's device and send nothing (2026-11-30)
-- [ ] Test on a phone (iPhone Safari + Android Chrome): resume after closing the browser, progress file, PDF download
-- [ ] Later: read `reponses.json` from received PDFs in LawyerTool's import, so nothing is retyped
-
-## Permanent residence questionnaire (`/formulaire/immigration-permanente/`, French only)
-- [ ] Me Poughon reads the questions (merged from her « Création de profil Entrée express » and the detailed questionnaire), especially the choices in `DECISIONS.md` (2026-11-25).
-- [ ] Phone/Safari test, like the mobility form.
+2026-12-01: client questionnaires and the IRCC tool removed from the site (owner); the product continues in the private ircc-prefill repo.
 
 ## 2. Content to confirm with her
 

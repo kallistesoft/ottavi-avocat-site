@@ -1,6 +1,6 @@
 # Apache settings for ottavilawfirm.com on the GoDaddy hosting.
 DirectoryIndex index.html
-# No file listing for folders without a page (e.g. /formulaire/).
+# No file listing for folders without a page.
 Options -Indexes
 
 # The deploy's state file must not be public.
