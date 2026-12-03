@@ -124,11 +124,12 @@ Waiting on Me Poughon:
 - [ ] "Avocate en immigration canadienne" (page titles, photo alt): keep, or "Avocate — pratique en droit de l'immigration"? To check with Info-Déonto (art. 12, 19)
 - [ ] Practising from Alberta without being a Law Society of Alberta member: confirm with the Barreau du Québec and the LSA; check the liability insurance covers it
 - [ ] Montréal address (204, rue du Saint-Sacrement): is it a real professional domicile? (she chose to keep it on 2026-11-30)
-- [ ] "Nous" vs "je": if she works alone, switch the texts to "je"
-- [ ] Bio: add her years of practice in Canada next to the nine years in France
-- [ ] Ebook: was it ever sold at 39 $? If so the "Valeur totale : 39 $" can come back
-- [ ] CGV « Relation avocat-client »: say whether the audit report is personalised advice (then a lawyer-client relationship exists) and add the fee conciliation and arbitration procedure if it applies
-- [ ] Privacy: name each provider's country (systeme.io, payment provider, Calendly, GoDaddy) and confirm the privacy impact assessment
+- [x] "Nous" kept: she does not work alone (2026-12-03)
+- [x] Bio: no years in Canada added (owner, 2026-12-03); the nine years stay marked « en France »
+- [x] Ebook « Valeur totale : 39 $ » removed (owner, 2026-12-03)
+- [x] CGV §7: audit report = personalised analysis, lawyer-client relationship limited to it, fee conciliation and arbitration (Barreau du Québec); FAQ aligned (2026-12-03)
+- [x] Privacy §4: providers' countries named (where each company is based); payment provider = systeme.io's (2026-12-03)
+- [ ] Confirm which payment provider systeme.io uses (Stripe? PayPal?) and whether a privacy impact assessment was done
 - [ ] Questionnaire PDFs arrive by plain email: offer a secure upload or a password-protected PDF
 - [ ] systeme.io forms (guide, CV, newsletter): separate, explicit consent to the newsletter (CASL / LCAP)
 - [ ] Ads archive (art. 150): the git history keeps every version of the site; keep copies of Instagram/ManyChat ads 12 months

@@ -5,7 +5,7 @@ here with the default taken and keep working; ask only when it blocks.
 
 | Date | Decision | Default taken | Status |
 |---|---|---|---|
-| 2026-12-03 | Ethics review: ebook « Valeur totale : 39 $ » | removed until Me Poughon confirms the 39 $ price was really charged | to validate |
+| 2026-12-03 | Ethics review: ebook « Valeur totale : 39 $ » | removed | owner, 2026-12-03 |
 | 2026-12-03 | Ethics review: « Avocate en immigration canadienne » | kept (no « spécialiste »/« expert » on the site); listed in FOLLOW-UP for Info-Déonto | to validate |
 | 2026-12-03 | Fonts | Fraunces + Inter served from `assets/fonts/` (latin and latin-ext only) instead of Google Fonts, so no visitor IP goes to Google | to validate |
 | 2026-11-30 | More gold, little pink (owner): where plum stays and which gold | plum `#9B3F78` (hover `#7C2F5F`) only on primary buttons (incl. the closing band's main button), the logo's double rule (light plum `#C77BA9` on dark) and the active Services chip; everything else gold: `#7F6128` text/icons on ivory and white (4.9:1 to 5.8:1, `#8A6A2E` failed on the tints), `#D9B979` on dark (6.0:1 to 9.1:1), gold fills `#D9B979` with dark text (9.1:1), warm gold glows on the dark bands, closing band now dark. Intake form and /outil/ follow; favicon and the intake PDF's plum headings unchanged | to validate |
