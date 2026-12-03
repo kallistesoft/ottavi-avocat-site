@@ -73,8 +73,8 @@ LEGAL = {
             ]),
             ("3. Pourquoi nous les utilisons", ["Traiter votre commande, réaliser votre audit, vous envoyer vos documents et les renseignements liés à votre achat, répondre à vos questions, gérer vos rendez-vous, et remplir nos obligations légales et comptables. Vous recevez notre infolettre uniquement si vous y avez consenti, et vous pouvez vous désinscrire à tout moment."]),
             ("4. Fournisseurs de services", [
-                "Vos renseignements peuvent être traités par nos principaux fournisseurs : systeme.io (pages de vente, commandes et courriels), le prestataire de paiement, Klarna lorsque vous le choisissez, Calendly (prise de rendez-vous) et GoDaddy (hébergement du site).",
-                "Ces fournisseurs peuvent traiter des renseignements à l'extérieur du Québec. Ils sont établis en France (systeme.io), en Suède (Klarna) et aux États-Unis (Calendly, GoDaddy). Le prestataire de paiement est celui des pages de commande de systeme.io.",
+                "Vos renseignements peuvent être traités par nos principaux fournisseurs : systeme.io (pages de vente, commandes et courriels), Stripe (paiement par carte), Klarna lorsque vous le choisissez, Calendly (prise de rendez-vous) et GoDaddy (hébergement du site).",
+                "Ces fournisseurs peuvent traiter des renseignements à l'extérieur du Québec. Ils sont établis en France (systeme.io), en Suède (Klarna) et aux États-Unis (Stripe, Calendly, GoDaddy).",
             ]),
             ("5. Conservation", ["Nous conservons vos renseignements uniquement le temps nécessaire pour traiter vos demandes, sous réserve des durées que la loi nous impose (comptabilité et tenue de dossiers de l'avocate)."]),
             ("6. Vos droits", ["Vos renseignements sont traités conformément à la Loi sur la protection des renseignements personnels dans le secteur privé du Québec. Vous pouvez demander l'accès à vos renseignements, leur rectification, ou retirer votre consentement en écrivant à contact@vpavocat.com. Vous pouvez aussi déposer une plainte auprès de la Commission d'accès à l'information du Québec."]),
@@ -140,8 +140,8 @@ LEGAL = {
             ]),
             ("3. Why we use it", ["To process your order, carry out your audit, send your documents and purchase-related information, answer your questions, manage appointments, and meet our legal and accounting obligations. You receive our newsletter only if you consented, and you can unsubscribe at any time."]),
             ("4. Service providers", [
-                "Your information may be processed by our main providers: systeme.io (sales pages, orders and emails), the payment provider, Klarna when you choose it, Calendly (appointments) and GoDaddy (website hosting).",
-                "These providers may process information outside Québec. They are based in France (systeme.io), Sweden (Klarna) and the United States (Calendly, GoDaddy). The payment provider is the one used by systeme.io's order pages.",
+                "Your information may be processed by our main providers: systeme.io (sales pages, orders and emails), Stripe (card payments), Klarna when you choose it, Calendly (appointments) and GoDaddy (website hosting).",
+                "These providers may process information outside Québec. They are based in France (systeme.io), Sweden (Klarna) and the United States (Stripe, Calendly, GoDaddy).",
             ]),
             ("5. Retention", ["We keep your information only as long as needed to process your requests, subject to periods required by law (accounting and the lawyer's record-keeping)."]),
             ("6. Your rights", ["Your information is handled in accordance with Québec's Act respecting the protection of personal information in the private sector. You may request access to your information, have it corrected, or withdraw your consent by writing to contact@vpavocat.com. You may also file a complaint with the Commission d'accès à l'information du Québec."]),

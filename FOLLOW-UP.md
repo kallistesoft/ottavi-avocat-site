@@ -129,7 +129,8 @@ Waiting on Me Poughon:
 - [x] Ebook « Valeur totale : 39 $ » removed (owner, 2026-12-03)
 - [x] CGV §7: audit report = personalised analysis, lawyer-client relationship limited to it, fee conciliation and arbitration (Barreau du Québec); FAQ aligned (2026-12-03)
 - [x] Privacy §4: providers' countries named (where each company is based); payment provider = systeme.io's (2026-12-03)
-- [ ] Confirm which payment provider systeme.io uses (Stripe? PayPal?) and whether a privacy impact assessment was done
+- [x] Payment provider: Stripe (owner, 2026-12-03), named in privacy §4
+- [ ] Confirm whether a privacy impact assessment was done
 - [ ] Questionnaire PDFs arrive by plain email: offer a secure upload or a password-protected PDF
 - [ ] systeme.io forms (guide, CV, newsletter): separate, explicit consent to the newsletter (CASL / LCAP)
 - [ ] Ads archive (art. 150): the git history keeps every version of the site; keep copies of Instagram/ManyChat ads 12 months
