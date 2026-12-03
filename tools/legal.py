@@ -28,7 +28,7 @@ LEGAL = {
                 "Les audits constituent une pré-évaluation d'éligibilité indicative sur la base de vos déclarations. Ils ne remplacent pas une consultation stratégique approfondie sur pièces et ne garantissent aucune décision des autorités d'immigration. Le guide est fourni à titre d'information générale et ne constitue pas un avis juridique personnalisé.",
             ]),
             ("3. Prix et paiement", [
-                "Les prix sont en dollars canadiens. " + "Les taxes applicables, le cas échéant, sont indiquées au moment du paiement.",
+                "Les prix sont en dollars canadiens. " + "Les taxes applicables, le cas échéant, sont indiquées au moment du paiement. Les prix sont des honoraires : ils ne comprennent pas les frais gouvernementaux exigés par IRCC ni les autres débours (traductions, tests de langue, évaluation des diplômes…). D'autres services, comme une consultation ou un mandat complet, peuvent être nécessaires selon votre situation ; ils ne sont pas compris et sont facturés séparément.",
                 "Le paiement se fait en ligne par carte de crédit ou, lorsqu'il est proposé, par Klarna. Il est traité par un prestataire de paiement sécurisé. Le cabinet ne conserve pas vos données de carte.",
             ]),
             ("4. Livraison", [
@@ -71,11 +71,11 @@ LEGAL = {
             ]),
             ("3. Pourquoi nous les utilisons", ["Traiter votre commande, réaliser votre audit, vous envoyer vos documents et les renseignements liés à votre achat, répondre à vos questions, gérer vos rendez-vous, et remplir nos obligations légales et comptables. Vous recevez notre infolettre uniquement si vous y avez consenti, et vous pouvez vous désinscrire à tout moment."]),
             ("4. Fournisseurs de services", [
-                "Vos renseignements peuvent être traités par nos principaux fournisseurs : systeme.io (pages de vente, commandes et courriels), le prestataire de paiement, Klarna lorsque vous le choisissez, Calendly (prise de rendez-vous) et GoDaddy (hébergement du site). Le site charge aussi ses polices depuis Google Fonts, qui reçoit votre adresse IP.",
+                "Vos renseignements peuvent être traités par nos principaux fournisseurs : systeme.io (pages de vente, commandes et courriels), le prestataire de paiement, Klarna lorsque vous le choisissez, Calendly (prise de rendez-vous) et GoDaddy (hébergement du site).",
                 "Certains de ces fournisseurs peuvent traiter des renseignements à l'extérieur du Québec.",
             ]),
             ("5. Conservation", ["Nous conservons vos renseignements uniquement le temps nécessaire pour traiter vos demandes, sous réserve des durées que la loi nous impose (comptabilité et tenue de dossiers de l'avocate)."]),
-            ("6. Vos droits", ["Vous pouvez demander l'accès à vos renseignements, leur rectification, ou retirer votre consentement en écrivant à contact@vpavocat.com. Vous pouvez aussi déposer une plainte auprès de la Commission d'accès à l'information du Québec."]),
+            ("6. Vos droits", ["Vos renseignements sont traités conformément à la Loi sur la protection des renseignements personnels dans le secteur privé du Québec. Vous pouvez demander l'accès à vos renseignements, leur rectification, ou retirer votre consentement en écrivant à contact@vpavocat.com. Vous pouvez aussi déposer une plainte auprès de la Commission d'accès à l'information du Québec."]),
             ("7. Sécurité", ["Nous prenons des mesures raisonnables pour protéger vos renseignements. Évitez toutefois d'envoyer des documents sensibles par courriel sans y être invité."]),
             ("8. Modifications", ["Cette politique peut être mise à jour. La date de la dernière mise à jour figure sur cette page."]),
         ]),
@@ -93,7 +93,7 @@ LEGAL = {
                 "The audits are an indicative pre-assessment of eligibility based on your own statements. They do not replace an in-depth strategy consultation based on documents and do not guarantee any decision by immigration authorities. The guide provides general information and is not personalized legal advice.",
             ]),
             ("3. Price and payment", [
-                "Prices are in Canadian dollars. " + "Applicable taxes, if any, are shown at checkout.",
+                "Prices are in Canadian dollars. " + "Applicable taxes, if any, are shown at checkout. Prices are professional fees: they do not include government fees charged by IRCC or other disbursements (translations, language tests, credential assessments…). Other services, such as a consultation or full representation, may be needed depending on your situation; they are not included and are billed separately.",
                 "Payment is made online by credit card or, where offered, Klarna, through a secure payment provider. The firm does not store your card details.",
             ]),
             ("4. Delivery", [
@@ -136,11 +136,11 @@ LEGAL = {
             ]),
             ("3. Why we use it", ["To process your order, carry out your audit, send your documents and purchase-related information, answer your questions, manage appointments, and meet our legal and accounting obligations. You receive our newsletter only if you consented, and you can unsubscribe at any time."]),
             ("4. Service providers", [
-                "Your information may be processed by our main providers: systeme.io (sales pages, orders and emails), the payment provider, Klarna when you choose it, Calendly (appointments) and GoDaddy (website hosting). The site also loads its fonts from Google Fonts, which receives your IP address.",
+                "Your information may be processed by our main providers: systeme.io (sales pages, orders and emails), the payment provider, Klarna when you choose it, Calendly (appointments) and GoDaddy (website hosting).",
                 "Some of these providers may process information outside Québec.",
             ]),
             ("5. Retention", ["We keep your information only as long as needed to process your requests, subject to periods required by law (accounting and the lawyer's record-keeping)."]),
-            ("6. Your rights", ["You may request access to your information, have it corrected, or withdraw your consent by writing to contact@vpavocat.com. You may also file a complaint with the Commission d'accès à l'information du Québec."]),
+            ("6. Your rights", ["Your information is handled in accordance with Québec's Act respecting the protection of personal information in the private sector. You may request access to your information, have it corrected, or withdraw your consent by writing to contact@vpavocat.com. You may also file a complaint with the Commission d'accès à l'information du Québec."]),
             ("7. Security", ["We take reasonable measures to protect your information. Please avoid emailing sensitive documents unless invited to."]),
             ("8. Changes", ["This policy may be updated. The date of the last update appears on this page."]),
         ]),

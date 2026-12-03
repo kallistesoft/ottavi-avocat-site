@@ -130,6 +130,7 @@ def footer(lang, page=''):
         <address>{t["address"]}</address>
       </div>
     </div>
+    <p class="footer-disclaimer">{t["disclaimer"]}</p>
     <div class="footer-bottom">
       <span>{t["legal"]}</span>
       <span>© 2026 Ottavi Law Firm · <a href="{u["cgv"]}">{t["legalNav"]["cgv"]}</a> · <a href="{u["privacy"]}">{t["legalNav"]["privacy"]}</a></span>
@@ -351,6 +352,19 @@ def final_cta(lang):
 </section>'''
 
 
+def fees_note(lang):
+    """What the posted prices include and exclude (Code de déontologie des avocats, art. 146-150)."""
+    t = T[lang]
+    return f'''<section id="honoraires" class="section fees">
+  <div class="wrap">
+    <div class="fees-box">
+      <h2 class="mini-title">{t["feesTitle"]}</h2>
+      {''.join(f'<p>{x}</p>' for x in t["feesNote"])}
+    </div>
+  </div>
+</section>'''
+
+
 def services(lang):
     t, u = T[lang], URL[lang]
     def numbered(items):
@@ -448,6 +462,8 @@ def services(lang):
 
 {mandate}
 
+{fees_note(lang)}
+
 <section id="alberta" class="section">
   <div class="wrap ebook-detail">
     <img class="ebook-cover" src="/assets/ebook-alberta.jpg" alt="{t["ebookCover"]}" width="600" height="848" loading="lazy">
@@ -459,7 +475,7 @@ def services(lang):
       <ul class="checks">{li(t["ebookPoints"], "checks")}</ul>
       <p class="callout">{t["ebookBonus"]}</p>
       <div class="buy-row">
-        <div class="price"><span class="price-was">{t["ebookValue"]}</span><span class="price-amount">{t["ebookPrice"]}</span><span class="price-unit">CAD</span></div>
+        <div class="price"><span class="price-amount">{t["ebookPrice"]}</span><span class="price-unit">CAD</span></div>
         <a class="btn btn-primary" href="{EBOOK}" rel="noopener">{t["ebookCta"]}</a>
       </div>
       <p class="fine">{t["notAlberta"]}</p>
@@ -511,6 +527,7 @@ def audit_worker(lang):
       {section_head(t["awGetEyebrow"], t["awGetTitle"], t["awGetLead"])}
       <ul class="checks aw-report">{report}</ul>
       <p class="fine">{t["auditDisclaimer"]}</p>
+      <div class="fees-inline">{''.join(f'<p class="fine">{x}</p>' for x in t["feesNote"])}</div>
     </div>
     <aside class="price-card audit-card">
       {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
@@ -748,7 +765,7 @@ PAGE_ASSETS = {
 }
 
 # Form page only: nothing on it can send data (fetch, XHR, beacons, form posts), so the answers can't leave the device.
-FORM_CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; "
+FORM_CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; "
             "img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'")
 
 
@@ -880,9 +897,8 @@ def render(lang, page):
 {alts}
 {'' if page in HIDDEN_PAGES else f'<link rel="alternate" hreflang="x-default" href="{SITE}{URL["fr"][page]}">'}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" href="/assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v={asset_version("assets/fonts/fonts.css")}">
 <link rel="stylesheet" href="/assets/site.css?v={asset_version("assets/site.css")}">
 <script src="/assets/site.js?v={asset_version("assets/site.js")}" defer></script>{assets}
 {'' if hidden else structured_data(lang, page)}
