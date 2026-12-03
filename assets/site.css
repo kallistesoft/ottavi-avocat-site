@@ -531,3 +531,12 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 @media (max-width: 760px) { .aw-for { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .aw-steps { grid-template-columns: 1fr; } .aw-steps li { flex-direction: row; align-items: center; } }
 @media (max-width: 760px) { .page-auditWorker .lawyer-photo { max-width: 220px; } }
+
+/* Ethics review (2026-12-03): fees note on Services and the audit page, disclaimer in the footer. */
+.section.fees { padding: clamp(40px, 5vw, 56px) 0; }
+.fees-box { max-width: 860px; padding: 24px 28px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: var(--radius); }
+.fees-box .mini-title { margin: 0 0 10px; }
+.fees-box p { margin: 0 0 8px; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
+.fees-box p:last-child { margin-bottom: 0; }
+.fees-inline { display: grid; gap: 6px; margin-top: 12px; }
+.footer-disclaimer { margin: 0; max-width: 860px; color: #B5ABAF; font-size: 13.5px; line-height: 1.6; }

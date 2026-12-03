@@ -113,3 +113,24 @@ The full DNS list before any change is saved in the session notes (27 records, 2
       « Ce que contient votre bilan » title, lead and the 3 items (points forts, points faibles, programmes à cibler);
       the eyebrows « En 4 étapes » and « Pourquoi »; « Et après votre audit ? » and its paragraph;
       the final call to action title and line; the Services link « Tout savoir sur l'Audit Éclair Travailleur ».
+
+## Ethics review (2026-12-03)
+
+Done on the site (PR « Ethics review »): softer wording (no "de confiance", "meilleure stratégie", "faux pas", "hasard", "Nous assurons la conformité"),
+fees note (IRCC fees and disbursements not included, other services may be needed) on Services, the audit page and in the CGV,
+footer disclaimer (general information, not legal advice), ebook "Valeur totale : 39 $" removed, fonts self-hosted (no Google Fonts), Québec privacy law named.
+
+Waiting on Me Poughon:
+- [ ] "Avocate en immigration canadienne" (page titles, photo alt): keep, or "Avocate — pratique en droit de l'immigration"? To check with Info-Déonto (art. 12, 19)
+- [ ] Practising from Alberta without being a Law Society of Alberta member: confirm with the Barreau du Québec and the LSA; check the liability insurance covers it
+- [ ] Montréal address (204, rue du Saint-Sacrement): is it a real professional domicile? (she chose to keep it on 2026-11-30)
+- [x] "Nous" kept: she does not work alone (2026-12-03)
+- [x] Bio: no years in Canada added (owner, 2026-12-03); the nine years stay marked « en France »
+- [x] Ebook « Valeur totale : 39 $ » removed (owner, 2026-12-03)
+- [x] CGV §7: audit report = personalised analysis, lawyer-client relationship limited to it, fee conciliation and arbitration (Barreau du Québec); FAQ aligned (2026-12-03)
+- [x] Privacy §4: providers' countries named (where each company is based); payment provider = systeme.io's (2026-12-03)
+- [x] Payment provider: Stripe (owner, 2026-12-03), named in privacy §4
+- [ ] Confirm whether a privacy impact assessment was done
+- [ ] Questionnaire PDFs arrive by plain email: offer a secure upload or a password-protected PDF
+- [ ] systeme.io forms (guide, CV, newsletter): separate, explicit consent to the newsletter (CASL / LCAP)
+- [ ] Ads archive (art. 150): the git history keeps every version of the site; keep copies of Instagram/ManyChat ads 12 months
