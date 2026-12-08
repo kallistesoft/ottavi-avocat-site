@@ -162,3 +162,10 @@ Waiting on Me Poughon:
       POST /api/contacts/{id}/tags {tagId}, header X-API-Key. Check against the docs, then test once with her key (the copy shows OK/échec).
 - [ ] Me Poughon rereads the new wording: form labels and consent boxes, privacy line, email texts (`send*`, `email*` keys in programmes.js),
       the privacy policy sentence (section 2) and the « 100 % gratuit » badge.
+
+## Free tool: results email not received, tag still at 0 (owner test, 2026-12-08)
+- [ ] Redeploy after adding the SYSTEME_API_KEY / SYSTEME_TAG_ID secrets (the only deploy so far ran at the merge of #71, before the secrets): merging the diagnostic PR does it, or Actions → deploy → Run workflow.
+- [ ] Open `https://www.ottavilawfirm.com/api/resultats.php?status`: `"systeme":"enabled"` and her tag ID once redeployed; `"mail":true`.
+- [ ] cPanel → Email → Track Delivery: search the test address; read the reason if rejected (likely SPF/DKIM).
+- [ ] cPanel → Email → Email Deliverability for ottavilawfirm.com: add the SPF/DKIM records it shows in her GoDaddy DNS (merge with any existing SPF, never a second SPF record; never touch the Search Console TXT).
+- [ ] Check whether her « [Outil] » copy reached her firm inbox (QP_LAWYER); its « Inscription systeme.io » line now gives the step and HTTP code on failure.
