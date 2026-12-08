@@ -36,10 +36,10 @@ python3 -m http.server 8000
 - Worker audit page (the link to share in ManyChat, emails, Instagram): `https://www.ottavilawfirm.com/audit-eclair-travailleur/`
   (EN `https://www.ottavilawfirm.com/en/express-audit-worker/`). The old link `https://www.ottavilawfirm.com/services/#audit`
   (and `/en/services/#audit`) still works: a small script at the top of the Services page redirects it to the new page
-  (a `#` fragment never reaches the server, so `.htaccess` can't). Other anchors (`#audit-etudiant`, …) are untouched.
+  (a `#` fragment never reaches the server, so `.htaccess` can't). Other anchors are untouched; the student audit was removed from the site (2026-12-08), so `#audit-etudiant` lands on the top of the page.
 - Consultation: the Calendly link used by the province quiz
 - Worker audit (order page, used by every worker audit link): `https://a5c6-contact.systeme.io/commande-22ec70a7`
-- Student audit (order page): `https://a5c6-contact.systeme.io/d4acbe58-5b116c48`
+- Student audit (order page, no longer linked from the site since 2026-12-08): `https://a5c6-contact.systeme.io/d4acbe58-5b116c48`
 - Free guide: `https://a5c6-contact.systeme.io/guidegratuit`
 - Free CV template: `https://a5c6-contact.systeme.io/cvcanadien-e5451c58-4a4b1be3`
 - Alberta ebook (order page): `https://a5c6-contact.systeme.io/guidealbertaachat-ee964b16`

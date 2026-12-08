@@ -15,7 +15,7 @@ import shutil
 import subprocess
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
-from content import (ADDRESS, AUDIT, AUDIT_STUDENT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
+from content import (ADDRESS, AUDIT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -214,9 +214,6 @@ def offers(lang):
         dict(key='audit', need=t['needs']['audit'], title=t['audit'], blurb=t['auditBlurb'],
              price=price(t['auditPrice'], t['auditUnit'], t['auditEuro']),
              href=u['auditWorker'], cta=t['auditCardCta']),
-        dict(key='student', need=t['needs']['student'], title=t['student'], blurb=t['studentBlurb'],
-             price=price(t['auditPrice'], t['auditUnit']),
-             href=u['services'] + '#audit-etudiant', cta=t['studentCardCta']),
         dict(key='flash', need=t['needs']['flash'], title=t['flash'], blurb=t['flashBlurb'],
              price=price(t['flashPrice'], t['taxes']), href=CALENDLY_FLASH, cta=t['consultCta']),
         dict(key='consult', need=t['needs']['consult'], title=t['consult'], blurb=t['consultBlurb'],
@@ -401,7 +398,7 @@ def services(lang):
         return ''.join(f'<li><span class="n">{i}</span><span>{s}</span></li>' for i, s in enumerate(items, 1))
 
     steps = numbered(t['auditSteps'])
-    chips = [('audit', t['audit']), ('faq', t['faqEyebrow']), ('audit-etudiant', t['student']), ('consultations', t['consult']), ('flash', t['flash']),
+    chips = [('audit', t['audit']), ('faq', t['faqEyebrow']), ('consultations', t['consult']), ('flash', t['flash']),
              ('mandat', t['mandate']), ('alberta', 'Ebook')]
     faq = ''.join(f'<details><summary>{q}</summary><div class="faq-a">{a}</div></details>' for q, a in t['faq'])
     chip_html = ''.join(f'<a href="#{a}">{label}</a>' for a, label in chips)
@@ -455,13 +452,6 @@ def services(lang):
     {short_bio(lang)}
   </div>
 </section>'''
-    student = offer_block(
-        'audit-etudiant', t['student'], f'<p class="lead">{t["studentPitch"]}</p>',
-        price(t['auditPrice'], t['auditUnit'], t['auditEuro']), AUDIT_STUDENT, t['studentCta'],
-        extra=f'''<h3 class="mini-title">{t["studentListTitle"]}</h3>
-      <ol class="steps">{numbered(t["studentPoints"])}</ol>
-      <p class="fine">{t["auditDisclaimer"]}</p>''',
-        side_extra=f'<p class="callout">{t["studentBonus"]}</p>', after_btn=audit_after(lang))
     consult = offer_block('consultations', t['consult'], f'<p class="lead">{t["consultBlurb"]}</p>',
                           price(t['consultPrice'], t['taxes']), CALENDLY, t['consultCta'], dark=True)
     flash = offer_block('flash', t['flash'], f'<p class="lead">{t["flashBlurb"]}</p>',
@@ -483,8 +473,6 @@ def services(lang):
     <div class="faq">{faq}</div>
   </div>
 </section>
-
-{student}
 
 {consult}
 
@@ -547,7 +535,6 @@ def audit_worker(lang):
   <div class="wrap">
     {section_head(t["awForEyebrow"], t["awForTitle"], t["auditStakes"][0])}
     <ul class="why aw-for">{audience}</ul>
-    <p class="aw-note">{t["awStudentNote"]} <a class="link-arrow" href="{u["services"]}#audit-etudiant">{t["student"]}{ico("arrow", 18)}</a></p>
   </div>
 </section>
 
@@ -754,9 +741,6 @@ def contact(lang):
         <a class="book-item" href="{u["auditWorker"]}">
           <span><strong>{t["audit"]}</strong>{price(t["auditPrice"], t["auditUnit"])}</span>{ico("arrow", 20)}
         </a>
-        <a class="book-item" href="{u["services"]}#audit-etudiant">
-          <span><strong>{t["student"]}</strong>{price(t["auditPrice"], t["auditUnit"])}</span>{ico("arrow", 20)}
-        </a>
       </div>
     </div>
     <div class="contact-ways">
@@ -907,7 +891,7 @@ def structured_data(lang, page):
             {'@type': 'ListItem', 'position': 2, 'name': plain(t['nav'].get(page) or t['legalNav'][page]), 'item': SITE + u[page]},
         ]})
     if page == 'services':
-        priced = [('audit', 'auditPrice', u['auditWorker']), ('student', 'auditPrice', u['services'] + '#audit-etudiant'),
+        priced = [('audit', 'auditPrice', u['auditWorker']),
                   ('consult', 'consultPrice', u['services'] + '#consultations'), ('flash', 'flashPrice', u['services'] + '#flash')]
         firm['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': plain(t['servicesTitle']), 'itemListElement': [
             {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': plain(t[name]), 'provider': {'@id': f'{SITE}/#firm'}},

@@ -10,7 +10,6 @@ PHONE_TEL = '+15793728150'
 CALENDLY = 'https://calendly.com/vanessa-poughon-avocat/consultation-immigration-canadienne-60-mn'
 CALENDLY_FLASH = 'https://calendly.com/vanessa-poughon-avocat/consultation-flash-20mn-150-taxes'
 AUDIT = 'https://a5c6-contact.systeme.io/commande-22ec70a7'
-AUDIT_STUDENT = 'https://a5c6-contact.systeme.io/d4acbe58-5b116c48'
 GUIDE_FREE = 'https://a5c6-contact.systeme.io/guidegratuit'
 # systeme.io page of the "S'installer au Canada" guide, to come; while empty, its buttons go to the contact page.
 INSTALL_GUIDE = 'https://a5c6-contact.systeme.io/sinstaller-au-canada'
@@ -19,7 +18,7 @@ NEWSLETTER = 'https://a5c6-contact.systeme.io/newsletter'
 EBOOK = 'https://a5c6-contact.systeme.io/guidealbertaachat-ee964b16'
 INSTA = 'https://www.instagram.com/poughon_immigration'
 # Same address as T[...]['address'], split for the structured data.
-ADDRESS = dict(street='204, rue du Saint-Sacrement, bureau 300', city='Montréal', region='QC', postcode='H2Y 2S9', country='CA')
+ADDRESS = dict(street='236 Paint Horse Drive', city='Cochrane', region='AB', postcode='T4C 0X1', country='CA')
 
 PAGES = ['home', 'services', 'ressources', 'cabinet', 'contact']
 LEGAL_PAGES = ['cgv', 'privacy']
@@ -37,7 +36,7 @@ T = {
         nav={'home': 'Accueil', 'services': 'Services', 'ressources': 'Ressources', 'cabinet': 'Le cabinet', 'contact': 'Contact'},
         homeLabel='Ottavi Law Firm — accueil', navLabel='Principale', langLabel='Langue', cta='Consultation',
         skip='Aller au contenu', footNav='Pied de page', footNavTitle='Navigation', footContact='Nous joindre',
-        address='204, rue du Saint-Sacrement, bureau 300<br>Montréal (Québec) H2Y 2S9',
+        address='236 Paint Horse Drive<br>Cochrane (Alberta) T4C 0X1',
         legal="Me Vanessa Poughon, avocate au Barreau du Québec · n° de membre 381467&#8209;0 · Non membre du Barreau de l'Alberta.",
         bar="Avocate au Barreau du Québec · Numéro de membre 381467&#8209;0",
         notAlberta="(Non membre du Barreau de l'Alberta)",
@@ -85,8 +84,8 @@ T = {
         subscribe="S'abonner", barLabel='Barreau', addrLabel='Adresse', specialty='Immigration canadienne',
         titles={'cgv': 'Conditions générales de vente', 'privacy': 'Politique de confidentialité', 'home': 'Avocate en immigration canadienne — Ottavi Law Firm', 'services': 'Audit et consultation en immigration', 'ressources': 'Guide gratuit pour immigrer au Canada', 'cabinet': 'Me Vanessa Poughon, avocate', 'contact': 'Contacter une avocate en immigration'},
         descs={
-            'home': "Avocate en immigration canadienne à Montréal, membre du Barreau du Québec. Audit de profil dès 49 $ et consultation stratégique à distance, partout au Canada.",
-            'services': "Audit Éclair travailleur ou étudiant, consultation stratégique, mandat complet et ebook Alberta : l'accompagnement en immigration canadienne qu'il vous faut.",
+            'home': "Avocate en immigration canadienne, membre du Barreau du Québec. Audit de profil dès 49 $ et consultation stratégique à distance, partout au Canada.",
+            'services': "Audit Éclair Travailleur, consultation stratégique, mandat complet et ebook Alberta : l'accompagnement en immigration canadienne qu'il vous faut.",
             'ressources': "Guide gratuit « Immigrer au Canada » (édition 2026) : voies d'immigration, Entrée express, erreurs à éviter. Et un modèle de CV au format canadien.",
             'cabinet': "Me Vanessa Poughon, avocate au Barreau du Québec, 9 ans d'expérience : programmes fédéraux et provinciaux, Entrée express, Mobilité francophone.",
             'contact': "Écrivez à Me Vanessa Poughon ou réservez une consultation en immigration canadienne, à distance, où que vous soyez dans le monde.",
@@ -99,7 +98,7 @@ T = {
         nav={'home': 'Home', 'services': 'Services', 'ressources': 'Resources', 'cabinet': 'The firm', 'contact': 'Contact'},
         homeLabel='Ottavi Law Firm — home', navLabel='Main', langLabel='Language', cta='Consultation',
         skip='Skip to content', footNav='Footer', footNavTitle='Navigate', footContact='Contact',
-        address='204 Saint-Sacrement Street, Suite 300<br>Montréal, QC H2Y 2S9',
+        address='236 Paint Horse Drive<br>Cochrane, AB T4C 0X1',
         legal='Vanessa Poughon, lawyer, member of the Barreau du Québec · no. 381467&#8209;0 · Not a member of the Law Society of Alberta.',
         bar='Member of the Barreau du Québec · Member no. 381467&#8209;0',
         notAlberta='(Not a member of the Law Society of Alberta)',
@@ -147,8 +146,8 @@ T = {
         subscribe='Subscribe', barLabel='Bar', addrLabel='Address', specialty='Canadian immigration',
         titles={'cgv': 'Terms of sale', 'privacy': 'Privacy policy', 'home': 'Canadian Immigration Lawyer — Ottavi Law Firm', 'services': 'Immigration audit and consultation', 'ressources': 'Free guide to immigrating to Canada', 'cabinet': 'Vanessa Poughon, lawyer', 'contact': 'Contact an immigration lawyer'},
         descs={
-            'home': 'Canadian immigration lawyer in Montréal, member of the Barreau du Québec. Profile audit from $49 and remote strategy consultations, anywhere in Canada.',
-            'services': 'Express Audit for workers and students, strategy consultation, full mandate and Alberta ebook: the Canadian immigration support that fits your situation.',
+            'home': 'Canadian immigration lawyer, member of the Barreau du Québec. Profile audit from $49 and remote strategy consultations, anywhere in Canada.',
+            'services': 'Express Audit for workers, strategy consultation, full mandate and Alberta ebook: the Canadian immigration support that fits your situation.',
             'ressources': 'Free “Immigrating to Canada” guide (2026 edition): immigration pathways, Express Entry, mistakes to avoid. Plus a Canadian-format CV template.',
             'cabinet': 'Vanessa Poughon, member of the Barreau du Québec, 9 years of experience: federal and provincial programs, Express Entry, Francophone Mobility.',
             'contact': 'Write to Vanessa Poughon or book a Canadian immigration consultation, remotely, wherever you are in the world.',
@@ -165,7 +164,7 @@ T['fr'].update(
     trust=["Membre du Barreau du Québec · n°&nbsp;381467&#8209;0", "Accompagnement à distance, où que vous soyez dans le monde"],
     chooseEyebrow='Services', chooseTitle='Par où commencer&nbsp;?',
     chooseLead="Choisissez l'accompagnement qui correspond à votre situation.",
-    needs={'audit': "Je veux savoir si mon profil intéresse le Canada", 'student': "Je veux étudier au Canada", 'flash': "J'ai quelques questions précises",
+    needs={'audit': "Je veux savoir si mon profil intéresse le Canada", 'flash': "J'ai quelques questions précises",
            'consult': "Je veux évaluer mon projet et définir ma stratégie", 'mandate': "Je veux être accompagné de A à&nbsp;Z"},
     seeAll='Voir le détail des services',
     aboutEyebrow='Votre avocate', aboutCta='Découvrir le cabinet',
@@ -201,7 +200,7 @@ T['en'].update(
     trust=['Member of the Barreau du Québec · no.&nbsp;381467&#8209;0', 'Remote support, wherever you are in the world'],
     chooseEyebrow='Services', chooseTitle='Where to start?',
     chooseLead='Pick the support that fits your situation.',
-    needs={'audit': "I want to know whether Canada is interested in my profile", 'student': 'I want to study in Canada', 'flash': 'I have a few specific questions',
+    needs={'audit': "I want to know whether Canada is interested in my profile", 'flash': 'I have a few specific questions',
            'consult': 'I want to assess my project and set my strategy', 'mandate': 'I want support from start to finish'},
     seeAll='See all services in detail',
     aboutEyebrow='Your lawyer', aboutCta='About the firm',
@@ -232,24 +231,12 @@ T['en'].update(
     per='', priceFrom='',
 )
 
-# Free resources and student audit: visitors continue on her systeme.io pages.
+# Free resources: visitors continue on her systeme.io pages.
 T['fr'].update(
     resNote='Indiquez votre courriel sur la page suivante pour recevoir le document.',
-    student='Audit Éclair — Étudiant', studentCardCta='Obtenir un audit', studentCta='Réserver votre audit',
-    studentBlurb="Sécurisez votre projet d'études avant d'investir des milliers de dollars. Bilan détaillé sous 48 h.",
-    studentPitch="Vous souhaitez faire des études au Canada ? Un dossier incomplet ou mal préparé peut entraîner un refus de votre demande. Faites le point sur votre projet d'études avant d'y investir des milliers de dollars.",
-    studentListTitle="Que contient l'audit",
-    studentPoints=["Diagnostic d'admissibilité stratégique", "Détection des points faibles de votre dossier", "Feuille de route personnalisée", "Conseils pour votre demande de permis", "Votre bilan détaillé sous 48 h"],
-    studentBonus="<strong>Le petit plus :</strong> si vous nous confiez ensuite la prise en charge complète de votre dossier, vos 49 $ sont intégralement déduits de votre prestation.",
 )
 T['en'].update(
     resNote='Enter your email on the next page to receive the document.',
-    student='Express Audit — Student', studentCardCta='Get an audit', studentCta='Book your audit',
-    studentBlurb='Secure your study project before investing thousands of dollars. Detailed report within 48 hours.',
-    studentPitch="Want to study in Canada? An incomplete or poorly prepared application may lead to a refusal. Take stock of your study project before investing thousands of dollars in it.",
-    studentListTitle="What the audit includes",
-    studentPoints=['Strategic eligibility diagnosis', 'Identifying the weak points of your application', 'A personalized roadmap', 'Advice for your permit application', 'Your detailed report within 48 hours'],
-    studentBonus="<strong>A little extra:</strong> if you then entrust us with your entire application, your $49 is fully deducted from our fee.",
 )
 
 # Intake form page (/formulaire/mobilite-francophone/, French only for now): the questions are in assets/formulaire/form-def.js.
@@ -344,7 +331,6 @@ T['fr'].update(
            ('search', 'Vous hésitez entre plusieurs programmes', "(Entrée express, programmes provinciaux, Mobilité francophone…) et vous voulez savoir lesquels correspondent à votre profil."),
            ('money', 'Vous voulez y voir clair avant de dépenser', "en tests de langue, en évaluation de diplômes ou en démarches."),
            ],
-    awStudentNote="Votre projet porte sur des études au Canada ? L'Audit Éclair — Étudiant est fait pour vous.",
     awGetEyebrow='Votre bilan', awGetTitle='Ce que contient votre bilan',
     awGetLead="Un bilan écrit, rédigé personnellement par Me Poughon à partir de vos réponses au questionnaire, et envoyé par courriel.",
     awGet=[('Vos points forts', "les éléments de votre profil qui jouent en votre faveur."),
@@ -364,7 +350,6 @@ T['en'].update(
            ('search', 'You are hesitating between several programs', '(Express Entry, provincial programs, Francophone Mobility…) and want to know which ones fit your profile.'),
            ('money', 'You want a clear picture before spending', 'on language tests, credential assessments or applications.'),
            ],
-    awStudentNote='Planning to study in Canada? The Express Audit — Student is made for you.',
     awGetEyebrow='Your report', awGetTitle='What your report covers',
     awGetLead='A written report, personally prepared by Vanessa Poughon from your answers to the questionnaire, and sent by email.',
     awGet=[('Your strengths', 'the parts of your profile that work in your favour.'),

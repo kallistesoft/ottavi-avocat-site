@@ -40,7 +40,7 @@ device, and the PDF is made in the browser and emailed by the client. Nothing re
 
 ## 2. Content to confirm with her
 
-- [x] Address: keep Montréal (204, rue du Saint-Sacrement), owner confirmed 2026-11-30 (her bio says she lives in Alberta)
+- [x] Address: 236 Paint Horse Drive, Cochrane (Alberta) T4C 0X1 since 2026-12-08 (owner); Info-Barreau confirmed an address outside Québec is allowed
 - [x] Photo: replaced by the photo she sent (2026-11-30)
 - [ ] Review the English translations
 
@@ -77,7 +77,7 @@ a title and description per page, clearer H1s, schema.org data, browser cache he
 
 - [ ] She approves https://www.ottavilawfirm.com
 - [ ] Real test purchase from the new site: worker audit (`commande-22ec70a7`, funnel AUDIT TRAVAILLEUR PAYMENT → confirmation email)
-- [ ] Real test purchase: student audit (`d4acbe58-5b116c48`, funnel AUDIT ETUDES PAYMENT): product, emails, automation rules
+- [ ] Student audit removed from the site (owner, 2026-12-08). Removed from the CGV too (owner OK, 2026-12-08). Still to do in her Chrome (owner asked; no computer was connected): remove the student audit from ManyChat and systeme.io (order page `d4acbe58-5b116c48`, funnel AUDIT ETUDES PAYMENT, any link to `/services/#audit-etudiant`), which now lands on the top of the Services page.
 - [ ] Real test purchase: ebook (`guidealbertaachat-ee964b16`, funnel EBOOK ALBERTA PAYMENT): file delivered, emails, automation rules
 - [ ] Find where she shares `www.vpavocat.com/audit_travailleur` or `/commande` (Instagram, emails, ads); add redirect
       pages on the new site to the `a5c6-contact.systeme.io` pages of the same name
@@ -109,7 +109,7 @@ The full DNS list before any change is saved in the session notes (27 records, 2
 ## Audit Éclair Travailleur page (2026-11-30) — PR feature/page-audit-travailleur
 - [ ] Me Poughon rereads the new wording of the Audit Éclair Travailleur page (`/audit-eclair-travailleur/`). Everything else on the
       page is her existing audit text. New texts (`tools/content.py`, keys `aw*` and `titles`/`descs['auditWorker']`, FR and EN):
-      SEO title and description; « Pour qui » title and the 4 profiles; the note pointing students to the student audit;
+      SEO title and description; « Pour qui » title and the 4 profiles; 
       « Ce que contient votre bilan » title, lead and the 3 items (points forts, points faibles, programmes à cibler);
       the eyebrows « En 4 étapes » and « Pourquoi »; « Et après votre audit ? » and its paragraph;
       the final call to action title and line; the Services link « Tout savoir sur l'Audit Éclair Travailleur ».
@@ -123,7 +123,7 @@ footer disclaimer (general information, not legal advice), ebook "Valeur totale 
 Waiting on Me Poughon:
 - [ ] "Avocate en immigration canadienne" (page titles, photo alt): keep, or "Avocate — pratique en droit de l'immigration"? To check with Info-Déonto (art. 12, 19)
 - [ ] Practising from Alberta without being a Law Society of Alberta member: confirm with the Barreau du Québec and the LSA; check the liability insurance covers it
-- [ ] Montréal address (204, rue du Saint-Sacrement): is it a real professional domicile? (she chose to keep it on 2026-11-30)
+- [x] Professional address: Info-Barreau (2026-12-08) says an address outside Québec is allowed (used to mail the member card); site now shows Cochrane, AB
 - [x] "Nous" kept: she does not work alone (2026-12-03)
 - [x] Bio: no years in Canada added (owner, 2026-12-03); the nine years stay marked « en France »
 - [x] Ebook « Valeur totale : 39 $ » removed (owner, 2026-12-03)

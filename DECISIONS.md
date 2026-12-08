@@ -50,3 +50,7 @@ here with the default taken and keep working; ask only when it blocks.
 - Une phrase explique l'écart (« premier repérage, sans analyse de votre dossier… C'est le rôle de l'Audit Éclair »). Les réponses du visiteur ne figurent plus que dans la copie envoyée à Me Poughon.
 - Les textes `why`/`notes`/`conditions`/`tips` restent dans programmes.js (non affichés) pour référence. Résumés et nouvelle phrase à valider par la propriétaire.
 - 2026-12-08 (propriétaire) : programme « Citoyenneté canadienne » et super visa retirés de l'outil. Le choix « Obtenir la citoyenneté » disparaît ; un résident permanent passe directement à la question sur les proches à parrainer. La question sur la nationalité (« Citoyenneté ») reste : elle sert au programme Expérience internationale Canada (PVT).
+
+## 2026-12-08 · Audit Éclair Étudiant retiré du site (propriétaire : « ça perd les gens »)
+- Retiré : la carte « Je veux étudier au Canada » de l'accueil, le bloc et la pastille sur Services, la note sur la page Audit Éclair Travailleur, la ligne sur Contact et l'offre dans les données structurées (SEO). Description SEO de Services : « Audit Éclair Travailleur, … ».
+- CGV : mentions retirées aussi (accord de la propriétaire, 2026-12-08), date de mise à jour au 8 décembre 2026. ManyChat et systeme.io : à faire dans son Chrome (voir FOLLOW-UP).
