@@ -134,3 +134,31 @@ Waiting on Me Poughon:
 - [ ] Questionnaire PDFs arrive by plain email: offer a secure upload or a password-protected PDF
 - [ ] systeme.io forms (guide, CV, newsletter): separate, explicit consent to the newsletter (CASL / LCAP)
 - [ ] Ads archive (art. 150): the git history keeps every version of the site; keep copies of Instagram/ManyChat ads 12 months
+
+## Free tool « Quel programme ? » (2026-12-08) — PR feature/outil-quel-programme
+- [ ] Me Poughon valide les règles et les textes de l'outil Quel programme (assets/outil-programmes/programmes.js) avant diffusion:
+      questions, program names, « pourquoi cette piste », general conditions, notes, « points à renforcer », disclaimer, next steps,
+      the mailto summary, and the page title/description/card texts (`quiz*` keys and `titles`/`descs['quiz']` in `tools/content.py`).
+      Points to check first: Mobilité francophone French level (NCLC 5, which skills), EIC countries and age limits (Suisse, Belgique, rest of the EU),
+      Start-up Visa status (intake caps/pause), pilots' names and French level, Québec PSTQ wording (no PEQ mentioned), super visa insurance and income.
+- [ ] Open each official link in the tool (canada.ca was not reachable from the build session) and replace the general Canada.ca link
+      where she has the exact page (Mobilité francophone, permis de travail, pilotes, Atlantique).
+- [ ] Phone test (iPhone Safari, Android Chrome): the two email buttons open the mail app with the summary; print / PDF.
+
+### Results by email (api/resultats.php) and « 100 % gratuit » badges
+- [ ] After merge, test the email on the live site: ask for the results with a Gmail and an Outlook address; check inbox AND spam,
+      the copy « [Outil] … » at contact@vpavocat.com (first name, email, newsletter OUI/NON, « Inscription systeme.io » line), FR and EN pages.
+- [ ] Her GoDaddy DNS: check SPF (and DKIM if cPanel offers it, cPanel > Email Deliverability) for ottavilawfirm.com, so mail from
+      no-reply@ottavilawfirm.com sent by the hosting isn't flagged as spam. Do not touch the Search Console TXT record.
+- [ ] systeme.io sign-up for visitors who tick the newsletter box (owner steps; Claude never handles the key):
+      1. systeme.io > Paramètres > Clé API publique: create a key;
+      2. create the tag « outil-quel-programme » and note its numeric ID;
+      3. GitHub repo > Settings > Secrets and variables > Actions: add `SYSTEME_API_KEY`, `SYSTEME_TAG_ID` (and optionally `SITE_FORM_SECRET`,
+         any long random text; without it a random key is made at each deploy);
+      4. push/redeploy, then build her automation rule « tag ajouté (outil-quel-programme) → séquence ».
+      Until then the copy says « Inscription systeme.io : désactivée » and she adds consenting people by hand.
+- [ ] À vérifier: the systeme.io API calls were written from memory (developer.systeme.io was not reachable from the session):
+      POST /api/contacts {email, locale, fields[{slug: first_name, value}]}, on 422/409/400 GET /api/contacts?email=…, then
+      POST /api/contacts/{id}/tags {tagId}, header X-API-Key. Check against the docs, then test once with her key (the copy shows OK/échec).
+- [ ] Me Poughon rereads the new wording: form labels and consent boxes, privacy line, email texts (`send*`, `email*` keys in programmes.js),
+      the privacy policy sentence (section 2) and the « 100 % gratuit » badge.

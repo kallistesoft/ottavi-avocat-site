@@ -11,6 +11,7 @@ version followed the mockup in [`design/`](design/README.md).
 | `/services/` | `/en/services/` | Audit, consultation, Alberta ebook |
 | `/audit-eclair-travailleur/` | `/en/express-audit-worker/` | Worker express audit (sales page, not in the nav) |
 | `/ressources/` | `/en/resources/` | Free guide and CV template |
+| `/quel-programme/` | `/en/which-program/` | Free tool « Quel programme ? » (not in the nav; texts and rules in `assets/outil-programmes/programmes.js`; results email by `api/resultats.php`, texts generated into `api/programmes-data.php` by the build, secrets in `api/config.php` written at deploy) |
 | `/cabinet/` | `/en/firm/` | The firm and the lawyer |
 | `/contact/` | `/en/contact/` | Email and Calendly booking |
 

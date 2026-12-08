@@ -37,6 +37,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/audit-eclair-travailleur/"/>
   </url>
   <url>
+    <loc>https://www.ottavilawfirm.com/quel-programme/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/quel-programme/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/which-program/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/quel-programme/"/>
+  </url>
+  <url>
     <loc>https://www.ottavilawfirm.com/cgv/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/cgv/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/terms/"/>
@@ -83,6 +89,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/audit-eclair-travailleur/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/express-audit-worker/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/audit-eclair-travailleur/"/>
+  </url>
+  <url>
+    <loc>https://www.ottavilawfirm.com/en/which-program/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/quel-programme/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/which-program/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/quel-programme/"/>
   </url>
   <url>
     <loc>https://www.ottavilawfirm.com/en/terms/</loc>

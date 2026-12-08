@@ -74,3 +74,32 @@
     setActive(location.hash ? location.hash.slice(1) : chips[0].getAttribute('href').slice(1));
   }
 })();
+
+// Free-tool teaser: slides in after 15 s or half a page, once per visitor. Only a "seen" flag is kept in the browser.
+(function () {
+  var box = document.querySelector('.quiz-teaser');
+  if (!box || window.self !== window.top) return;
+  var KEY = 'ottavi-quiz-teaser';
+  try { if (localStorage.getItem(KEY)) return; } catch (e) { /* storage blocked: show it, but only this page view */ }
+  var remember = function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+  var shown = false;
+  var show = function () {
+    if (shown) return;
+    shown = true;
+    window.removeEventListener('scroll', onScroll);
+    box.hidden = false;
+    requestAnimationFrame(function () { box.classList.add('in'); });
+  };
+  var onScroll = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max > 0 && window.scrollY / max >= 0.5) show();
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  setTimeout(show, 15000);
+  box.querySelector('.quiz-teaser-close').addEventListener('click', function () {
+    remember();
+    box.classList.remove('in');
+    setTimeout(function () { box.hidden = true; }, 250);
+  });
+  box.querySelector('.quiz-teaser-cta').addEventListener('click', remember);
+})();

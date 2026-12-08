@@ -1,0 +1,13 @@
+# Free tool's results email (resultats.php). Only resultats.php is reachable from the web: the generated texts and the
+# config written at deploy time (secrets) are read by PHP from disk, never served.
+Options -Indexes
+DirectoryIndex disabled
+<FilesMatch "^(config|programmes-data)\.php$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(json|txt|log|md|bak)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>

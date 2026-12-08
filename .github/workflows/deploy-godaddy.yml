@@ -25,7 +25,15 @@ jobs:
       - run: |
           mkdir site
           rsync -a --exclude site --exclude .git --exclude .github --exclude .gitignore --exclude design --exclude tools \
-            --exclude README.md --exclude FOLLOW-UP.md ./ site/
+            --exclude README.md --exclude FOLLOW-UP.md --exclude api/config.php ./ site/
+      # The free tool's results email (api/resultats.php) reads its secrets from api/config.php, written here and never
+      # committed. Empty secrets: systeme.io sign-up disabled, random anti-spam key for this deploy. No value is printed.
+      - name: Write api/config.php from secrets
+        env:
+          SYSTEME_API_KEY: ${{ secrets.SYSTEME_API_KEY }}
+          SYSTEME_TAG_ID: ${{ secrets.SYSTEME_TAG_ID }}
+          SITE_FORM_SECRET: ${{ secrets.SITE_FORM_SECRET }}
+        run: python3 tools/api_config.py site/api/config.php
       # Only changed files are sent: the action keeps a state file in the
       # target folder and deletes only files it uploaded itself.
       - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
