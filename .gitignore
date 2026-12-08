@@ -1,1 +1,3 @@
 __pycache__/
+# Written at deploy time from repository secrets (tools/api_config.py); never commit it.
+api/config.php

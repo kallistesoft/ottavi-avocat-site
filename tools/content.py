@@ -413,6 +413,7 @@ T['fr'].update(
     quizCard="Quel programme d'immigration pour vous&nbsp;?", quizThumb='Quel programme ?', quizThumbSub='Outil gratuit',
     quizPoints=["Quelques questions courtes, environ 3 minutes", "Des pistes à explorer, affichées tout de suite", "Vos réponses restent dans votre navigateur : rien n'est envoyé automatiquement"],
     quizCta="Commencer l'outil",
+    freeBadge='100&nbsp;% gratuit',  # big badge on the tool page, its cards and the teaser (owner: « le gratuit doit être en gros »)
 )
 T['en'].update(
     quizEyebrow='Free tool', quizCrumb='Which program?',
@@ -422,6 +423,7 @@ T['en'].update(
     quizCard='Which immigration program could fit you?', quizThumb='Which program?', quizThumbSub='Free tool',
     quizPoints=['A few short questions, about 3 minutes', 'Pathways to explore, shown right away', 'Your answers stay in your browser: nothing is sent automatically'],
     quizCta='Start the tool',
+    freeBadge='100% free',
 )
 
 # Discreet teaser for the tool, bottom of the screen, once per visitor (owner, 2026-12-08), and a link in the home hero.

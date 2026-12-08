@@ -11,6 +11,8 @@ import json
 import os
 import posixpath
 import re
+import shutil
+import subprocess
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 from content import (ADDRESS, AUDIT, AUDIT_STUDENT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
@@ -151,7 +153,7 @@ def quiz_teaser(lang, page):
     return f'''
 <aside class="quiz-teaser" hidden aria-label="{t["teaserLabel"]}">
   <div class="quiz-teaser-text">
-    <span class="quiz-teaser-label">{t["teaserLabel"]}</span>
+    <span class="free-badge on-dark">{t["freeBadge"]}</span>
     <strong>{t["teaserTitle"]}</strong>
     <span>{t["teaserText"]}</span>
   </div>
@@ -160,11 +162,12 @@ def quiz_teaser(lang, page):
 </aside>'''
 
 
-def page_head(eyebrow, title, lead=''):
+def page_head(eyebrow, title, lead='', badge=''):
     lead_html = f'<p class="lead">{lead}</p>' if lead else ''
+    badge_html = f'<span class="free-badge on-dark lg">{badge}</span>\n    ' if badge else ''
     return f'''<section class="page-head">
   <div class="wrap">
-    <span class="eyebrow">{eyebrow}</span>
+    {badge_html}<span class="eyebrow">{eyebrow}</span>
     <h1>{title}</h1>
     {lead_html}
   </div>
@@ -230,7 +233,7 @@ def resource_cards(lang, heading='h3'):
       <article class="res-card">
         <div class="res-thumb guide quiz" aria-hidden="true"><span>{t["quizThumb"]}</span><small>{t["quizThumbSub"]}</small></div>
         <div class="res-body">
-          <span class="tag">{t["free"]}</span>
+          <span class="free-badge">{t["freeBadge"]}</span>
           <{heading}>{t["quizCard"]}</{heading}>
           <ul class="checks">{li(t["quizPoints"], "checks")}</ul>
           <a class="link-arrow" href="{URL[lang]["quiz"]}">{t["quizCta"]}{ico("arrow", 18)}</a>
@@ -632,7 +635,7 @@ def ressources(lang):
   <div class="wrap res-info">
     <div class="res-thumb guide quiz lg" aria-hidden="true"><span>{t["quizThumb"]}</span><small>{t["quizThumbSub"]}</small></div>
     <div>
-      <span class="tag">{t["free"]}</span>
+      <span class="free-badge">{t["freeBadge"]}</span>
       <h2>{t["quizCard"]}</h2>
       <ul class="checks">{li(t["quizPoints"], "checks")}</ul>
       <a class="btn btn-primary" href="{URL[lang]["quiz"]}">{t["quizCta"]}</a>
@@ -794,14 +797,15 @@ def outil(lang):
 
 def quiz(lang):
     """Free tool « Quel programme ? »: assets/outil-programmes/outil.js builds the questionnaire and the results in the
-    browser from programmes.js (questions, program texts and rules). Nothing is sent anywhere (page CSP: connect-src 'none')."""
+    browser from programmes.js (questions, program texts and rules). The answers stay in the browser; the only request is
+    to api/resultats.php, when the visitor asks for the results by email (page CSP: connect-src 'self')."""
     t, u = T[lang], URL[lang]
     audit = posixpath.relpath(u['auditWorker'], u['quiz']) + '/'
-    return f'''{page_head(t["quizEyebrow"], t["quizTitle"], t["quizLead"])}
+    return f'''{page_head(t["quizEyebrow"], t["quizTitle"], t["quizLead"], badge=t["freeBadge"])}
 
 <section class="qp-section">
   <div class="wrap qp-wrap">
-    <div id="qp" data-lang="{lang}" data-calendly="{CALENDLY}" data-audit="{audit}" data-email="{EMAIL}">
+    <div id="qp" data-lang="{lang}" data-calendly="{CALENDLY}" data-audit="{audit}" data-email="{EMAIL}" data-api="/api/resultats.php">
       <noscript><p class="qp-noscript">{t["quizNoscript"]} <a href="{CALENDLY}" rel="noopener">Calendly</a></p></noscript>
     </div>
   </div>
@@ -821,9 +825,11 @@ PAGE_ASSETS = {
     'quiz': ['assets/outil-programmes/outil.css', 'assets/outil-programmes/programmes.js', 'assets/outil-programmes/outil.js'],
 }
 
-# Hidden pages and the free tool: nothing on them can send data (fetch, XHR, beacons, form posts), so the answers can't leave the device.
+# Hidden pages: nothing on them can send data (fetch, XHR, beacons, form posts), so the answers can't leave the device.
 FORM_CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; "
             "img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'")
+# The free tool: same, except requests to the site itself (api/resultats.php, the results email the visitor asks for).
+QUIZ_CSP = FORM_CSP.replace("connect-src 'none'", "connect-src 'self'")
 
 
 def legal_page(page):
@@ -930,7 +936,7 @@ def render(lang, page):
     extra = assets = ''
     if hidden or page in TOOL_PAGES:
         # The CSP meta must come first: it only covers what loads after it. The free tool is indexed (no robots meta).
-        extra = (f'<meta http-equiv="Content-Security-Policy" content="{FORM_CSP}">\n'
+        extra = (f'<meta http-equiv="Content-Security-Policy" content="{QUIZ_CSP if page == 'quiz' else FORM_CSP}">\n'
                  + ('<meta name="robots" content="noindex, nofollow">\n' if hidden else '')
                  + '<meta name="referrer" content="no-referrer">\n')
         assets = ''.join(f'\n<link rel="stylesheet" href="/{a}?v={asset_version(a)}">' if a.endswith('.css')
@@ -1006,7 +1012,57 @@ def sitemap():
             f'{entries}</urlset>\n')
 
 
+# Server side of the free tool's results email (api/resultats.php): the texts it needs, read from programmes.js so they
+# are written once. The rules (`match`, `when`, `show` functions) stay in the browser; the email only uses the texts.
+API_DATA = 'api/programmes-data.php'
+NODE_DUMP = """
+globalThis.window = {};
+require(process.argv[1]);
+var D = window.QP_DATA;
+function pick(o, keys) { var r = {}; keys.forEach(function (k) { if (o[k] !== undefined) r[k] = o[k]; }); return r; }
+var out = {
+  ui: { fr: D.ui.fr, en: D.ui.en },
+  questions: [],
+  programs: D.programs.map(function (p) { return pick(p, ['id', 'name', 'conditions', 'texts', 'link']); }),
+  tips: D.tips.map(function (t) { return pick(t, ['id', 'fr', 'en']); }),
+  generalLink: D.links.general,
+  maxResults: D.maxResults, maxTips: D.maxTips
+};
+D.steps.forEach(function (s) { s.questions.forEach(function (q) {
+  out.questions.push({ id: q.id, type: q.type, short: q.short || q.label, options: q.options.map(function (o) { return pick(o, ['v', 'fr', 'en']); }) });
+}); });
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+def api_data():
+    """Writes api/programmes-data.php (a PHP file returning an array, so it shows nothing if opened in a browser;
+    api/.htaccess also denies it). Needs Node.js to read programmes.js; without it, the committed file is kept."""
+    path = os.path.join(ROOT, API_DATA)
+    node = shutil.which('node')
+    if not node:
+        if os.path.exists(path):
+            print(f'warning: node not found, {API_DATA} not regenerated (rebuild with Node.js after changing programmes.js)')
+            return
+        raise SystemExit(f'node is needed to write {API_DATA}')
+    raw = subprocess.run([node, '-e', NODE_DUMP, os.path.join(ROOT, 'assets/outil-programmes/programmes.js')],
+                         check=True, capture_output=True, text=True).stdout
+    data = json.loads(raw)
+    data['site'] = SITE
+    data['email'] = EMAIL
+    data['calendly'] = CALENDLY
+    data['audit'] = {code: SITE + URL[code]['auditWorker'] for code in ('fr', 'en')}
+    body = json.dumps(data, ensure_ascii=False, indent=1)
+    assert '\nQPDATA' not in body
+    with open(path, 'w') as f:
+        f.write("<?php\n// Generated by tools/build.py from assets/outil-programmes/programmes.js: do not edit.\n"
+                "if (!defined('QP_API')) { http_response_code(404); exit; }\n"
+                f"return json_decode(<<<'QPDATA'\n{body}\nQPDATA\n, true);\n")
+    print(API_DATA)
+
+
 def main():
+    api_data()
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
         f.write(sitemap())
     for lang in ('fr', 'en'):

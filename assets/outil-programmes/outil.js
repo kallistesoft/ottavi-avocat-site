@@ -1,9 +1,10 @@
 /* Outil « Quel programme ? »: engine. Builds the questionnaire and the results from window.QP_DATA (programmes.js),
  * entirely in the visitor's browser. No text lives here: every wording is in programmes.js.
  *
- * Phase 1: nothing leaves the browser. No network call, no storage (not even localStorage); the page's CSP
- * (connect-src 'none', form-action 'none') blocks any request. The only way out is the visitor's own email app (mailto:),
- * which they open, read and send themselves.
+ * The answers stay in the browser (no storage, not even localStorage). The only requests go to the site's own
+ * api/resultats.php (page CSP connect-src 'self'): a signed timestamp when the tool loads (anti-spam), then, only if the
+ * visitor fills the form under the results and asks for it, the first name, email, consents, the piste and tip IDs and the
+ * answer codes, so the server emails the results. Nothing is stored there. The mailto: buttons stay as alternatives.
  */
 (function () {
   'use strict';
@@ -228,8 +229,8 @@
     // Pistes with a reasonable fit, at most maxResults; never fewer than minResults when the rules allow it.
     var list = scored.filter(function (x) { return x.score >= 25; }).slice(0, D.maxResults);
     for (var i = list.length; i < D.minResults && i < scored.length; i++) list.push(scored[i]);
-    var tips = D.tips.filter(function (t) { return t.when(p); }).slice(0, D.maxTips).map(function (t) { return t[lang]; });
-    return { pistes: list, tips: tips };
+    var tipList = D.tips.filter(function (t) { return t.when(p); }).slice(0, D.maxTips);
+    return { pistes: list, tips: tipList.map(function (t) { return t[lang]; }), tipIds: tipList.map(function (t) { return t.id; }) };
   }
 
   // Plain-text lines summarizing the answers (for the on-page recap and the email).
@@ -320,10 +321,13 @@
 
     box.appendChild(el('div', { className: 'qp-disclaimer' }, [el('p', { text: U.disclaimer }), el('p', { text: U.lawyer })]));
 
-    // Keep or share: mailto links only; the visitor's own email app opens with the summary, they send it themselves.
+    box.appendChild(sendForm(p, res));
+
+    // Or keep or share by mailto: the visitor's own email app opens with the summary, they send it themselves.
     var email = root.dataset.email || '';
     box.appendChild(el('div', { className: 'qp-mail' }, [
       el('h3', { text: U.mailTitle }),
+      el('p', { className: 'qp-mail-or', text: U.mailOr }),
       el('p', { className: 'qp-fine', text: U.mailHelp }),
       el('div', { className: 'btn-row' }, [
         el('a', { className: 'btn btn-outline qp-mail-lawyer', href: mailHref(email, mailBody(p, res, true)), text: U.mailToLawyer }),
@@ -361,13 +365,122 @@
     onComplete(p, res);
   }
 
-  /* Phase 2 hook (not active). Called once the results are shown, with the cleaned answers and the results.
-   * A later version may plug a submit step here, once the hosting location is decided. Doing so also needs
-   * the page's CSP in tools/build.py (FORM_CSP: connect-src 'none', form-action 'none') and the privacy texts updated.
-   * Phase 1: keep it a no-op; nothing leaves the browser. */
-  function onComplete(p, res) { /* intentionally empty in phase 1 */ }
+  /* ---------- Results by email (api/resultats.php) ---------- */
+  var api = root.dataset.api || '';
+  var token = null;
+  function post(body) {
+    // referrerPolicy: the page is no-referrer, which would send « Origin: null »; the server checks the site's origin.
+    return fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      credentials: 'same-origin', referrerPolicy: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'server' }; }); });
+  }
+  // Signed timestamp (anti-spam: the server refuses a send that comes too soon after the page loaded).
+  function getToken() {
+    if (!api || !window.fetch) return;
+    post({ action: 'token' }).then(function (r) { if (r && r.ok) token = { t: r.t, s: r.s }; }).catch(function () {});
+  }
+
+  // Codes only: question IDs and option codes, piste IDs with their rule keys, tip IDs. The server rebuilds every text.
+  function payload(p, res) {
+    return {
+      lang: lang,
+      answers: p,
+      pistes: res.pistes.map(function (x) { return { id: x.prog.id, why: x.why, notes: x.notes }; }),
+      tips: res.tipIds
+    };
+  }
+
+  var NAME_RE = /^\p{L}[\p{L}\p{M} '’-]*$/u;   // same rule as the server: no digits, dots or « @ »
+  var EMAIL_RE = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>".]{2,}$/;
+  function cleanName(v) { return v.trim().replace(/\s+/g, ' '); }
+
+  function sendForm(p, res) {
+    function field(id, label, type, auto) {
+      var input = el('input', { id: id, name: id, type: type, autocomplete: auto, maxlength: type === 'email' ? '254' : '60',
+        'aria-describedby': id + '-err', spellcheck: 'false', 'aria-required': 'true' });
+      return { input: input, wrap: el('div', { className: 'qp-field' }, [
+        el('label', { 'for': id, text: label }), input, el('p', { className: 'qp-err', id: id + '-err', hidden: true })]) };
+    }
+    function check(id, label, note, required) {
+      var input = el('input', { type: 'checkbox', id: id, name: id, 'aria-describedby': (note ? id + '-note ' : '') + id + '-err',
+        'aria-required': required ? 'true' : false });
+      var kids = [el('label', { className: 'qp-check', 'for': id }, [input, el('span', { text: label })])];
+      if (note) kids.push(el('p', { className: 'qp-fine qp-check-note', id: id + '-note', text: note }));
+      kids.push(el('p', { className: 'qp-err', id: id + '-err', hidden: true }));
+      return { input: input, wrap: el('div', { className: 'qp-checkwrap' }, kids) };
+    }
+    var fName = field('qp-send-name', U.sendName, 'text', 'given-name');
+    var fEmail = field('qp-send-email', U.sendEmail, 'email', 'email');
+    var c1 = check('qp-send-c1', U.sendConsentResults, '', true);
+    var c2 = check('qp-send-c2', U.sendConsentMarketing + ' ' + U.sendOptional, U.sendConsentMarketingNote, false);
+    // Honeypot: hidden from people and screen readers; bots that fill every field give themselves away.
+    var trap = el('input', { type: 'text', name: 'website', id: 'qp-send-website', tabindex: '-1', autocomplete: 'off' });
+    var button = el('button', { type: 'submit', className: 'btn btn-primary qp-send-btn', text: U.sendButton });
+    var status = el('p', { className: 'qp-send-status', role: 'status', 'aria-live': 'polite' });
+    var form = el('form', { className: 'qp-send', novalidate: true, 'aria-labelledby': 'qp-send-title' }, [
+      el('h3', { id: 'qp-send-title', text: U.sendTitle }),
+      el('p', { className: 'qp-fine', text: U.sendLead }),
+      el('div', { className: 'qp-fields' }, [fName.wrap, fEmail.wrap]),
+      c1.wrap, c2.wrap,
+      el('div', { className: 'qp-hp', 'aria-hidden': 'true' }, [el('label', { 'for': 'qp-send-website', text: 'Website' }), trap]),
+      el('div', { className: 'qp-send-row' }, [button]),
+      status
+    ]);
+
+    function setErr(input, msg) {
+      var err = document.getElementById(input.id + '-err');
+      err.hidden = !msg; err.textContent = msg || '';
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    }
+    function validate() {
+      var first = null;
+      var name = cleanName(fName.input.value);
+      var okName = !!name && name.length <= 60 && NAME_RE.test(name);
+      setErr(fName.input, okName ? '' : U.sendErrName); if (!okName) first = first || fName.input;
+      var okEmail = EMAIL_RE.test(fEmail.input.value.trim());
+      setErr(fEmail.input, okEmail ? '' : U.sendErrEmail); if (!okEmail) first = first || fEmail.input;
+      setErr(c1.input, c1.input.checked ? '' : U.sendErrConsent); if (!c1.input.checked) first = first || c1.input;
+      return first;
+    }
+    var ERR = { name: U.sendErrName, email: U.sendErrEmail, consent: U.sendErrConsent, rate: U.sendErrRate, too_fast: U.sendErrFast };
+    function show(cls, msg) { status.className = 'qp-send-status' + (cls ? ' ' + cls : ''); status.textContent = msg; }
+    function reset() { button.disabled = false; button.textContent = U.sendButton; }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (button.disabled) return;
+      var first = validate();
+      if (first) { show('', ''); first.focus(); return; }
+      if (!api || !window.fetch) return show('is-err', U.sendErr);
+      if (!token) { getToken(); return show('is-err', U.sendErrFast); }
+      button.disabled = true; button.textContent = U.sending; show('', '');
+      var body = payload(p, res);
+      body.action = 'send'; body.t = token.t; body.s = token.s; body.website = trap.value;
+      body.name = cleanName(fName.input.value); body.email = fEmail.input.value.trim();
+      body.consent_results = c1.input.checked; body.consent_marketing = c2.input.checked;
+      post(body).then(function (r) {
+        if (r && r.ok) {
+          show('is-ok', U.sendOk);
+          button.textContent = U.sendButton;
+          [fName.input, fEmail.input, c1.input, c2.input].forEach(function (i) { i.disabled = true; });
+          return;
+        }
+        var code = r && r.error;
+        if (code === 'expired' || code === 'token') { token = null; getToken(); }
+        if (code === 'name') setErr(fName.input, U.sendErrName);
+        if (code === 'email') setErr(fEmail.input, U.sendErrEmail);
+        show('is-err', ERR[code] || U.sendErr);
+        reset();
+      }).catch(function () { show('is-err', U.sendErr); reset(); });
+    });
+    return form;
+  }
+
+  // Called once the results are shown. Nothing is sent here: the email only goes when the visitor asks for it.
+  function onComplete(p, res) { if (!token) getToken(); }
 
   // For tests and later phases: read-only access to the rules.
-  window.QP = { compute: compute, profile: profile, mailBody: mailBody };
+  window.QP = { compute: compute, profile: profile, mailBody: mailBody, payload: payload };
+  getToken();
   renderStart();
 })();
