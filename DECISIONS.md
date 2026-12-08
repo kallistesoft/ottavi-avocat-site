@@ -33,3 +33,7 @@ here with the default taken and keep working; ask only when it blocks.
 | 2026-11-24 | Phone numbers in the IRCC forms | always IRCC's « Autre » layout (country code + number, code 1 for Canada/US): the « Canada/États-Unis » boxes only appear after a click in Acrobat, and IRCC's check rejects that box ticked while they are hidden | « Valider » passes (2026-11-24) |
 | 2026-11-24 | Characters in the IRCC forms | every answer cleaned to IRCC's accepted characters (’ → ', « » → ", – → -, ñ → n…); the tool lists each change | found with « Valider » |
 | 2026-11-23 | IMM 5710: how the PDF is filled | incremental update (IRCC's bytes kept, XFA datasets re-encrypted with the form's key): certification and Reader rights stay valid | to validate |
+
+## 2026-12-08 · Audit Éclair Étudiant retiré du site (propriétaire : « ça perd les gens »)
+- Retiré : la carte « Je veux étudier au Canada » de l'accueil, le bloc et la pastille sur Services, la note sur la page Audit Éclair Travailleur, la ligne sur Contact et l'offre dans les données structurées (SEO). Description SEO de Services : « Audit Éclair Travailleur, … ».
+- Gardé pour l'instant : les mentions dans les CGV (texte juridique, à valider avec elle) et la page de commande systeme.io.
