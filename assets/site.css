@@ -540,3 +540,7 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 .fees-box p:last-child { margin-bottom: 0; }
 .fees-inline { display: grid; gap: 6px; margin-top: 12px; }
 .footer-disclaimer { margin: 0; max-width: 860px; color: #B5ABAF; font-size: 13.5px; line-height: 1.6; }
+
+/* Free tool « Quel programme ? » (2026-12-08): its card thumbnail on Resources and the home page. */
+.res-thumb.guide.quiz { background: var(--surface); color: var(--ink); border: 1px solid var(--gold-soft); box-shadow: inset 3px 0 0 var(--gold), var(--shadow); }
+.res-thumb.guide.quiz small { color: var(--gold); opacity: 1; }

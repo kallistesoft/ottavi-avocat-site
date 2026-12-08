@@ -14,7 +14,7 @@ import re
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 from content import (ADDRESS, AUDIT, AUDIT_STUDENT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
-                     PHONE, PHONE_TEL, SITE, T, URL)
+                     PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -210,6 +210,15 @@ def resource_cards(lang, heading='h3'):
     t = T[lang]
     install_href = INSTALL_GUIDE or URL[lang]['contact']
     return f'''<div class="res-grid">
+      <article class="res-card">
+        <div class="res-thumb guide quiz" aria-hidden="true"><span>{t["quizThumb"]}</span><small>{t["quizThumbSub"]}</small></div>
+        <div class="res-body">
+          <span class="tag">{t["free"]}</span>
+          <{heading}>{t["quizCard"]}</{heading}>
+          <ul class="checks">{li(t["quizPoints"], "checks")}</ul>
+          <a class="link-arrow" href="{URL[lang]["quiz"]}">{t["quizCta"]}{ico("arrow", 18)}</a>
+        </div>
+      </article>
       <article class="res-card">
         <div class="res-thumb guide" aria-hidden="true"><span>Immigrer au Canada</span><small>Édition 2026</small></div>
         <div class="res-body">
@@ -601,7 +610,19 @@ def ressources(lang):
     t = T[lang]
     return f'''{page_head(t["nav"]["ressources"], t["resourcesTitle"], t["resourcesLead"])}
 
-<section id="guide" class="section">
+<section id="quel-programme" class="section">
+  <div class="wrap res-info">
+    <div class="res-thumb guide quiz lg" aria-hidden="true"><span>{t["quizThumb"]}</span><small>{t["quizThumbSub"]}</small></div>
+    <div>
+      <span class="tag">{t["free"]}</span>
+      <h2>{t["quizCard"]}</h2>
+      <ul class="checks">{li(t["quizPoints"], "checks")}</ul>
+      <a class="btn btn-primary" href="{URL[lang]["quiz"]}">{t["quizCta"]}</a>
+    </div>
+  </div>
+</section>
+
+<section id="guide" class="section tint">
   <div class="wrap res-info">
     <div class="res-thumb guide lg" aria-hidden="true"><span>Immigrer au Canada</span><small>Édition 2026</small></div>
     <div>
@@ -614,7 +635,7 @@ def ressources(lang):
   </div>
 </section>
 
-<section id="cv" class="section tint">
+<section id="cv" class="section">
   <div class="wrap res-info">
     <div class="res-thumb cv lg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div>
@@ -626,7 +647,7 @@ def ressources(lang):
   </div>
 </section>
 
-<section id="installation" class="section">
+<section id="installation" class="section tint">
   <div class="wrap res-info">
     <div class="res-thumb guide install lg" aria-hidden="true"><span>S'installer au Canada</span><small>Guide pratique</small></div>
     <div>
@@ -753,7 +774,23 @@ def outil(lang):
 </section>'''
 
 
-BODY = {'home': home, 'services': services, 'auditWorker': audit_worker, 'ressources': ressources, 'cabinet': cabinet, 'contact': contact, 'form': form, 'formRP': lambda lang: form(lang, 'formRP'), 'outil': outil}
+def quiz(lang):
+    """Free tool « Quel programme ? »: assets/outil-programmes/outil.js builds the questionnaire and the results in the
+    browser from programmes.js (questions, program texts and rules). Nothing is sent anywhere (page CSP: connect-src 'none')."""
+    t, u = T[lang], URL[lang]
+    audit = posixpath.relpath(u['auditWorker'], u['quiz']) + '/'
+    return f'''{page_head(t["quizEyebrow"], t["quizTitle"], t["quizLead"])}
+
+<section class="qp-section">
+  <div class="wrap qp-wrap">
+    <div id="qp" data-lang="{lang}" data-calendly="{CALENDLY}" data-audit="{audit}" data-email="{EMAIL}">
+      <noscript><p class="qp-noscript">{t["quizNoscript"]} <a href="{CALENDLY}" rel="noopener">Calendly</a></p></noscript>
+    </div>
+  </div>
+</section>'''
+
+
+BODY = {'quiz': quiz, 'home': home, 'services': services, 'auditWorker': audit_worker, 'ressources': ressources, 'cabinet': cabinet, 'contact': contact, 'form': form, 'formRP': lambda lang: form(lang, 'formRP'), 'outil': outil}
 
 # Scripts and styles of the hidden pages, after site.css/site.js.
 PAGE_ASSETS = {
@@ -762,9 +799,11 @@ PAGE_ASSETS = {
     'formRP': ['assets/formulaire/form.css', 'assets/formulaire/ircc-lists.js', 'assets/formulaire/form-def-rp.js', 'assets/formulaire/form.js'],
     'outil': ['assets/ircc/outil.css', 'assets/formulaire/vendor/pdf-lib.min.js', 'assets/formulaire/ircc-lists.js', 'assets/formulaire/form-def.js', 'assets/ircc/imm5710f.js',
               'assets/ircc/imm1295f.js', 'assets/ircc/imm5710-map.js', 'assets/ircc/imm1295-map.js', 'assets/ircc/outil.js'],
+    # Free tool « Quel programme ? »: data file (questions, texts, rules) first, then the engine.
+    'quiz': ['assets/outil-programmes/outil.css', 'assets/outil-programmes/programmes.js', 'assets/outil-programmes/outil.js'],
 }
 
-# Form page only: nothing on it can send data (fetch, XHR, beacons, form posts), so the answers can't leave the device.
+# Hidden pages and the free tool: nothing on them can send data (fetch, XHR, beacons, form posts), so the answers can't leave the device.
 FORM_CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; "
             "img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'")
 
@@ -818,9 +857,17 @@ def structured_data(lang, page):
     graph = []
     if page in PAGES + OFFER_PAGES:
         graph += [firm, lawyer]
+    if page in TOOL_PAGES:
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': t['nav']['ressources'], 'item': SITE + u['ressources']},
+            {'@type': 'ListItem', 'position': 3, 'name': plain(t['quizCrumb']), 'item': SITE + u[page]},
+        ]})
     if page == 'home':
         graph.append({'@type': 'WebSite', '@id': f'{SITE}/#website', 'name': 'Ottavi Law Firm', 'url': SITE + u['home'], 'inLanguage': lang,
                       'publisher': {'@id': f'{SITE}/#firm'}})
+    elif page in TOOL_PAGES:
+        pass
     elif page == 'auditWorker':
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
@@ -863,11 +910,11 @@ def render(lang, page):
     t = T[lang]
     hidden = page in HIDDEN_PAGES
     extra = assets = ''
-    if hidden:
-        # The CSP meta must come first: it only covers what loads after it.
+    if hidden or page in TOOL_PAGES:
+        # The CSP meta must come first: it only covers what loads after it. The free tool is indexed (no robots meta).
         extra = (f'<meta http-equiv="Content-Security-Policy" content="{FORM_CSP}">\n'
-                 '<meta name="robots" content="noindex, nofollow">\n'
-                 '<meta name="referrer" content="no-referrer">\n')
+                 + ('<meta name="robots" content="noindex, nofollow">\n' if hidden else '')
+                 + '<meta name="referrer" content="no-referrer">\n')
         assets = ''.join(f'\n<link rel="stylesheet" href="/{a}?v={asset_version(a)}">' if a.endswith('.css')
                          else f'\n<script src="/{a}?v={asset_version(a)}" defer></script>' for a in PAGE_ASSETS[page])
     title = t['titles'][page] if page == 'home' else f'{t["titles"][page]} — Ottavi Law Firm'
@@ -932,7 +979,7 @@ def sitemap():
     """Every page in both languages, each listing its translation."""
     entries = ''
     for lang in ('fr', 'en'):
-        for page in PAGES + OFFER_PAGES + LEGAL_PAGES:
+        for page in PAGES + OFFER_PAGES + TOOL_PAGES + LEGAL_PAGES:
             links = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{code}" href="{SITE}{URL[code][page]}"/>' for code in ('fr', 'en'))
             links += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{URL["fr"][page]}"/>'
             entries += f'  <url>\n    <loc>{SITE}{URL[lang][page]}</loc>{links}\n  </url>\n'
@@ -945,7 +992,7 @@ def main():
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
         f.write(sitemap())
     for lang in ('fr', 'en'):
-        for page in PAGES + OFFER_PAGES + LEGAL_PAGES + HIDDEN_PAGES:
+        for page in PAGES + OFFER_PAGES + TOOL_PAGES + LEGAL_PAGES + HIDDEN_PAGES:
             if lang != 'fr' and page in FR_ONLY:
                 continue
             here = URL[lang][page]

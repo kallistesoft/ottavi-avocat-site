@@ -1,0 +1,801 @@
+/* Outil « Quel programme d'immigration pour vous ? » (/quel-programme/, /en/which-program/).
+ *
+ * CE FICHIER CONTIENT TOUT LE CONTENU DE L'OUTIL, en français (fr) et en anglais (en) :
+ *   1. LIENS     les pages officielles (Canada.ca, Québec.ca) ;
+ *   2. ui        les textes de l'interface (boutons, avertissements, prochaines étapes) ;
+ *   3. steps     les étapes et les questions ;
+ *   4. programs  les programmes : nom, pourquoi (selon les réponses), conditions générales, lien, et la règle `match` ;
+ *   5. tips      les « points à renforcer ».
+ * Le moteur (outil.js) ne contient aucun texte. Pour modifier un texte, changez-le ici, puis lancez
+ * `python3 tools/build.py` (le numéro de version des liens change) et publiez.
+ *
+ * Règles : générales et prudentes, sans seuil de points ni chiffre qui change souvent. Chaque règle `match(p)` renvoie
+ * `null` (programme non affiché) ou { score, why: [...], notes: [...] } ; les pistes sont triées par score décroissant.
+ * `why` et `notes` sont des clés de `texts` du même programme. Les réponses (p) sont décrites au-dessus de `steps`.
+ *
+ * À faire valider par Me Poughon avant diffusion (FOLLOW-UP.md).
+ */
+(function () {
+  'use strict';
+
+  // 1. Pages officielles. GENERAL sert quand l'adresse exacte d'une page n'est pas certaine.
+  var GENERAL = { fr: 'https://www.canada.ca/fr/services/immigration-citoyennete.html', en: 'https://www.canada.ca/en/services/immigration-citizenship.html' };
+  var IRCC_FR = 'https://www.canada.ca/fr/immigration-refugies-citoyennete/services/';
+  var IRCC_EN = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/';
+  var LINKS = {
+    expressEntry: { fr: IRCC_FR + 'immigrer-canada/entree-express.html', en: IRCC_EN + 'immigrate-canada/express-entry.html' },
+    pnp: { fr: IRCC_FR + 'immigrer-canada/candidats-provinces.html', en: IRCC_EN + 'immigrate-canada/provincial-nominees.html' },
+    quebec: { fr: 'https://www.quebec.ca/immigration', en: 'https://www.quebec.ca/en/immigration' },
+    iec: { fr: IRCC_FR + 'travailler-canada/eic.html', en: IRCC_EN + 'work-canada/iec.html' },
+    study: { fr: IRCC_FR + 'etudier-canada/permis-etudes.html', en: IRCC_EN + 'study-canada/study-permit.html' },
+    family: { fr: IRCC_FR + 'immigrer-canada/parrainer-membre-famille.html', en: IRCC_EN + 'immigrate-canada/family-sponsorship.html' },
+    startup: { fr: IRCC_FR + 'immigrer-canada/visa-demarrage.html', en: IRCC_EN + 'immigrate-canada/start-visa.html' },
+    citizenship: { fr: IRCC_FR + 'citoyennete-canadienne.html', en: IRCC_EN + 'canadian-citizenship.html' },
+    general: GENERAL
+  };
+
+  // 2. Textes de l'interface.
+  var ui = {
+    fr: {
+      startTitle: 'Avant de commencer',
+      startPoints: ['8 étapes courtes, environ 3 minutes.', 'Vous pouvez revenir en arrière à tout moment.',
+        "Vous obtenez tout de suite des pistes à explorer, avec leurs conditions générales et un lien vers la page officielle."],
+      privacy: "Vos réponses restent dans votre navigateur : rien n'est envoyé ni enregistré automatiquement. Si vous le souhaitez, vous pouvez vous envoyer vos résultats, ou nous les envoyer, depuis votre propre messagerie.",
+      mailTitle: 'Garder ou partager vos résultats',
+      mailToLawyer: 'Envoyer mes résultats à Me Poughon', mailToSelf: "M'envoyer le résumé",
+      mailHelp: "Ces boutons ouvrent votre propre messagerie avec un résumé déjà rédigé : vous le relisez et l'envoyez vous-même.",
+      mailNote: "Le courriel n'est pas un canal chiffré : n'y joignez pas de documents personnels.",
+      mailSubject: "Résultats – Quel programme d'immigration",
+      mailHello: 'Bonjour Me Poughon,', mailIntro: "Voici mes résultats de l'outil « Quel programme d'immigration pour vous ? ».",
+      mailAnswers: 'Mes réponses :', mailPistes: 'Pistes à explorer :', mailEnd: 'Résultat indicatif, pas un avis juridique.',
+      startNote: "Cet outil donne des pistes générales. Ce n'est pas un avis juridique.",
+      start: 'Commencer',
+      stepOf: 'Étape {i} sur {n}',
+      back: 'Retour', next: 'Continuer', finish: 'Voir mes pistes',
+      required: 'Merci de répondre à cette question.',
+      errorSummary: 'Il manque une réponse : vérifiez les questions signalées.',
+      choose: 'Choisissez…',
+      resultsTitle: 'Vos pistes à explorer',
+      resultsLead: "D'après vos réponses, voici des programmes qui pourraient correspondre à votre situation, de la piste la plus proche à la plus éloignée. Chacun a ses propres conditions, à vérifier.",
+      why: 'Pourquoi cette piste',
+      conditions: 'Conditions générales',
+      official: 'Voir la page officielle',
+      generalLink: 'Voir les informations officielles sur Canada.ca',
+      fallback: "Aucune de ces pistes ne correspond à votre situation ? D'autres voies existent (autres programmes, cas particuliers, motifs humanitaires) : une consultation permet de les examiner.",
+      tipsTitle: 'Points à renforcer',
+      summaryTitle: 'Résumé de vos réponses',
+      disclaimer: "Résultat indicatif fondé uniquement sur vos réponses. Ce n'est pas un avis juridique ni une évaluation de votre admissibilité. Les programmes et leurs conditions changent souvent : vérifiez toujours sur Canada.ca.",
+      lawyer: "Me Vanessa Poughon, avocate, membre du Barreau du Québec (n° 381467-0). Non membre du Barreau de l'Alberta.",
+      nextTitle: 'Pour aller plus loin',
+      nextLead: 'Ces pistes sont un point de départ. Pour savoir lesquelles sont réalistes dans votre cas :',
+      auditTitle: 'Audit Éclair Travailleur',
+      auditText: 'Un bilan écrit de votre profil, préparé par Me Poughon à partir de vos réponses à un questionnaire. 49 $ CAD + taxes, crédité sur une consultation.',
+      auditCta: "Découvrir l'Audit Éclair",
+      consultTitle: 'Consultation stratégique',
+      consultText: 'Un rendez-vous à distance avec Me Poughon pour examiner votre situation et définir une stratégie.',
+      consultCta: 'Réserver une consultation',
+      restart: 'Recommencer', edit: 'Modifier mes réponses', print: 'Imprimer / enregistrer en PDF',
+      announceResults: 'Vos pistes à explorer sont affichées.'
+    },
+    en: {
+      startTitle: 'Before you start',
+      startPoints: ['8 short steps, about 3 minutes.', 'You can go back at any time.',
+        'You get pathways to explore right away, with their general requirements and a link to the official page.'],
+      privacy: 'Your answers stay in your browser: nothing is sent or saved automatically. If you wish, you can send your results to yourself, or to us, from your own email.',
+      mailTitle: 'Keep or share your results',
+      mailToLawyer: 'Send my results to Vanessa Poughon', mailToSelf: 'Email me the summary',
+      mailHelp: 'These buttons open your own email app with a ready-made summary: you review it and send it yourself.',
+      mailNote: 'Email is not an encrypted channel: do not attach personal documents.',
+      mailSubject: 'Results – Which immigration program',
+      mailHello: 'Hello Ms. Poughon,', mailIntro: 'Here are my results from the “Which immigration program could fit you?” tool.',
+      mailAnswers: 'My answers:', mailPistes: 'Pathways to explore:', mailEnd: 'Indicative result, not legal advice.',
+      startNote: 'This tool gives general pointers. It is not legal advice.',
+      start: 'Start',
+      stepOf: 'Step {i} of {n}',
+      back: 'Back', next: 'Continue', finish: 'See my pathways',
+      required: 'Please answer this question.',
+      errorSummary: 'An answer is missing: check the questions marked.',
+      choose: 'Choose…',
+      resultsTitle: 'Your pathways to explore',
+      resultsLead: 'Based on your answers, here are programs that could fit your situation, from the closest to the most distant. Each one has its own requirements, to be checked.',
+      why: 'Why this pathway',
+      conditions: 'General requirements',
+      official: 'See the official page',
+      generalLink: 'See the official information on Canada.ca',
+      fallback: 'None of these pathways fits your situation? Other options exist (other programs, special cases, humanitarian grounds): a consultation is the place to review them.',
+      tipsTitle: 'Points to strengthen',
+      summaryTitle: 'Summary of your answers',
+      disclaimer: 'Indicative result based only on your answers. It is not legal advice or an assessment of your eligibility. Programs and their requirements change often: always check on Canada.ca.',
+      lawyer: 'Vanessa Poughon, lawyer, member of the Barreau du Québec (no. 381467-0). Not a member of the Law Society of Alberta.',
+      nextTitle: 'Going further',
+      nextLead: 'These pathways are a starting point. To find out which ones are realistic in your case:',
+      auditTitle: 'Worker Express Audit',
+      auditText: 'A written review of your profile, prepared by Vanessa Poughon from your answers to a questionnaire. CAD $49 + taxes, credited toward a consultation.',
+      auditCta: 'Discover the Express Audit',
+      consultTitle: 'Strategy consultation',
+      consultText: 'A remote appointment with Vanessa Poughon to review your situation and set a strategy.',
+      consultCta: 'Book a consultation',
+      restart: 'Start over', edit: 'Edit my answers', print: 'Print / save as PDF',
+      announceResults: 'Your pathways to explore are shown.'
+    }
+  };
+
+  /* 3. Étapes et questions.
+   * Réponses (p) utilisées par les règles :
+   *   where 'in' | 'out' · status 'worker' | 'student' | 'visitor' | 'pr' | 'other' (si au Canada)
+   *   citizenship 'fr' | 'be' | 'ch' | 'eu' | 'ma' | 'tn' | 'dz' | 'wa' | 'ht' | 'other'
+   *   goal 'work' | 'study' | 'pr' | 'family' | 'business' | 'citizenship' (résident permanent : 'citizenship' | 'sponsor')
+   *   province 'any' | 'qc' | 'out' · provinceName 'ab' | 'bc' | 'mb' | 'nb' | 'nl' | 'ns' | 'on' | 'pe' | 'sk' | 'terr' | 'undecided'
+   *   age 'u18' | '18-29' | '30-35' | '36-44' | '45+'
+   *   edu 'secondary' | 'trade' | 'college' | 'bachelor' | 'master' | 'phd'
+   *   exp 'none' | 'lt1' | '1-2' | '3+' · expWhere 'canada' | 'abroad' | 'both' · expType 'skilled' | 'trade' | 'other' | 'unsure'
+   *   fr, en 0 (aucun) | 1 (notions) | 2 (intermédiaire) | 3 (avancé) · tests 'yes' | 'no'
+   *   offer 'yes' | 'no' · ties [ 'spouse' | 'parent' | 'child' | 'sibling' | 'none' ]
+   *   sponsor [ 'spouse' | 'child' | 'parents' | 'none' ] (résident permanent) · funds 'lt10' | '10-30' | '30-100' | '100+'
+   */
+  function isPR(p) { return p.where === 'in' && p.status === 'pr'; }
+  function notPR(p) { return !isPR(p); }
+
+  var LEVELS = [
+    { v: 0, fr: 'Aucun', en: 'None' },
+    { v: 1, fr: 'Notions', en: 'Basic' },
+    { v: 2, fr: 'Intermédiaire', en: 'Intermediate' },
+    { v: 3, fr: 'Avancé', en: 'Advanced' }
+  ];
+
+  var steps = [
+    {
+      id: 'situation', title: { fr: 'Votre situation actuelle', en: 'Your current situation' },
+      questions: [
+        { id: 'where', type: 'radio', short: { fr: 'Lieu actuel', en: 'Current location' }, label: { fr: 'Où vous trouvez-vous actuellement ?', en: 'Where are you now?' },
+          options: [{ v: 'in', fr: 'Au Canada', en: 'In Canada' }, { v: 'out', fr: "À l'extérieur du Canada", en: 'Outside Canada' }] },
+        { id: 'status', type: 'radio', show: function (p) { return p.where === 'in'; },
+          short: { fr: 'Statut au Canada', en: 'Status in Canada' }, label: { fr: 'Quel est votre statut au Canada ?', en: 'What is your status in Canada?' },
+          options: [
+            { v: 'worker', fr: 'Travailleur temporaire (permis de travail)', en: 'Temporary worker (work permit)' },
+            { v: 'student', fr: "Étudiant (permis d'études)", en: 'Student (study permit)' },
+            { v: 'visitor', fr: 'Visiteur', en: 'Visitor' },
+            { v: 'pr', fr: 'Résident permanent', en: 'Permanent resident' },
+            { v: 'other', fr: 'Autre situation', en: 'Other situation' }] },
+        { id: 'citizenship', type: 'select', show: notPR,
+          short: { fr: 'Citoyenneté', en: 'Citizenship' }, label: { fr: 'Quelle est votre citoyenneté ?', en: 'What is your citizenship?' },
+          hint: { fr: 'Si vous en avez plusieurs, choisissez celle qui vous semble la plus utile ici.', en: 'If you have more than one, choose the one that seems most useful here.' },
+          options: [
+            { v: 'fr', fr: 'France', en: 'France' }, { v: 'be', fr: 'Belgique', en: 'Belgium' }, { v: 'ch', fr: 'Suisse', en: 'Switzerland' },
+            { v: 'eu', fr: "Autre pays de l'Union européenne", en: 'Another European Union country' },
+            { v: 'ma', fr: 'Maroc', en: 'Morocco' }, { v: 'tn', fr: 'Tunisie', en: 'Tunisia' }, { v: 'dz', fr: 'Algérie', en: 'Algeria' },
+            { v: 'wa', fr: "Pays d'Afrique de l'Ouest", en: 'A West African country' }, { v: 'ht', fr: 'Haïti', en: 'Haiti' },
+            { v: 'other', fr: 'Autre pays', en: 'Another country' }] }
+      ]
+    },
+    {
+      id: 'goal', title: { fr: 'Votre projet', en: 'Your plan' },
+      questions: [
+        { id: 'goal', type: 'radio', short: { fr: 'Objectif', en: 'Goal' }, label: { fr: 'Quel est votre objectif principal ?', en: 'What is your main goal?' },
+          options: [
+            { v: 'work', fr: 'Travailler au Canada', en: 'Work in Canada', show: notPR },
+            { v: 'study', fr: 'Étudier au Canada', en: 'Study in Canada', show: notPR },
+            { v: 'pr', fr: 'Obtenir la résidence permanente', en: 'Get permanent residence', show: notPR },
+            { v: 'family', fr: 'Rejoindre un membre de ma famille', en: 'Join a family member', show: notPR },
+            { v: 'business', fr: 'Créer ou reprendre une entreprise', en: 'Start or buy a business', show: notPR },
+            { v: 'sponsor', fr: 'Faire venir un proche (parrainage)', en: 'Bring a family member (sponsorship)', show: isPR },
+            { v: 'citizenship', fr: 'Obtenir la citoyenneté canadienne', en: 'Get Canadian citizenship' }] },
+        { id: 'province', type: 'radio', show: notPR,
+          short: { fr: 'Province souhaitée', en: 'Preferred province' }, label: { fr: 'Où aimeriez-vous vivre au Canada ?', en: 'Where would you like to live in Canada?' },
+          options: [
+            { v: 'any', fr: 'Pas de préférence', en: 'No preference' },
+            { v: 'qc', fr: 'Au Québec', en: 'In Québec' },
+            { v: 'out', fr: 'Hors du Québec', en: 'Outside Québec' }] },
+        { id: 'provinceName', type: 'select', show: function (p) { return notPR(p) && p.province === 'out'; },
+          short: { fr: 'Province', en: 'Province' }, label: { fr: 'Quelle province ou quel territoire ?', en: 'Which province or territory?' },
+          options: [
+            { v: 'undecided', fr: 'Pas encore décidé', en: 'Not decided yet' },
+            { v: 'ab', fr: 'Alberta', en: 'Alberta' }, { v: 'bc', fr: 'Colombie-Britannique', en: 'British Columbia' },
+            { v: 'pe', fr: 'Île-du-Prince-Édouard', en: 'Prince Edward Island' }, { v: 'mb', fr: 'Manitoba', en: 'Manitoba' },
+            { v: 'nb', fr: 'Nouveau-Brunswick', en: 'New Brunswick' }, { v: 'ns', fr: 'Nouvelle-Écosse', en: 'Nova Scotia' },
+            { v: 'on', fr: 'Ontario', en: 'Ontario' }, { v: 'sk', fr: 'Saskatchewan', en: 'Saskatchewan' },
+            { v: 'nl', fr: 'Terre-Neuve-et-Labrador', en: 'Newfoundland and Labrador' },
+            { v: 'terr', fr: 'Un des territoires', en: 'One of the territories' }] }
+      ]
+    },
+    {
+      id: 'age', title: { fr: 'Votre âge', en: 'Your age' }, show: notPR,
+      questions: [
+        { id: 'age', type: 'radio', short: { fr: 'Âge', en: 'Age' }, label: { fr: 'Quelle est votre tranche d’âge ?', en: 'What is your age range?' },
+          options: [
+            { v: 'u18', fr: 'Moins de 18 ans', en: 'Under 18' }, { v: '18-29', fr: '18 à 29 ans', en: '18 to 29' },
+            { v: '30-35', fr: '30 à 35 ans', en: '30 to 35' }, { v: '36-44', fr: '36 à 44 ans', en: '36 to 44' },
+            { v: '45+', fr: '45 ans et plus', en: '45 or older' }] }
+      ]
+    },
+    {
+      id: 'education', title: { fr: 'Vos études', en: 'Your education' }, show: notPR,
+      questions: [
+        { id: 'edu', type: 'radio', short: { fr: 'Diplôme', en: 'Diploma' }, label: { fr: 'Quel est votre diplôme le plus élevé ?', en: 'What is your highest diploma?' },
+          options: [
+            { v: 'secondary', fr: 'Secondaire (lycée) ou moins', en: 'High school or less' },
+            { v: 'trade', fr: 'Formation professionnelle ou de métier (CAP, BEP, DEP…)', en: 'Vocational or trade training' },
+            { v: 'college', fr: "Diplôme d'études supérieures de 1 à 2 ans (BTS, DUT, DEC…)", en: 'Post-secondary diploma of 1 to 2 years (college)' },
+            { v: 'bachelor', fr: 'Licence ou baccalauréat (3 ans et plus)', en: "Bachelor's degree (3 years or more)" },
+            { v: 'master', fr: 'Master ou maîtrise', en: "Master's degree" },
+            { v: 'phd', fr: 'Doctorat', en: 'Doctorate (PhD)' }] }
+      ]
+    },
+    {
+      id: 'experience', title: { fr: 'Votre expérience de travail', en: 'Your work experience' }, show: notPR,
+      questions: [
+        { id: 'exp', type: 'radio', short: { fr: 'Expérience', en: 'Experience' }, label: { fr: "Combien d'années d'expérience de travail rémunéré à temps plein avez-vous (au cours des 10 dernières années) ?", en: 'How many years of full-time paid work experience do you have (in the last 10 years)?' },
+          options: [
+            { v: 'none', fr: 'Aucune', en: 'None' }, { v: 'lt1', fr: "Moins d'un an", en: 'Less than 1 year' },
+            { v: '1-2', fr: '1 à 2 ans', en: '1 to 2 years' }, { v: '3+', fr: '3 ans et plus', en: '3 years or more' }] },
+        { id: 'expWhere', type: 'radio', show: function (p) { return p.exp && p.exp !== 'none'; },
+          short: { fr: "Lieu de l'expérience", en: 'Where' }, label: { fr: 'Où avez-vous acquis cette expérience ?', en: 'Where did you gain this experience?' },
+          options: [
+            { v: 'canada', fr: 'Au Canada', en: 'In Canada' }, { v: 'abroad', fr: "À l'extérieur du Canada", en: 'Outside Canada' },
+            { v: 'both', fr: 'Les deux', en: 'Both' }] },
+        { id: 'expType', type: 'radio', show: function (p) { return p.exp && p.exp !== 'none'; },
+          short: { fr: "Type d'emploi", en: 'Job type' }, label: { fr: 'Quel type d’emploi ?', en: 'What type of job?' },
+          hint: { fr: "Au Canada, les emplois sont classés par catégorie TEER (Classification nationale des professions). TEER 0 à 3 : gestion, professions qui demandent un diplôme universitaire ou collégial, ou une formation d'apprenti.", en: 'In Canada, jobs are grouped by TEER category (National Occupational Classification). TEER 0 to 3: management, jobs that usually need a university or college degree, or apprenticeship training.' },
+          options: [
+            { v: 'skilled', fr: 'Emploi qualifié (TEER 0 à 3) : cadre, professionnel, technicien…', en: 'Skilled job (TEER 0 to 3): manager, professional, technician…' },
+            { v: 'trade', fr: 'Métier spécialisé : électricien, soudeur, mécanicien, cuisinier…', en: 'Skilled trade: electrician, welder, mechanic, cook…' },
+            { v: 'other', fr: 'Emploi peu spécialisé (TEER 4 ou 5)', en: 'Lower-skilled job (TEER 4 or 5)' },
+            { v: 'unsure', fr: 'Je ne sais pas', en: "I don't know" }] }
+      ]
+    },
+    {
+      id: 'languages', title: { fr: 'Vos langues', en: 'Your languages' }, show: notPR,
+      intro: { fr: "Repères : notions ≈ NCLC/CLB 1 à 4 · intermédiaire ≈ NCLC/CLB 5 et 6 · avancé ≈ NCLC/CLB 7 et plus. Seuls les tests reconnus donnent un niveau officiel : TEF Canada ou TCF Canada pour le français ; IELTS General Training, CELPIP ou PTE Core pour l'anglais.",
+               en: 'As a guide: basic ≈ CLB/NCLC 1 to 4 · intermediate ≈ CLB/NCLC 5 and 6 · advanced ≈ CLB/NCLC 7 and up. Only approved tests give an official level: TEF Canada or TCF Canada for French; IELTS General Training, CELPIP or PTE Core for English.' },
+      questions: [
+        { id: 'fr', type: 'levels', short: { fr: 'Français', en: 'French' }, label: { fr: 'Votre niveau de français', en: 'Your level of French' }, options: LEVELS },
+        { id: 'en', type: 'levels', short: { fr: 'Anglais', en: 'English' }, label: { fr: "Votre niveau d'anglais", en: 'Your level of English' }, options: LEVELS },
+        { id: 'tests', type: 'radio', short: { fr: 'Test de langue', en: 'Language test' }, label: { fr: 'Avez-vous déjà des résultats de test de langue reconnu (de moins de 2 ans) ?', en: 'Do you already have approved language test results (less than 2 years old)?' },
+          options: [{ v: 'yes', fr: 'Oui', en: 'Yes' }, { v: 'no', fr: 'Non, pas encore', en: 'No, not yet' }] }
+      ]
+    },
+    {
+      id: 'ties', title: { fr: "Offre d'emploi et famille", en: 'Job offer and family' }, show: notPR,
+      questions: [
+        { id: 'offer', type: 'radio', short: { fr: "Offre d'emploi", en: 'Job offer' }, label: { fr: "Avez-vous une offre d'emploi d'un employeur au Canada ?", en: 'Do you have a job offer from an employer in Canada?' },
+          options: [{ v: 'yes', fr: 'Oui', en: 'Yes' }, { v: 'no', fr: 'Non', en: 'No' }] },
+        { id: 'ties', type: 'checkbox', short: { fr: 'Famille au Canada', en: 'Family in Canada' }, label: { fr: 'Avez-vous de la famille au Canada qui est citoyenne ou résidente permanente ?', en: 'Do you have family in Canada who are citizens or permanent residents?' },
+          hint: { fr: 'Cochez tout ce qui s’applique.', en: 'Check all that apply.' },
+          options: [
+            { v: 'spouse', fr: 'Mon époux, épouse ou conjoint(e)', en: 'My spouse or partner' },
+            { v: 'parent', fr: 'Mon père ou ma mère', en: 'My father or mother' },
+            { v: 'child', fr: 'Mon enfant (18 ans ou plus)', en: 'My child (18 or older)' },
+            { v: 'sibling', fr: 'Mon frère ou ma sœur', en: 'My brother or sister' },
+            { v: 'none', fr: 'Aucun de ces liens', en: 'None of these', exclusive: true }] }
+      ]
+    },
+    {
+      id: 'sponsor', title: { fr: 'Votre famille', en: 'Your family' }, show: isPR,
+      questions: [
+        { id: 'sponsor', type: 'checkbox', short: { fr: 'Proches à faire venir', en: 'Relatives to sponsor' }, label: { fr: 'Aimeriez-vous faire venir un de ces proches au Canada ?', en: 'Would you like to bring one of these family members to Canada?' },
+          hint: { fr: 'Cochez tout ce qui s’applique.', en: 'Check all that apply.' },
+          options: [
+            { v: 'spouse', fr: 'Mon époux, épouse ou conjoint(e)', en: 'My spouse or partner' },
+            { v: 'child', fr: 'Mon enfant à charge', en: 'My dependent child' },
+            { v: 'parents', fr: 'Mes parents ou grands-parents', en: 'My parents or grandparents' },
+            { v: 'none', fr: 'Non', en: 'No', exclusive: true }] }
+      ]
+    },
+    {
+      id: 'funds', title: { fr: 'Vos moyens financiers', en: 'Your funds' }, show: notPR,
+      questions: [
+        { id: 'funds', type: 'radio', short: { fr: 'Fonds', en: 'Funds' }, label: { fr: 'De combien disposez-vous, environ, pour votre projet (épargne disponible) ?', en: 'Roughly how much do you have for your project (available savings)?' },
+          hint: { fr: 'Une estimation suffit, en dollars canadiens.', en: 'An estimate is enough, in Canadian dollars.' },
+          options: [
+            { v: 'lt10', fr: 'Moins de 10 000 $', en: 'Less than $10,000' }, { v: '10-30', fr: '10 000 à 30 000 $', en: '$10,000 to $30,000' },
+            { v: '30-100', fr: '30 000 à 100 000 $', en: '$30,000 to $100,000' }, { v: '100+', fr: 'Plus de 100 000 $', en: 'More than $100,000' }] }
+      ]
+    }
+  ];
+
+  // Petites aides pour les règles.
+  var IEC_COUNTRIES = ['fr', 'be', 'ch', 'eu'];
+  var ATLANTIC = ['nb', 'ns', 'pe', 'nl'];
+  function lang(p) { return Math.max(p.fr || 0, p.en || 0); }
+  function expAtLeast1(p) { return p.exp === '1-2' || p.exp === '3+'; }
+  function expInCanada(p) { return p.exp && p.exp !== 'none' && (p.expWhere === 'canada' || p.expWhere === 'both'); }
+  function has(list, v) { return (list || []).indexOf(v) !== -1; }
+  function ageScore(p, a, b, c, d) { return { '18-29': a, '30-35': b, '36-44': c, '45+': d }[p.age] || 0; }
+  function goalScore(p, map) { return map[p.goal] || 0; }
+  function outsideQC(p) { return p.province !== 'qc'; }
+  function adult(p) { return p.age !== 'u18'; }
+
+  /* 4. Programmes. Les textes `why` (pourquoi cette piste) et `notes` (à noter) sont dans `texts`. */
+  var FR_BONUS = {
+    fr: "Votre français avancé est un atout : un test TEF Canada ou TCF Canada à NCLC 7 ou plus peut donner des points supplémentaires et l'accès aux invitations ciblées sur la connaissance du français.",
+    en: 'Your advanced French is an asset: a TEF Canada or TCF Canada result at NCLC 7 or higher can add points and give access to invitation rounds for French-language proficiency.'
+  };
+  var STEPPING = {
+    fr: "C'est un permis temporaire, mais l'expérience de travail acquise au Canada peut ensuite compter pour la résidence permanente.",
+    en: 'This is a temporary permit, but work experience gained in Canada can later count toward permanent residence.'
+  };
+
+  var programs = [
+    {
+      id: 'ee-fsw', link: LINKS.expressEntry,
+      name: { fr: 'Entrée express : Travailleurs qualifiés (fédéral)', en: 'Express Entry: Federal Skilled Worker Program' },
+      conditions: {
+        fr: ["Au moins 1 an d'expérience continue à temps plein (ou l'équivalent à temps partiel) dans un emploi qualifié (TEER 0 à 3), au cours des 10 dernières années.",
+             'Un niveau NCLC/CLB 7 ou plus dans les quatre compétences, en français ou en anglais, attesté par un test reconnu.',
+             "Un diplôme (évaluation des diplômes étrangers) et des fonds suffisants, sauf exceptions ; les profils sont classés et les invitations se font par rondes."],
+        en: ['At least 1 year of continuous full-time (or equivalent part-time) work in a skilled job (TEER 0 to 3) in the last 10 years.',
+             'CLB/NCLC 7 or higher in all four abilities, in English or French, shown by an approved test.',
+             'A diploma (with a foreign credential assessment) and enough funds, with some exceptions; profiles are ranked and invitations are issued in rounds.']
+      },
+      texts: {
+        skilled: { fr: "Vous indiquez au moins 1 an d'expérience dans un emploi qualifié.", en: 'You report at least 1 year of experience in a skilled job.' },
+        langOK: { fr: 'Votre niveau avancé dans une langue officielle correspond au niveau minimal demandé.', en: 'Your advanced level in an official language matches the minimum required.' },
+        langUp: { fr: 'Le niveau NCLC/CLB 7 est un minimum : un niveau intermédiaire ne suffit pas encore.', en: 'CLB/NCLC 7 is a minimum: an intermediate level is not enough yet.' },
+        frBonus: FR_BONUS,
+        age45: { fr: "À partir de 45 ans, l'âge ne donne plus de points dans le classement d'Entrée express : les autres facteurs comptent davantage.", en: 'From age 45, age no longer gives points in the Express Entry ranking: the other factors matter more.' },
+        sibling: { fr: 'Un frère ou une sœur citoyen ou résident permanent au Canada peut donner des points supplémentaires.', en: 'A brother or sister who is a Canadian citizen or permanent resident can add points.' },
+        funds: { fr: "Sans offre d'emploi valide, une preuve de fonds est demandée : prévoyez cette épargne.", en: 'Without a valid job offer, proof of funds is required: plan for these savings.' }
+      },
+      match: function (p) {
+        if (isPR(p) || !adult(p) || p.province === 'qc' || !expAtLeast1(p) || p.expType === 'other') return null;
+        var r = { score: 35, why: ['skilled'], notes: [] };
+        r.score += p.exp === '3+' ? 15 : 10;
+        if (lang(p) === 3) { r.score += 15; r.why.push('langOK'); } else if (lang(p) === 2) r.notes.push('langUp'); else { r.score -= 15; r.notes.push('langUp'); }
+        r.score += { secondary: -5, bachelor: 5, master: 8, phd: 8 }[p.edu] || 0;
+        r.score += ageScore(p, 10, 6, 0, -12);
+        if (p.age === '45+') r.notes.push('age45');
+        r.score += goalScore(p, { pr: 10, work: 3, study: -5, family: -5, business: -10 });
+        if (p.fr === 3) r.notes.push('frBonus');
+        if (has(p.ties, 'sibling')) r.notes.push('sibling');
+        if (p.funds === 'lt10' && p.offer !== 'yes' && p.where === 'out') r.notes.push('funds');
+        return r;
+      }
+    },
+    {
+      id: 'ee-cec', link: LINKS.expressEntry,
+      name: { fr: 'Entrée express : Expérience canadienne', en: 'Express Entry: Canadian Experience Class' },
+      conditions: {
+        fr: ["Au moins 1 an d'expérience de travail qualifiée (TEER 0 à 3) au Canada, à temps plein ou l'équivalent, au cours des 3 dernières années, avec une autorisation de travail.",
+             'Un niveau de langue minimal selon l’emploi : NCLC/CLB 7 (TEER 0 et 1) ou 5 (TEER 2 et 3), attesté par un test reconnu.',
+             "Prévoir de vivre hors du Québec. Le travail fait pendant des études à temps plein ou comme travailleur autonome ne compte pas."],
+        en: ['At least 1 year of skilled work experience (TEER 0 to 3) in Canada, full-time or equivalent, in the last 3 years, with work authorization.',
+             'A minimum language level depending on the job: CLB/NCLC 7 (TEER 0 and 1) or 5 (TEER 2 and 3), shown by an approved test.',
+             'Plan to live outside Québec. Work done while studying full-time or while self-employed does not count.']
+      },
+      texts: {
+        canExp: { fr: "Vous avez déjà au moins 1 an d'expérience de travail au Canada : c'est la base de ce programme.", en: 'You already have at least 1 year of work experience in Canada: that is the basis of this program.' },
+        canExpSoon: { fr: "Vous travaillez déjà au Canada : une fois 1 an d'expérience qualifiée atteint, ce programme peut s'ouvrir.", en: 'You already work in Canada: once you reach 1 year of skilled experience, this program may open up.' },
+        studentLater: { fr: 'Après vos études, une expérience de travail qualifiée au Canada (par exemple avec un permis postdiplôme) peut mener à ce programme.', en: 'After your studies, skilled work experience in Canada (for example on a post-graduation permit) can lead to this program.' },
+        frBonus: FR_BONUS
+      },
+      match: function (p) {
+        if (isPR(p) || !adult(p) || p.province === 'qc') return null;
+        var r = { score: 0, why: [], notes: [] };
+        if (expInCanada(p) && expAtLeast1(p) && p.expType !== 'other') {
+          r.score = 50 + (lang(p) >= 2 ? 15 : 0) + (lang(p) === 3 ? 10 : 0);
+          r.why.push('canExp');
+        } else if (expInCanada(p) && p.exp === 'lt1' && p.expType !== 'other') {
+          r.score = 22; r.why.push('canExpSoon');
+        } else if (p.where === 'in' && p.status === 'student') {
+          r.score = 18; r.why.push('studentLater');
+        } else return null;
+        r.score += goalScore(p, { pr: 15, work: 3 });
+        if (p.fr === 3) r.notes.push('frBonus');
+        return r;
+      }
+    },
+    {
+      id: 'ee-fst', link: LINKS.expressEntry,
+      name: { fr: 'Entrée express : Travailleurs de métiers spécialisés', en: 'Express Entry: Federal Skilled Trades Program' },
+      conditions: {
+        fr: ["Au moins 2 ans d'expérience à temps plein (ou l'équivalent) dans un métier spécialisé admissible, au cours des 5 dernières années.",
+             "Une offre d'emploi à temps plein d'au moins 1 an, ou un certificat de qualification délivré par une province ou un territoire.",
+             "Un niveau NCLC/CLB 5 à l'oral et 4 à l'écrit, attesté par un test reconnu. Prévoir de vivre hors du Québec."],
+        en: ['At least 2 years of full-time (or equivalent) work in an eligible skilled trade in the last 5 years.',
+             'A full-time job offer of at least 1 year, or a certificate of qualification from a province or territory.',
+             'CLB/NCLC 5 for speaking and listening and 4 for reading and writing, shown by an approved test. Plan to live outside Québec.']
+      },
+      texts: {
+        trade: { fr: 'Vous indiquez une expérience dans un métier spécialisé.', en: 'You report experience in a skilled trade.' },
+        offer: { fr: "Votre offre d'emploi peut répondre à l'une des conditions.", en: 'Your job offer may meet one of the requirements.' },
+        twoYears: { fr: "Il faut au moins 2 ans d'expérience dans le métier : vérifiez que vous les avez.", en: 'You need at least 2 years of experience in the trade: check that you have them.' }
+      },
+      match: function (p) {
+        if (isPR(p) || !adult(p) || p.province === 'qc' || p.expType !== 'trade' || !expAtLeast1(p)) return null;
+        var r = { score: 40, why: ['trade'], notes: [] };
+        if (p.exp === '3+') r.score += 10; else r.notes.push('twoYears');
+        if (p.offer === 'yes') { r.score += 10; r.why.push('offer'); }
+        if (lang(p) >= 2) r.score += 5;
+        r.score += goalScore(p, { pr: 10 });
+        return r;
+      }
+    },
+    {
+      id: 'pnp', link: LINKS.pnp,
+      name: { fr: 'Programmes des candidats des provinces (PCP)', en: 'Provincial Nominee Programs (PNP)' },
+      conditions: {
+        fr: ['Chaque province ou territoire participant fixe ses propres volets, critères et périodes d’ouverture.',
+             "Beaucoup de volets demandent un lien avec la province (offre d'emploi, travail ou études sur place) ; certains visent des professions en demande ou les francophones.",
+             'Une nomination par la province, puis une demande de résidence permanente à IRCC (certains volets passent par Entrée express).'],
+        en: ['Each participating province or territory sets its own streams, criteria and intake periods.',
+             'Many streams require a connection to the province (job offer, work or studies there); some target in-demand occupations or French speakers.',
+             'A nomination by the province, then a permanent residence application to IRCC (some streams go through Express Entry).']
+      },
+      texts: {
+        general: { fr: 'Hors du Québec, chaque province a ses propres voies vers la résidence permanente.', en: 'Outside Québec, each province has its own pathways to permanent residence.' },
+        offer: { fr: "Votre offre d'emploi au Canada peut ouvrir l'accès à certains volets provinciaux.", en: 'Your job offer in Canada may open access to some provincial streams.' },
+        canExp: { fr: 'Votre expérience de travail au Canada est souvent prise en compte par les provinces.', en: 'Your work experience in Canada is often taken into account by the provinces.' },
+        frStreams: { fr: 'Certaines provinces ont des volets ou des invitations pour les candidats francophones.', en: 'Some provinces have streams or invitations for French-speaking candidates.' }
+      },
+      match: function (p) {
+        if (isPR(p) || !adult(p) || p.province === 'qc') return null;
+        var r = { score: 25, why: [], notes: [] };
+        if (p.offer === 'yes') { r.score += 15; r.why.push('offer'); }
+        if (expInCanada(p)) { r.score += 10; r.why.push('canExp'); }
+        if (!r.why.length) r.why.push('general');
+        if (p.fr >= 2) { r.score += 5; r.notes.push('frStreams'); }
+        if (p.province === 'out' && p.provinceName && p.provinceName !== 'undecided') r.score += 5;
+        if (p.exp === 'none') r.score -= 10;
+        r.score += goalScore(p, { pr: 10, work: 3 });
+        return r;
+      }
+    },
+    {
+      id: 'qc-pstq', link: LINKS.quebec,
+      name: { fr: 'Québec : Programme de sélection des travailleurs qualifiés (PSTQ)', en: 'Québec: Skilled Worker Selection Program (PSTQ)' },
+      conditions: {
+        fr: ["Le Québec choisit lui-même ses travailleurs qualifiés : déclaration d'intérêt dans Arrima, puis invitation selon les besoins du Québec.",
+             'La connaissance du français est centrale ; le niveau exigé dépend du volet.',
+             'Avec le Certificat de sélection du Québec (CSQ), vous présentez ensuite une demande de résidence permanente à IRCC.'],
+        en: ['Québec selects its own skilled workers: an expression of interest in Arrima, then an invitation based on Québec’s needs.',
+             'Knowledge of French is central; the level required depends on the stream.',
+             'With the Québec Selection Certificate (CSQ), you then apply for permanent residence with IRCC.']
+      },
+      texts: {
+        choice: { fr: 'Vous souhaitez vivre au Québec, qui a son propre processus de sélection.', en: 'You would like to live in Québec, which has its own selection process.' },
+        open: { fr: "Vous n'avez pas de préférence de province : le Québec a son propre processus de sélection.", en: 'You have no provincial preference: Québec has its own selection process.' },
+        stay: { fr: 'Vous êtes déjà au Canada et souhaitez rester au Québec : une expérience ou un diplôme du Québec peut être pris en compte.', en: 'You are already in Canada and want to stay in Québec: Québec experience or a Québec diploma may be taken into account.' },
+        frOK: { fr: 'Votre français avancé est un atout important pour le Québec.', en: 'Your advanced French is an important asset for Québec.' },
+        frUp: { fr: 'Améliorer votre français, et le faire attester par un test, renforcerait cette piste.', en: 'Improving your French, and having it certified by a test, would strengthen this pathway.' }
+      },
+      match: function (p) {
+        if (isPR(p) || !adult(p) || p.province === 'out') return null;
+        var r = { score: p.province === 'qc' ? 40 : 15, why: [], notes: [] };
+        if (p.province === 'qc' && p.where === 'in' && (p.status === 'student' || p.status === 'worker')) r.why.push('stay');
+        else r.why.push(p.province === 'qc' ? 'choice' : 'open');
+        if (p.fr === 3) { r.score += 20; r.why.push('frOK'); } else if (p.fr === 2) { r.score += 8; r.notes.push('frUp'); } else { r.score -= 15; r.notes.push('frUp'); }
+        if (expAtLeast1(p)) r.score += 5;
+        if (p.edu && p.edu !== 'secondary') r.score += 5;
+        r.score += goalScore(p, { pr: 10, work: 3 });
+        return r;
+      }
+    },
+    {
+      id: 'mob-franco', link: LINKS.general,
+      name: { fr: 'Mobilité francophone (permis de travail)', en: 'Francophone Mobility (work permit)' },
+      conditions: {
+        fr: ["Un permis de travail pour un emploi hors du Québec, sans étude d'impact sur le marché du travail (EIMT).",
+             "Une offre d'emploi d'un employeur établi hors du Québec, qui la soumet par le Portail des employeurs d'IRCC.",
+             'Un français de niveau NCLC 5 ou plus, attesté par un test reconnu (TEF Canada ou TCF Canada).'],
+        en: ['A work permit for a job outside Québec, without a Labour Market Impact Assessment (LMIA).',
+             'A job offer from an employer based outside Québec, submitted through IRCC’s Employer Portal.',
+             'French at NCLC 5 or higher, shown by an approved test (TEF Canada or TCF Canada).']
+      },
+      texts: {
+        fr: { fr: "Vous parlez français et n'excluez pas de vivre hors du Québec.", en: 'You speak French and do not rule out living outside Québec.' },
+        offer: { fr: "Vous avez une offre d'emploi : si l'employeur est hors du Québec, ce permis peut convenir.", en: 'You have a job offer: if the employer is outside Québec, this permit may fit.' },
+        needOffer: { fr: "Il vous faudra une offre d'emploi d'un employeur hors du Québec.", en: 'You will need a job offer from an employer outside Québec.' },
+        stepping: STEPPING
+      },
+      match: function (p) {
+        if (isPR(p) || !adult(p) || p.province === 'qc' || (p.fr || 0) < 2) return null;
+        var r = { score: 25 + (p.fr === 3 ? 10 : 5), why: ['fr'], notes: [] };
+        if (p.offer === 'yes') { r.score += 25; r.why.push('offer'); } else r.notes.push('needOffer');
+        r.score += goalScore(p, { work: 10, pr: 5 });
+        if (p.goal === 'pr') r.notes.push('stepping');
+        return r;
+      }
+    },
+    {
+      id: 'iec', link: LINKS.iec,
+      name: { fr: 'Expérience internationale Canada (PVT, Jeunes professionnels)', en: 'International Experience Canada (Working Holiday, Young Professionals)' },
+      conditions: {
+        fr: ["Être citoyen d'un pays qui a un accord avec le Canada (dont la France, la Belgique, la Suisse et plusieurs autres pays européens).",
+             "Avoir environ 18 à 30 ou 35 ans selon le pays ; les volets offerts (PVT, Jeunes professionnels, stage) varient aussi selon le pays.",
+             'Créer un profil et recevoir une invitation lors des tirages ; le nombre de places est limité chaque année.'],
+        en: ['Be a citizen of a country that has an agreement with Canada (including France, Belgium, Switzerland and several other European countries).',
+             'Be roughly 18 to 30 or 35 depending on the country; the categories offered (Working Holiday, Young Professionals, internship) also vary by country.',
+             'Create a profile and receive an invitation in a draw; places are limited each year.']
+      },
+      texts: {
+        citizen: { fr: 'Votre citoyenneté et votre âge peuvent vous donner accès à ce programme.', en: 'Your citizenship and age may give you access to this program.' },
+        eu: { fr: "Tous les pays de l'Union européenne n'ont pas d'accord avec le Canada : vérifiez pour le vôtre.", en: 'Not every European Union country has an agreement with Canada: check yours.' },
+        age: { fr: "L'âge maximal est de 30 ans pour certains pays : vérifiez la limite pour le vôtre.", en: 'The age limit is 30 for some countries: check the limit for yours.' },
+        stepping: STEPPING
+      },
+      match: function (p) {
+        if (isPR(p) || IEC_COUNTRIES.indexOf(p.citizenship) === -1 || (p.age !== '18-29' && p.age !== '30-35')) return null;
+        var r = { score: 40, why: ['citizen'], notes: [] };
+        r.score += goalScore(p, { work: 15, pr: 8, study: -5, business: -5 });
+        if (p.citizenship === 'eu') { r.score -= 5; r.notes.push('eu'); }
+        if (p.age === '30-35') { r.score -= 5; r.notes.push('age'); }
+        if (p.where === 'in' && p.status === 'worker') r.score -= 10;
+        if (p.goal === 'pr') r.notes.push('stepping');
+        return r;
+      }
+    },
+    {
+      id: 'study', link: LINKS.study,
+      name: { fr: "Permis d'études (puis permis de travail postdiplôme)", en: 'Study permit (then post-graduation work permit)' },
+      conditions: {
+        fr: ["Une lettre d'acceptation d'un établissement d'enseignement désigné (EED).",
+             "Une preuve de fonds pour les frais de scolarité et la vie au Canada ; dans la plupart des cas, une lettre d'attestation de la province ; au Québec, un Certificat d'acceptation du Québec (CAQ).",
+             'Après les études, un permis de travail postdiplôme est possible sous conditions (programme et établissement admissibles, langue, domaine d’études).'],
+        en: ['A letter of acceptance from a designated learning institution (DLI).',
+             'Proof of funds for tuition and living costs; in most cases, a provincial attestation letter; in Québec, a Québec Acceptance Certificate (CAQ).',
+             'After graduating, a post-graduation work permit is possible under conditions (eligible program and institution, language, field of study).']
+      },
+      texts: {
+        goal: { fr: 'Vous souhaitez étudier au Canada.', en: 'You would like to study in Canada.' },
+        student: { fr: "Vous étudiez déjà au Canada : le permis de travail postdiplôme peut, sous conditions, vous permettre d'acquérir une expérience de travail canadienne.", en: 'You already study in Canada: the post-graduation work permit may, under conditions, let you gain Canadian work experience.' },
+        young: { fr: 'Des études au Canada peuvent être une première étape, puis mener à une expérience de travail sur place.', en: 'Studying in Canada can be a first step, then lead to work experience there.' },
+        general: { fr: "Des études au Canada sont une autre voie d'entrée, à tout âge.", en: 'Studying in Canada is another way in, at any age.' },
+        funds: { fr: 'Une preuve de fonds importante est demandée pour un permis d’études : prévoyez ce budget.', en: 'Substantial proof of funds is required for a study permit: plan this budget.' }
+      },
+      match: function (p) {
+        if (isPR(p)) return null;
+        var r = { score: 12, why: [], notes: [] };
+        if (p.goal === 'study') { r.score = 60; r.why.push('goal'); }
+        else if (p.where === 'in' && p.status === 'student') { r.score = 50 + goalScore(p, { pr: 5, work: 5 }); r.why.push('student'); }
+        else if (p.age === '18-29' && (p.exp === 'none' || p.exp === 'lt1')) { r.score = 25; r.why.push('young'); }
+        else r.why.push('general');
+        if (p.funds === 'lt10' && !(p.where === 'in' && p.status === 'student')) r.notes.push('funds');
+        return r;
+      }
+    },
+    {
+      id: 'work-permit', link: LINKS.general,
+      name: { fr: "Permis de travail avec offre d'emploi (EIMT ou dispense)", en: 'Employer-specific work permit (LMIA or exempt)' },
+      conditions: {
+        fr: ["Une offre d'emploi d'un employeur canadien, appuyée par une étude d'impact sur le marché du travail (EIMT) ou dispensée d'EIMT (par exemple au titre d'un accord international ou de la Mobilité francophone).",
+             "Répondre aux exigences de l'emploi (diplôme, expérience, langue) ; au Québec, un Certificat d'acceptation du Québec (CAQ) est souvent nécessaire aussi.",
+             'Le permis est généralement lié à cet employeur et à cet emploi.'],
+        en: ['A job offer from a Canadian employer, supported by a Labour Market Impact Assessment (LMIA) or exempt from it (for example under an international agreement or Francophone Mobility).',
+             'Meet the job requirements (diploma, experience, language); in Québec, a Québec Acceptance Certificate (CAQ) is often needed too.',
+             'The permit is usually tied to that employer and that job.']
+      },
+      texts: {
+        offer: { fr: "Vous avez une offre d'emploi au Canada.", en: 'You have a job offer in Canada.' },
+        goal: { fr: "Vous souhaitez travailler au Canada : la plupart des permis de travail demandent d'abord une offre d'emploi.", en: 'You would like to work in Canada: most work permits first require a job offer.' },
+        general: { fr: "Une offre d'emploi d'un employeur canadien est l'une des voies les plus courantes pour venir travailler au Canada.", en: 'A job offer from a Canadian employer is one of the most common ways to come and work in Canada.' }
+      },
+      match: function (p) {
+        if (isPR(p) || !adult(p)) return null;
+        if (p.offer === 'yes') return { score: 55, why: ['offer'], notes: [] };
+        if (p.goal === 'work') return { score: 30, why: ['goal'], notes: [] };
+        return { score: 15, why: ['general'], notes: [] };
+      }
+    },
+    {
+      id: 'family-spouse', link: LINKS.family,
+      name: { fr: 'Parrainage de l’époux ou du conjoint', en: 'Spousal or partner sponsorship' },
+      conditions: {
+        fr: ['Le répondant a 18 ans ou plus et est citoyen canadien ou résident permanent (un résident permanent doit vivre au Canada).',
+             'Une relation réelle : mariage, union de fait (au moins 12 mois de vie commune) ou partenaire conjugal.',
+             "Le répondant s'engage à subvenir aux besoins de la personne parrainée pendant 3 ans ; au Québec, un engagement auprès du Québec s'ajoute."],
+        en: ['The sponsor is 18 or older and a Canadian citizen or permanent resident (a permanent resident must live in Canada).',
+             'A genuine relationship: marriage, common-law (at least 12 months living together) or conjugal partner.',
+             'The sponsor undertakes to support the sponsored person for 3 years; in Québec, an undertaking with Québec is added.']
+      },
+      texts: {
+        tie: { fr: 'Votre époux, épouse ou conjoint(e) est citoyen(ne) canadien(ne) ou résident(e) permanent(e) : il ou elle pourrait vous parrainer.', en: 'Your spouse or partner is a Canadian citizen or permanent resident: they could sponsor you.' },
+        sponsor: { fr: 'Comme résident permanent vivant au Canada, vous pourriez parrainer votre époux, épouse ou conjoint(e).', en: 'As a permanent resident living in Canada, you could sponsor your spouse or partner.' }
+      },
+      match: function (p) {
+        if (isPR(p)) return has(p.sponsor, 'spouse') ? { score: 80, why: ['sponsor'], notes: [] } : null;
+        return has(p.ties, 'spouse') ? { score: 90, why: ['tie'], notes: [] } : null;
+      }
+    },
+    {
+      id: 'family-child', link: LINKS.family,
+      name: { fr: "Parrainage d'un enfant à charge", en: 'Dependent child sponsorship' },
+      conditions: {
+        fr: ["Enfant à charge : en général moins de 22 ans et sans époux ni conjoint de fait (exceptions pour certains enfants plus âgés qui dépendent de leurs parents en raison d'un problème de santé).",
+             'Le parent répondant est citoyen canadien ou résident permanent.',
+             "Au Québec, un engagement auprès du Québec s'ajoute."],
+        en: ['Dependent child: generally under 22 and without a spouse or common-law partner (exceptions for some older children who depend on their parents because of a health condition).',
+             'The sponsoring parent is a Canadian citizen or permanent resident.',
+             'In Québec, an undertaking with Québec is added.']
+      },
+      texts: {
+        tie: { fr: "Votre père ou votre mère est citoyen(ne) ou résident(e) permanent(e) : si vous êtes un enfant à charge, il ou elle pourrait vous parrainer.", en: 'Your father or mother is a citizen or permanent resident: if you are a dependent child, they could sponsor you.' },
+        sponsor: { fr: 'Comme résident permanent, vous pourriez parrainer votre enfant à charge.', en: 'As a permanent resident, you could sponsor your dependent child.' }
+      },
+      match: function (p) {
+        if (isPR(p)) return has(p.sponsor, 'child') ? { score: 75, why: ['sponsor'], notes: [] } : null;
+        return has(p.ties, 'parent') && (p.age === 'u18' || p.age === '18-29') ? { score: 60, why: ['tie'], notes: [] } : null;
+      }
+    },
+    {
+      id: 'family-parents', link: LINKS.family,
+      name: { fr: 'Parents et grands-parents : parrainage et super visa', en: 'Parents and grandparents: sponsorship and super visa' },
+      conditions: {
+        fr: ['Le Programme des parents et des grands-parents fonctionne par invitations, avec un nombre de places limité ; le répondant doit démontrer un revenu minimum sur plusieurs années.',
+             "Le super visa permet des séjours prolongés au Canada aux parents et grands-parents de citoyens ou de résidents permanents, avec une assurance médicale et un revenu minimum de l'enfant ou du petit-enfant.",
+             'Au Québec, des règles et un engagement propres au Québec s’appliquent au parrainage.'],
+        en: ['The Parents and Grandparents Program works by invitation, with limited places; the sponsor must show a minimum income over several years.',
+             'The super visa allows parents and grandparents of citizens or permanent residents to stay in Canada for long periods, with medical insurance and a minimum income from the child or grandchild.',
+             'In Québec, Québec’s own rules and undertaking apply to sponsorship.']
+      },
+      texts: {
+        tie: { fr: "Votre enfant est citoyen(ne) ou résident(e) permanent(e) : il ou elle pourrait vous parrainer, ou vous inviter avec un super visa.", en: 'Your child is a citizen or permanent resident: they could sponsor you, or invite you on a super visa.' },
+        sponsor: { fr: 'Comme résident permanent, vous pourriez parrainer vos parents ou grands-parents, ou les inviter avec un super visa.', en: 'As a permanent resident, you could sponsor your parents or grandparents, or invite them on a super visa.' }
+      },
+      match: function (p) {
+        if (isPR(p)) return has(p.sponsor, 'parents') ? { score: 75, why: ['sponsor'], notes: [] } : null;
+        return has(p.ties, 'child') ? { score: 50, why: ['tie'], notes: [] } : null;
+      }
+    },
+    {
+      id: 'family-general', link: LINKS.family,
+      name: { fr: 'Parrainage familial', en: 'Family sponsorship' },
+      conditions: {
+        fr: ['Un citoyen canadien ou un résident permanent peut parrainer certains membres de sa famille : époux ou conjoint, enfants à charge, parents et grands-parents (et, plus rarement, d’autres proches).',
+             "Le répondant s'engage à subvenir aux besoins de la personne parrainée pendant une durée fixée par la loi.",
+             "Au Québec, un engagement auprès du Québec s'ajoute."],
+        en: ['A Canadian citizen or permanent resident can sponsor certain family members: spouse or partner, dependent children, parents and grandparents (and, more rarely, other relatives).',
+             'The sponsor undertakes to support the sponsored person for a period set by law.',
+             'In Québec, an undertaking with Québec is added.']
+      },
+      texts: {
+        pr: { fr: 'Comme résident permanent, vous pourrez parrainer certains proches si votre situation change.', en: 'As a permanent resident, you may sponsor certain relatives if your situation changes.' },
+        noTie: { fr: 'Vous souhaitez rejoindre un proche : seuls certains liens familiaux permettent un parrainage.', en: 'You would like to join a relative: only certain family ties allow sponsorship.' }
+      },
+      match: function (p) {
+        if (isPR(p)) return has(p.sponsor, 'none') || !(p.sponsor || []).length ? { score: 20, why: ['pr'], notes: [] } : null;
+        var tie = has(p.ties, 'spouse') || has(p.ties, 'child') || has(p.ties, 'parent');
+        return p.goal === 'family' && !tie ? { score: 30, why: ['noTie'], notes: [] } : null;
+      }
+    },
+    {
+      id: 'pilots', link: LINKS.general,
+      name: { fr: "Programmes pilotes d'immigration dans les communautés francophones et rurales", en: 'Francophone and Rural Community Immigration Pilots' },
+      conditions: {
+        fr: ["Une offre d'emploi d'un employeur désigné dans une communauté participante, hors du Québec, puis une recommandation de la communauté.",
+             'Volet francophone : un français de niveau NCLC 5 ou plus ; volet rural : un niveau de langue selon l’emploi. Des exigences d’expérience, d’études et de fonds s’appliquent.',
+             'La liste des communautés et les conditions sont fixées par IRCC et peuvent changer.'],
+        en: ['A job offer from a designated employer in a participating community outside Québec, then a recommendation from the community.',
+             'Francophone pilot: French at NCLC 5 or higher; rural pilot: a language level depending on the job. Experience, education and funds requirements apply.',
+             'The list of communities and the requirements are set by IRCC and may change.']
+      },
+      texts: {
+        fr: { fr: 'Vous parlez français : ces programmes visent des communautés hors du Québec, souvent hors des grandes villes.', en: 'You speak French: these programs target communities outside Québec, often outside large cities.' },
+        general: { fr: 'Ces programmes visent à attirer des travailleurs dans des communautés plus petites, hors du Québec.', en: 'These programs aim to attract workers to smaller communities outside Québec.' },
+        offer: { fr: "Votre offre d'emploi pourrait compter si l'employeur est désigné dans une communauté participante.", en: 'Your job offer could count if the employer is designated in a participating community.' }
+      },
+      match: function (p) {
+        if (isPR(p) || !adult(p) || p.province === 'qc' || p.provinceName === 'terr') return null;
+        var r = { score: 15, why: [], notes: [] };
+        if (p.fr >= 2) { r.score += 10; r.why.push('fr'); } else r.why.push('general');
+        if (p.offer === 'yes') { r.score += 10; r.why.push('offer'); }
+        if (expAtLeast1(p)) r.score += 5;
+        r.score += goalScore(p, { pr: 5 });
+        return r;
+      }
+    },
+    {
+      id: 'atlantic', link: LINKS.general,
+      name: { fr: "Programme d'immigration au Canada atlantique", en: 'Atlantic Immigration Program' },
+      conditions: {
+        fr: ["Une offre d'emploi d'un employeur désigné au Nouveau-Brunswick, en Nouvelle-Écosse, à l'Île-du-Prince-Édouard ou à Terre-Neuve-et-Labrador.",
+             "Une recommandation de la province, au moins 1 an d'expérience de travail (sauf certains diplômés de la région) et un niveau de langue minimal selon l'emploi.",
+             "Un diplôme au moins équivalent au secondaire canadien et des fonds suffisants, sauf si vous travaillez déjà au Canada."],
+        en: ['A job offer from a designated employer in New Brunswick, Nova Scotia, Prince Edward Island or Newfoundland and Labrador.',
+             'A provincial endorsement, at least 1 year of work experience (except some graduates of the region) and a minimum language level depending on the job.',
+             'At least the equivalent of a Canadian high school diploma and enough funds, unless you already work in Canada.']
+      },
+      texts: {
+        province: { fr: 'Vous envisagez de vivre dans une province de l’Atlantique.', en: 'You are considering living in an Atlantic province.' },
+        open: { fr: "Vous êtes ouvert à plusieurs provinces : les provinces de l'Atlantique ont leur propre programme.", en: 'You are open to several provinces: the Atlantic provinces have their own program.' }
+      },
+      match: function (p) {
+        if (isPR(p) || !adult(p) || p.province === 'qc') return null;
+        var r;
+        if (ATLANTIC.indexOf(p.provinceName) !== -1) r = { score: 35, why: ['province'], notes: [] };
+        else if (p.province === 'any' || p.provinceName === 'undecided') r = { score: 12, why: ['open'], notes: [] };
+        else return null;
+        if (p.offer === 'yes') r.score += 15;
+        if (expAtLeast1(p)) r.score += 5;
+        r.score += goalScore(p, { pr: 5 });
+        return r;
+      }
+    },
+    {
+      id: 'business', link: LINKS.startup,
+      name: { fr: "Entrepreneurs : Visa pour démarrage d'entreprise et volets provinciaux", en: 'Entrepreneurs: Start-up Visa and provincial streams' },
+      conditions: {
+        fr: ["Visa pour démarrage d'entreprise : une entreprise innovante soutenue par une organisation désignée, un niveau NCLC/CLB 5 et des fonds suffisants.",
+             'Volets « entrepreneurs » des provinces et programmes d’affaires du Québec : avoir net, investissement et expérience de gestion exigés, souvent élevés.',
+             'Ces programmes et leurs règles de réception des demandes changent souvent : certains sont suspendus ou plafonnés. Vérifiez leur état avant toute démarche.'],
+        en: ['Start-up Visa: an innovative business supported by a designated organization, CLB/NCLC 5 and enough funds.',
+             'Provincial entrepreneur streams and Québec business programs: net worth, investment and management experience requirements, often high.',
+             'These programs and their intake rules change often: some are paused or capped. Check their status before taking any step.']
+      },
+      texts: {
+        goal: { fr: 'Vous souhaitez créer ou reprendre une entreprise au Canada.', en: 'You would like to start or buy a business in Canada.' },
+        funds: { fr: 'Les programmes pour entrepreneurs demandent en général des fonds importants.', en: 'Entrepreneur programs usually require substantial funds.' }
+      },
+      match: function (p) {
+        if (isPR(p) || !adult(p) || p.goal !== 'business') return null;
+        var r = { score: 55, why: ['goal'], notes: [] };
+        if (p.funds === '100+') r.score += 10; else r.notes.push('funds');
+        return r;
+      }
+    },
+    {
+      id: 'citizenship', link: LINKS.citizenship,
+      name: { fr: 'Citoyenneté canadienne', en: 'Canadian citizenship' },
+      conditions: {
+        fr: ['Être résident permanent et avoir été effectivement présent au Canada au moins 1 095 jours (3 ans) au cours des 5 dernières années ; une partie du temps passé au Canada avant la résidence permanente peut compter.',
+             'Avoir produit vos déclarations de revenus pour au moins 3 de ces 5 années, si vous y étiez tenu.',
+             'Entre 18 et 54 ans : une preuve de connaissance du français ou de l’anglais (NCLC/CLB 4) et un examen de citoyenneté.'],
+        en: ['Be a permanent resident and have been physically present in Canada for at least 1,095 days (3 years) in the last 5 years; some time spent in Canada before permanent residence may count.',
+             'Have filed your income taxes for at least 3 of those 5 years, if you had to.',
+             'Aged 18 to 54: proof of knowledge of English or French (CLB/NCLC 4) and a citizenship test.']
+      },
+      texts: {
+        pr: { fr: 'Vous êtes résident permanent : la citoyenneté est possible une fois la condition de présence remplie.', en: 'You are a permanent resident: citizenship is possible once you meet the physical presence requirement.' },
+        later: { fr: "La citoyenneté se demande après quelques années comme résident permanent : la résidence permanente est la première étape.", en: 'Citizenship is applied for after a few years as a permanent resident: permanent residence comes first.' }
+      },
+      match: function (p) {
+        if (isPR(p)) return { score: 70 + (p.goal === 'citizenship' ? 20 : 0), why: ['pr'], notes: [] };
+        return p.goal === 'citizenship' ? { score: 20, why: ['later'], notes: [] } : null;
+      }
+    }
+  ];
+
+  /* 5. Points à renforcer : au plus 4, dans cet ordre. */
+  var tips = [
+    { when: function (p) { return notPR(p) && p.tests === 'no'; },
+      fr: "Passer un test de langue reconnu (TEF Canada ou TCF Canada en français ; IELTS General Training, CELPIP ou PTE Core en anglais) : la plupart des programmes demandent des résultats de moins de 2 ans.",
+      en: 'Take an approved language test (TEF Canada or TCF Canada for French; IELTS General Training, CELPIP or PTE Core for English): most programs require results less than 2 years old.' },
+    { when: function (p) { return notPR(p) && p.fr === 3 && outsideQC(p); },
+      fr: "Faire valoir votre français : à NCLC 7 ou plus, il peut donner des points supplémentaires dans Entrée express et l'accès aux invitations ciblées sur la connaissance du français.",
+      en: 'Make the most of your French: at NCLC 7 or higher, it can add Express Entry points and give access to invitation rounds for French-language proficiency.' },
+    { when: function (p) { return notPR(p) && p.fr === 2; },
+      fr: 'Viser un français de niveau NCLC 7 : c’est un atout pour Entrée express et pour les programmes francophones, et le Québec y accorde une grande place.',
+      en: 'Aim for French at NCLC 7: it is an asset for Express Entry and francophone programs, and Québec gives it a central place.' },
+    { when: function (p) { return notPR(p) && p.province === 'qc' && (p.fr || 0) <= 1; },
+      fr: 'Apprendre le français : il est au cœur de la sélection des travailleurs par le Québec.',
+      en: 'Learn French: it is at the heart of Québec’s selection of workers.' },
+    { when: function (p) { return notPR(p) && lang(p) <= 2; },
+      fr: 'Viser le niveau NCLC/CLB 7 dans au moins une langue officielle : c’est le minimum de plusieurs programmes fédéraux.',
+      en: 'Aim for CLB/NCLC 7 in at least one official language: it is the minimum for several federal programs.' },
+    { when: function (p) { return notPR(p) && (p.en || 0) <= 1 && p.fr === 3 && outsideQC(p); },
+      fr: "Travailler votre anglais : une seconde langue officielle peut ajouter des points dans Entrée express et facilite l'emploi hors du Québec.",
+      en: 'Work on your English: a second official language can add Express Entry points and helps with jobs outside Québec.' },
+    { when: function (p) { return notPR(p) && p.where === 'out' && ['college', 'bachelor', 'master', 'phd'].indexOf(p.edu) !== -1; },
+      fr: 'Faire évaluer vos diplômes étrangers : évaluation des diplômes d’études (EDE) pour Entrée express, ou évaluation comparative pour le Québec.',
+      en: 'Have your foreign diplomas assessed: an educational credential assessment (ECA) for Express Entry, or a comparative evaluation for Québec.' },
+    { when: function (p) { return notPR(p) && adult(p) && (p.exp === 'none' || p.exp === 'lt1'); },
+      fr: "Acquérir au moins 1 an d'expérience de travail qualifiée à temps plein : c'est une condition de nombreux programmes.",
+      en: 'Gain at least 1 year of full-time skilled work experience: many programs require it.' },
+    { when: function (p) { return notPR(p) && p.expType === 'unsure'; },
+      fr: 'Vérifier la catégorie TEER de votre emploi dans la Classification nationale des professions (CNP).',
+      en: 'Check the TEER category of your job in the National Occupational Classification (NOC).' },
+    { when: function (p) { return notPR(p) && p.offer !== 'yes' && (p.goal === 'work' || p.goal === 'pr'); },
+      fr: "Explorer les offres d'emploi au Canada : une offre ouvre l'accès à plusieurs voies (permis de travail, programmes provinciaux et pilotes).",
+      en: 'Look into job offers in Canada: an offer opens several pathways (work permits, provincial and pilot programs).' },
+    { when: function (p) { return notPR(p) && p.funds === 'lt10' && p.where === 'out'; },
+      fr: "Prévoir une épargne : plusieurs programmes demandent une preuve de fonds (Travailleurs qualifiés sans offre d'emploi, permis d'études).",
+      en: 'Build up savings: several programs require proof of funds (Federal Skilled Workers without a job offer, study permits).' },
+    { when: isPR,
+      fr: 'Compter vos jours de présence au Canada avec le calculateur officiel d’IRCC avant de demander la citoyenneté.',
+      en: 'Count your days of physical presence in Canada with IRCC’s official calculator before applying for citizenship.' },
+    { when: isPR,
+      fr: 'Garder une preuve de votre niveau de français ou d’anglais (NCLC/CLB 4 ou plus), exigée entre 18 et 54 ans pour la citoyenneté.',
+      en: 'Keep proof of your level of English or French (CLB/NCLC 4 or higher), required between 18 and 54 for citizenship.' }
+  ];
+
+  window.QP_DATA = { ui: ui, steps: steps, programs: programs, tips: tips, links: LINKS, maxResults: 6, minResults: 2, maxTips: 4 };
+})();

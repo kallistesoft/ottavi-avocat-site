@@ -392,3 +392,34 @@ T['en'].update(
               "Depending on your situation, other services, such as a strategy consultation or full representation, may be needed. They are not included in the price of an audit or a consultation and are billed separately."],
     disclaimer="The content of this site is general information and does not constitute legal advice. Legal advice requires an analysis of your situation in a consultation or under a mandate.",
 )
+
+# Free tool « Quel programme d'immigration pour vous ? » (2026-12-08): public, indexed, not in the main nav; linked from
+# Resources and the home resources section. Runs only in the visitor's browser (nothing sent). The questions, the
+# program texts and the rules are in assets/outil-programmes/programmes.js (to be reviewed by Me Poughon, FOLLOW-UP.md).
+TOOL_PAGES = ['quiz']
+URL['fr']['quiz'] = '/quel-programme/'
+URL['en']['quiz'] = '/en/which-program/'
+T['fr']['titles']['quiz'] = "Quel programme d'immigration pour vous ?"
+T['fr']['descs']['quiz'] = ("Outil gratuit : répondez à quelques questions et voyez quels programmes d'immigration canadienne explorer "
+                            "(Entrée express, Mobilité francophone, PVT, parrainage…). Vos réponses restent dans votre navigateur.")
+T['en']['titles']['quiz'] = 'Which immigration program could fit you?'
+T['en']['descs']['quiz'] = ('Free tool: answer a few questions and see which Canadian immigration programs to explore '
+                            '(Express Entry, Francophone Mobility, working holiday, sponsorship…). Your answers stay in your browser.')
+T['fr'].update(
+    quizEyebrow='Outil gratuit', quizCrumb='Quel programme ?',
+    quizTitle="Quel programme d'immigration pour vous&nbsp;?",
+    quizLead="Répondez à quelques questions courtes : vous obtenez tout de suite une liste de programmes canadiens à explorer, selon votre situation.",
+    quizNoscript="Cet outil a besoin de JavaScript. Activez-le dans votre navigateur, ou réservez une consultation.",
+    quizCard="Quel programme d'immigration pour vous&nbsp;?", quizThumb='Quel programme ?', quizThumbSub='Outil gratuit',
+    quizPoints=["Quelques questions courtes, environ 3 minutes", "Des pistes à explorer, affichées tout de suite", "Vos réponses restent dans votre navigateur : rien n'est envoyé automatiquement"],
+    quizCta="Commencer l'outil",
+)
+T['en'].update(
+    quizEyebrow='Free tool', quizCrumb='Which program?',
+    quizTitle='Which immigration program could fit you?',
+    quizLead='Answer a few short questions and get an immediate list of Canadian programs to explore, based on your situation.',
+    quizNoscript='This tool needs JavaScript. Turn it on in your browser, or book a consultation.',
+    quizCard='Which immigration program could fit you?', quizThumb='Which program?', quizThumbSub='Free tool',
+    quizPoints=['A few short questions, about 3 minutes', 'Pathways to explore, shown right away', 'Your answers stay in your browser: nothing is sent automatically'],
+    quizCta='Start the tool',
+)

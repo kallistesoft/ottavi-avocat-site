@@ -134,3 +134,13 @@ Waiting on Me Poughon:
 - [ ] Questionnaire PDFs arrive by plain email: offer a secure upload or a password-protected PDF
 - [ ] systeme.io forms (guide, CV, newsletter): separate, explicit consent to the newsletter (CASL / LCAP)
 - [ ] Ads archive (art. 150): the git history keeps every version of the site; keep copies of Instagram/ManyChat ads 12 months
+
+## Free tool « Quel programme ? » (2026-12-08) — PR feature/outil-quel-programme
+- [ ] Me Poughon valide les règles et les textes de l'outil Quel programme (assets/outil-programmes/programmes.js) avant diffusion:
+      questions, program names, « pourquoi cette piste », general conditions, notes, « points à renforcer », disclaimer, next steps,
+      the mailto summary, and the page title/description/card texts (`quiz*` keys and `titles`/`descs['quiz']` in `tools/content.py`).
+      Points to check first: Mobilité francophone French level (NCLC 5, which skills), EIC countries and age limits (Suisse, Belgique, rest of the EU),
+      Start-up Visa status (intake caps/pause), pilots' names and French level, Québec PSTQ wording (no PEQ mentioned), super visa insurance and income.
+- [ ] Open each official link in the tool (canada.ca was not reachable from the build session) and replace the general Canada.ca link
+      where she has the exact page (Mobilité francophone, permis de travail, pilotes, Atlantique).
+- [ ] Phone test (iPhone Safari, Android Chrome): the two email buttons open the mail app with the summary; print / PDF.
