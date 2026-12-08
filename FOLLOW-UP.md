@@ -40,7 +40,7 @@ device, and the PDF is made in the browser and emailed by the client. Nothing re
 
 ## 2. Content to confirm with her
 
-- [x] Address: keep Montréal (204, rue du Saint-Sacrement), owner confirmed 2026-11-30 (her bio says she lives in Alberta)
+- [x] Address: 236 Paint Horse Drive, Cochrane (Alberta) T4C 0X1 since 2026-12-08 (owner); Info-Barreau confirmed an address outside Québec is allowed
 - [x] Photo: replaced by the photo she sent (2026-11-30)
 - [ ] Review the English translations
 
@@ -123,7 +123,7 @@ footer disclaimer (general information, not legal advice), ebook "Valeur totale 
 Waiting on Me Poughon:
 - [ ] "Avocate en immigration canadienne" (page titles, photo alt): keep, or "Avocate — pratique en droit de l'immigration"? To check with Info-Déonto (art. 12, 19)
 - [ ] Practising from Alberta without being a Law Society of Alberta member: confirm with the Barreau du Québec and the LSA; check the liability insurance covers it
-- [ ] Montréal address (204, rue du Saint-Sacrement): is it a real professional domicile? (she chose to keep it on 2026-11-30)
+- [x] Professional address: Info-Barreau (2026-12-08) says an address outside Québec is allowed (used to mail the member card); site now shows Cochrane, AB
 - [x] "Nous" kept: she does not work alone (2026-12-03)
 - [x] Bio: no years in Canada added (owner, 2026-12-03); the nine years stay marked « en France »
 - [x] Ebook « Valeur totale : 39 $ » removed (owner, 2026-12-03)
