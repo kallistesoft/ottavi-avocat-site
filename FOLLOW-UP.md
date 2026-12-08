@@ -77,7 +77,7 @@ a title and description per page, clearer H1s, schema.org data, browser cache he
 
 - [ ] She approves https://www.ottavilawfirm.com
 - [ ] Real test purchase from the new site: worker audit (`commande-22ec70a7`, funnel AUDIT TRAVAILLEUR PAYMENT → confirmation email)
-- [ ] Student audit removed from the site (owner, 2026-12-08). Still to decide with her: remove it from the CGV (§ offers and § credit, `tools/legal.py`, legal wording: ask first), and switch off or redirect the systeme.io order page `d4acbe58-5b116c48` and the old links to `/services/#audit-etudiant` (Instagram, ManyChat, emails), which now land on the top of the Services page.
+- [ ] Student audit removed from the site (owner, 2026-12-08). Removed from the CGV too (owner OK, 2026-12-08). Still to do in her Chrome (owner asked; no computer was connected): remove the student audit from ManyChat and systeme.io (order page `d4acbe58-5b116c48`, funnel AUDIT ETUDES PAYMENT, any link to `/services/#audit-etudiant`), which now lands on the top of the Services page.
 - [ ] Real test purchase: ebook (`guidealbertaachat-ee964b16`, funnel EBOOK ALBERTA PAYMENT): file delivered, emails, automation rules
 - [ ] Find where she shares `www.vpavocat.com/audit_travailleur` or `/commande` (Instagram, emails, ads); add redirect
       pages on the new site to the `a5c6-contact.systeme.io` pages of the same name

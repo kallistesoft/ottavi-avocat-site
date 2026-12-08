@@ -8,7 +8,7 @@ def todo(text):
     return f'<mark class="legal-todo">{text}</mark>'
 
 
-UPDATED = {'fr': 'Dernière mise à jour : 26 novembre 2026', 'en': 'Last updated: November 26, 2026'}
+UPDATED = {'fr': 'Dernière mise à jour : 8 décembre 2026', 'en': 'Last updated: December 8, 2026'}
 DRAFT_NOTE = {
     'fr': "<strong>Projet :</strong> ce document doit être validé par Me Poughon. Les passages surlignés sont à confirmer.",
     'en': "<strong>Draft:</strong> this document must be approved by Me Poughon. Highlighted passages need confirmation.",
@@ -23,7 +23,6 @@ LEGAL = {
             ]),
             ("2. Les produits", [
                 "<strong>Audit Éclair — Travailleur (49 $ CAD + taxes) :</strong> questionnaire de 3 minutes, analyse personnelle de vos réponses et bilan détaillé : vos points forts, vos points faibles et les programmes ciblés.",
-                "<strong>Audit Éclair — Étudiant (49 $ CAD + taxes) :</strong> diagnostic d'admissibilité stratégique, détection des points faibles de votre dossier, feuille de route personnalisée et conseils pour votre demande de permis.",
                 "<strong>Guide Express : immigrer en Alberta en 2026 (19,99 $ CAD + taxes) :</strong> guide numérique en PDF téléchargeable.",
                 "Les audits constituent une pré-évaluation d'éligibilité indicative sur la base de vos déclarations. Ils ne remplacent pas une consultation stratégique approfondie sur pièces et ne garantissent aucune décision des autorités d'immigration. Le guide est fourni à titre d'information générale et ne constitue pas un avis juridique personnalisé.",
             ]),
@@ -45,7 +44,6 @@ LEGAL = {
             ]),
             ("6. Avantages liés aux achats", [
                 "<strong>Audit Éclair — Travailleur :</strong> si vous réservez ensuite une consultation complète, vos 49 $ sont crédités à 100&nbsp;% sur votre séance.",
-                "<strong>Audit Éclair — Étudiant :</strong> si vous nous confiez ensuite la prise en charge complète de votre dossier, vos 49 $ sont intégralement déduits de votre prestation.",
                 "<strong>Guide :</strong> vous recevez par courriel un code de réduction de 20 $ CAD sur votre consultation individuelle de stratégie d'immigration.",
                 "Ces avantages n'ont pas de date limite.",
             ]),
@@ -90,7 +88,6 @@ LEGAL = {
             ]),
             ("2. The products", [
                 "<strong>Express Audit — Worker (CAD $49 + tax):</strong> a 3-minute questionnaire, a personal analysis of your answers and a detailed report: your strengths, your weaknesses and the programs to target.",
-                "<strong>Express Audit — Student (CAD $49 + tax):</strong> strategic eligibility diagnosis, identification of the weak points of your application, a personalized roadmap and advice for your permit application.",
                 "<strong>Express guide: immigrating to Alberta in 2026 (CAD $19.99 + tax):</strong> a downloadable PDF guide, in French.",
                 "The audits are an indicative pre-assessment of eligibility based on your own statements. They do not replace an in-depth strategy consultation based on documents and do not guarantee any decision by immigration authorities. The guide provides general information and is not personalized legal advice.",
             ]),
@@ -112,7 +109,6 @@ LEGAL = {
             ]),
             ("6. Purchase benefits", [
                 "<strong>Express Audit — Worker:</strong> if you then book a full consultation, your $49 is fully credited toward your session.",
-                "<strong>Express Audit — Student:</strong> if you then entrust us with your entire application, your $49 is fully deducted from our fee.",
                 "<strong>Guide:</strong> you receive by email a CAD $20 discount code for your individual immigration strategy consultation.",
                 "These benefits have no time limit.",
             ]),
