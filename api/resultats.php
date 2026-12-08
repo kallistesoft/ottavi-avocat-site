@@ -373,7 +373,7 @@ function qp_send_mail(string $to, string $subject, string $text, string $html, s
 
 function qp_http(string $method, string $url, string $key, ?array $json): array
 {
-    $headers = ['X-API-Key: ' . $key, 'Accept: application/json'];
+    $headers = ['X-API-Key: ' . $key, 'Accept: application/json', 'User-Agent: OttaviLawFirm-site/1.0 (+' . QP_SITE . ')'];
     $payload = $json === null ? null : json_encode($json);
     if ($payload !== null) $headers[] = 'Content-Type: application/json';
     if (function_exists('curl_init')) {
@@ -396,7 +396,8 @@ function qp_http(string $method, string $url, string $key, ?array $json): array
     return [$code, is_string($res) ? json_decode($res, true) : null];
 }
 
-/** 'ok', 'failed' or 'disabled'. Creates the contact (or finds it if it exists) and adds the tool's tag. Logs nothing. */
+/** 'ok', 'disabled' or 'failed:<step>:<HTTP code>' (0 = no answer). Creates the contact (or finds it if it exists) and adds
+ *  the tool's tag. Logs nothing; the result only goes into Me Poughon's copy, so a refused key or tag can be seen there. */
 function qp_systeme_subscribe(array $cfg, string $email, string $name, string $lang): string
 {
     $key = (string) ($cfg['systeme_api_key'] ?? '');
@@ -420,19 +421,49 @@ function qp_systeme_subscribe(array $cfg, string $email, string $name, string $l
                 if (is_array($c) && isset($c['id']) && strcasecmp((string) ($c['email'] ?? ''), $email) === 0) { $id = (int) $c['id']; break; }
             }
         }
-        if (!$id) return 'failed';
+        if (!$id) return 'failed:contact:' . $code;
         [$code] = qp_http('POST', $base . '/contacts/' . $id . '/tags', $key, ['tagId' => $tag]);
         // 422 here usually means the tag is already on the contact.
-        return ($code >= 200 && $code < 300) || $code === 422 ? 'ok' : 'failed';
+        return ($code >= 200 && $code < 300) || $code === 422 ? 'ok' : 'failed:tag:' . $code;
     } catch (Throwable $e) {
-        return 'failed';
+        return 'failed:error:0';
     }
+}
+
+/** Plain-French label of the systeme.io result, for Me Poughon's copy. */
+function qp_sio_label(string $sio): string
+{
+    if ($sio === 'ok') return 'OK';
+    if ($sio === 'not_asked') return 'non demandée';
+    if ($sio === 'disabled') return 'désactivée : clé API ou numéro du tag absents du site (à ajouter à la main)';
+    [, $step, $code] = array_pad(explode(':', $sio), 3, '0');
+    $why = ['401' => 'clé API refusée', '403' => 'accès refusé', '404' => 'introuvable (numéro du tag ?)', '429' => 'trop de demandes',
+        '0' => 'pas de réponse de systeme.io'][$code] ?? 'erreur';
+    $where = ['contact' => 'création du contact', 'tag' => 'ajout du tag', 'error' => 'appel'][$step] ?? $step;
+    return "échec à l'étape « $where » (code $code : $why), à ajouter à la main";
+}
+
+/** GET api/resultats.php?status: what is set up on the hosting, without any secret or personal data. */
+function qp_status(): void
+{
+    $cfg = qp_config();
+    $disabled = array_map('trim', explode(',', (string) ini_get('disable_functions')));
+    qp_reply([
+        'ok' => true,
+        'config' => is_file(__DIR__ . '/config.php'),
+        'systeme' => ((string) ($cfg['systeme_api_key'] ?? '') !== '' && (int) ($cfg['systeme_tag_id'] ?? 0) > 0) ? 'enabled' : 'disabled',
+        'tag_id' => (int) ($cfg['systeme_tag_id'] ?? 0),
+        'curl' => function_exists('curl_init'),
+        'mail' => function_exists('mail') && !in_array('mail', $disabled, true),
+        'php' => PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION,
+    ]);
 }
 
 /* ---------- Main ---------- */
 
 function qp_main(): void
 {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && isset($_GET['status'])) qp_status();
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
         header('Allow: POST');
         qp_fail('method', 405);
@@ -486,7 +517,7 @@ function qp_main(): void
 
     // Newsletter sign-up only with the separate, unticked-by-default consent; its failure never blocks the results.
     $sio = $marketing ? qp_systeme_subscribe($cfg, $email, $name, $lang) : 'not_asked';
-    $sioLabel = ['ok' => 'OK', 'failed' => 'échec (à ajouter à la main)', 'disabled' => 'désactivée (à ajouter à la main)', 'not_asked' => 'non demandée'][$sio];
+    $sioLabel = qp_sio_label($sio);
 
     // Copy for Me Poughon, in French, with what she needs at the top. Reply-To is the visitor.
     $yes = $marketing ? 'OUI' : 'NON';
