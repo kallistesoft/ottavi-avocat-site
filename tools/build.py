@@ -1023,10 +1023,9 @@ function pick(o, keys) { var r = {}; keys.forEach(function (k) { if (o[k] !== un
 var out = {
   ui: { fr: D.ui.fr, en: D.ui.en },
   questions: [],
-  programs: D.programs.map(function (p) { return pick(p, ['id', 'name', 'conditions', 'texts', 'link']); }),
-  tips: D.tips.map(function (t) { return pick(t, ['id', 'fr', 'en']); }),
+  programs: D.programs.map(function (p) { return pick(p, ['id', 'name', 'summary', 'link']); }),
   generalLink: D.links.general,
-  maxResults: D.maxResults, maxTips: D.maxTips
+  maxResults: D.maxResults
 };
 D.steps.forEach(function (s) { s.questions.forEach(function (q) {
   out.questions.push({ id: q.id, type: q.type, short: q.short || q.label, options: q.options.map(function (o) { return pick(o, ['v', 'fr', 'en']); }) });

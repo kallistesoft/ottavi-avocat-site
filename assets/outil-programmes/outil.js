@@ -223,14 +223,13 @@
     var scored = [];
     D.programs.forEach(function (prog, order) {
       var r = prog.match(p);
-      if (r) scored.push({ prog: prog, score: r.score, why: r.why || [], notes: r.notes || [], order: order });
+      if (r) scored.push({ prog: prog, score: r.score, order: order });
     });
     scored.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
     // Pistes with a reasonable fit, at most maxResults; never fewer than minResults when the rules allow it.
     var list = scored.filter(function (x) { return x.score >= 25; }).slice(0, D.maxResults);
     for (var i = list.length; i < D.minResults && i < scored.length; i++) list.push(scored[i]);
-    var tipList = D.tips.filter(function (t) { return t.when(p); }).slice(0, D.maxTips);
-    return { pistes: list, tips: tipList.map(function (t) { return t[lang]; }), tipIds: tipList.map(function (t) { return t.id; }) };
+    return { pistes: list };
   }
 
   // Plain-text lines summarizing the answers (for the on-page recap and the email).
@@ -289,29 +288,17 @@
     var ol = el('ol', { className: 'qp-pistes' });
     res.pistes.forEach(function (x, i) {
       var prog = x.prog;
-      var t = prog.texts || {};
-      var why = x.why.map(function (k) { return tr(t[k]); }).filter(Boolean).join(' ');
-      var notes = x.notes.map(function (k) { return tr(t[k]); }).filter(Boolean);
       var isGeneral = prog.link === D.links.general;
       var li = el('li', { className: 'qp-piste' }, [
         el('h3', {}, [el('span', { className: 'qp-num', 'aria-hidden': 'true', text: String(i + 1) }), el('span', { text: tr(prog.name) })]),
-        why ? el('p', { className: 'qp-why' }, [el('strong', { text: U.why + (lang === 'fr' ? ' : ' : ': ') }), why]) : null,
-        el('p', { className: 'qp-sub', text: U.conditions }),
-        el('ul', { className: 'qp-conds' }, prog.conditions[lang].map(function (c) { return el('li', { text: c }); })),
-        notes.length ? el('ul', { className: 'qp-notes' }, notes.map(function (n) { return el('li', { text: n }); })) : null,
+        el('p', { className: 'qp-desc', text: tr(prog.summary) }),
         el('a', { className: 'link-arrow qp-link', href: tr(prog.link), rel: 'noopener', text: isGeneral ? U.generalLink : U.official })
       ]);
       ol.appendChild(li);
     });
     box.appendChild(ol);
+    box.appendChild(el('p', { className: 'qp-gap', text: U.gapNote }));
     box.appendChild(el('p', { className: 'qp-fallback', text: U.fallback }));
-
-    if (res.tips.length) {
-      box.appendChild(el('div', { className: 'qp-tips' }, [
-        el('h3', { text: U.tipsTitle }),
-        el('ul', {}, res.tips.map(function (t) { return el('li', { text: t }); }))
-      ]));
-    }
 
     var recap = el('details', { className: 'qp-recap' }, [el('summary', { text: U.summaryTitle })]);
     var dl = el('dl');
@@ -385,8 +372,7 @@
     return {
       lang: lang,
       answers: p,
-      pistes: res.pistes.map(function (x) { return { id: x.prog.id, why: x.why, notes: x.notes }; }),
-      tips: res.tipIds
+      pistes: res.pistes.map(function (x) { return x.prog.id; })
     };
   }
 

@@ -44,3 +44,8 @@ here with the default taken and keep working; ask only when it blocks.
 | 2026-11-24 | Phone numbers in the IRCC forms | always IRCC's « Autre » layout (country code + number, code 1 for Canada/US): the « Canada/États-Unis » boxes only appear after a click in Acrobat, and IRCC's check rejects that box ticked while they are hidden | « Valider » passes (2026-11-24) |
 | 2026-11-24 | Characters in the IRCC forms | every answer cleaned to IRCC's accepted characters (’ → ', « » → ", – → -, ñ → n…); the tool lists each change | found with « Valider » |
 | 2026-11-23 | IMM 5710: how the PDF is filled | incremental update (IRCC's bytes kept, XFA datasets re-encrypted with the form's key): certification and Reader rights stay valid | to validate |
+
+## 2026-12-08 · Outil « Quel programme ? » : résultats courts (écart avec l'Audit Éclair)
+- À la demande de la propriétaire, les résultats (écran et courriel) se limitent à 5 programmes : nom, une phrase de résumé générique, lien officiel. Plus de « pourquoi cette piste », de conditions ni de « points à renforcer » : cette analyse relève de l'Audit Éclair.
+- Une phrase explique l'écart (« premier repérage, sans analyse de votre dossier… C'est le rôle de l'Audit Éclair »). Les réponses du visiteur ne figurent plus que dans la copie envoyée à Me Poughon.
+- Les textes `why`/`notes`/`conditions`/`tips` restent dans programmes.js (non affichés) pour référence. Résumés et nouvelle phrase à valider par la propriétaire.

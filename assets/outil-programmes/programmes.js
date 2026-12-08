@@ -4,7 +4,7 @@
  *   1. LIENS     les pages officielles (Canada.ca, Québec.ca) ;
  *   2. ui        les textes de l'interface (boutons, avertissements, prochaines étapes) ;
  *   3. steps     les étapes et les questions ;
- *   4. programs  les programmes : nom, pourquoi (selon les réponses), conditions générales, lien, et la règle `match` ;
+ *   4. programs  les programmes : nom, résumé (affiché), pourquoi et conditions (non affichés, gardés pour référence), lien, et la règle `match` ;
  *   5. tips      les « points à renforcer ».
  * Le moteur (outil.js) ne contient aucun texte. Pour modifier un texte, changez-le ici, puis lancez
  * `python3 tools/build.py` (le numéro de version des liens change) et publiez.
@@ -39,7 +39,7 @@
     fr: {
       startTitle: 'Avant de commencer',
       startPoints: ['8 étapes courtes, environ 3 minutes.', 'Vous pouvez revenir en arrière à tout moment.',
-        "Vous obtenez tout de suite des pistes à explorer, avec leurs conditions générales et un lien vers la page officielle."],
+        "Vous obtenez tout de suite une courte liste de programmes à explorer, avec un lien vers la page officielle."],
       privacy: "Vos réponses restent dans votre navigateur. Si vous demandez vos résultats par courriel, votre prénom, votre courriel et vos pistes servent uniquement à vous envoyer ce courriel, avec une copie à Me Poughon ; ils ne sont pas conservés sur notre site.",
       mailTitle: 'Garder ou partager vos résultats',
       mailToLawyer: 'Envoyer mes résultats à Me Poughon', mailToSelf: "M'envoyer le résumé",
@@ -56,7 +56,8 @@
       errorSummary: 'Il manque une réponse : vérifiez les questions signalées.',
       choose: 'Choisissez…',
       resultsTitle: 'Vos pistes à explorer',
-      resultsLead: "D'après vos réponses, voici des programmes qui pourraient correspondre à votre situation, de la piste la plus proche à la plus éloignée. Chacun a ses propres conditions, à vérifier.",
+      resultsLead: "D'après vos réponses, voici les programmes à explorer en priorité.",
+      gapNote: "Cette liste est un premier repérage, sans analyse de votre dossier : elle ne dit pas si vous êtes admissible, quelles sont vos chances ni par où commencer. C'est le rôle de l'Audit Éclair.",
       why: 'Pourquoi cette piste',
       conditions: 'Conditions générales',
       official: 'Voir la page officielle',
@@ -67,7 +68,7 @@
       disclaimer: "Résultat indicatif fondé uniquement sur vos réponses. Ce n'est pas un avis juridique ni une évaluation de votre admissibilité. Les programmes et leurs conditions changent souvent : vérifiez toujours sur Canada.ca.",
       lawyer: "Me Vanessa Poughon, avocate, membre du Barreau du Québec (n° 381467-0). Non membre du Barreau de l'Alberta.",
       nextTitle: 'Pour aller plus loin',
-      nextLead: 'Ces pistes sont un point de départ. Pour savoir lesquelles sont réalistes dans votre cas :',
+      nextLead: 'Pour savoir quelle piste est réaliste pour vous, ce qui vous manque et par où commencer :',
       auditTitle: 'Audit Éclair Travailleur',
       auditText: 'Un bilan écrit de votre profil, préparé par Me Poughon à partir de vos réponses à un questionnaire. 49 $ CAD + taxes, crédité sur une consultation.',
       auditCta: "Découvrir l'Audit Éclair",
@@ -78,7 +79,7 @@
       announceResults: 'Vos pistes à explorer sont affichées.',
       // Résultats par courriel (formulaire sous les résultats, et courriel envoyé par api/resultats.php).
       sendTitle: 'Recevoir vos résultats par courriel',
-      sendLead: 'Indiquez votre prénom et votre courriel : vous recevez tout de suite vos pistes, leurs conditions et les liens officiels.',
+      sendLead: 'Indiquez votre prénom et votre courriel : vous recevez tout de suite vos pistes et les liens officiels.',
       sendName: 'Prénom', sendEmail: 'Courriel',
       sendConsentResults: 'Je souhaite recevoir mes résultats par courriel.',
       sendConsentMarketing: "J'accepte aussi de recevoir des courriels d'information d'Ottavi Law Firm sur l'immigration au Canada. Je peux me désabonner à tout moment.",
@@ -103,7 +104,7 @@
     en: {
       startTitle: 'Before you start',
       startPoints: ['8 short steps, about 3 minutes.', 'You can go back at any time.',
-        'You get pathways to explore right away, with their general requirements and a link to the official page.'],
+        'You get a short list of programs to explore right away, with a link to the official page.'],
       privacy: 'Your answers stay in your browser. If you ask for your results by email, your first name, your email address and your pathways are used only to send you that email, with a copy to Vanessa Poughon; they are not kept on our website.',
       mailTitle: 'Keep or share your results',
       mailToLawyer: 'Send my results to Vanessa Poughon', mailToSelf: 'Email me the summary',
@@ -120,7 +121,8 @@
       errorSummary: 'An answer is missing: check the questions marked.',
       choose: 'Choose…',
       resultsTitle: 'Your pathways to explore',
-      resultsLead: 'Based on your answers, here are programs that could fit your situation, from the closest to the most distant. Each one has its own requirements, to be checked.',
+      resultsLead: 'Based on your answers, here are the programs to explore first.',
+      gapNote: 'This list is a first screening, without any review of your file: it does not tell you whether you are eligible, what your chances are or where to start. That is what the Express Audit is for.',
       why: 'Why this pathway',
       conditions: 'General requirements',
       official: 'See the official page',
@@ -131,7 +133,7 @@
       disclaimer: 'Indicative result based only on your answers. It is not legal advice or an assessment of your eligibility. Programs and their requirements change often: always check on Canada.ca.',
       lawyer: 'Vanessa Poughon, lawyer, member of the Barreau du Québec (no. 381467-0). Not a member of the Law Society of Alberta.',
       nextTitle: 'Going further',
-      nextLead: 'These pathways are a starting point. To find out which ones are realistic in your case:',
+      nextLead: 'To find out which pathway is realistic for you, what you are missing and where to start:',
       auditTitle: 'Worker Express Audit',
       auditText: 'A written review of your profile, prepared by Vanessa Poughon from your answers to a questionnaire. CAD $49 + taxes, credited toward a consultation.',
       auditCta: 'Discover the Express Audit',
@@ -141,7 +143,7 @@
       restart: 'Start over', edit: 'Edit my answers', print: 'Print / save as PDF',
       announceResults: 'Your pathways to explore are shown.',
       sendTitle: 'Get your results by email',
-      sendLead: 'Enter your first name and email address: you receive your pathways right away, with their requirements and the official links.',
+      sendLead: 'Enter your first name and email address: you receive your pathways and the official links right away.',
       sendName: 'First name', sendEmail: 'Email',
       sendConsentResults: 'I would like to receive my results by email.',
       sendConsentMarketing: 'I also agree to receive information emails from Ottavi Law Firm about immigration to Canada. I can unsubscribe at any time.',
@@ -364,6 +366,7 @@
     {
       id: 'ee-fsw', link: LINKS.expressEntry,
       name: { fr: 'Entrée express : Travailleurs qualifiés (fédéral)', en: 'Express Entry: Federal Skilled Worker Program' },
+      summary: { fr: "Résidence permanente pour les travailleurs qualifiés, par le système Entrée express.", en: "Permanent residence for skilled workers, through the Express Entry system." },
       conditions: {
         fr: ["Au moins 1 an d'expérience continue à temps plein (ou l'équivalent à temps partiel) dans un emploi qualifié (TEER 0 à 3), au cours des 10 dernières années.",
              'Un niveau NCLC/CLB 7 ou plus dans les quatre compétences, en français ou en anglais, attesté par un test reconnu.',
@@ -399,6 +402,7 @@
     {
       id: 'ee-cec', link: LINKS.expressEntry,
       name: { fr: 'Entrée express : Expérience canadienne', en: 'Express Entry: Canadian Experience Class' },
+      summary: { fr: "Résidence permanente pour les personnes qui ont déjà une expérience de travail qualifié au Canada, par Entrée express.", en: "Permanent residence for people who already have skilled work experience in Canada, through Express Entry." },
       conditions: {
         fr: ["Au moins 1 an d'expérience de travail qualifiée (TEER 0 à 3) au Canada, à temps plein ou l'équivalent, au cours des 3 dernières années, avec une autorisation de travail.",
              'Un niveau de langue minimal selon l’emploi : NCLC/CLB 7 (TEER 0 et 1) ou 5 (TEER 2 et 3), attesté par un test reconnu.',
@@ -432,6 +436,7 @@
     {
       id: 'ee-fst', link: LINKS.expressEntry,
       name: { fr: 'Entrée express : Travailleurs de métiers spécialisés', en: 'Express Entry: Federal Skilled Trades Program' },
+      summary: { fr: "Résidence permanente pour les gens de métier qualifiés, par Entrée express.", en: "Permanent residence for qualified tradespeople, through Express Entry." },
       conditions: {
         fr: ["Au moins 2 ans d'expérience à temps plein (ou l'équivalent) dans un métier spécialisé admissible, au cours des 5 dernières années.",
              "Une offre d'emploi à temps plein d'au moins 1 an, ou un certificat de qualification délivré par une province ou un territoire.",
@@ -458,6 +463,7 @@
     {
       id: 'pnp', link: LINKS.pnp,
       name: { fr: 'Programmes des candidats des provinces (PCP)', en: 'Provincial Nominee Programs (PNP)' },
+      summary: { fr: "Les provinces et territoires (hors Québec) sélectionnent des candidats selon leurs besoins, en vue de la résidence permanente.", en: "Provinces and territories (outside Québec) select candidates based on their needs, toward permanent residence." },
       conditions: {
         fr: ['Chaque province ou territoire participant fixe ses propres volets, critères et périodes d’ouverture.',
              "Beaucoup de volets demandent un lien avec la province (offre d'emploi, travail ou études sur place) ; certains visent des professions en demande ou les francophones.",
@@ -488,6 +494,7 @@
     {
       id: 'qc-pstq', link: LINKS.quebec,
       name: { fr: 'Québec : Programme de sélection des travailleurs qualifiés (PSTQ)', en: 'Québec: Skilled Worker Selection Program (PSTQ)' },
+      summary: { fr: "Le Québec sélectionne lui-même ses travailleurs qualifiés, en vue de la résidence permanente.", en: "Québec selects its own skilled workers, toward permanent residence." },
       conditions: {
         fr: ["Le Québec choisit lui-même ses travailleurs qualifiés : déclaration d'intérêt dans Arrima, puis invitation selon les besoins du Québec.",
              'La connaissance du français est centrale ; le niveau exigé dépend du volet.',
@@ -518,6 +525,7 @@
     {
       id: 'mob-franco', link: LINKS.general,
       name: { fr: 'Mobilité francophone (permis de travail)', en: 'Francophone Mobility (work permit)' },
+      summary: { fr: "Permis de travail pour les francophones qui ont une offre d'emploi hors du Québec.", en: "Work permit for French speakers with a job offer outside Québec." },
       conditions: {
         fr: ["Un permis de travail pour un emploi hors du Québec, sans étude d'impact sur le marché du travail (EIMT).",
              "Une offre d'emploi d'un employeur établi hors du Québec, qui la soumet par le Portail des employeurs d'IRCC.",
@@ -544,6 +552,7 @@
     {
       id: 'iec', link: LINKS.iec,
       name: { fr: 'Expérience internationale Canada (PVT, Jeunes professionnels)', en: 'International Experience Canada (Working Holiday, Young Professionals)' },
+      summary: { fr: "Permis de travail temporaire pour les jeunes de certains pays partenaires.", en: "Temporary work permit for young people from certain partner countries." },
       conditions: {
         fr: ["Être citoyen d'un pays qui a un accord avec le Canada (dont la France, la Belgique, la Suisse et plusieurs autres pays européens).",
              "Avoir environ 18 à 30 ou 35 ans selon le pays ; les volets offerts (PVT, Jeunes professionnels, stage) varient aussi selon le pays.",
@@ -572,6 +581,7 @@
     {
       id: 'study', link: LINKS.study,
       name: { fr: "Permis d'études (puis permis de travail postdiplôme)", en: 'Study permit (then post-graduation work permit)' },
+      summary: { fr: "Étudier au Canada, puis, sous conditions, y travailler après le diplôme.", en: "Study in Canada, then, under conditions, work there after graduating." },
       conditions: {
         fr: ["Une lettre d'acceptation d'un établissement d'enseignement désigné (EED).",
              "Une preuve de fonds pour les frais de scolarité et la vie au Canada ; dans la plupart des cas, une lettre d'attestation de la province ; au Québec, un Certificat d'acceptation du Québec (CAQ).",
@@ -601,6 +611,7 @@
     {
       id: 'work-permit', link: LINKS.general,
       name: { fr: "Permis de travail avec offre d'emploi (EIMT ou dispense)", en: 'Employer-specific work permit (LMIA or exempt)' },
+      summary: { fr: "Permis de travail lié à un employeur canadien qui vous offre un emploi.", en: "Work permit tied to a Canadian employer offering you a job." },
       conditions: {
         fr: ["Une offre d'emploi d'un employeur canadien, appuyée par une étude d'impact sur le marché du travail (EIMT) ou dispensée d'EIMT (par exemple au titre d'un accord international ou de la Mobilité francophone).",
              "Répondre aux exigences de l'emploi (diplôme, expérience, langue) ; au Québec, un Certificat d'acceptation du Québec (CAQ) est souvent nécessaire aussi.",
@@ -624,6 +635,7 @@
     {
       id: 'family-spouse', link: LINKS.family,
       name: { fr: 'Parrainage de l’époux ou du conjoint', en: 'Spousal or partner sponsorship' },
+      summary: { fr: "Un citoyen ou résident permanent peut parrainer son époux ou conjoint pour la résidence permanente.", en: "A citizen or permanent resident can sponsor their spouse or partner for permanent residence." },
       conditions: {
         fr: ['Le répondant a 18 ans ou plus et est citoyen canadien ou résident permanent (un résident permanent doit vivre au Canada).',
              'Une relation réelle : mariage, union de fait (au moins 12 mois de vie commune) ou partenaire conjugal.',
@@ -644,6 +656,7 @@
     {
       id: 'family-child', link: LINKS.family,
       name: { fr: "Parrainage d'un enfant à charge", en: 'Dependent child sponsorship' },
+      summary: { fr: "Un citoyen ou résident permanent peut parrainer son enfant à charge pour la résidence permanente.", en: "A citizen or permanent resident can sponsor their dependent child for permanent residence." },
       conditions: {
         fr: ["Enfant à charge : en général moins de 22 ans et sans époux ni conjoint de fait (exceptions pour certains enfants plus âgés qui dépendent de leurs parents en raison d'un problème de santé).",
              'Le parent répondant est citoyen canadien ou résident permanent.',
@@ -664,6 +677,7 @@
     {
       id: 'family-parents', link: LINKS.family,
       name: { fr: 'Parents et grands-parents : parrainage et super visa', en: 'Parents and grandparents: sponsorship and super visa' },
+      summary: { fr: "Parrainage des parents et grands-parents, ou super visa pour de longs séjours.", en: "Sponsorship of parents and grandparents, or a super visa for long stays." },
       conditions: {
         fr: ['Le Programme des parents et des grands-parents fonctionne par invitations, avec un nombre de places limité ; le répondant doit démontrer un revenu minimum sur plusieurs années.',
              "Le super visa permet des séjours prolongés au Canada aux parents et grands-parents de citoyens ou de résidents permanents, avec une assurance médicale et un revenu minimum de l'enfant ou du petit-enfant.",
@@ -684,6 +698,7 @@
     {
       id: 'family-general', link: LINKS.family,
       name: { fr: 'Parrainage familial', en: 'Family sponsorship' },
+      summary: { fr: "Certains membres de la famille d'un citoyen ou résident permanent peuvent être parrainés.", en: "Some family members of a citizen or permanent resident can be sponsored." },
       conditions: {
         fr: ['Un citoyen canadien ou un résident permanent peut parrainer certains membres de sa famille : époux ou conjoint, enfants à charge, parents et grands-parents (et, plus rarement, d’autres proches).',
              "Le répondant s'engage à subvenir aux besoins de la personne parrainée pendant une durée fixée par la loi.",
@@ -705,6 +720,7 @@
     {
       id: 'pilots', link: LINKS.general,
       name: { fr: "Programmes pilotes d'immigration dans les communautés francophones et rurales", en: 'Francophone and Rural Community Immigration Pilots' },
+      summary: { fr: "Programmes pilotes vers la résidence permanente pour des travailleurs qui s'installent dans certaines communautés.", en: "Pilot programs toward permanent residence for workers settling in certain communities." },
       conditions: {
         fr: ["Une offre d'emploi d'un employeur désigné dans une communauté participante, hors du Québec, puis une recommandation de la communauté.",
              'Volet francophone : un français de niveau NCLC 5 ou plus ; volet rural : un niveau de langue selon l’emploi. Des exigences d’expérience, d’études et de fonds s’appliquent.',
@@ -731,6 +747,7 @@
     {
       id: 'atlantic', link: LINKS.general,
       name: { fr: "Programme d'immigration au Canada atlantique", en: 'Atlantic Immigration Program' },
+      summary: { fr: "Résidence permanente pour les travailleurs embauchés par un employeur désigné des provinces de l'Atlantique.", en: "Permanent residence for workers hired by a designated employer in the Atlantic provinces." },
       conditions: {
         fr: ["Une offre d'emploi d'un employeur désigné au Nouveau-Brunswick, en Nouvelle-Écosse, à l'Île-du-Prince-Édouard ou à Terre-Neuve-et-Labrador.",
              "Une recommandation de la province, au moins 1 an d'expérience de travail (sauf certains diplômés de la région) et un niveau de langue minimal selon l'emploi.",
@@ -758,6 +775,7 @@
     {
       id: 'business', link: LINKS.startup,
       name: { fr: "Entrepreneurs : Visa pour démarrage d'entreprise et volets provinciaux", en: 'Entrepreneurs: Start-up Visa and provincial streams' },
+      summary: { fr: "Voies d'immigration pour les entrepreneurs qui veulent créer ou reprendre une entreprise.", en: "Immigration pathways for entrepreneurs who want to start or take over a business." },
       conditions: {
         fr: ["Visa pour démarrage d'entreprise : une entreprise innovante soutenue par une organisation désignée, un niveau NCLC/CLB 5 et des fonds suffisants.",
              'Volets « entrepreneurs » des provinces et programmes d’affaires du Québec : avoir net, investissement et expérience de gestion exigés, souvent élevés.',
@@ -780,6 +798,7 @@
     {
       id: 'citizenship', link: LINKS.citizenship,
       name: { fr: 'Citoyenneté canadienne', en: 'Canadian citizenship' },
+      summary: { fr: "Les résidents permanents peuvent demander la citoyenneté après une période de présence au Canada.", en: "Permanent residents can apply for citizenship after a period of physical presence in Canada." },
       conditions: {
         fr: ['Être résident permanent et avoir été effectivement présent au Canada au moins 1 095 jours (3 ans) au cours des 5 dernières années ; une partie du temps passé au Canada avant la résidence permanente peut compter.',
              'Avoir produit vos déclarations de revenus pour au moins 3 de ces 5 années, si vous y étiez tenu.',
@@ -842,5 +861,5 @@
       en: 'Keep proof of your level of English or French (CLB/NCLC 4 or higher), required between 18 and 54 for citizenship.' }
   ];
 
-  window.QP_DATA = { ui: ui, steps: steps, programs: programs, tips: tips, links: LINKS, maxResults: 6, minResults: 2, maxTips: 4 };
+  window.QP_DATA = { ui: ui, steps: steps, programs: programs, tips: tips, links: LINKS, maxResults: 5, minResults: 2, maxTips: 4 };
 })();

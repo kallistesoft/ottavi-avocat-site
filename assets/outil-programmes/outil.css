@@ -46,19 +46,17 @@
 /* Results */
 .qp-lead { color: var(--ink-2); margin-bottom: 16px; }
 .qp-pistes { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
-.qp-piste { padding: 22px 24px; border: 1px solid var(--line); border-left: 3px solid var(--gold-soft); border-radius: var(--radius-sm); background: var(--bg); }
+.qp-piste { padding: 18px 22px; border: 1px solid var(--line); border-left: 3px solid var(--gold-soft); border-radius: var(--radius-sm); background: var(--bg); }
 .qp-piste:first-child { border-left-color: var(--gold); }
-.qp-piste h3 { display: flex; align-items: baseline; gap: 12px; font-size: 21px; margin-bottom: 10px; }
+.qp-piste h3 { display: flex; align-items: baseline; gap: 12px; font-size: 21px; margin-bottom: 6px; }
 .qp-num { flex: 0 0 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--gold-fill); color: var(--on-gold); font-family: var(--sans); font-size: 14px; font-weight: 600; transform: translateY(-2px); }
-.qp-why { color: var(--ink-2); margin-bottom: 12px; }
-.qp-why strong { color: var(--ink); }
-.qp-sub { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
-.qp-conds, .qp-notes, .qp-tips ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
-.qp-notes { margin-top: 12px; padding: 10px 14px 10px 32px; border-radius: var(--radius-sm); background: var(--gold-tint); }
+.qp-desc { color: var(--ink-2); font-size: 15.5px; line-height: 1.55; margin: 0 0 8px 40px; }
+.qp-piste .qp-link { margin-left: 40px; }
+.qp-gap { margin-top: 20px; padding: 12px 16px; border-left: 3px solid var(--gold); border-radius: var(--radius-sm); background: var(--gold-tint); color: var(--ink); font-size: 15.5px; }
 .qp-link { margin-top: 6px; overflow-wrap: anywhere; }
 .qp-fallback { margin-top: 18px; color: var(--ink-3); font-size: 15px; }
-.qp-tips, .qp-mail, .qp-next-steps { margin-top: 32px; }
-.qp-tips h3, .qp-mail h3, .qp-next-steps h3 { font-size: 22px; margin-bottom: 12px; }
+.qp-mail, .qp-next-steps { margin-top: 32px; }
+.qp-mail h3, .qp-next-steps h3 { font-size: 22px; margin-bottom: 12px; }
 .qp-recap { margin-top: 28px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); }
 .qp-recap summary { cursor: pointer; padding: 14px 18px; font-weight: 600; min-height: 48px; display: flex; align-items: center; }
 .qp-recap dl { margin: 0; padding: 0 18px 16px; display: grid; gap: 2px; font-size: 15px; }
@@ -122,7 +120,7 @@
   .qp-section { padding: 0; }
   .qp-results { border: 0; box-shadow: none; padding: 0; }
   .qp-piste { break-inside: avoid; background: #fff; }
-  .qp-privacy, .qp-notes { background: #f5f5f5; }
+  .qp-privacy, .qp-gap { background: #f5f5f5; }
   .qp-recap summary { display: none; }
   .qp-recap dl { padding-top: 12px; }
   a.qp-link { display: block; min-height: 0; }

@@ -9,7 +9,7 @@ return json_decode(<<<'QPDATA'
    "startPoints": [
     "8 étapes courtes, environ 3 minutes.",
     "Vous pouvez revenir en arrière à tout moment.",
-    "Vous obtenez tout de suite des pistes à explorer, avec leurs conditions générales et un lien vers la page officielle."
+    "Vous obtenez tout de suite une courte liste de programmes à explorer, avec un lien vers la page officielle."
    ],
    "privacy": "Vos réponses restent dans votre navigateur. Si vous demandez vos résultats par courriel, votre prénom, votre courriel et vos pistes servent uniquement à vous envoyer ce courriel, avec une copie à Me Poughon ; ils ne sont pas conservés sur notre site.",
    "mailTitle": "Garder ou partager vos résultats",
@@ -33,7 +33,8 @@ return json_decode(<<<'QPDATA'
    "errorSummary": "Il manque une réponse : vérifiez les questions signalées.",
    "choose": "Choisissez…",
    "resultsTitle": "Vos pistes à explorer",
-   "resultsLead": "D'après vos réponses, voici des programmes qui pourraient correspondre à votre situation, de la piste la plus proche à la plus éloignée. Chacun a ses propres conditions, à vérifier.",
+   "resultsLead": "D'après vos réponses, voici les programmes à explorer en priorité.",
+   "gapNote": "Cette liste est un premier repérage, sans analyse de votre dossier : elle ne dit pas si vous êtes admissible, quelles sont vos chances ni par où commencer. C'est le rôle de l'Audit Éclair.",
    "why": "Pourquoi cette piste",
    "conditions": "Conditions générales",
    "official": "Voir la page officielle",
@@ -44,7 +45,7 @@ return json_decode(<<<'QPDATA'
    "disclaimer": "Résultat indicatif fondé uniquement sur vos réponses. Ce n'est pas un avis juridique ni une évaluation de votre admissibilité. Les programmes et leurs conditions changent souvent : vérifiez toujours sur Canada.ca.",
    "lawyer": "Me Vanessa Poughon, avocate, membre du Barreau du Québec (n° 381467-0). Non membre du Barreau de l'Alberta.",
    "nextTitle": "Pour aller plus loin",
-   "nextLead": "Ces pistes sont un point de départ. Pour savoir lesquelles sont réalistes dans votre cas :",
+   "nextLead": "Pour savoir quelle piste est réaliste pour vous, ce qui vous manque et par où commencer :",
    "auditTitle": "Audit Éclair Travailleur",
    "auditText": "Un bilan écrit de votre profil, préparé par Me Poughon à partir de vos réponses à un questionnaire. 49 $ CAD + taxes, crédité sur une consultation.",
    "auditCta": "Découvrir l'Audit Éclair",
@@ -56,7 +57,7 @@ return json_decode(<<<'QPDATA'
    "print": "Imprimer / enregistrer en PDF",
    "announceResults": "Vos pistes à explorer sont affichées.",
    "sendTitle": "Recevoir vos résultats par courriel",
-   "sendLead": "Indiquez votre prénom et votre courriel : vous recevez tout de suite vos pistes, leurs conditions et les liens officiels.",
+   "sendLead": "Indiquez votre prénom et votre courriel : vous recevez tout de suite vos pistes et les liens officiels.",
    "sendName": "Prénom",
    "sendEmail": "Courriel",
    "sendConsentResults": "Je souhaite recevoir mes résultats par courriel.",
@@ -85,7 +86,7 @@ return json_decode(<<<'QPDATA'
    "startPoints": [
     "8 short steps, about 3 minutes.",
     "You can go back at any time.",
-    "You get pathways to explore right away, with their general requirements and a link to the official page."
+    "You get a short list of programs to explore right away, with a link to the official page."
    ],
    "privacy": "Your answers stay in your browser. If you ask for your results by email, your first name, your email address and your pathways are used only to send you that email, with a copy to Vanessa Poughon; they are not kept on our website.",
    "mailTitle": "Keep or share your results",
@@ -109,7 +110,8 @@ return json_decode(<<<'QPDATA'
    "errorSummary": "An answer is missing: check the questions marked.",
    "choose": "Choose…",
    "resultsTitle": "Your pathways to explore",
-   "resultsLead": "Based on your answers, here are programs that could fit your situation, from the closest to the most distant. Each one has its own requirements, to be checked.",
+   "resultsLead": "Based on your answers, here are the programs to explore first.",
+   "gapNote": "This list is a first screening, without any review of your file: it does not tell you whether you are eligible, what your chances are or where to start. That is what the Express Audit is for.",
    "why": "Why this pathway",
    "conditions": "General requirements",
    "official": "See the official page",
@@ -120,7 +122,7 @@ return json_decode(<<<'QPDATA'
    "disclaimer": "Indicative result based only on your answers. It is not legal advice or an assessment of your eligibility. Programs and their requirements change often: always check on Canada.ca.",
    "lawyer": "Vanessa Poughon, lawyer, member of the Barreau du Québec (no. 381467-0). Not a member of the Law Society of Alberta.",
    "nextTitle": "Going further",
-   "nextLead": "These pathways are a starting point. To find out which ones are realistic in your case:",
+   "nextLead": "To find out which pathway is realistic for you, what you are missing and where to start:",
    "auditTitle": "Worker Express Audit",
    "auditText": "A written review of your profile, prepared by Vanessa Poughon from your answers to a questionnaire. CAD $49 + taxes, credited toward a consultation.",
    "auditCta": "Discover the Express Audit",
@@ -132,7 +134,7 @@ return json_decode(<<<'QPDATA'
    "print": "Print / save as PDF",
    "announceResults": "Your pathways to explore are shown.",
    "sendTitle": "Get your results by email",
-   "sendLead": "Enter your first name and email address: you receive your pathways right away, with their requirements and the official links.",
+   "sendLead": "Enter your first name and email address: you receive your pathways and the official links right away.",
    "sendName": "First name",
    "sendEmail": "Email",
    "sendConsentResults": "I would like to receive my results by email.",
@@ -771,47 +773,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Entrée express : Travailleurs qualifiés (fédéral)",
     "en": "Express Entry: Federal Skilled Worker Program"
    },
-   "conditions": {
-    "fr": [
-     "Au moins 1 an d'expérience continue à temps plein (ou l'équivalent à temps partiel) dans un emploi qualifié (TEER 0 à 3), au cours des 10 dernières années.",
-     "Un niveau NCLC/CLB 7 ou plus dans les quatre compétences, en français ou en anglais, attesté par un test reconnu.",
-     "Un diplôme (évaluation des diplômes étrangers) et des fonds suffisants, sauf exceptions ; les profils sont classés et les invitations se font par rondes."
-    ],
-    "en": [
-     "At least 1 year of continuous full-time (or equivalent part-time) work in a skilled job (TEER 0 to 3) in the last 10 years.",
-     "CLB/NCLC 7 or higher in all four abilities, in English or French, shown by an approved test.",
-     "A diploma (with a foreign credential assessment) and enough funds, with some exceptions; profiles are ranked and invitations are issued in rounds."
-    ]
-   },
-   "texts": {
-    "skilled": {
-     "fr": "Vous indiquez au moins 1 an d'expérience dans un emploi qualifié.",
-     "en": "You report at least 1 year of experience in a skilled job."
-    },
-    "langOK": {
-     "fr": "Votre niveau avancé dans une langue officielle correspond au niveau minimal demandé.",
-     "en": "Your advanced level in an official language matches the minimum required."
-    },
-    "langUp": {
-     "fr": "Le niveau NCLC/CLB 7 est un minimum : un niveau intermédiaire ne suffit pas encore.",
-     "en": "CLB/NCLC 7 is a minimum: an intermediate level is not enough yet."
-    },
-    "frBonus": {
-     "fr": "Votre français avancé est un atout : un test TEF Canada ou TCF Canada à NCLC 7 ou plus peut donner des points supplémentaires et l'accès aux invitations ciblées sur la connaissance du français.",
-     "en": "Your advanced French is an asset: a TEF Canada or TCF Canada result at NCLC 7 or higher can add points and give access to invitation rounds for French-language proficiency."
-    },
-    "age45": {
-     "fr": "À partir de 45 ans, l'âge ne donne plus de points dans le classement d'Entrée express : les autres facteurs comptent davantage.",
-     "en": "From age 45, age no longer gives points in the Express Entry ranking: the other factors matter more."
-    },
-    "sibling": {
-     "fr": "Un frère ou une sœur citoyen ou résident permanent au Canada peut donner des points supplémentaires.",
-     "en": "A brother or sister who is a Canadian citizen or permanent resident can add points."
-    },
-    "funds": {
-     "fr": "Sans offre d'emploi valide, une preuve de fonds est demandée : prévoyez cette épargne.",
-     "en": "Without a valid job offer, proof of funds is required: plan for these savings."
-    }
+   "summary": {
+    "fr": "Résidence permanente pour les travailleurs qualifiés, par le système Entrée express.",
+    "en": "Permanent residence for skilled workers, through the Express Entry system."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express.html",
@@ -824,35 +788,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Entrée express : Expérience canadienne",
     "en": "Express Entry: Canadian Experience Class"
    },
-   "conditions": {
-    "fr": [
-     "Au moins 1 an d'expérience de travail qualifiée (TEER 0 à 3) au Canada, à temps plein ou l'équivalent, au cours des 3 dernières années, avec une autorisation de travail.",
-     "Un niveau de langue minimal selon l’emploi : NCLC/CLB 7 (TEER 0 et 1) ou 5 (TEER 2 et 3), attesté par un test reconnu.",
-     "Prévoir de vivre hors du Québec. Le travail fait pendant des études à temps plein ou comme travailleur autonome ne compte pas."
-    ],
-    "en": [
-     "At least 1 year of skilled work experience (TEER 0 to 3) in Canada, full-time or equivalent, in the last 3 years, with work authorization.",
-     "A minimum language level depending on the job: CLB/NCLC 7 (TEER 0 and 1) or 5 (TEER 2 and 3), shown by an approved test.",
-     "Plan to live outside Québec. Work done while studying full-time or while self-employed does not count."
-    ]
-   },
-   "texts": {
-    "canExp": {
-     "fr": "Vous avez déjà au moins 1 an d'expérience de travail au Canada : c'est la base de ce programme.",
-     "en": "You already have at least 1 year of work experience in Canada: that is the basis of this program."
-    },
-    "canExpSoon": {
-     "fr": "Vous travaillez déjà au Canada : une fois 1 an d'expérience qualifiée atteint, ce programme peut s'ouvrir.",
-     "en": "You already work in Canada: once you reach 1 year of skilled experience, this program may open up."
-    },
-    "studentLater": {
-     "fr": "Après vos études, une expérience de travail qualifiée au Canada (par exemple avec un permis postdiplôme) peut mener à ce programme.",
-     "en": "After your studies, skilled work experience in Canada (for example on a post-graduation permit) can lead to this program."
-    },
-    "frBonus": {
-     "fr": "Votre français avancé est un atout : un test TEF Canada ou TCF Canada à NCLC 7 ou plus peut donner des points supplémentaires et l'accès aux invitations ciblées sur la connaissance du français.",
-     "en": "Your advanced French is an asset: a TEF Canada or TCF Canada result at NCLC 7 or higher can add points and give access to invitation rounds for French-language proficiency."
-    }
+   "summary": {
+    "fr": "Résidence permanente pour les personnes qui ont déjà une expérience de travail qualifié au Canada, par Entrée express.",
+    "en": "Permanent residence for people who already have skilled work experience in Canada, through Express Entry."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express.html",
@@ -865,31 +803,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Entrée express : Travailleurs de métiers spécialisés",
     "en": "Express Entry: Federal Skilled Trades Program"
    },
-   "conditions": {
-    "fr": [
-     "Au moins 2 ans d'expérience à temps plein (ou l'équivalent) dans un métier spécialisé admissible, au cours des 5 dernières années.",
-     "Une offre d'emploi à temps plein d'au moins 1 an, ou un certificat de qualification délivré par une province ou un territoire.",
-     "Un niveau NCLC/CLB 5 à l'oral et 4 à l'écrit, attesté par un test reconnu. Prévoir de vivre hors du Québec."
-    ],
-    "en": [
-     "At least 2 years of full-time (or equivalent) work in an eligible skilled trade in the last 5 years.",
-     "A full-time job offer of at least 1 year, or a certificate of qualification from a province or territory.",
-     "CLB/NCLC 5 for speaking and listening and 4 for reading and writing, shown by an approved test. Plan to live outside Québec."
-    ]
-   },
-   "texts": {
-    "trade": {
-     "fr": "Vous indiquez une expérience dans un métier spécialisé.",
-     "en": "You report experience in a skilled trade."
-    },
-    "offer": {
-     "fr": "Votre offre d'emploi peut répondre à l'une des conditions.",
-     "en": "Your job offer may meet one of the requirements."
-    },
-    "twoYears": {
-     "fr": "Il faut au moins 2 ans d'expérience dans le métier : vérifiez que vous les avez.",
-     "en": "You need at least 2 years of experience in the trade: check that you have them."
-    }
+   "summary": {
+    "fr": "Résidence permanente pour les gens de métier qualifiés, par Entrée express.",
+    "en": "Permanent residence for qualified tradespeople, through Express Entry."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express.html",
@@ -902,35 +818,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Programmes des candidats des provinces (PCP)",
     "en": "Provincial Nominee Programs (PNP)"
    },
-   "conditions": {
-    "fr": [
-     "Chaque province ou territoire participant fixe ses propres volets, critères et périodes d’ouverture.",
-     "Beaucoup de volets demandent un lien avec la province (offre d'emploi, travail ou études sur place) ; certains visent des professions en demande ou les francophones.",
-     "Une nomination par la province, puis une demande de résidence permanente à IRCC (certains volets passent par Entrée express)."
-    ],
-    "en": [
-     "Each participating province or territory sets its own streams, criteria and intake periods.",
-     "Many streams require a connection to the province (job offer, work or studies there); some target in-demand occupations or French speakers.",
-     "A nomination by the province, then a permanent residence application to IRCC (some streams go through Express Entry)."
-    ]
-   },
-   "texts": {
-    "general": {
-     "fr": "Hors du Québec, chaque province a ses propres voies vers la résidence permanente.",
-     "en": "Outside Québec, each province has its own pathways to permanent residence."
-    },
-    "offer": {
-     "fr": "Votre offre d'emploi au Canada peut ouvrir l'accès à certains volets provinciaux.",
-     "en": "Your job offer in Canada may open access to some provincial streams."
-    },
-    "canExp": {
-     "fr": "Votre expérience de travail au Canada est souvent prise en compte par les provinces.",
-     "en": "Your work experience in Canada is often taken into account by the provinces."
-    },
-    "frStreams": {
-     "fr": "Certaines provinces ont des volets ou des invitations pour les candidats francophones.",
-     "en": "Some provinces have streams or invitations for French-speaking candidates."
-    }
+   "summary": {
+    "fr": "Les provinces et territoires (hors Québec) sélectionnent des candidats selon leurs besoins, en vue de la résidence permanente.",
+    "en": "Provinces and territories (outside Québec) select candidates based on their needs, toward permanent residence."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/candidats-provinces.html",
@@ -943,39 +833,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Québec : Programme de sélection des travailleurs qualifiés (PSTQ)",
     "en": "Québec: Skilled Worker Selection Program (PSTQ)"
    },
-   "conditions": {
-    "fr": [
-     "Le Québec choisit lui-même ses travailleurs qualifiés : déclaration d'intérêt dans Arrima, puis invitation selon les besoins du Québec.",
-     "La connaissance du français est centrale ; le niveau exigé dépend du volet.",
-     "Avec le Certificat de sélection du Québec (CSQ), vous présentez ensuite une demande de résidence permanente à IRCC."
-    ],
-    "en": [
-     "Québec selects its own skilled workers: an expression of interest in Arrima, then an invitation based on Québec’s needs.",
-     "Knowledge of French is central; the level required depends on the stream.",
-     "With the Québec Selection Certificate (CSQ), you then apply for permanent residence with IRCC."
-    ]
-   },
-   "texts": {
-    "choice": {
-     "fr": "Vous souhaitez vivre au Québec, qui a son propre processus de sélection.",
-     "en": "You would like to live in Québec, which has its own selection process."
-    },
-    "open": {
-     "fr": "Vous n'avez pas de préférence de province : le Québec a son propre processus de sélection.",
-     "en": "You have no provincial preference: Québec has its own selection process."
-    },
-    "stay": {
-     "fr": "Vous êtes déjà au Canada et souhaitez rester au Québec : une expérience ou un diplôme du Québec peut être pris en compte.",
-     "en": "You are already in Canada and want to stay in Québec: Québec experience or a Québec diploma may be taken into account."
-    },
-    "frOK": {
-     "fr": "Votre français avancé est un atout important pour le Québec.",
-     "en": "Your advanced French is an important asset for Québec."
-    },
-    "frUp": {
-     "fr": "Améliorer votre français, et le faire attester par un test, renforcerait cette piste.",
-     "en": "Improving your French, and having it certified by a test, would strengthen this pathway."
-    }
+   "summary": {
+    "fr": "Le Québec sélectionne lui-même ses travailleurs qualifiés, en vue de la résidence permanente.",
+    "en": "Québec selects its own skilled workers, toward permanent residence."
    },
    "link": {
     "fr": "https://www.quebec.ca/immigration",
@@ -988,35 +848,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Mobilité francophone (permis de travail)",
     "en": "Francophone Mobility (work permit)"
    },
-   "conditions": {
-    "fr": [
-     "Un permis de travail pour un emploi hors du Québec, sans étude d'impact sur le marché du travail (EIMT).",
-     "Une offre d'emploi d'un employeur établi hors du Québec, qui la soumet par le Portail des employeurs d'IRCC.",
-     "Un français de niveau NCLC 5 ou plus, attesté par un test reconnu (TEF Canada ou TCF Canada)."
-    ],
-    "en": [
-     "A work permit for a job outside Québec, without a Labour Market Impact Assessment (LMIA).",
-     "A job offer from an employer based outside Québec, submitted through IRCC’s Employer Portal.",
-     "French at NCLC 5 or higher, shown by an approved test (TEF Canada or TCF Canada)."
-    ]
-   },
-   "texts": {
-    "fr": {
-     "fr": "Vous parlez français et n'excluez pas de vivre hors du Québec.",
-     "en": "You speak French and do not rule out living outside Québec."
-    },
-    "offer": {
-     "fr": "Vous avez une offre d'emploi : si l'employeur est hors du Québec, ce permis peut convenir.",
-     "en": "You have a job offer: if the employer is outside Québec, this permit may fit."
-    },
-    "needOffer": {
-     "fr": "Il vous faudra une offre d'emploi d'un employeur hors du Québec.",
-     "en": "You will need a job offer from an employer outside Québec."
-    },
-    "stepping": {
-     "fr": "C'est un permis temporaire, mais l'expérience de travail acquise au Canada peut ensuite compter pour la résidence permanente.",
-     "en": "This is a temporary permit, but work experience gained in Canada can later count toward permanent residence."
-    }
+   "summary": {
+    "fr": "Permis de travail pour les francophones qui ont une offre d'emploi hors du Québec.",
+    "en": "Work permit for French speakers with a job offer outside Québec."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/services/immigration-citoyennete.html",
@@ -1029,35 +863,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Expérience internationale Canada (PVT, Jeunes professionnels)",
     "en": "International Experience Canada (Working Holiday, Young Professionals)"
    },
-   "conditions": {
-    "fr": [
-     "Être citoyen d'un pays qui a un accord avec le Canada (dont la France, la Belgique, la Suisse et plusieurs autres pays européens).",
-     "Avoir environ 18 à 30 ou 35 ans selon le pays ; les volets offerts (PVT, Jeunes professionnels, stage) varient aussi selon le pays.",
-     "Créer un profil et recevoir une invitation lors des tirages ; le nombre de places est limité chaque année."
-    ],
-    "en": [
-     "Be a citizen of a country that has an agreement with Canada (including France, Belgium, Switzerland and several other European countries).",
-     "Be roughly 18 to 30 or 35 depending on the country; the categories offered (Working Holiday, Young Professionals, internship) also vary by country.",
-     "Create a profile and receive an invitation in a draw; places are limited each year."
-    ]
-   },
-   "texts": {
-    "citizen": {
-     "fr": "Votre citoyenneté et votre âge peuvent vous donner accès à ce programme.",
-     "en": "Your citizenship and age may give you access to this program."
-    },
-    "eu": {
-     "fr": "Tous les pays de l'Union européenne n'ont pas d'accord avec le Canada : vérifiez pour le vôtre.",
-     "en": "Not every European Union country has an agreement with Canada: check yours."
-    },
-    "age": {
-     "fr": "L'âge maximal est de 30 ans pour certains pays : vérifiez la limite pour le vôtre.",
-     "en": "The age limit is 30 for some countries: check the limit for yours."
-    },
-    "stepping": {
-     "fr": "C'est un permis temporaire, mais l'expérience de travail acquise au Canada peut ensuite compter pour la résidence permanente.",
-     "en": "This is a temporary permit, but work experience gained in Canada can later count toward permanent residence."
-    }
+   "summary": {
+    "fr": "Permis de travail temporaire pour les jeunes de certains pays partenaires.",
+    "en": "Temporary work permit for young people from certain partner countries."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/travailler-canada/eic.html",
@@ -1070,39 +878,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Permis d'études (puis permis de travail postdiplôme)",
     "en": "Study permit (then post-graduation work permit)"
    },
-   "conditions": {
-    "fr": [
-     "Une lettre d'acceptation d'un établissement d'enseignement désigné (EED).",
-     "Une preuve de fonds pour les frais de scolarité et la vie au Canada ; dans la plupart des cas, une lettre d'attestation de la province ; au Québec, un Certificat d'acceptation du Québec (CAQ).",
-     "Après les études, un permis de travail postdiplôme est possible sous conditions (programme et établissement admissibles, langue, domaine d’études)."
-    ],
-    "en": [
-     "A letter of acceptance from a designated learning institution (DLI).",
-     "Proof of funds for tuition and living costs; in most cases, a provincial attestation letter; in Québec, a Québec Acceptance Certificate (CAQ).",
-     "After graduating, a post-graduation work permit is possible under conditions (eligible program and institution, language, field of study)."
-    ]
-   },
-   "texts": {
-    "goal": {
-     "fr": "Vous souhaitez étudier au Canada.",
-     "en": "You would like to study in Canada."
-    },
-    "student": {
-     "fr": "Vous étudiez déjà au Canada : le permis de travail postdiplôme peut, sous conditions, vous permettre d'acquérir une expérience de travail canadienne.",
-     "en": "You already study in Canada: the post-graduation work permit may, under conditions, let you gain Canadian work experience."
-    },
-    "young": {
-     "fr": "Des études au Canada peuvent être une première étape, puis mener à une expérience de travail sur place.",
-     "en": "Studying in Canada can be a first step, then lead to work experience there."
-    },
-    "general": {
-     "fr": "Des études au Canada sont une autre voie d'entrée, à tout âge.",
-     "en": "Studying in Canada is another way in, at any age."
-    },
-    "funds": {
-     "fr": "Une preuve de fonds importante est demandée pour un permis d’études : prévoyez ce budget.",
-     "en": "Substantial proof of funds is required for a study permit: plan this budget."
-    }
+   "summary": {
+    "fr": "Étudier au Canada, puis, sous conditions, y travailler après le diplôme.",
+    "en": "Study in Canada, then, under conditions, work there after graduating."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/permis-etudes.html",
@@ -1115,31 +893,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Permis de travail avec offre d'emploi (EIMT ou dispense)",
     "en": "Employer-specific work permit (LMIA or exempt)"
    },
-   "conditions": {
-    "fr": [
-     "Une offre d'emploi d'un employeur canadien, appuyée par une étude d'impact sur le marché du travail (EIMT) ou dispensée d'EIMT (par exemple au titre d'un accord international ou de la Mobilité francophone).",
-     "Répondre aux exigences de l'emploi (diplôme, expérience, langue) ; au Québec, un Certificat d'acceptation du Québec (CAQ) est souvent nécessaire aussi.",
-     "Le permis est généralement lié à cet employeur et à cet emploi."
-    ],
-    "en": [
-     "A job offer from a Canadian employer, supported by a Labour Market Impact Assessment (LMIA) or exempt from it (for example under an international agreement or Francophone Mobility).",
-     "Meet the job requirements (diploma, experience, language); in Québec, a Québec Acceptance Certificate (CAQ) is often needed too.",
-     "The permit is usually tied to that employer and that job."
-    ]
-   },
-   "texts": {
-    "offer": {
-     "fr": "Vous avez une offre d'emploi au Canada.",
-     "en": "You have a job offer in Canada."
-    },
-    "goal": {
-     "fr": "Vous souhaitez travailler au Canada : la plupart des permis de travail demandent d'abord une offre d'emploi.",
-     "en": "You would like to work in Canada: most work permits first require a job offer."
-    },
-    "general": {
-     "fr": "Une offre d'emploi d'un employeur canadien est l'une des voies les plus courantes pour venir travailler au Canada.",
-     "en": "A job offer from a Canadian employer is one of the most common ways to come and work in Canada."
-    }
+   "summary": {
+    "fr": "Permis de travail lié à un employeur canadien qui vous offre un emploi.",
+    "en": "Work permit tied to a Canadian employer offering you a job."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/services/immigration-citoyennete.html",
@@ -1152,27 +908,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Parrainage de l’époux ou du conjoint",
     "en": "Spousal or partner sponsorship"
    },
-   "conditions": {
-    "fr": [
-     "Le répondant a 18 ans ou plus et est citoyen canadien ou résident permanent (un résident permanent doit vivre au Canada).",
-     "Une relation réelle : mariage, union de fait (au moins 12 mois de vie commune) ou partenaire conjugal.",
-     "Le répondant s'engage à subvenir aux besoins de la personne parrainée pendant 3 ans ; au Québec, un engagement auprès du Québec s'ajoute."
-    ],
-    "en": [
-     "The sponsor is 18 or older and a Canadian citizen or permanent resident (a permanent resident must live in Canada).",
-     "A genuine relationship: marriage, common-law (at least 12 months living together) or conjugal partner.",
-     "The sponsor undertakes to support the sponsored person for 3 years; in Québec, an undertaking with Québec is added."
-    ]
-   },
-   "texts": {
-    "tie": {
-     "fr": "Votre époux, épouse ou conjoint(e) est citoyen(ne) canadien(ne) ou résident(e) permanent(e) : il ou elle pourrait vous parrainer.",
-     "en": "Your spouse or partner is a Canadian citizen or permanent resident: they could sponsor you."
-    },
-    "sponsor": {
-     "fr": "Comme résident permanent vivant au Canada, vous pourriez parrainer votre époux, épouse ou conjoint(e).",
-     "en": "As a permanent resident living in Canada, you could sponsor your spouse or partner."
-    }
+   "summary": {
+    "fr": "Un citoyen ou résident permanent peut parrainer son époux ou conjoint pour la résidence permanente.",
+    "en": "A citizen or permanent resident can sponsor their spouse or partner for permanent residence."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/parrainer-membre-famille.html",
@@ -1185,27 +923,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Parrainage d'un enfant à charge",
     "en": "Dependent child sponsorship"
    },
-   "conditions": {
-    "fr": [
-     "Enfant à charge : en général moins de 22 ans et sans époux ni conjoint de fait (exceptions pour certains enfants plus âgés qui dépendent de leurs parents en raison d'un problème de santé).",
-     "Le parent répondant est citoyen canadien ou résident permanent.",
-     "Au Québec, un engagement auprès du Québec s'ajoute."
-    ],
-    "en": [
-     "Dependent child: generally under 22 and without a spouse or common-law partner (exceptions for some older children who depend on their parents because of a health condition).",
-     "The sponsoring parent is a Canadian citizen or permanent resident.",
-     "In Québec, an undertaking with Québec is added."
-    ]
-   },
-   "texts": {
-    "tie": {
-     "fr": "Votre père ou votre mère est citoyen(ne) ou résident(e) permanent(e) : si vous êtes un enfant à charge, il ou elle pourrait vous parrainer.",
-     "en": "Your father or mother is a citizen or permanent resident: if you are a dependent child, they could sponsor you."
-    },
-    "sponsor": {
-     "fr": "Comme résident permanent, vous pourriez parrainer votre enfant à charge.",
-     "en": "As a permanent resident, you could sponsor your dependent child."
-    }
+   "summary": {
+    "fr": "Un citoyen ou résident permanent peut parrainer son enfant à charge pour la résidence permanente.",
+    "en": "A citizen or permanent resident can sponsor their dependent child for permanent residence."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/parrainer-membre-famille.html",
@@ -1218,27 +938,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Parents et grands-parents : parrainage et super visa",
     "en": "Parents and grandparents: sponsorship and super visa"
    },
-   "conditions": {
-    "fr": [
-     "Le Programme des parents et des grands-parents fonctionne par invitations, avec un nombre de places limité ; le répondant doit démontrer un revenu minimum sur plusieurs années.",
-     "Le super visa permet des séjours prolongés au Canada aux parents et grands-parents de citoyens ou de résidents permanents, avec une assurance médicale et un revenu minimum de l'enfant ou du petit-enfant.",
-     "Au Québec, des règles et un engagement propres au Québec s’appliquent au parrainage."
-    ],
-    "en": [
-     "The Parents and Grandparents Program works by invitation, with limited places; the sponsor must show a minimum income over several years.",
-     "The super visa allows parents and grandparents of citizens or permanent residents to stay in Canada for long periods, with medical insurance and a minimum income from the child or grandchild.",
-     "In Québec, Québec’s own rules and undertaking apply to sponsorship."
-    ]
-   },
-   "texts": {
-    "tie": {
-     "fr": "Votre enfant est citoyen(ne) ou résident(e) permanent(e) : il ou elle pourrait vous parrainer, ou vous inviter avec un super visa.",
-     "en": "Your child is a citizen or permanent resident: they could sponsor you, or invite you on a super visa."
-    },
-    "sponsor": {
-     "fr": "Comme résident permanent, vous pourriez parrainer vos parents ou grands-parents, ou les inviter avec un super visa.",
-     "en": "As a permanent resident, you could sponsor your parents or grandparents, or invite them on a super visa."
-    }
+   "summary": {
+    "fr": "Parrainage des parents et grands-parents, ou super visa pour de longs séjours.",
+    "en": "Sponsorship of parents and grandparents, or a super visa for long stays."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/parrainer-membre-famille.html",
@@ -1251,27 +953,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Parrainage familial",
     "en": "Family sponsorship"
    },
-   "conditions": {
-    "fr": [
-     "Un citoyen canadien ou un résident permanent peut parrainer certains membres de sa famille : époux ou conjoint, enfants à charge, parents et grands-parents (et, plus rarement, d’autres proches).",
-     "Le répondant s'engage à subvenir aux besoins de la personne parrainée pendant une durée fixée par la loi.",
-     "Au Québec, un engagement auprès du Québec s'ajoute."
-    ],
-    "en": [
-     "A Canadian citizen or permanent resident can sponsor certain family members: spouse or partner, dependent children, parents and grandparents (and, more rarely, other relatives).",
-     "The sponsor undertakes to support the sponsored person for a period set by law.",
-     "In Québec, an undertaking with Québec is added."
-    ]
-   },
-   "texts": {
-    "pr": {
-     "fr": "Comme résident permanent, vous pourrez parrainer certains proches si votre situation change.",
-     "en": "As a permanent resident, you may sponsor certain relatives if your situation changes."
-    },
-    "noTie": {
-     "fr": "Vous souhaitez rejoindre un proche : seuls certains liens familiaux permettent un parrainage.",
-     "en": "You would like to join a relative: only certain family ties allow sponsorship."
-    }
+   "summary": {
+    "fr": "Certains membres de la famille d'un citoyen ou résident permanent peuvent être parrainés.",
+    "en": "Some family members of a citizen or permanent resident can be sponsored."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/parrainer-membre-famille.html",
@@ -1284,31 +968,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Programmes pilotes d'immigration dans les communautés francophones et rurales",
     "en": "Francophone and Rural Community Immigration Pilots"
    },
-   "conditions": {
-    "fr": [
-     "Une offre d'emploi d'un employeur désigné dans une communauté participante, hors du Québec, puis une recommandation de la communauté.",
-     "Volet francophone : un français de niveau NCLC 5 ou plus ; volet rural : un niveau de langue selon l’emploi. Des exigences d’expérience, d’études et de fonds s’appliquent.",
-     "La liste des communautés et les conditions sont fixées par IRCC et peuvent changer."
-    ],
-    "en": [
-     "A job offer from a designated employer in a participating community outside Québec, then a recommendation from the community.",
-     "Francophone pilot: French at NCLC 5 or higher; rural pilot: a language level depending on the job. Experience, education and funds requirements apply.",
-     "The list of communities and the requirements are set by IRCC and may change."
-    ]
-   },
-   "texts": {
-    "fr": {
-     "fr": "Vous parlez français : ces programmes visent des communautés hors du Québec, souvent hors des grandes villes.",
-     "en": "You speak French: these programs target communities outside Québec, often outside large cities."
-    },
-    "general": {
-     "fr": "Ces programmes visent à attirer des travailleurs dans des communautés plus petites, hors du Québec.",
-     "en": "These programs aim to attract workers to smaller communities outside Québec."
-    },
-    "offer": {
-     "fr": "Votre offre d'emploi pourrait compter si l'employeur est désigné dans une communauté participante.",
-     "en": "Your job offer could count if the employer is designated in a participating community."
-    }
+   "summary": {
+    "fr": "Programmes pilotes vers la résidence permanente pour des travailleurs qui s'installent dans certaines communautés.",
+    "en": "Pilot programs toward permanent residence for workers settling in certain communities."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/services/immigration-citoyennete.html",
@@ -1321,27 +983,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Programme d'immigration au Canada atlantique",
     "en": "Atlantic Immigration Program"
    },
-   "conditions": {
-    "fr": [
-     "Une offre d'emploi d'un employeur désigné au Nouveau-Brunswick, en Nouvelle-Écosse, à l'Île-du-Prince-Édouard ou à Terre-Neuve-et-Labrador.",
-     "Une recommandation de la province, au moins 1 an d'expérience de travail (sauf certains diplômés de la région) et un niveau de langue minimal selon l'emploi.",
-     "Un diplôme au moins équivalent au secondaire canadien et des fonds suffisants, sauf si vous travaillez déjà au Canada."
-    ],
-    "en": [
-     "A job offer from a designated employer in New Brunswick, Nova Scotia, Prince Edward Island or Newfoundland and Labrador.",
-     "A provincial endorsement, at least 1 year of work experience (except some graduates of the region) and a minimum language level depending on the job.",
-     "At least the equivalent of a Canadian high school diploma and enough funds, unless you already work in Canada."
-    ]
-   },
-   "texts": {
-    "province": {
-     "fr": "Vous envisagez de vivre dans une province de l’Atlantique.",
-     "en": "You are considering living in an Atlantic province."
-    },
-    "open": {
-     "fr": "Vous êtes ouvert à plusieurs provinces : les provinces de l'Atlantique ont leur propre programme.",
-     "en": "You are open to several provinces: the Atlantic provinces have their own program."
-    }
+   "summary": {
+    "fr": "Résidence permanente pour les travailleurs embauchés par un employeur désigné des provinces de l'Atlantique.",
+    "en": "Permanent residence for workers hired by a designated employer in the Atlantic provinces."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/services/immigration-citoyennete.html",
@@ -1354,27 +998,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Entrepreneurs : Visa pour démarrage d'entreprise et volets provinciaux",
     "en": "Entrepreneurs: Start-up Visa and provincial streams"
    },
-   "conditions": {
-    "fr": [
-     "Visa pour démarrage d'entreprise : une entreprise innovante soutenue par une organisation désignée, un niveau NCLC/CLB 5 et des fonds suffisants.",
-     "Volets « entrepreneurs » des provinces et programmes d’affaires du Québec : avoir net, investissement et expérience de gestion exigés, souvent élevés.",
-     "Ces programmes et leurs règles de réception des demandes changent souvent : certains sont suspendus ou plafonnés. Vérifiez leur état avant toute démarche."
-    ],
-    "en": [
-     "Start-up Visa: an innovative business supported by a designated organization, CLB/NCLC 5 and enough funds.",
-     "Provincial entrepreneur streams and Québec business programs: net worth, investment and management experience requirements, often high.",
-     "These programs and their intake rules change often: some are paused or capped. Check their status before taking any step."
-    ]
-   },
-   "texts": {
-    "goal": {
-     "fr": "Vous souhaitez créer ou reprendre une entreprise au Canada.",
-     "en": "You would like to start or buy a business in Canada."
-    },
-    "funds": {
-     "fr": "Les programmes pour entrepreneurs demandent en général des fonds importants.",
-     "en": "Entrepreneur programs usually require substantial funds."
-    }
+   "summary": {
+    "fr": "Voies d'immigration pour les entrepreneurs qui veulent créer ou reprendre une entreprise.",
+    "en": "Immigration pathways for entrepreneurs who want to start or take over a business."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/visa-demarrage.html",
@@ -1387,27 +1013,9 @@ return json_decode(<<<'QPDATA'
     "fr": "Citoyenneté canadienne",
     "en": "Canadian citizenship"
    },
-   "conditions": {
-    "fr": [
-     "Être résident permanent et avoir été effectivement présent au Canada au moins 1 095 jours (3 ans) au cours des 5 dernières années ; une partie du temps passé au Canada avant la résidence permanente peut compter.",
-     "Avoir produit vos déclarations de revenus pour au moins 3 de ces 5 années, si vous y étiez tenu.",
-     "Entre 18 et 54 ans : une preuve de connaissance du français ou de l’anglais (NCLC/CLB 4) et un examen de citoyenneté."
-    ],
-    "en": [
-     "Be a permanent resident and have been physically present in Canada for at least 1,095 days (3 years) in the last 5 years; some time spent in Canada before permanent residence may count.",
-     "Have filed your income taxes for at least 3 of those 5 years, if you had to.",
-     "Aged 18 to 54: proof of knowledge of English or French (CLB/NCLC 4) and a citizenship test."
-    ]
-   },
-   "texts": {
-    "pr": {
-     "fr": "Vous êtes résident permanent : la citoyenneté est possible une fois la condition de présence remplie.",
-     "en": "You are a permanent resident: citizenship is possible once you meet the physical presence requirement."
-    },
-    "later": {
-     "fr": "La citoyenneté se demande après quelques années comme résident permanent : la résidence permanente est la première étape.",
-     "en": "Citizenship is applied for after a few years as a permanent resident: permanent residence comes first."
-    }
+   "summary": {
+    "fr": "Les résidents permanents peuvent demander la citoyenneté après une période de présence au Canada.",
+    "en": "Permanent residents can apply for citizenship after a period of physical presence in Canada."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/citoyennete-canadienne.html",
@@ -1415,79 +1023,11 @@ return json_decode(<<<'QPDATA'
    }
   }
  ],
- "tips": [
-  {
-   "id": "test",
-   "fr": "Passer un test de langue reconnu (TEF Canada ou TCF Canada en français ; IELTS General Training, CELPIP ou PTE Core en anglais) : la plupart des programmes demandent des résultats de moins de 2 ans.",
-   "en": "Take an approved language test (TEF Canada or TCF Canada for French; IELTS General Training, CELPIP or PTE Core for English): most programs require results less than 2 years old."
-  },
-  {
-   "id": "frAsset",
-   "fr": "Faire valoir votre français : à NCLC 7 ou plus, il peut donner des points supplémentaires dans Entrée express et l'accès aux invitations ciblées sur la connaissance du français.",
-   "en": "Make the most of your French: at NCLC 7 or higher, it can add Express Entry points and give access to invitation rounds for French-language proficiency."
-  },
-  {
-   "id": "fr7",
-   "fr": "Viser un français de niveau NCLC 7 : c’est un atout pour Entrée express et pour les programmes francophones, et le Québec y accorde une grande place.",
-   "en": "Aim for French at NCLC 7: it is an asset for Express Entry and francophone programs, and Québec gives it a central place."
-  },
-  {
-   "id": "learnFr",
-   "fr": "Apprendre le français : il est au cœur de la sélection des travailleurs par le Québec.",
-   "en": "Learn French: it is at the heart of Québec’s selection of workers."
-  },
-  {
-   "id": "clb7",
-   "fr": "Viser le niveau NCLC/CLB 7 dans au moins une langue officielle : c’est le minimum de plusieurs programmes fédéraux.",
-   "en": "Aim for CLB/NCLC 7 in at least one official language: it is the minimum for several federal programs."
-  },
-  {
-   "id": "english",
-   "fr": "Travailler votre anglais : une seconde langue officielle peut ajouter des points dans Entrée express et facilite l'emploi hors du Québec.",
-   "en": "Work on your English: a second official language can add Express Entry points and helps with jobs outside Québec."
-  },
-  {
-   "id": "diplomas",
-   "fr": "Faire évaluer vos diplômes étrangers : évaluation des diplômes d’études (EDE) pour Entrée express, ou évaluation comparative pour le Québec.",
-   "en": "Have your foreign diplomas assessed: an educational credential assessment (ECA) for Express Entry, or a comparative evaluation for Québec."
-  },
-  {
-   "id": "experience",
-   "fr": "Acquérir au moins 1 an d'expérience de travail qualifiée à temps plein : c'est une condition de nombreux programmes.",
-   "en": "Gain at least 1 year of full-time skilled work experience: many programs require it."
-  },
-  {
-   "id": "teer",
-   "fr": "Vérifier la catégorie TEER de votre emploi dans la Classification nationale des professions (CNP).",
-   "en": "Check the TEER category of your job in the National Occupational Classification (NOC)."
-  },
-  {
-   "id": "offer",
-   "fr": "Explorer les offres d'emploi au Canada : une offre ouvre l'accès à plusieurs voies (permis de travail, programmes provinciaux et pilotes).",
-   "en": "Look into job offers in Canada: an offer opens several pathways (work permits, provincial and pilot programs)."
-  },
-  {
-   "id": "savings",
-   "fr": "Prévoir une épargne : plusieurs programmes demandent une preuve de fonds (Travailleurs qualifiés sans offre d'emploi, permis d'études).",
-   "en": "Build up savings: several programs require proof of funds (Federal Skilled Workers without a job offer, study permits)."
-  },
-  {
-   "id": "presence",
-   "fr": "Compter vos jours de présence au Canada avec le calculateur officiel d’IRCC avant de demander la citoyenneté.",
-   "en": "Count your days of physical presence in Canada with IRCC’s official calculator before applying for citizenship."
-  },
-  {
-   "id": "langProof",
-   "fr": "Garder une preuve de votre niveau de français ou d’anglais (NCLC/CLB 4 ou plus), exigée entre 18 et 54 ans pour la citoyenneté.",
-   "en": "Keep proof of your level of English or French (CLB/NCLC 4 or higher), required between 18 and 54 for citizenship."
-  }
- ],
  "generalLink": {
   "fr": "https://www.canada.ca/fr/services/immigration-citoyennete.html",
   "en": "https://www.canada.ca/en/services/immigration-citizenship.html"
  },
- "maxResults": 6,
- "maxTips": 4,
+ "maxResults": 5,
  "site": "https://www.ottavilawfirm.com",
  "email": "contact@vpavocat.com",
  "calendly": "https://calendly.com/vanessa-poughon-avocat/consultation-immigration-canadienne-60-mn",

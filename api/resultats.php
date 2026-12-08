@@ -7,7 +7,7 @@
  * POST JSON only, from https://www.ottavilawfirm.com:
  *   {"action": "token"}                       → {"ok": true, "t": <time>, "s": <signature>} (asked when the tool loads)
  *   {"action": "send", "t", "s", "lang", "name", "email", "consent_results", "consent_marketing",
- *    "pistes": [{"id", "why": [keys], "notes": [keys]}], "tips": [ids], "answers": {question id: code or [codes]},
+ *    "pistes": [program ids], "answers": {question id: code or [codes]},
  *    "website": ""}                           → {"ok": true} or {"ok": false, "error": "<code>"}
  * Every text in the email comes from api/programmes-data.php (generated from programmes.js by tools/build.py); the only
  * text taken from the visitor is the first name, checked and escaped.
@@ -173,43 +173,16 @@ function qp_clean_answers($v, array $data): ?array
     return $out;
 }
 
-/** Piste IDs that exist, with why/notes keys that exist for that program. */
+/** Piste IDs that exist, without duplicates. */
 function qp_clean_pistes($v, array $data): ?array
 {
-    if (!is_array($v) || !$v || count($v) > 8) return null;
+    if (!is_array($v) || !$v || count($v) > (int) $data['maxResults']) return null;
     $progs = [];
     foreach ($data['programs'] as $p) $progs[$p['id']] = $p;
     $out = [];
-    $seen = [];
-    foreach ($v as $item) {
-        if (!is_array($item) || !isset($item['id']) || !is_string($item['id']) || !isset($progs[$item['id']]) || isset($seen[$item['id']])) return null;
-        $seen[$item['id']] = true;
-        $texts = $progs[$item['id']]['texts'] ?? [];
-        $keys = [];
-        foreach (['why', 'notes'] as $kind) {
-            $list = $item[$kind] ?? [];
-            if (!is_array($list) || count($list) > 8) return null;
-            $keys[$kind] = [];
-            foreach ($list as $k) {
-                if (!is_string($k) || !isset($texts[$k])) return null;
-                if (!in_array($k, $keys[$kind], true)) $keys[$kind][] = $k;
-            }
-        }
-        $out[] = ['prog' => $progs[$item['id']], 'why' => $keys['why'], 'notes' => $keys['notes']];
-    }
-    return $out;
-}
-
-function qp_clean_tips($v, array $data): ?array
-{
-    if ($v === null) return [];
-    if (!is_array($v) || count($v) > (int) $data['maxTips']) return null;
-    $tips = [];
-    foreach ($data['tips'] as $t) $tips[$t['id']] = $t;
-    $out = [];
     foreach ($v as $id) {
-        if (!is_string($id) || !isset($tips[$id])) return null;
-        $out[$id] = $tips[$id];
+        if (!is_string($id) || !isset($progs[$id]) || isset($out[$id])) return null;
+        $out[$id] = ['prog' => $progs[$id]];
     }
     return array_values($out);
 }
@@ -229,7 +202,7 @@ function qp_h(string $s): string
 }
 
 /** The visitor's email: [subject, text, html]. */
-function qp_build_email(array $data, string $lang, string $name, array $pistes, array $tips, array $answers): array
+function qp_build_email(array $data, string $lang, string $name, array $pistes, array $answers, bool $withAnswers): array
 {
     $U = $data['ui'][$lang];
     $sep = $lang === 'fr' ? ' : ' : ': ';
@@ -263,51 +236,31 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
     foreach ($pistes as $x) {
         $i++;
         $prog = $x['prog'];
-        $texts = $prog['texts'] ?? [];
-        $why = trim(implode(' ', array_map(function ($k) use ($texts, $lang) { return qp_tr($texts[$k], $lang); }, $x['why'])));
-        $notes = array_map(function ($k) use ($texts, $lang) { return qp_tr($texts[$k], $lang); }, $x['notes']);
-        $conds = array_slice($prog['conditions'][$lang] ?? [], 0, 3);
+        $summary = qp_tr($prog['summary'] ?? '', $lang);
         $link = qp_tr($prog['link'], $lang);
         $linkLabel = $prog['link'] == $data['generalLink'] ? $U['generalLink'] : $U['official'];
 
         $t[] = $i . '. ' . qp_tr($prog['name'], $lang);
-        if ($why !== '') $t[] = $U['why'] . $sep . $why;
-        $t[] = rtrim($U['conditions'] . $sep);
-        foreach ($conds as $c) $t[] = '  - ' . $c;
-        foreach ($notes as $n) $t[] = '  * ' . $n;
+        if ($summary !== '') $t[] = $summary;
         $t[] = $linkLabel . $sep . $link;
         $t[] = '';
 
-        $h = '<tr><td style="padding:0 0 22px">'
+        $h = '<tr><td style="padding:0 0 16px">'
             . '<p style="margin:0 0 6px;font-family:Georgia,\'Times New Roman\',serif;font-size:19px;line-height:1.3;color:' . $ink . '">'
             . '<span style="display:inline-block;min-width:26px;color:' . $gold . ';font-weight:bold">' . $i . '.</span>' . qp_h(qp_tr($prog['name'], $lang)) . '</p>';
-        if ($why !== '') $h .= '<p style="margin:0 0 8px;font-size:15px;line-height:1.55;color:' . $ink2 . '"><strong style="color:' . $ink . '">' . qp_h($U['why'] . $sep) . '</strong>' . qp_h($why) . '</p>';
-        $h .= '<p style="margin:0 0 4px;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:' . $gold . '">' . qp_h($U['conditions']) . '</p>'
-            . '<ul style="margin:0 0 8px;padding-left:20px;font-size:14.5px;line-height:1.55;color:' . $ink2 . '">';
-        foreach ($conds as $c) $h .= '<li style="margin:0 0 4px">' . qp_h($c) . '</li>';
-        $h .= '</ul>';
-        foreach ($notes as $n) $h .= '<p style="margin:0 0 6px;padding:8px 12px;border-left:3px solid #D9B979;background:#F4ECDD;font-size:14px;line-height:1.5;color:' . $ink2 . '">' . qp_h($n) . '</p>';
+        if ($summary !== '') $h .= '<p style="margin:0;font-size:15px;line-height:1.55;color:' . $ink2 . '">' . qp_h($summary) . '</p>';
         $h .= '<p style="margin:6px 0 0;font-size:14.5px"><a href="' . qp_h($link) . '" style="color:' . $gold . ';text-decoration:underline">' . qp_h($linkLabel) . ' &rarr;</a></p>'
             . '</td></tr>';
         $p[] = $h;
     }
 
-    $tipsText = [];
-    $tipsHtml = '';
-    if ($tips) {
-        $t[] = strtoupper($U['tipsTitle']);
-        $tipsHtml = '<h2 style="margin:8px 0 10px;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:21px;color:' . $ink . '">' . qp_h($U['tipsTitle']) . '</h2>'
-            . '<ul style="margin:0 0 22px;padding-left:20px;font-size:15px;line-height:1.55;color:' . $ink2 . '">';
-        foreach ($tips as $tip) {
-            $t[] = '- ' . qp_tr($tip, $lang);
-            $tipsHtml .= '<li style="margin:0 0 6px">' . qp_h(qp_tr($tip, $lang)) . '</li>';
-        }
-        $tipsHtml .= '</ul>';
-        $t[] = '';
-    }
+    // The gap with the Express Audit, said plainly.
+    $t[] = $U['gapNote'];
+    $t[] = '';
+    $gapHtml = '<p style="margin:0 0 22px;padding:12px 16px;border-left:3px solid #D9B979;background:#F4ECDD;font-size:14.5px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['gapNote']) . '</p>';
 
     $answersHtml = '';
-    if ($answerLines) {
+    if ($withAnswers && $answerLines) {
         $t[] = strtoupper($U['emailAnswers']);
         $answersHtml = '<h2 style="margin:8px 0 10px;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:21px;color:' . $ink . '">' . qp_h($U['emailAnswers']) . '</h2>'
             . '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:0 0 22px;font-size:14px;line-height:1.5;color:' . $ink2 . '">';
@@ -350,7 +303,7 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         . '<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:' . $ink2 . '">' . qp_h($U['emailIntro']) . '</p>'
         . '<h2 style="margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #D9B979;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:24px;color:' . $ink . '">' . qp_h($U['resultsTitle']) . '</h2>'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . implode('', $p) . '</table>'
-        . $tipsHtml . $answersHtml
+        . $gapHtml . $answersHtml
         . '<div style="margin:0 0 22px;padding:16px 18px;border-radius:10px;background:#F3EEE6;font-size:13.5px;line-height:1.55;color:' . $ink2 . '">'
         . '<p style="margin:0 0 8px">' . qp_h($U['disclaimer']) . '</p><p style="margin:0">' . qp_h($U['lawyer']) . '</p></div>'
         . '<h2 style="margin:8px 0 8px;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:21px;color:' . $ink . '">' . qp_h($U['nextTitle']) . '</h2>'
@@ -522,14 +475,13 @@ function qp_main(): void
     $data = include __DIR__ . '/programmes-data.php';
     if (!is_array($data)) qp_fail('server', 500);
     $pistes = qp_clean_pistes($in['pistes'] ?? null, $data);
-    $tips = qp_clean_tips($in['tips'] ?? null, $data);
     $answers = qp_clean_answers($in['answers'] ?? [], $data);
-    if ($pistes === null || $tips === null || $answers === null) qp_fail('invalid');
+    if ($pistes === null || $answers === null) qp_fail('invalid');
 
     if (!qp_rate('send|' . $ip, QP_SENDS_PER_IP, $secret)) qp_fail('rate', 429);
     if (!qp_rate('send|all', QP_SENDS_GLOBAL, $secret)) qp_fail('rate', 429);
 
-    [$subject, $text, $html] = qp_build_email($data, $lang, $name, $pistes, $tips, $answers);
+    [$subject, $text, $html] = qp_build_email($data, $lang, $name, $pistes, $answers, false);
     if (!qp_send_mail($email, $subject, $text, $html, QP_LAWYER)) qp_fail('send', 502);
 
     // Newsletter sign-up only with the separate, unticked-by-default consent; its failure never blocks the results.
@@ -550,6 +502,8 @@ function qp_main(): void
         . 'Accepte les courriels d\'information (infolettre) : <strong>' . $yes . '</strong><br>'
         . 'Inscription systeme.io : <strong>' . qp_h($sioLabel) . '</strong></p>'
         . '<p style="margin:8px 0 0;font-size:13px;color:#6E6569">Ces renseignements ne sont pas conservés sur le site. Copie du courriel envoyé ci-dessous.</p></div>';
+    // Her copy also lists the visitor's answers.
+    [, $text, $html] = qp_build_email($data, $lang, $name, $pistes, $answers, true);
     $copyHtml = preg_replace('/(<body[^>]*>)/', '$1<div style="padding:24px 12px 0">' . str_replace(['\\', '$'], ['\\\\', '\\$'], $topHtml) . '</div>', $html, 1);
     qp_send_mail(QP_LAWYER, '[Outil] ' . $subject . ' – ' . $name, $top . $text, (string) $copyHtml, $email);
 
