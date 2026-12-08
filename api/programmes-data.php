@@ -307,16 +307,6 @@ return json_decode(<<<'QPDATA'
      "v": "business",
      "fr": "Créer ou reprendre une entreprise",
      "en": "Start or buy a business"
-    },
-    {
-     "v": "sponsor",
-     "fr": "Faire venir un proche (parrainage)",
-     "en": "Bring a family member (sponsorship)"
-    },
-    {
-     "v": "citizenship",
-     "fr": "Obtenir la citoyenneté canadienne",
-     "en": "Get Canadian citizenship"
     }
    ]
   },
@@ -935,12 +925,12 @@ return json_decode(<<<'QPDATA'
   {
    "id": "family-parents",
    "name": {
-    "fr": "Parents et grands-parents : parrainage et super visa",
-    "en": "Parents and grandparents: sponsorship and super visa"
+    "fr": "Parrainage des parents et grands-parents",
+    "en": "Parents and grandparents sponsorship"
    },
    "summary": {
-    "fr": "Parrainage des parents et grands-parents, ou super visa pour de longs séjours.",
-    "en": "Sponsorship of parents and grandparents, or a super visa for long stays."
+    "fr": "Un citoyen ou résident permanent peut parrainer ses parents et grands-parents pour la résidence permanente.",
+    "en": "A citizen or permanent resident can sponsor their parents and grandparents for permanent residence."
    },
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/parrainer-membre-famille.html",
@@ -1005,21 +995,6 @@ return json_decode(<<<'QPDATA'
    "link": {
     "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/visa-demarrage.html",
     "en": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa.html"
-   }
-  },
-  {
-   "id": "citizenship",
-   "name": {
-    "fr": "Citoyenneté canadienne",
-    "en": "Canadian citizenship"
-   },
-   "summary": {
-    "fr": "Les résidents permanents peuvent demander la citoyenneté après une période de présence au Canada.",
-    "en": "Permanent residents can apply for citizenship after a period of physical presence in Canada."
-   },
-   "link": {
-    "fr": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/citoyennete-canadienne.html",
-    "en": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship.html"
    }
   }
  ],

@@ -30,7 +30,6 @@
     study: { fr: IRCC_FR + 'etudier-canada/permis-etudes.html', en: IRCC_EN + 'study-canada/study-permit.html' },
     family: { fr: IRCC_FR + 'immigrer-canada/parrainer-membre-famille.html', en: IRCC_EN + 'immigrate-canada/family-sponsorship.html' },
     startup: { fr: IRCC_FR + 'immigrer-canada/visa-demarrage.html', en: IRCC_EN + 'immigrate-canada/start-visa.html' },
-    citizenship: { fr: IRCC_FR + 'citoyennete-canadienne.html', en: IRCC_EN + 'canadian-citizenship.html' },
     general: GENERAL
   };
 
@@ -171,7 +170,7 @@
    * Réponses (p) utilisées par les règles :
    *   where 'in' | 'out' · status 'worker' | 'student' | 'visitor' | 'pr' | 'other' (si au Canada)
    *   citizenship 'fr' | 'be' | 'ch' | 'eu' | 'ma' | 'tn' | 'dz' | 'wa' | 'ht' | 'other'
-   *   goal 'work' | 'study' | 'pr' | 'family' | 'business' | 'citizenship' (résident permanent : 'citizenship' | 'sponsor')
+   *   goal 'work' | 'study' | 'pr' | 'family' | 'business' (question absente pour un résident permanent, qui passe à « sponsor »)
    *   province 'any' | 'qc' | 'out' · provinceName 'ab' | 'bc' | 'mb' | 'nb' | 'nl' | 'ns' | 'on' | 'pe' | 'sk' | 'terr' | 'undecided'
    *   age 'u18' | '18-29' | '30-35' | '36-44' | '45+'
    *   edu 'secondary' | 'trade' | 'college' | 'bachelor' | 'master' | 'phd'
@@ -216,17 +215,15 @@
       ]
     },
     {
-      id: 'goal', title: { fr: 'Votre projet', en: 'Your plan' },
+      id: 'goal', title: { fr: 'Votre projet', en: 'Your plan' }, show: notPR,
       questions: [
-        { id: 'goal', type: 'radio', short: { fr: 'Objectif', en: 'Goal' }, label: { fr: 'Quel est votre objectif principal ?', en: 'What is your main goal?' },
+        { id: 'goal', type: 'radio', show: notPR, short: { fr: 'Objectif', en: 'Goal' }, label: { fr: 'Quel est votre objectif principal ?', en: 'What is your main goal?' },
           options: [
-            { v: 'work', fr: 'Travailler au Canada', en: 'Work in Canada', show: notPR },
-            { v: 'study', fr: 'Étudier au Canada', en: 'Study in Canada', show: notPR },
-            { v: 'pr', fr: 'Obtenir la résidence permanente', en: 'Get permanent residence', show: notPR },
-            { v: 'family', fr: 'Rejoindre un membre de ma famille', en: 'Join a family member', show: notPR },
-            { v: 'business', fr: 'Créer ou reprendre une entreprise', en: 'Start or buy a business', show: notPR },
-            { v: 'sponsor', fr: 'Faire venir un proche (parrainage)', en: 'Bring a family member (sponsorship)', show: isPR },
-            { v: 'citizenship', fr: 'Obtenir la citoyenneté canadienne', en: 'Get Canadian citizenship' }] },
+            { v: 'work', fr: 'Travailler au Canada', en: 'Work in Canada' },
+            { v: 'study', fr: 'Étudier au Canada', en: 'Study in Canada' },
+            { v: 'pr', fr: 'Obtenir la résidence permanente', en: 'Get permanent residence' },
+            { v: 'family', fr: 'Rejoindre un membre de ma famille', en: 'Join a family member' },
+            { v: 'business', fr: 'Créer ou reprendre une entreprise', en: 'Start or buy a business' }] },
         { id: 'province', type: 'radio', show: notPR,
           short: { fr: 'Province souhaitée', en: 'Preferred province' }, label: { fr: 'Où aimeriez-vous vivre au Canada ?', en: 'Where would you like to live in Canada?' },
           options: [
@@ -676,19 +673,17 @@
     },
     {
       id: 'family-parents', link: LINKS.family,
-      name: { fr: 'Parents et grands-parents : parrainage et super visa', en: 'Parents and grandparents: sponsorship and super visa' },
-      summary: { fr: "Parrainage des parents et grands-parents, ou super visa pour de longs séjours.", en: "Sponsorship of parents and grandparents, or a super visa for long stays." },
+      name: { fr: 'Parrainage des parents et grands-parents', en: 'Parents and grandparents sponsorship' },
+      summary: { fr: "Un citoyen ou résident permanent peut parrainer ses parents et grands-parents pour la résidence permanente.", en: "A citizen or permanent resident can sponsor their parents and grandparents for permanent residence." },
       conditions: {
         fr: ['Le Programme des parents et des grands-parents fonctionne par invitations, avec un nombre de places limité ; le répondant doit démontrer un revenu minimum sur plusieurs années.',
-             "Le super visa permet des séjours prolongés au Canada aux parents et grands-parents de citoyens ou de résidents permanents, avec une assurance médicale et un revenu minimum de l'enfant ou du petit-enfant.",
              'Au Québec, des règles et un engagement propres au Québec s’appliquent au parrainage.'],
         en: ['The Parents and Grandparents Program works by invitation, with limited places; the sponsor must show a minimum income over several years.',
-             'The super visa allows parents and grandparents of citizens or permanent residents to stay in Canada for long periods, with medical insurance and a minimum income from the child or grandchild.',
              'In Québec, Québec’s own rules and undertaking apply to sponsorship.']
       },
       texts: {
-        tie: { fr: "Votre enfant est citoyen(ne) ou résident(e) permanent(e) : il ou elle pourrait vous parrainer, ou vous inviter avec un super visa.", en: 'Your child is a citizen or permanent resident: they could sponsor you, or invite you on a super visa.' },
-        sponsor: { fr: 'Comme résident permanent, vous pourriez parrainer vos parents ou grands-parents, ou les inviter avec un super visa.', en: 'As a permanent resident, you could sponsor your parents or grandparents, or invite them on a super visa.' }
+        tie: { fr: "Votre enfant est citoyen(ne) ou résident(e) permanent(e) : il ou elle pourrait vous parrainer.", en: 'Your child is a citizen or permanent resident: they could sponsor you.' },
+        sponsor: { fr: 'Comme résident permanent, vous pourriez parrainer vos parents ou grands-parents.', en: 'As a permanent resident, you could sponsor your parents or grandparents.' }
       },
       match: function (p) {
         if (isPR(p)) return has(p.sponsor, 'parents') ? { score: 75, why: ['sponsor'], notes: [] } : null;
@@ -794,27 +789,6 @@
         if (p.funds === '100+') r.score += 10; else r.notes.push('funds');
         return r;
       }
-    },
-    {
-      id: 'citizenship', link: LINKS.citizenship,
-      name: { fr: 'Citoyenneté canadienne', en: 'Canadian citizenship' },
-      summary: { fr: "Les résidents permanents peuvent demander la citoyenneté après une période de présence au Canada.", en: "Permanent residents can apply for citizenship after a period of physical presence in Canada." },
-      conditions: {
-        fr: ['Être résident permanent et avoir été effectivement présent au Canada au moins 1 095 jours (3 ans) au cours des 5 dernières années ; une partie du temps passé au Canada avant la résidence permanente peut compter.',
-             'Avoir produit vos déclarations de revenus pour au moins 3 de ces 5 années, si vous y étiez tenu.',
-             'Entre 18 et 54 ans : une preuve de connaissance du français ou de l’anglais (NCLC/CLB 4) et un examen de citoyenneté.'],
-        en: ['Be a permanent resident and have been physically present in Canada for at least 1,095 days (3 years) in the last 5 years; some time spent in Canada before permanent residence may count.',
-             'Have filed your income taxes for at least 3 of those 5 years, if you had to.',
-             'Aged 18 to 54: proof of knowledge of English or French (CLB/NCLC 4) and a citizenship test.']
-      },
-      texts: {
-        pr: { fr: 'Vous êtes résident permanent : la citoyenneté est possible une fois la condition de présence remplie.', en: 'You are a permanent resident: citizenship is possible once you meet the physical presence requirement.' },
-        later: { fr: "La citoyenneté se demande après quelques années comme résident permanent : la résidence permanente est la première étape.", en: 'Citizenship is applied for after a few years as a permanent resident: permanent residence comes first.' }
-      },
-      match: function (p) {
-        if (isPR(p)) return { score: 70 + (p.goal === 'citizenship' ? 20 : 0), why: ['pr'], notes: [] };
-        return p.goal === 'citizenship' ? { score: 20, why: ['later'], notes: [] } : null;
-      }
     }
   ];
 
@@ -852,13 +826,7 @@
       en: 'Look into job offers in Canada: an offer opens several pathways (work permits, provincial and pilot programs).' },
     { id: 'savings', when: function (p) { return notPR(p) && p.funds === 'lt10' && p.where === 'out'; },
       fr: "Prévoir une épargne : plusieurs programmes demandent une preuve de fonds (Travailleurs qualifiés sans offre d'emploi, permis d'études).",
-      en: 'Build up savings: several programs require proof of funds (Federal Skilled Workers without a job offer, study permits).' },
-    { id: 'presence', when: isPR,
-      fr: 'Compter vos jours de présence au Canada avec le calculateur officiel d’IRCC avant de demander la citoyenneté.',
-      en: 'Count your days of physical presence in Canada with IRCC’s official calculator before applying for citizenship.' },
-    { id: 'langProof', when: isPR,
-      fr: 'Garder une preuve de votre niveau de français ou d’anglais (NCLC/CLB 4 ou plus), exigée entre 18 et 54 ans pour la citoyenneté.',
-      en: 'Keep proof of your level of English or French (CLB/NCLC 4 or higher), required between 18 and 54 for citizenship.' }
+      en: 'Build up savings: several programs require proof of funds (Federal Skilled Workers without a job offer, study permits).' }
   ];
 
   window.QP_DATA = { ui: ui, steps: steps, programs: programs, tips: tips, links: LINKS, maxResults: 5, minResults: 2, maxTips: 4 };
