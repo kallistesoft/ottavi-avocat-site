@@ -423,3 +423,15 @@ T['en'].update(
     quizPoints=['A few short questions, about 3 minutes', 'Pathways to explore, shown right away', 'Your answers stay in your browser: nothing is sent automatically'],
     quizCta='Start the tool',
 )
+
+# Discreet teaser for the tool, bottom of the screen, once per visitor (owner, 2026-12-08), and a link in the home hero.
+T['fr'].update(
+    teaserLabel='Outil gratuit', teaserTitle="Quel programme d'immigration pour vous&nbsp;?",
+    teaserText='Quelques questions, des pistes à explorer tout de suite.', teaserCta='Faire le test', teaserClose='Fermer',
+    heroQuiz='Quel programme pour vous ? Faites le test gratuit',
+)
+T['en'].update(
+    teaserLabel='Free tool', teaserTitle='Which immigration program could fit you?',
+    teaserText='A few questions, pathways to explore right away.', teaserCta='Take the test', teaserClose='Close',
+    heroQuiz='Which program could fit you? Take the free test',
+)

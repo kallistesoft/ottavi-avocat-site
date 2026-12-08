@@ -140,7 +140,24 @@ def footer(lang, page=''):
 <div class="mobile-bar">
   {second}
   {book}
-</div>'''
+</div>{quiz_teaser(lang, page)}'''
+
+
+def quiz_teaser(lang, page):
+    """Discreet box for the free tool: slides in after a delay or half a page, once per visitor (assets/site.js)."""
+    if page in ('quiz', 'auditWorker') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
+        return ''
+    t = T[lang]
+    return f'''
+<aside class="quiz-teaser" hidden aria-label="{t["teaserLabel"]}">
+  <div class="quiz-teaser-text">
+    <span class="quiz-teaser-label">{t["teaserLabel"]}</span>
+    <strong>{t["teaserTitle"]}</strong>
+    <span>{t["teaserText"]}</span>
+  </div>
+  <a class="btn quiz-teaser-cta" href="{URL[lang]["quiz"]}">{t["teaserCta"]}</a>
+  <button type="button" class="quiz-teaser-close" aria-label="{t["teaserClose"]}">{ico("close", 18)}</button>
+</aside>'''
 
 
 def page_head(eyebrow, title, lead=''):
@@ -274,6 +291,7 @@ def home(lang):
         <a class="btn btn-primary btn-lg" href="{u["services"]}#consultations">{t["heroPrimary"]}</a>
         <a class="btn btn-outline btn-lg" href="{u["auditWorker"]}">{t["heroSecondary"]}</a>
       </div>
+      <a class="link-arrow hero-quiz" href="{URL[lang]["quiz"]}">{t["heroQuiz"]}{ico("arrow", 18)}</a>
     </div>
     <figure class="hero-photo">
       <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" fetchpriority="high">

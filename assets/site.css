@@ -544,3 +544,33 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 /* Free tool « Quel programme ? » (2026-12-08): its card thumbnail on Resources and the home page. */
 .res-thumb.guide.quiz { background: var(--surface); color: var(--ink); border: 1px solid var(--gold-soft); box-shadow: inset 3px 0 0 var(--gold), var(--shadow); }
 .res-thumb.guide.quiz small { color: var(--gold); opacity: 1; }
+
+/* Free-tool teaser (owner, 2026-12-08): a colour outside the brand on purpose (teal), so it stands out.
+   White on #0F5C6E = 7.6:1. Bottom-right on desktop, above the phone bar on phones; never covers the page. */
+.quiz-teaser {
+  position: fixed; right: 20px; bottom: 20px; z-index: 40; width: min(380px, calc(100vw - 32px));
+  display: grid; grid-template-columns: 1fr auto; gap: 12px 14px; align-items: center;
+  padding: 18px 18px 18px 20px; border-radius: 16px; background: #0F5C6E; color: #fff;
+  box-shadow: 0 12px 32px rgba(15, 30, 35, .28);
+  opacity: 0; transform: translateY(16px); transition: opacity .25s ease, transform .25s ease;
+}
+.quiz-teaser.in { opacity: 1; transform: none; }
+.quiz-teaser[hidden] { display: none; }
+.quiz-teaser-text { display: flex; flex-direction: column; gap: 4px; grid-column: 1 / 2; line-height: 1.35; }
+.quiz-teaser-label { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #BFE6EE; }
+.quiz-teaser strong { font-family: var(--serif); font-weight: 500; font-size: 19px; color: #fff; }
+.quiz-teaser-text > span:last-child { font-size: 14.5px; color: #E2F3F6; }
+.quiz-teaser-cta { grid-column: 1 / -1; justify-self: start; min-height: 44px; background: #fff; color: #0F5C6E; }
+.quiz-teaser-cta:hover { background: #E2F3F6; color: #0B4655; }
+.quiz-teaser-close { grid-column: 2; grid-row: 1; align-self: start; display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; margin: -6px -6px 0 0; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+.quiz-teaser-close:hover { background: rgba(255, 255, 255, .14); }
+.quiz-teaser :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .quiz-teaser { left: 16px; right: 16px; width: auto; bottom: calc(77px + env(safe-area-inset-bottom)); padding: 14px 14px 14px 16px; }
+  .quiz-teaser strong { font-size: 17px; }
+}
+@media (max-height: 480px) { .quiz-teaser { bottom: 12px; } }
+@media print { .quiz-teaser { display: none !important; } }
+.hero-quiz { margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .quiz-teaser { transition: none; } }
