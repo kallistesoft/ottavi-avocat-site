@@ -16,6 +16,10 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^ottavilawfirm\.com$ [NC]
 RewriteRule ^ https://www.ottavilawfirm.com%{REQUEST_URI} [R=301,L]
 
+# Stable address for the gift-voucher questionnaire: /bon (printed in the QR codes and emails).
+# Temporary redirect (302) so the destination can change later (e.g. to a questionnaire on this site) without reprinting QR codes.
+RewriteRule ^bon/?$ https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Shr5En9--kKW9oLpMbPvr9qAmmNAQsVEtcRXykF1_25UOU4wNDM4U0hKRlQyUUtMWkk0WjhOTTA3UC4u [R=302,L,NE]
+
 # Browser cache. CSS and JS links carry a ?v= hash, so they can stay cached for a long time.
 <IfModule mod_expires.c>
   ExpiresActive On
