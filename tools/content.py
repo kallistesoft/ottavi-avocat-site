@@ -25,12 +25,12 @@ ADDRESS = dict(street='236 Paint Horse Drive', city='Cochrane', region='AB', pos
 PAGES = ['home', 'services', 'ressources', 'cabinet', 'contact']
 LEGAL_PAGES = ['cgv', 'privacy']
 # Reachable only by a link Me Poughon sends: noindex, not in the nav, the sitemap or robots-allowed paths.
-HIDDEN_PAGES = ['form', 'formRP', 'outil']
+HIDDEN_PAGES = ['form', 'formRP', 'outil', 'bonQ']
 # French only: no English version is generated.
-FR_ONLY = ['form', 'formRP', 'outil']
+FR_ONLY = ['form', 'formRP', 'outil', 'bonQ']
 URL = {
-    'fr': {'home': '/', 'services': '/services/', 'ressources': '/ressources/', 'cabinet': '/cabinet/', 'contact': '/contact/', 'cgv': '/cgv/', 'privacy': '/confidentialite/', 'form': '/formulaire/mobilite-francophone/', 'formRP': '/formulaire/immigration-permanente/', 'outil': '/outil/mobilite-francophone/'},
-    'en': {'home': '/en/', 'services': '/en/services/', 'ressources': '/en/resources/', 'cabinet': '/en/firm/', 'contact': '/en/contact/', 'cgv': '/en/terms/', 'privacy': '/en/privacy/', 'form': '/en/', 'formRP': '/en/', 'outil': '/en/'},
+    'fr': {'home': '/', 'services': '/services/', 'ressources': '/ressources/', 'cabinet': '/cabinet/', 'contact': '/contact/', 'cgv': '/cgv/', 'privacy': '/confidentialite/', 'form': '/formulaire/mobilite-francophone/', 'formRP': '/formulaire/immigration-permanente/', 'outil': '/outil/mobilite-francophone/', 'bonQ': '/bon-questionnaire/'},
+    'en': {'home': '/en/', 'services': '/en/services/', 'ressources': '/en/resources/', 'cabinet': '/en/firm/', 'contact': '/en/contact/', 'cgv': '/en/terms/', 'privacy': '/en/privacy/', 'form': '/en/', 'formRP': '/en/', 'outil': '/en/', 'bonQ': '/en/'},
 }
 T = {
     'fr': dict(
@@ -424,3 +424,15 @@ T['en'].update(
     teaserText='A few questions, pathways to explore right away.', teaserCta='Take the test', teaserClose='Close',
     heroQuiz='Which program could fit you? Take the free test',
 )
+
+# Gift-voucher questionnaire (/bon-questionnaire/): questions in tools/bon-questions.json, engine in assets/bon/bon.js,
+# answers sent by email through api/audit-bon.php.
+T['fr'].update(
+    bonEyebrow='Bon cadeau · Audit Éclair', bonTitle='Votre questionnaire d\'audit',
+    bonLead="Répondez à votre rythme, environ 10 minutes. Vos réponses sont envoyées par courriel à Me Poughon à la fin, et ne sont pas conservées sur ce site.",
+    bonNoscript="Ce questionnaire a besoin de JavaScript. Activez-le dans votre navigateur, ou écrivez-nous à",
+)
+T['fr']['titles']['bonQ'] = 'Questionnaire du bon cadeau'
+T['fr']['descs']['bonQ'] = "Questionnaire de l'Audit Éclair offert en bon cadeau."
+T['en']['titles']['bonQ'] = 'Gift voucher questionnaire'
+T['en']['descs']['bonQ'] = 'Questionnaire for the Express Audit gift voucher.'

@@ -1,8 +1,8 @@
-# Free tool's results email (resultats.php). Only resultats.php is reachable from the web: the generated texts and the
+# Free tool's results email (resultats.php) and gift-voucher questionnaire (audit-bon.php). Only these two are reachable from the web: the generated texts and the
 # config written at deploy time (secrets) are read by PHP from disk, never served.
 Options -Indexes
 DirectoryIndex disabled
-<FilesMatch "^(config|programmes-data)\.php$">
+<FilesMatch "^(config|programmes-data|audit-bon-data)\.php$">
   Require all denied
 </FilesMatch>
 <FilesMatch "\.(json|txt|log|md|bak)$">
