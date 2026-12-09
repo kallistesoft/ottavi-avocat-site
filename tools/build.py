@@ -15,7 +15,7 @@ import shutil
 import subprocess
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
-from content import (ADDRESS, AUDIT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
+from content import (ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -445,6 +445,7 @@ def services(lang):
         {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
         <p class="callout">{t["auditBonus"]}</p>
         <a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>
+        {gift_btn(t)}
         {audit_after(lang)}
         <a class="link-arrow" href="{u["auditWorker"]}">{t["awMore"]}{ico("arrow", 18)}</a>
       </aside>
@@ -504,11 +505,19 @@ def services(lang):
 {final_cta(lang)}'''
 
 
+def gift_btn(t, small=False):
+    """Big gift button: same path for everyone (audit page, then this button, then the gift order page)."""
+    gift = ('<svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+            'stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8c-2.5 0-4-1-4-2.5S9 3 10.5 3C12 3 12 5.5 12 8zm0 0c2.5 0 4-1 4-2.5S15 3 13.5 3C12 3 12 5.5 12 8z"/></svg>')
+    note = '' if small else f'<p class="gift-note">{t["giftNote"]}</p>'
+    return f'<a class="btn btn-gift btn-lg" href="{GIFT}" rel="noopener">{gift}<span>{t["giftCta"]}</span></a>{note}'
+
+
 def audit_worker(lang):
     """Dedicated worker audit sales page. Bands alternate light / dark; the buy button appears three times."""
     t, u = T[lang], URL[lang]
     me = 'Me ' if lang == 'fr' else ''
-    buy = f'<a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>'
+    buy = f'<a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>' + gift_btn(t, small=True)
     audience = ''.join(f'<li>{ico(kind, 28)}<span><strong>{lead}</strong> {rest}</span></li>' for kind, lead, rest in t['awFor'])
     report = ''.join(f'<li>{ico("check", 18)}<span><strong>{lead}&nbsp;:</strong> {rest}</span></li>' if lang == 'fr'
                      else f'<li>{ico("check", 18)}<span><strong>{lead}:</strong> {rest}</span></li>' for lead, rest in t['awGet'])
@@ -608,6 +617,7 @@ def audit_worker(lang):
     </div>
     <div class="btn-row">
       <a class="btn btn-light btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>
+      {gift_btn(t, small=True)}
       <a class="btn btn-ghost-light btn-lg" href="{u["services"]}#consultations">{t["heroPrimary"]}</a>
     </div>
   </div>
