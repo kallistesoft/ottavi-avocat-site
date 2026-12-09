@@ -588,3 +588,11 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 .free-badge.lg { font-size: clamp(20px, 2.4vw, 26px); padding: 9px 20px 9px 16px; }
 .quiz-teaser .free-badge { font-size: 16px; padding: 5px 13px 5px 11px; }
 @media print { .free-badge { background: none !important; color: #000 !important; border: 2px solid #000; box-shadow: none; } }
+
+/* Gift button: gold, with a soft pulse (off for reduced motion) */
+.btn-gift { background: var(--gold); border-color: var(--gold); color: var(--ink); gap: 10px; width: 100%; margin-top: 12px; font-weight: 600; animation: gift-pulse 2.6s ease-out infinite; }
+.btn-gift:hover { filter: brightness(.96); color: var(--ink); }
+.btn-row .btn-gift { width: auto; margin-top: 0; }
+.gift-note { margin: 8px 0 0; font-size: 14px; text-align: center; color: var(--muted, #5b5b5b); }
+@keyframes gift-pulse { 0% { box-shadow: 0 0 0 0 rgba(217, 185, 121, .55); } 70% { box-shadow: 0 0 0 14px rgba(217, 185, 121, 0); } 100% { box-shadow: 0 0 0 0 rgba(217, 185, 121, 0); } }
+@media (prefers-reduced-motion: reduce) { .btn-gift { animation: none; } }

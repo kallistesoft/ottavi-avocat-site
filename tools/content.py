@@ -10,6 +10,8 @@ PHONE_TEL = '+15793728150'
 CALENDLY = 'https://calendly.com/vanessa-poughon-avocat/consultation-immigration-canadienne-60-mn'
 CALENDLY_FLASH = 'https://calendly.com/vanessa-poughon-avocat/consultation-flash-20mn-150-taxes'
 AUDIT = 'https://a5c6-contact.systeme.io/commande-22ec70a7'
+# Gift voucher order page (Canada, valid 3 months): same path for everyone, from the audit page.
+GIFT = 'https://a5c6-contact.systeme.io/commande-22ec70a7-5cb49b03'
 GUIDE_FREE = 'https://a5c6-contact.systeme.io/guidegratuit'
 # systeme.io page of the "S'installer au Canada" guide, to come; while empty, its buttons go to the contact page.
 INSTALL_GUIDE = 'https://a5c6-contact.systeme.io/sinstaller-au-canada'
@@ -43,7 +45,7 @@ T = {
         photo='[Photo actuelle du site]', photoLabel='Me Vanessa Poughon, avocate en immigration canadienne',
         audit="Audit Éclair — Travailleur", auditBlurb="Un questionnaire de 3 minutes, une analyse personnelle de vos réponses et un bilan détaillé sous 48 h.",
         auditSteps=["Réglez votre audit en toute sécurité.", "Répondez au questionnaire personnalisé (3 minutes).", "J'analyse personnellement votre profil.", "Recevez votre bilan stratégique détaillé sous 48 h (points forts, points faibles, programmes ciblés)."],
-        auditPrice='49 $', auditUnit='CAD + taxes applicables', auditEuro='Crédité en cas de consultation ultérieure', auditCta="Réserver mon audit", auditCardCta='Obtenir un audit', heroAudit='Audit Éclair · 49 $ CAD',
+        auditPrice='49 $', auditUnit='CAD + taxes applicables', auditEuro='Crédité en cas de consultation ultérieure', auditCta="Réserver mon audit", giftCta="Offrir l'audit à quelqu'un", giftNote='Un bon cadeau valable 3 mois, à offrir par courriel ou à imprimer.', auditCardCta='Obtenir un audit', heroAudit='Audit Éclair · 49 $ CAD',
         auditHook="Immigrer au Canada : connaissez vos options avant de vous lancer.",
         auditPitch="Votre projet d'immigration est un investissement. Mieux vaut savoir quelles voies correspondent à votre profil avant de vous engager.",
         auditStakes=["Avant de dépenser des milliers de dollars inutilement ou de perdre des mois précieux, assurez-vous de prendre la bonne voie.",
@@ -105,7 +107,7 @@ T = {
         photo='[Current site photo]', photoLabel='Vanessa Poughon, Canadian immigration lawyer',
         audit='Express Audit — Worker', auditBlurb='A 3-minute questionnaire, a personal analysis of your answers and a detailed report within 48 hours.',
         auditSteps=['Pay for your audit securely.', 'Answer the personalized questionnaire (3 minutes).', 'I personally analyze your profile.', 'Receive your detailed strategic report within 48 hours (strengths, weaknesses, programs to target).'],
-        auditPrice='$49', auditUnit='CAD + applicable taxes', auditEuro='Credited toward a later consultation', auditCta='Book my audit', auditCardCta='Get an audit', heroAudit='Express audit · CAD $49',
+        auditPrice='$49', auditUnit='CAD + applicable taxes', auditEuro='Credited toward a later consultation', auditCta='Book my audit', giftCta='Give the audit as a gift', giftNote='A gift voucher valid for 3 months, to send by email or print.', auditCardCta='Get an audit', heroAudit='Express audit · CAD $49',
         auditHook='Immigrating to Canada: know your options before you start.',
         auditPitch="Your immigration project is an investment. It is best to know which pathways fit your profile before you commit.",
         auditStakes=['Before spending thousands of dollars for nothing or losing precious months, make sure you are on the right path.',
