@@ -274,6 +274,7 @@ def home(lang):
         external = '' if o['href'].startswith('/') else ' rel="noopener"'
         rows += f'''
       <article class="choose-row{' featured' if o.get('featured') else ''}">
+        {('<span class="choose-badge">' + t["startBadge"] + '</span>') if o.get('featured') else ''}
         <p class="choose-need">{o["need"]}</p>
         <a class="btn btn-primary" href="{o["href"]}"{external}><span class="btn-name">{o["title"]}</span><span class="btn-price">{re.search(r'price-amount">(.*?)</span>', o["price"]).group(1)}</span></a>
       </article>'''
