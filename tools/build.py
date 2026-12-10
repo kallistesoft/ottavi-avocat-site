@@ -481,6 +481,7 @@ def services(lang):
 
 {mandate}
 
+<section class="section fees"><div class="wrap"><p class="fine">{t["feesShort"]} <a href="{URL[lang]["cgv"]}">{t["feesLink"]}</a></p></div></section>
 
 <section id="alberta" class="section">
   <div class="wrap ebook-detail">

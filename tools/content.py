@@ -366,6 +366,7 @@ T['en'].update(
 
 # Ethics review (2026-12-03): fees note (Code de déontologie des avocats, art. 146-150) and a site-wide disclaimer.
 T['fr'].update(
+    feesShort='Honoraires en dollars canadiens, taxes en sus.', feesLink='Détails dans nos conditions générales de vente.',
     feesTitle='À savoir sur nos honoraires',
     feesNote=["Les prix affichés sont nos honoraires, en dollars canadiens, taxes applicables en sus.",
               "Ils ne comprennent pas les frais gouvernementaux exigés par IRCC (frais de traitement, données biométriques, droit de résidence permanente…) ni les autres débours (traductions, tests de langue, évaluation des diplômes…), que vous payez directement.",
@@ -373,6 +374,7 @@ T['fr'].update(
     disclaimer="Le contenu de ce site est de l'information générale et ne constitue pas un avis juridique. Un avis juridique suppose l'analyse de votre situation dans le cadre d'une consultation ou d'un mandat.",
 )
 T['en'].update(
+    feesShort='Fees in Canadian dollars, plus taxes.', feesLink='Details in our terms of sale.',
     feesTitle='About our fees',
     feesNote=["Prices shown are our professional fees, in Canadian dollars, plus applicable taxes.",
               "They do not include government fees charged by IRCC (processing fees, biometrics, right of permanent residence fee…) or other disbursements (translations, language tests, credential assessments…), which you pay directly.",
