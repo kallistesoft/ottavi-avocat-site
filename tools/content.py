@@ -161,7 +161,7 @@ T = {
 
 # Texts added with the Ivoire redesign.
 T['fr'].update(
-    heroTitle="Immigrer au Canada,<br><em>accompagné par une avocate.</em>",
+    heroTitle="Immigrer au Canada,<br><em>accompagné par Me Poughon.</em>",
     heroPrimary='Réserver une consultation', heroSecondary="Faire l'Audit Éclair · 49 $",
     trust=["Membre du Barreau du Québec · n°&nbsp;381467&#8209;0", "Accompagnement à distance, où que vous soyez dans le monde"],
     chooseEyebrow='Services', chooseTitle='Par où commencer&nbsp;?',
@@ -197,7 +197,7 @@ T['fr'].update(
     per='', priceFrom='',
 )
 T['en'].update(
-    heroTitle='Immigrate to Canada,<br><em>with a lawyer by your side.</em>',
+    heroTitle='Immigrate to Canada,<br><em>with Me Poughon by your side.</em>',
     heroPrimary='Book a consultation', heroSecondary='Take the Express Audit · $49',
     trust=['Member of the Barreau du Québec · no.&nbsp;381467&#8209;0', 'Remote support, wherever you are in the world'],
     chooseEyebrow='Services', chooseTitle='Where to start?',
@@ -280,12 +280,12 @@ T['fr'].update(
     shortBioCta='Découvrir le cabinet',
     faqEyebrow='FAQ', faqTitle="Questions fréquentes sur l'Audit Éclair",
     faq=[
-        ("Qu'est-ce que l'Audit Éclair ?", "<p>C'est une analyse rapide de votre situation, faite par une avocate en immigration canadienne : vous recevez un bilan écrit qui fait le point sur les options possibles pour votre projet.</p>"),
+        ("Qu'est-ce que l'Audit Éclair ?", "<p>C'est une analyse rapide de votre situation, faite par Me Poughon, avocate en immigration canadienne : vous recevez un bilan écrit qui fait le point sur les options possibles pour votre projet.</p>"),
         ("Combien ça coûte ?", "<p>49 $ CAD + taxes applicables. Ce montant est crédité si vous prenez ensuite une consultation avec Me Poughon.</p>"),
         ("Comment ça se passe ?", "<ol><li>Vous réglez l'audit en ligne.</li><li>Vous remplissez le questionnaire.</li><li>Vous recevez votre bilan par courriel, sous 24 à 48 h.</li></ol>"),
         ("Quel est le délai pour recevoir mon bilan ?", "<p>24 à 48 h après réception du questionnaire complété. En cas d'affluence, le délai peut être un peu plus long, mais c'est rare.</p>"),
         ("Puis-je être remboursé(e) ?", "<p>Pas de remboursement, sauf si l'audit n'est jamais envoyé.</p>"),
-        ("Est-ce un avis juridique ?", "<p>Le bilan est une première analyse personnalisée, préparée par une avocate à partir de vos seules déclarations, sans examen de vos documents. Pour un avis juridique complet sur votre dossier, il faut prendre une consultation.</p>"),
+        ("Est-ce un avis juridique ?", "<p>Le bilan est une première analyse personnalisée, préparée par Me Poughon à partir de vos seules déclarations, sans examen de vos documents. Pour un avis juridique complet sur votre dossier, il faut prendre une consultation.</p>"),
         ("Je vis en France / hors du Canada : puis-je faire l'audit ?", "<p>Oui, l'audit se fait entièrement en ligne, quel que soit votre pays de résidence.</p>"),
         ("Mes documents et informations sont-ils confidentiels ?", "<p>Oui, les informations que vous transmettez sont traitées de façon confidentielle et ne servent qu'à préparer votre bilan.</p>"),
         ("Puis-je choisir la consultation directement, sans audit ?", f'<p>Oui, vous pouvez <a href="{CALENDLY}" rel="noopener">réserver une consultation de 60 minutes</a>.</p>'),
@@ -301,12 +301,12 @@ T['en'].update(
     shortBioCta='About the firm',
     faqEyebrow='FAQ', faqTitle='Express Audit: frequently asked questions',
     faq=[
-        ("What is the Express Audit?", "<p>A quick review of your situation by a Canadian immigration lawyer: you receive a written report that sets out the possible options for your project.</p>"),
+        ("What is the Express Audit?", "<p>A quick review of your situation by Me Poughon, a Canadian immigration lawyer: you receive a written report that sets out the possible options for your project.</p>"),
         ("How much does it cost?", "<p>CAD $49 + applicable taxes. This amount is credited if you then book a consultation with Me Poughon.</p>"),
         ("How does it work?", "<ol><li>You pay for the audit online.</li><li>You fill in the questionnaire.</li><li>You receive your report by email, within 24 to 48 hours.</li></ol>"),
         ("How long until I get my report?", "<p>24 to 48 hours after we receive your completed questionnaire. When it is busy, it can take slightly longer, but that is rare.</p>"),
         ("Can I get a refund?", "<p>No refund, unless the audit is never sent.</p>"),
-        ("Is this legal advice?", "<p>The report is a first personalized analysis, prepared by a lawyer from your own statements only, without reviewing your documents. For full legal advice on your file, you need to book a consultation.</p>"),
+        ("Is this legal advice?", "<p>The report is a first personalized analysis, prepared by Me Poughon from your own statements only, without reviewing your documents. For full legal advice on your file, you need to book a consultation.</p>"),
         ("I live in France / outside Canada: can I take the audit?", "<p>Yes, the audit is done entirely online, whatever your country of residence.</p>"),
         ("Are my documents and information confidential?", "<p>Yes, the information you send is treated confidentially and is used only to prepare your report.</p>"),
         ("Can I book a consultation directly, without the audit?", f'<p>Yes, you can <a href="{CALENDLY}" rel="noopener">book a 60-minute consultation</a>.</p>'),
