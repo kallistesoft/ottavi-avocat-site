@@ -302,7 +302,7 @@ def home(lang):
   </div>
 </section>
 
-<section class="section">
+<section class="section choose-section">
   <div class="wrap">
     {section_head(t["chooseEyebrow"], t["chooseTitle"], t["chooseLead"])}
     <div class="choose">{rows}
@@ -481,7 +481,7 @@ def services(lang):
 
 {mandate}
 
-{fees_note(lang)}
+<section class="section fees"><div class="wrap"><p class="fine">{t["feesShort"]} <a href="{URL[lang]["cgv"]}">{t["feesLink"]}</a></p></div></section>
 
 <section id="alberta" class="section">
   <div class="wrap ebook-detail">
@@ -546,7 +546,7 @@ def audit_worker(lang):
 
 <section class="section">
   <div class="wrap">
-    {section_head(t["awForEyebrow"], t["awForTitle"], t["auditStakes"][0])}
+    {section_head(t["awForEyebrow"], t["awForTitle"], t["awForLead"])}
     <ul class="why aw-for">{audience}</ul>
   </div>
 </section>
@@ -557,7 +557,6 @@ def audit_worker(lang):
       {section_head(t["awGetEyebrow"], t["awGetTitle"], t["awGetLead"])}
       <ul class="checks aw-report">{report}</ul>
       <p class="fine">{t["auditDisclaimer"]}</p>
-      <div class="fees-inline">{''.join(f'<p class="fine">{x}</p>' for x in t["feesNote"])}</div>
     </div>
     <aside class="price-card audit-card">
       {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
