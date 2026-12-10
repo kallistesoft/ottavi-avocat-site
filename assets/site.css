@@ -590,12 +590,15 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 @media print { .free-badge { background: none !important; color: #000 !important; border: 2px solid #000; box-shadow: none; } }
 
 /* Gift button: gold, with a soft pulse (off for reduced motion) */
-.btn-gift { background: #D9B979; border: 2px solid var(--gold); color: var(--ink); gap: 12px; width: 100%; margin-top: 12px; font-weight: 600; animation: gift-pulse 2.6s ease-out infinite; }
-.btn-gift:hover, .btn-gift:focus-visible { background: #E4C98F; color: var(--ink); }
-.btn-gift .gift-ico { width: 30px; height: 30px; flex: none; }
+.btn-gift { background: var(--dark-2); border: 2px solid var(--gold-fill); color: var(--gold-fill); gap: 12px; width: 100%; margin-top: 12px; font-weight: 600; animation: gift-pulse 2.6s ease-out infinite; }
+.btn-gift:hover, .btn-gift:focus-visible { background: var(--dark); color: #F2DDA8; border-color: #F2DDA8; }
+.btn-gift .gift-ico { width: 32px; height: 32px; flex: none; overflow: visible; filter: drop-shadow(0 0 5px rgba(217, 185, 121, .55)); }
+.btn-gift .gift-glints circle { opacity: 0; animation: gift-glint 2.8s ease-in-out infinite; }
+.btn-gift .gift-glints .g2 { animation-delay: .7s; } .btn-gift .gift-glints .g3 { animation-delay: 1.4s; } .btn-gift .gift-glints .g4 { animation-delay: 2.1s; }
+@keyframes gift-glint { 0%, 100% { opacity: 0; transform: scale(.4); } 45% { opacity: 1; transform: scale(1.5); } 70% { opacity: 0; transform: scale(.6); } }
 .btn-row .btn-gift { width: auto; margin-top: 0; }
 .gift-note { margin: 8px 0 0; font-size: 14px; text-align: center; color: var(--muted, #5b5b5b); }
-@keyframes gift-pulse { 0% { box-shadow: 0 0 0 0 rgba(217, 185, 121, .55); } 70% { box-shadow: 0 0 0 14px rgba(217, 185, 121, 0); } 100% { box-shadow: 0 0 0 0 rgba(217, 185, 121, 0); } }
+@keyframes gift-pulse { 0% { box-shadow: 0 0 0 0 rgba(217, 185, 121, .5), 0 0 14px rgba(217, 185, 121, .25); } 70% { box-shadow: 0 0 0 14px rgba(217, 185, 121, 0), 0 0 22px rgba(217, 185, 121, .1); } 100% { box-shadow: 0 0 0 0 rgba(217, 185, 121, 0), 0 0 14px rgba(217, 185, 121, .25); } }
 /* Gift icon: a discreet hop and the lid lifts, every few seconds; on hover the lid opens. */
 .gift-ico { overflow: visible; }
 .gift-ico .gift-box, .gift-ico .gift-lid, .gift-ico .gift-spark { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -608,4 +611,4 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 @keyframes gift-hop { 0%, 62%, 100% { transform: translateY(0) scale(1, 1); } 66% { transform: translateY(1px) scale(1.06, .92); } 71% { transform: translateY(-5px) scale(.97, 1.04); } 76% { transform: translateY(0) scale(1.05, .94); } 81% { transform: translateY(-2px); } 85% { transform: translateY(0); } }
 @keyframes gift-lid { 0%, 70%, 100% { transform: translateY(0) rotate(0); } 76%, 90% { transform: translateY(-3px) rotate(-16deg); } 96% { transform: translateY(0) rotate(0); } }
 @keyframes gift-spark { 0%, 74%, 94%, 100% { opacity: 0; } 80%, 88% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .btn-gift, .btn-gift .gift-ico, .btn-gift .gift-lid, .btn-gift .gift-spark { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-gift, .btn-gift .gift-ico, .btn-gift .gift-lid, .btn-gift .gift-spark, .btn-gift .gift-glints circle { animation: none; } }
