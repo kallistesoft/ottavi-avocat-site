@@ -507,10 +507,12 @@ def services(lang):
 
 def gift_btn(t, small=False):
     """Big gift button: same path for everyone (audit page, then this button, then the gift order page)."""
-    gift = ('<svg class="ico gift-ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-            'stroke-linecap="round" stroke-linejoin="round"><g class="gift-box"><path d="M5 12v9h14v-9M12 12v9"/></g>'
-            '<g class="gift-lid"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v4M12 8c-2.5 0-4-1-4-2.5S9 3 10.5 3C12 3 12 5.5 12 8zm0 0c2.5 0 4-1 4-2.5S15 3 13.5 3C12 3 12 5.5 12 8z"/></g>'
-            '<g class="gift-spark" stroke-width="1.5"><path d="M4 4l1.2 1.2M20 4l-1.2 1.2M12 0.8v1.4"/></g></svg>')
+    gift = ('<svg class="ico gift-ico" aria-hidden="true" width="30" height="30" viewBox="-2 -3 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+            '<g class="gift-box"><rect x="5" y="12" width="14" height="9.5" rx="1.2" fill="#D9B979"/><rect x="11" y="12" width="2" height="9.5" fill="#2B2327"/></g>'
+            '<g class="gift-lid"><rect x="3" y="8" width="18" height="4.2" rx="1.2" fill="#EBD7A8"/><rect x="11" y="8" width="2" height="4.2" fill="#2B2327"/>'
+            '<path d="M12 8c-2.6 0-4.2-1-4.2-2.6S9.3 2.8 10.8 2.8C12.3 2.8 12 5.6 12 8zm0 0c2.6 0 4.2-1 4.2-2.6s-1.5-2.6-3-2.6C11.7 2.8 12 5.6 12 8z" stroke="#D9B979" stroke-width="1.6"/></g>'
+            '<g class="gift-spark" stroke="#F2DDA8" stroke-width="1.5"><path d="M3 3.5l1.3 1.3M21 3.5l-1.3 1.3M12 -1.4v1.8"/></g>'
+            '<g class="gift-glints" fill="#F2DDA8"><circle class="g1" cx="-0.6" cy="10" r=".9"/><circle class="g2" cx="23.2" cy="3.6" r=".8"/><circle class="g3" cx="22.5" cy="-1.5" r=".7"/><circle class="g4" cx="1" cy="-1" r=".7"/></g></svg>')
     note = '' if small else f'<p class="gift-note">{t["giftNote"]}</p>'
     return f'<a class="btn btn-gift btn-lg" href="{GIFT}" rel="noopener">{gift}<span>{t["giftCta"]}</span></a>{note}'
 
