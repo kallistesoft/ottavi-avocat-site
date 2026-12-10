@@ -198,16 +198,18 @@ a:not([class]):focus-visible, .link-arrow:focus-visible { border-radius: 4px; }
 /* The audit is the entry offer: gold frame and a deeper shadow so it stands out first. */
 .choose-row.featured { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset, 0 4px 8px rgba(127, 97, 40, .25), 0 16px 32px rgba(127, 97, 40, .34), 0 32px 60px rgba(127, 97, 40, .24); }
 .choose-row.featured:hover { box-shadow: 0 0 0 1px var(--gold) inset, 0 6px 12px rgba(127, 97, 40, .3), 0 22px 42px rgba(127, 97, 40, .4), 0 38px 70px rgba(127, 97, 40, .28); }
-.choose-need { font-family: var(--serif); font-size: 26px; line-height: 1.2; font-weight: 500; color: var(--ink); font-variation-settings: 'opsz' 48; }
+.choose-need { font-family: var(--serif); font-size: 22px; line-height: 1.2; font-weight: 500; color: var(--ink); font-variation-settings: 'opsz' 48; }
 .choose-offer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
 .choose-offer .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
 .choose-offer .price-note { display: none; }
 .choose-offer h3 { font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: 0; }
 .choose-offer .price-amount { font-size: 22px; }
+.choose-offer .price-unit { display: none; }
 .choose-row .btn { min-width: 210px; }
 @media (prefers-reduced-motion: reduce) { .choose-row, .choose-row:hover { transition: none; transform: none; } }
 @media (max-width: 860px) {
-  .choose-row { grid-template-columns: 1fr; padding: 22px; gap: 12px; }
+  .choose-row { grid-template-columns: 1fr; padding: 16px 18px; gap: 8px; }
+  .choose-row .btn { padding-top: 12px; padding-bottom: 12px; }
   .choose-row .btn { width: 100%; min-width: 0; }
 }
 
@@ -619,9 +621,18 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 @keyframes gift-spark { 0%, 74%, 94%, 100% { opacity: 0; } 80%, 88% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .btn-gift, .btn-gift .gift-ico, .btn-gift .gift-lid, .btn-gift .gift-spark, .btn-gift .gift-glints circle { animation: none; } }
 
-/* Services block on the home page: pink-to-dark gradient so the white cards stand out. */
-.choose-section { background: linear-gradient(180deg, #E7C3D5 0%, #A9708C 35%, #4A3340 70%, #1F1A1C 100%); }
-.choose-section .eyebrow { color: var(--gold-dark); }
-.choose-section .link-arrow { color: var(--gold-fill); }
-.choose-section .choose-row { box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
-.choose-section .choose-row.featured { border-color: var(--gold-fill); box-shadow: 0 0 0 2px var(--gold-fill), 0 0 30px rgba(217, 185, 121, .5), 0 14px 36px rgba(0, 0, 0, .4); }
+/* Services block on the home page: black-to-sand gradient with a gold glow, black cards with a thin gold line, gold buttons carrying the offer name and price. */
+.choose-section { background: radial-gradient(ellipse 80% 35% at 50% 0%, rgba(217, 185, 121, .25), transparent 70%), linear-gradient(180deg, #0B0809 0%, #3A2F2A 40%, #D8C7A8 100%); }
+.choose-section .eyebrow { color: var(--gold-fill); }
+.choose-section h2 { color: var(--on-dark); }
+.choose-section .section-head p { color: var(--on-dark-2); }
+.choose-section .link-arrow { color: var(--ink); }
+.choose-section .choose-row { background: #1A1517; border: 1px solid var(--gold-fill); grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 20px; box-shadow: 0 14px 30px rgba(0, 0, 0, .45), 0 0 20px rgba(217, 185, 121, .18); }
+.choose-section .choose-row:hover { border-color: var(--gold-fill); }
+.choose-section .choose-row.featured { border-color: var(--gold-fill); box-shadow: 0 0 0 1px var(--gold-fill), 0 14px 30px rgba(0, 0, 0, .45), 0 0 28px rgba(217, 185, 121, .35); }
+.choose-section .choose-need { color: var(--on-dark); margin-bottom: 4px; }
+.choose-section .choose-row .btn { background: var(--gold-fill); border: 2px solid var(--gold-fill); color: var(--ink); box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.25; width: auto; min-width: 0; justify-self: center; padding: 7px 26px; }
+.choose-section .choose-row .btn:hover { background: #EBD7A8; border-color: #EBD7A8; color: var(--ink); }
+.choose-section .choose-row .btn-name { font-weight: 600; font-size: 14px; }
+.choose-section .choose-row .btn-price { font-size: 12px; font-weight: 500; }
+.choose-section .choose-note { margin: 14px 0 6px; font-size: 14px; color: var(--ink); }
