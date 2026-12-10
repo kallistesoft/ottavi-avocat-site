@@ -640,3 +640,13 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 .choose-section .choose-row .btn-name { font-weight: 800; font-size: 15px; color: #000; letter-spacing: .01em; }
 .choose-section .choose-row .btn-price { font-size: 12px; font-weight: 400; color: #5A4426; }
 .choose-section .choose-note { margin: 14px 0 6px; font-size: 14px; color: var(--ink); }
+
+/* Justified body text across the site (French hyphenation keeps the gaps small on phones).
+   Centred blocks (cards, badges, notes) keep their own alignment. */
+main p, main li, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.section-head.center p, .audit-card p, .audit-card li, .gift-note, .choose-row p, .badge, .eyebrow, .btn, .price, .price *, .free-badge, .tag, .callout, .callout p, .callout li { text-align: inherit; hyphens: manual; }
+.audit-card, .gift-note, .choose-row { text-align: center; }
+.audit-card .callout, .audit-card .callout * { text-align: left; }
+@media (max-width: 600px) { .short-bio p { text-align: center; } }
+main p, main li { hyphenate-limit-chars: 7 3 3; }
+.hero-text p, .page-hero p, .lead { text-align: left; hyphens: manual; }
