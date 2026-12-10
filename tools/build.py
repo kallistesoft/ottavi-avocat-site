@@ -626,14 +626,21 @@ def ressources(lang):
     t = T[lang]
     return f'''{page_head(t["nav"]["ressources"], t["resourcesTitle"], t["resourcesLead"])}
 
-<section id="quel-programme" class="section">
-  <div class="wrap res-info">
-    <div class="res-thumb guide quiz lg" aria-hidden="true"><span>{t["quizThumb"]}</span><small>{t["quizThumbSub"]}</small></div>
-    <div>
+<section id="quel-programme" class="section tool-section">
+  <div class="wrap res-info tool-info">
+    <div class="tool-mock" aria-hidden="true">
+      <div class="tool-bar"><i></i><i></i><i></i><span>{t["toolMockBar"]}</span></div>
+      <div class="tool-progress"><b></b></div>
+      <p class="tool-q">{t["toolMockQ"]}</p>
+      <ul class="tool-opts"><li>{t["toolMockO1"]}</li><li>{t["toolMockO2"]}</li><li>{t["toolMockO3"]}</li></ul>
+      <div class="tool-result">{t["toolMockRes"]}</div>
+    </div>
+    <div class="tool-text">
+      <span class="tool-kind">{t["toolKind"]}</span>
       <span class="free-badge">{t["freeBadge"]}</span>
       <h2>{t["quizCard"]}</h2>
       <ul class="checks">{li(t["quizPoints"], "checks")}</ul>
-      <a class="btn btn-primary" href="{URL[lang]["quiz"]}">{t["quizCta"]}</a>
+      <a class="btn btn-primary btn-lg tool-cta" href="{URL[lang]["quiz"]}"><span class="tool-cta-label">{t["quizCta"]}{ico("arrow", 20)}</span><small>{t["toolCtaSub"]}</small></a>
     </div>
   </div>
 </section>

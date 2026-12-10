@@ -402,6 +402,7 @@ T['fr'].update(
     quizCard="Quel programme d'immigration pour vous&nbsp;?", quizThumb='Quel programme ?', quizThumbSub='Outil gratuit',
     quizPoints=["Quelques questions courtes, environ 3 minutes", "Des pistes à explorer, affichées tout de suite", "Vos réponses restent dans votre navigateur : rien n'est envoyé automatiquement"],
     quizCta="Commencer l'outil",
+    toolKind='Outil interactif', toolCtaSub='Gratuit · environ 3 minutes', toolMockBar='Quel programme ?', toolMockQ='Quel est votre projet ?', toolMockO1='Travailler au Canada', toolMockO2='Étudier au Canada', toolMockO3="S'installer en famille", toolMockRes='3 pistes à explorer',
     freeBadge='100&nbsp;% gratuit',  # big badge on the tool page, its cards and the teaser (owner: « le gratuit doit être en gros »)
 )
 T['en'].update(
@@ -412,6 +413,7 @@ T['en'].update(
     quizCard='Which immigration program could fit you?', quizThumb='Which program?', quizThumbSub='Free tool',
     quizPoints=['A few short questions, about 3 minutes', 'Pathways to explore, shown right away', 'Your answers stay in your browser: nothing is sent automatically'],
     quizCta='Start the tool',
+    toolKind='Interactive tool', toolCtaSub='Free · about 3 minutes', toolMockBar='Which program?', toolMockQ='What is your project?', toolMockO1='Work in Canada', toolMockO2='Study in Canada', toolMockO3='Settle with family', toolMockRes='3 pathways to explore',
     freeBadge='100% free',
 )
 
