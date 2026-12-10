@@ -80,7 +80,7 @@ T = {
         installGuide="Guide «&nbsp;S'installer au Canada&nbsp;» : les 5 premières démarches",
         installPoints=["Les 5 premières démarches, dans le bon ordre", "Carte santé et permis de conduire, province par province", "Les fournisseurs d'eau, d'électricité, de gaz, d'assurance, de banque, de téléphone et d'Internet"],
         guideCta='Recevoir le guide', free='Gratuit', cv='Modèle de CV au format canadien', cvCta='Recevoir le modèle',
-        eyebrow='Me Vanessa Poughon, avocate', h1='Immigration <span>canadienne</span>',
+        eyebrow='Par Me Poughon, avocate en immigration', h1='Immigration <span>canadienne</span>',
         mailMe='Contactez-moi par courriel', facts='Coordonnées professionnelles',
         nlBlurb='Abonnez-vous à notre newsletter pour vous tenir informé des derniers changements en immigration canadienne.',
         subscribe="S'abonner", barLabel='Barreau', addrLabel='Adresse', specialty='Immigration canadienne',
@@ -142,7 +142,7 @@ T = {
         installGuide='“Settling in Canada” guide: the first 5 steps (in French)',
         installPoints=['The first 5 steps, in the right order', 'Health card and driver’s licence, province by province', 'Providers for water, power, gas, insurance, banking, phone and internet'],
         guideCta='Get the guide', free='Free', cv='Canadian-format CV template', cvCta='Get the template',
-        eyebrow='Vanessa Poughon, lawyer', h1='Canadian <span>immigration</span>',
+        eyebrow='By Me Poughon, immigration lawyer', h1='Canadian <span>immigration</span>',
         mailMe='Contact me by email', facts='Professional details',
         nlBlurb='Subscribe to our newsletter to stay informed about the latest changes in Canadian immigration.',
         subscribe='Subscribe', barLabel='Bar', addrLabel='Address', specialty='Canadian immigration',
@@ -161,7 +161,7 @@ T = {
 
 # Texts added with the Ivoire redesign.
 T['fr'].update(
-    heroTitle="Immigrer au Canada,<br><em>accompagné par Me Poughon.</em>",
+    heroTitle="Et si votre projet d'immigration au Canada était <em>réalisable&nbsp;?</em>",
     heroPrimary='Réserver une consultation', heroSecondary="Faire l'Audit Éclair · 49 $",
     trust=["Membre du Barreau du Québec · n°&nbsp;381467&#8209;0", "Accompagnement à distance, où que vous soyez dans le monde"],
     chooseEyebrow='Services', chooseTitle='Par où commencer&nbsp;?',
@@ -197,7 +197,7 @@ T['fr'].update(
     per='', priceFrom='',
 )
 T['en'].update(
-    heroTitle='Immigrate to Canada,<br><em>with Me Poughon by your side.</em>',
+    heroTitle='What if your immigration project to Canada were <em>achievable?</em>',
     heroPrimary='Book a consultation', heroSecondary='Take the Express Audit · $49',
     trust=['Member of the Barreau du Québec · no.&nbsp;381467&#8209;0', 'Remote support, wherever you are in the world'],
     chooseEyebrow='Services', chooseTitle='Where to start?',
