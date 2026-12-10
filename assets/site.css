@@ -627,7 +627,7 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 .choose-section h2 { color: var(--on-dark); }
 .choose-section .section-head p { color: var(--on-dark-2); }
 .choose-section .link-arrow { color: var(--ink); }
-.choose-section .choose-row { background: #1A1517; border: 1px solid rgba(217, 185, 121, .55); grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 20px; box-shadow: 0 14px 30px rgba(0, 0, 0, .45), 0 0 20px rgba(217, 185, 121, .18); }
+.choose-section .choose-row { background: #1A1517; border: 1px solid var(--gold-fill); grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 20px; box-shadow: 0 14px 30px rgba(0, 0, 0, .45), 0 0 20px rgba(217, 185, 121, .18); }
 .choose-section .choose-row:hover { border-color: var(--gold-fill); }
 .choose-section .choose-row.featured { border-color: var(--gold-fill); box-shadow: 0 0 0 1px var(--gold-fill), 0 14px 30px rgba(0, 0, 0, .45), 0 0 28px rgba(217, 185, 121, .35); }
 .choose-section .choose-need { color: var(--on-dark); margin-bottom: 4px; }
