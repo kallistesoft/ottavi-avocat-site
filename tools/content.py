@@ -275,8 +275,8 @@ T['fr'].update(
     auditAfter=["<strong>Délai :</strong> votre bilan sous 24 à 48 h après réception du questionnaire complété (un peu plus en cas d'affluence, mais c'est rare).",
                 "<strong>Remboursement :</strong> aucun, sauf si votre bilan ne vous est jamais envoyé.",
                 "<strong>Ensuite :</strong> après le paiement, vous recevez un questionnaire à remplir, puis votre bilan par courriel."],
-    shortBioTitle='Qui analyse votre dossier',
-    shortBio="Me Vanessa Poughon, avocate au Barreau du Québec, neuf ans d'expérience en droit de l'immigration et en droit criminel en France. Elle analyse personnellement chaque questionnaire et rédige votre bilan.",
+    shortBioTitle='Réalisé par',
+    shortBio="Me Poughon, avocate en immigration.",
     shortBioCta='Découvrir le cabinet',
     faqEyebrow='FAQ', faqTitle="Questions fréquentes sur l'Audit Éclair",
     faq=[
@@ -296,8 +296,8 @@ T['en'].update(
     auditAfter=["<strong>Timeframe:</strong> your report within 24 to 48 hours of receiving your completed questionnaire (slightly longer when it is busy, but that is rare).",
                 "<strong>Refunds:</strong> none, unless your report is never sent to you.",
                 "<strong>Next:</strong> after payment, you receive a questionnaire to fill in, then your report by email."],
-    shortBioTitle='Who reviews your file',
-    shortBio="Vanessa Poughon, member of the Barreau du Québec, with nine years of experience in immigration and criminal law in France. She personally reviews every questionnaire and writes your report.",
+    shortBioTitle='Prepared by',
+    shortBio="Vanessa Poughon, immigration lawyer.",
     shortBioCta='About the firm',
     faqEyebrow='FAQ', faqTitle='Express Audit: frequently asked questions',
     faq=[
