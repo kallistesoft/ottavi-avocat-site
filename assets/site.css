@@ -621,21 +621,18 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 @keyframes gift-spark { 0%, 74%, 94%, 100% { opacity: 0; } 80%, 88% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .btn-gift, .btn-gift .gift-ico, .btn-gift .gift-lid, .btn-gift .gift-spark, .btn-gift .gift-glints circle { animation: none; } }
 
-/* Services block on the home page: black section, black cards with a thin gold line and 01-04 numbers, small black buttons with gold outline carrying the offer name and price. */
-.choose-section { background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(217, 185, 121, .18), transparent 70%), #050304; }
+/* Services block on the home page: black-to-sand gradient with a gold glow, black cards with a thin gold line, gold buttons carrying the offer name and price. */
+.choose-section { background: radial-gradient(ellipse 80% 35% at 50% 0%, rgba(217, 185, 121, .25), transparent 70%), linear-gradient(180deg, #0B0809 0%, #3A2F2A 40%, #D8C7A8 100%); }
 .choose-section .eyebrow { color: var(--gold-fill); }
 .choose-section h2 { color: var(--on-dark); }
 .choose-section .section-head p { color: var(--on-dark-2); }
-.choose-section .link-arrow { color: var(--gold-fill); }
-.choose-section .choose-row { background: #0C0A0B; border: 1px solid rgba(217, 185, 121, .55); grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; box-shadow: 0 0 22px rgba(217, 185, 121, .12); counter-increment: n; position: relative; padding-top: 32px; gap: 20px; }
+.choose-section .link-arrow { color: var(--ink); }
+.choose-section .choose-row { background: #1A1517; border: 1px solid rgba(217, 185, 121, .55); grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 20px; box-shadow: 0 14px 30px rgba(0, 0, 0, .45), 0 0 20px rgba(217, 185, 121, .18); }
 .choose-section .choose-row:hover { border-color: var(--gold-fill); }
-.choose-section .choose { counter-reset: n; }
-.choose-section .choose-row::before { content: "0" counter(n); position: absolute; top: -9px; left: 50%; transform: translateX(-50%); background: #050304; color: var(--gold-fill); font: 600 11px var(--sans); letter-spacing: .25em; padding: 0 10px; line-height: 16px; }
-.choose-section .choose-need { margin-bottom: 4px; }
-.choose-section .choose-row.featured { border-color: var(--gold-fill); box-shadow: 0 0 0 1px var(--gold-fill), 0 0 28px rgba(217, 185, 121, .35); }
-.choose-section .choose-need { color: var(--on-dark); }
-.choose-section .choose-row .btn { background: #000; border: 2px solid var(--gold-fill); color: var(--gold-fill); box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.25; width: auto; min-width: 0; justify-self: center; padding: 7px 26px; }
-.choose-section .choose-row .btn:hover { background: var(--gold-fill); color: var(--ink); }
+.choose-section .choose-row.featured { border-color: var(--gold-fill); box-shadow: 0 0 0 1px var(--gold-fill), 0 14px 30px rgba(0, 0, 0, .45), 0 0 28px rgba(217, 185, 121, .35); }
+.choose-section .choose-need { color: var(--on-dark); margin-bottom: 4px; }
+.choose-section .choose-row .btn { background: var(--gold-fill); border: 2px solid var(--gold-fill); color: var(--ink); box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.25; width: auto; min-width: 0; justify-self: center; padding: 7px 26px; }
+.choose-section .choose-row .btn:hover { background: #EBD7A8; border-color: #EBD7A8; color: var(--ink); }
 .choose-section .choose-row .btn-name { font-weight: 600; font-size: 14px; }
 .choose-section .choose-row .btn-price { font-size: 12px; font-weight: 500; }
-.choose-section .choose-note { margin: 14px 0 6px; font-size: 14px; color: var(--on-dark-2); }
+.choose-section .choose-note { margin: 14px 0 6px; font-size: 14px; color: var(--ink); }
