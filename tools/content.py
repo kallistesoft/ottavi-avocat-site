@@ -45,7 +45,7 @@ T = {
         photo='[Photo actuelle du site]', photoLabel='Me Vanessa Poughon, avocate en immigration canadienne',
         audit="Audit Éclair", auditBlurb="Un questionnaire de <strong class=hl>3 minutes</strong>, une analyse personnelle de vos réponses et un <strong class=hl>bilan détaillé sous 24/48 h</strong>.",
         auditSteps=["Réglez votre audit en toute sécurité.", "Répondez au questionnaire personnalisé (3 minutes).", "Me Poughon analyse personnellement votre profil.", "Recevez votre bilan stratégique détaillé sous 24/48 h (points forts, points faibles, programmes ciblés)."],
-        auditPrice='49 $', auditUnit='CAD + taxes applicables', auditEuro='Crédité en cas de consultation ultérieure', auditCta="Réserver mon audit", giftCta="Offrir l'audit", giftNote='Un bon cadeau valable 3 mois, à offrir par courriel ou à imprimer.', auditCardCta='Obtenir un audit', heroAudit='Audit Éclair · 49 $ CAD',
+        auditPrice='49 $', auditUnit='CAD + taxes applicables', auditEuro='', auditCta="Réserver mon audit", giftCta="Offrir l'audit", giftNote='Un bon cadeau valable 3 mois, à offrir par courriel ou à imprimer.', auditCardCta='Obtenir un audit', heroAudit='Audit Éclair · 49 $ CAD',
         auditHook="Immigrer au Canada : connaissez vos options avant de vous lancer.",
         auditPitch="Votre projet d'immigration est <strong class=hl>un investissement</strong>. Mieux vaut savoir <strong class=hl>quelles voies correspondent à votre profil</strong> avant de vous engager.",
         auditStakes=["Avant de dépenser <strong class=hl>des milliers de dollars</strong> inutilement ou de perdre <strong class=hl>des mois précieux</strong>, assurez-vous de prendre la bonne voie.",
@@ -107,7 +107,7 @@ T = {
         photo='[Current site photo]', photoLabel='Vanessa Poughon, Canadian immigration lawyer',
         audit='Express Audit', auditBlurb='A <strong class=hl>3-minute questionnaire</strong>, a personal analysis of your answers and a <strong class=hl>detailed report within 24-48 hours</strong>.',
         auditSteps=['Pay for your audit securely.', 'Answer the personalized questionnaire (3 minutes).', 'Me Poughon personally analyzes your profile.', 'Receive your detailed strategic report within 24-48 hours (strengths, weaknesses, programs to target).'],
-        auditPrice='$49', auditUnit='CAD + applicable taxes', auditEuro='Credited toward a later consultation', auditCta='Book my audit', giftCta='Give the audit', giftNote='A gift voucher valid for 3 months, to send by email or print.', auditCardCta='Get an audit', heroAudit='Express audit · CAD $49',
+        auditPrice='$49', auditUnit='CAD + applicable taxes', auditEuro='', auditCta='Book my audit', giftCta='Give the audit', giftNote='A gift voucher valid for 3 months, to send by email or print.', auditCardCta='Get an audit', heroAudit='Express audit · CAD $49',
         auditHook='Immigrating to Canada: know your options before you start.',
         auditPitch="Your immigration project is <strong class=hl>an investment</strong>. It is best to know <strong class=hl>which pathways fit your profile</strong> before you commit.",
         auditStakes=['Before spending <strong class=hl>thousands of dollars</strong> for nothing or losing <strong class=hl>precious months</strong>, make sure you are on the right path.',
@@ -402,6 +402,7 @@ T['fr'].update(
     quizCard="Quel programme d'immigration pour vous&nbsp;?", quizThumb='Quel programme ?', quizThumbSub='Outil gratuit',
     quizPoints=["Quelques questions courtes, environ 3 minutes", "Des pistes à explorer, affichées tout de suite", "Vos réponses restent dans votre navigateur : rien n'est envoyé automatiquement"],
     quizCta="Commencer l'outil",
+    toolKind='Outil interactif', toolCtaSub='Gratuit · environ 3 minutes', toolMockBar='Quel programme ?', toolMockQ='Quel est votre projet ?', toolMockO1='Travailler au Canada', toolMockO2='Étudier au Canada', toolMockO3="S'installer en famille", toolMockRes='3 pistes à explorer',
     freeBadge='100&nbsp;% gratuit',  # big badge on the tool page, its cards and the teaser (owner: « le gratuit doit être en gros »)
 )
 T['en'].update(
@@ -412,6 +413,7 @@ T['en'].update(
     quizCard='Which immigration program could fit you?', quizThumb='Which program?', quizThumbSub='Free tool',
     quizPoints=['A few short questions, about 3 minutes', 'Pathways to explore, shown right away', 'Your answers stay in your browser: nothing is sent automatically'],
     quizCta='Start the tool',
+    toolKind='Interactive tool', toolCtaSub='Free · about 3 minutes', toolMockBar='Which program?', toolMockQ='What is your project?', toolMockO1='Work in Canada', toolMockO2='Study in Canada', toolMockO3='Settle with family', toolMockRes='3 pathways to explore',
     freeBadge='100% free',
 )
 
