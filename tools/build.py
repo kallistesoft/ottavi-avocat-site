@@ -434,7 +434,7 @@ def services(lang):
       <div class="offer-main">
         <h3 class="mini-title">{t["howTitle"]}</h3>
         <ol class="steps steps-grid">{steps}</ol>
-        <p class="fine">{t["auditDisclaimer"]}</p>
+        <p class="fine disclaimer">{t["auditDisclaimer"]}</p>
       </div>
       <aside class="price-card audit-card">
         {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
@@ -551,7 +551,7 @@ def audit_worker(lang):
     <div class="offer-main">
       {section_head(t["awGetEyebrow"], t["awGetTitle"], t["awGetLead"])}
       <ul class="checks aw-report">{report}</ul>
-      <p class="fine">{t["auditDisclaimer"]}</p>
+      <p class="fine disclaimer">{t["auditDisclaimer"]}</p>
     </div>
     <aside class="price-card audit-card">
       {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
