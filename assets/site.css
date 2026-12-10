@@ -720,3 +720,7 @@ body { line-height: 1.5; }
 .hero-pills .pill-audit { color: #F4EFEA; border: 1.5px solid #D9B979; }
 .hero-pills .pill-tool { color: #D9B979; border: 1.5px dashed #D9B979; }
 .hero-pills .pill-audit:hover, .hero-pills .pill-tool:hover { background: rgba(217, 185, 121, .15); }
+
+/* Buttons repeated under the FAQ on the Services page. */
+.audit-again { padding: clamp(28px, 4vw, 48px) 0; }
+.audit-again-btns { justify-content: center; margin-bottom: 28px; }
