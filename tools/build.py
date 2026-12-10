@@ -213,11 +213,11 @@ def offers(lang):
     return [
         dict(key='audit', need=t['needs']['audit'], title=t['audit'], blurb=t['auditBlurb'],
              price=price(t['auditPrice'], t['auditUnit'], t['auditEuro']),
-             href=u['auditWorker'], cta=t['auditCardCta']),
+             href=u['auditWorker'], cta=t['auditCardCta'], featured=True),
         dict(key='flash', need=t['needs']['flash'], title=t['flash'], blurb=t['flashBlurb'],
              price=price(t['flashPrice'], t['taxes']), href=CALENDLY_FLASH, cta=t['consultCta']),
         dict(key='consult', need=t['needs']['consult'], title=t['consult'], blurb=t['consultBlurb'],
-             price=price(t['consultPrice'], t['taxes']), href=CALENDLY, cta=t['consultCta'], featured=True),
+             price=price(t['consultPrice'], t['taxes']), href=CALENDLY, cta=t['consultCta']),
         dict(key='mandate', need=t['needs']['mandate'], title=t['mandate'], blurb=t['mandateBlurb'],
              price=price(t['mandatePrice']), href=u['contact'], cta=t['mandateCta']),
     ]
