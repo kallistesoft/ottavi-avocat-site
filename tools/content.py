@@ -43,8 +43,8 @@ T = {
         bar="Avocate au Barreau du Québec · Numéro de membre 381467&#8209;0",
         notAlberta="(Non membre du Barreau de l'Alberta)",
         photo='[Photo actuelle du site]', photoLabel='Me Vanessa Poughon, avocate en immigration canadienne',
-        audit="Audit Éclair", auditBlurb="Un questionnaire de 3 minutes, une analyse personnelle de vos réponses et un bilan détaillé sous 48 h.",
-        auditSteps=["Réglez votre audit en toute sécurité.", "Répondez au questionnaire personnalisé (3 minutes).", "J'analyse personnellement votre profil.", "Recevez votre bilan stratégique détaillé sous 48 h (points forts, points faibles, programmes ciblés)."],
+        audit="Audit Éclair", auditBlurb="Un questionnaire de 3 minutes, une analyse personnelle de vos réponses et un bilan détaillé sous 24/48 h.",
+        auditSteps=["Réglez votre audit en toute sécurité.", "Répondez au questionnaire personnalisé (3 minutes).", "Me Poughon analyse personnellement votre profil.", "Recevez votre bilan stratégique détaillé sous 24/48 h (points forts, points faibles, programmes ciblés)."],
         auditPrice='49 $', auditUnit='CAD + taxes applicables', auditEuro='Crédité en cas de consultation ultérieure', auditCta="Réserver mon audit", giftCta="Offrir l'audit", giftNote='Un bon cadeau valable 3 mois, à offrir par courriel ou à imprimer.', auditCardCta='Obtenir un audit', heroAudit='Audit Éclair · 49 $ CAD',
         auditHook="Immigrer au Canada : connaissez vos options avant de vous lancer.",
         auditPitch="Votre projet d'immigration est un investissement. Mieux vaut savoir quelles voies correspondent à votre profil avant de vous engager.",
@@ -58,7 +58,7 @@ T = {
         auditDisclaimer="Cet audit constitue une pré-évaluation d'éligibilité indicative sur la base de vos déclarations et ne remplace pas une consultation stratégique approfondie sur pièces.",
         auditImg="Brochure de l'Audit Éclair d'Ottavi Law Firm ouverte sur un bureau, avec ses quatre étapes",
         howTitle='Un processus simple et sécurisé',
-        tagline="Un accompagnement juridique pour concrétiser votre projet d'immigration au Canada.",
+        tagline="Un accompagnement humain, à l'écoute et disponible à chaque étape.",
         bio=["Avocate franco-canadienne, forte de neuf années d'expérience en droit criminel et immigration en France, Me Vanessa Poughon a poursuivi son engagement juridique au Canada en obtenant son admission au Barreau du Québec.", "Aujourd'hui établie en Alberta après avoir vécu six ans au Québec, elle met son expérience au service des personnes et des familles souhaitant concrétiser leur projet d'immigration canadienne.", "À travers son cabinet Ottavi Law Firm, elle offre un accompagnement juridique stratégique, rigoureux et humain dans le droit de l'immigration canadienne.", "Ses domaines de prédilection sont les programmes d'immigration fédéraux et provinciaux, notamment l'Entrée express et la Mobilité francophone.", "L'accompagnement juridique dans votre projet d'immigration au Canada, d'un océan à l'autre."],
         phoneLabel='Téléphone', mailLabel='Courriel',
         consult='Consultation stratégique 1&nbsp;h', heroConsult='Consultation stratégique',
@@ -80,7 +80,7 @@ T = {
         installGuide="Guide «&nbsp;S'installer au Canada&nbsp;» : les 5 premières démarches",
         installPoints=["Les 5 premières démarches, dans le bon ordre", "Carte santé et permis de conduire, province par province", "Les fournisseurs d'eau, d'électricité, de gaz, d'assurance, de banque, de téléphone et d'Internet"],
         guideCta='Recevoir le guide', free='Gratuit', cv='Modèle de CV au format canadien', cvCta='Recevoir le modèle',
-        eyebrow='Me Vanessa Poughon, avocate', h1='Immigration <span>canadienne</span>',
+        eyebrow='Me Poughon, avocate en immigration', h1='Immigration <span>canadienne</span>',
         mailMe='Contactez-moi par courriel', facts='Coordonnées professionnelles',
         nlBlurb='Abonnez-vous à notre newsletter pour vous tenir informé des derniers changements en immigration canadienne.',
         subscribe="S'abonner", barLabel='Barreau', addrLabel='Adresse', specialty='Immigration canadienne',
@@ -105,8 +105,8 @@ T = {
         bar='Member of the Barreau du Québec · Member no. 381467&#8209;0',
         notAlberta='(Not a member of the Law Society of Alberta)',
         photo='[Current site photo]', photoLabel='Vanessa Poughon, Canadian immigration lawyer',
-        audit='Express Audit', auditBlurb='A 3-minute questionnaire, a personal analysis of your answers and a detailed report within 48 hours.',
-        auditSteps=['Pay for your audit securely.', 'Answer the personalized questionnaire (3 minutes).', 'I personally analyze your profile.', 'Receive your detailed strategic report within 48 hours (strengths, weaknesses, programs to target).'],
+        audit='Express Audit', auditBlurb='A 3-minute questionnaire, a personal analysis of your answers and a detailed report within 24-48 hours.',
+        auditSteps=['Pay for your audit securely.', 'Answer the personalized questionnaire (3 minutes).', 'Me Poughon personally analyzes your profile.', 'Receive your detailed strategic report within 24-48 hours (strengths, weaknesses, programs to target).'],
         auditPrice='$49', auditUnit='CAD + applicable taxes', auditEuro='Credited toward a later consultation', auditCta='Book my audit', giftCta='Give the audit', giftNote='A gift voucher valid for 3 months, to send by email or print.', auditCardCta='Get an audit', heroAudit='Express audit · CAD $49',
         auditHook='Immigrating to Canada: know your options before you start.',
         auditPitch="Your immigration project is an investment. It is best to know which pathways fit your profile before you commit.",
@@ -120,7 +120,7 @@ T = {
         auditDisclaimer='This audit is an indicative pre-assessment of eligibility based on your own statements. It does not replace an in-depth strategy consultation based on documents.',
         auditImg='Ottavi Law Firm Express Audit brochure open on a desk, showing its four steps',
         howTitle='A simple, secure process',
-        tagline='Legal support to make your immigration project to Canada a reality.',
+        tagline='Human, attentive support, available at every step.',
         bio=['A French-Canadian lawyer with nine years of experience in criminal and immigration law in France, Vanessa Poughon continued her legal career in Canada by being admitted to the Barreau du Québec.', 'Now based in Alberta after living six years in Québec, she helps individuals and families make their Canadian immigration plans a reality.', 'Through her firm Ottavi Law Firm, she offers strategic, rigorous and human legal support in Canadian immigration law.', 'Her areas of focus are federal and provincial immigration programs, including Express Entry and Francophone Mobility.', 'Legal support for your immigration project in Canada, from coast to coast.'],
         phoneLabel='Phone', mailLabel='Email',
         consult='1-hour strategy consultation', heroConsult='Strategy consultation',
@@ -142,7 +142,7 @@ T = {
         installGuide='“Settling in Canada” guide: the first 5 steps (in French)',
         installPoints=['The first 5 steps, in the right order', 'Health card and driver’s licence, province by province', 'Providers for water, power, gas, insurance, banking, phone and internet'],
         guideCta='Get the guide', free='Free', cv='Canadian-format CV template', cvCta='Get the template',
-        eyebrow='Vanessa Poughon, lawyer', h1='Canadian <span>immigration</span>',
+        eyebrow='Me Poughon, immigration lawyer', h1='Canadian <span>immigration</span>',
         mailMe='Contact me by email', facts='Professional details',
         nlBlurb='Subscribe to our newsletter to stay informed about the latest changes in Canadian immigration.',
         subscribe='Subscribe', barLabel='Bar', addrLabel='Address', specialty='Canadian immigration',
@@ -161,7 +161,7 @@ T = {
 
 # Texts added with the Ivoire redesign.
 T['fr'].update(
-    heroTitle="Immigrer au Canada,<br><em>accompagné par une avocate.</em>",
+    heroTitle="Votre projet au Canada,<br><em>porté par une professionnelle du droit de l'immigration.</em>",
     heroPrimary='Réserver une consultation', heroSecondary="Faire l'Audit Éclair · 49 $",
     trust=["Membre du Barreau du Québec · n°&nbsp;381467&#8209;0", "Accompagnement à distance, où que vous soyez dans le monde"],
     chooseEyebrow='Services', chooseTitle='Par où commencer&nbsp;?',
@@ -197,7 +197,7 @@ T['fr'].update(
     per='', priceFrom='',
 )
 T['en'].update(
-    heroTitle='Immigrate to Canada,<br><em>with a lawyer by your side.</em>',
+    heroTitle='Your project in Canada,<br><em>carried by a legal professional in immigration law.</em>',
     heroPrimary='Book a consultation', heroSecondary='Take the Express Audit · $49',
     trust=['Member of the Barreau du Québec · no.&nbsp;381467&#8209;0', 'Remote support, wherever you are in the world'],
     chooseEyebrow='Services', chooseTitle='Where to start?',
@@ -272,7 +272,7 @@ T['fr'].update(
 
 # Under the audit buttons, FAQ and short bio on the services page (owner's list, 2026-11-26).
 T['fr'].update(
-    auditAfter=["<strong>Délai :</strong> votre bilan sous 48 h ouvrables après réception du questionnaire complété.",
+    auditAfter=["<strong>Délai :</strong> votre bilan sous 24 à 48 h après réception du questionnaire complété (un peu plus en cas d'affluence, mais c'est rare).",
                 "<strong>Remboursement :</strong> aucun, sauf si votre bilan ne vous est jamais envoyé.",
                 "<strong>Ensuite :</strong> après le paiement, vous recevez un questionnaire à remplir, puis votre bilan par courriel."],
     shortBioTitle='Qui analyse votre dossier',
@@ -280,12 +280,12 @@ T['fr'].update(
     shortBioCta='Découvrir le cabinet',
     faqEyebrow='FAQ', faqTitle="Questions fréquentes sur l'Audit Éclair",
     faq=[
-        ("Qu'est-ce que l'Audit Éclair ?", "<p>C'est une analyse rapide de votre situation, faite par une avocate en immigration canadienne : vous recevez un bilan écrit qui fait le point sur les options possibles pour votre projet.</p>"),
-        ("Combien ça coûte ?", "<p>49 $ CAD + taxes applicables. Ce montant est crédité si vous prenez ensuite une consultation avec moi.</p>"),
-        ("Comment ça se passe ?", "<ol><li>Vous réglez l'audit en ligne.</li><li>Vous remplissez le questionnaire.</li><li>Vous recevez votre bilan par courriel, sous 48 h ouvrables.</li></ol>"),
-        ("Quel est le délai pour recevoir mon bilan ?", "<p>48 h ouvrables après réception du questionnaire complété.</p>"),
-        ("Puis-je être remboursé(e) ?", "<p>Pas de remboursement, sauf si l'audit n'est jamais envoyé. Si je prouve que votre bilan vous a été adressé, il n'est pas remboursé.</p>"),
-        ("Est-ce un avis juridique ?", "<p>Le bilan est une première analyse personnalisée, préparée par une avocate à partir de vos seules déclarations, sans examen de vos documents. Pour un avis juridique complet sur votre dossier, il faut prendre une consultation.</p>"),
+        ("Qu'est-ce que l'Audit Éclair ?", "<p>C'est une analyse rapide de votre situation, faite par Me Poughon, avocate en immigration canadienne : vous recevez un bilan écrit qui fait le point sur les options possibles pour votre projet.</p>"),
+        ("Combien ça coûte ?", "<p>49 $ CAD + taxes applicables. Ce montant est crédité si vous prenez ensuite une consultation avec Me Poughon.</p>"),
+        ("Comment ça se passe ?", "<ol><li>Vous réglez l'audit en ligne.</li><li>Vous remplissez le questionnaire.</li><li>Vous recevez votre bilan par courriel, sous 24 à 48 h.</li></ol>"),
+        ("Quel est le délai pour recevoir mon bilan ?", "<p>24 à 48 h après réception du questionnaire complété. En cas d'affluence, le délai peut être un peu plus long, mais c'est rare.</p>"),
+        ("Puis-je être remboursé(e) ?", "<p>Pas de remboursement, sauf si l'audit n'est jamais envoyé.</p>"),
+        ("Est-ce un avis juridique ?", "<p>Le bilan est une première analyse personnalisée, préparée par Me Poughon à partir de vos seules déclarations, sans examen de vos documents. Pour un avis juridique complet sur votre dossier, il faut prendre une consultation.</p>"),
         ("Je vis en France / hors du Canada : puis-je faire l'audit ?", "<p>Oui, l'audit se fait entièrement en ligne, quel que soit votre pays de résidence.</p>"),
         ("Mes documents et informations sont-ils confidentiels ?", "<p>Oui, les informations que vous transmettez sont traitées de façon confidentielle et ne servent qu'à préparer votre bilan.</p>"),
         ("Puis-je choisir la consultation directement, sans audit ?", f'<p>Oui, vous pouvez <a href="{CALENDLY}" rel="noopener">réserver une consultation de 60 minutes</a>.</p>'),
@@ -293,7 +293,7 @@ T['fr'].update(
     ],
 )
 T['en'].update(
-    auditAfter=["<strong>Timeframe:</strong> your report within 48 business hours of receiving your completed questionnaire.",
+    auditAfter=["<strong>Timeframe:</strong> your report within 24 to 48 hours of receiving your completed questionnaire (slightly longer when it is busy, but that is rare).",
                 "<strong>Refunds:</strong> none, unless your report is never sent to you.",
                 "<strong>Next:</strong> after payment, you receive a questionnaire to fill in, then your report by email."],
     shortBioTitle='Who reviews your file',
@@ -301,12 +301,12 @@ T['en'].update(
     shortBioCta='About the firm',
     faqEyebrow='FAQ', faqTitle='Express Audit: frequently asked questions',
     faq=[
-        ("What is the Express Audit?", "<p>A quick review of your situation by a Canadian immigration lawyer: you receive a written report that sets out the possible options for your project.</p>"),
-        ("How much does it cost?", "<p>CAD $49 + applicable taxes. This amount is credited if you then book a consultation with me.</p>"),
-        ("How does it work?", "<ol><li>You pay for the audit online.</li><li>You fill in the questionnaire.</li><li>You receive your report by email, within 48 business hours.</li></ol>"),
-        ("How long until I get my report?", "<p>48 business hours after we receive your completed questionnaire.</p>"),
-        ("Can I get a refund?", "<p>No refund, unless the audit is never sent. If I can show that your report was sent to you, it is not refunded.</p>"),
-        ("Is this legal advice?", "<p>The report is a first personalized analysis, prepared by a lawyer from your own statements only, without reviewing your documents. For full legal advice on your file, you need to book a consultation.</p>"),
+        ("What is the Express Audit?", "<p>A quick review of your situation by Me Poughon, a Canadian immigration lawyer: you receive a written report that sets out the possible options for your project.</p>"),
+        ("How much does it cost?", "<p>CAD $49 + applicable taxes. This amount is credited if you then book a consultation with Me Poughon.</p>"),
+        ("How does it work?", "<ol><li>You pay for the audit online.</li><li>You fill in the questionnaire.</li><li>You receive your report by email, within 24 to 48 hours.</li></ol>"),
+        ("How long until I get my report?", "<p>24 to 48 hours after we receive your completed questionnaire. When it is busy, it can take slightly longer, but that is rare.</p>"),
+        ("Can I get a refund?", "<p>No refund, unless the audit is never sent.</p>"),
+        ("Is this legal advice?", "<p>The report is a first personalized analysis, prepared by Me Poughon from your own statements only, without reviewing your documents. For full legal advice on your file, you need to book a consultation.</p>"),
         ("I live in France / outside Canada: can I take the audit?", "<p>Yes, the audit is done entirely online, whatever your country of residence.</p>"),
         ("Are my documents and information confidential?", "<p>Yes, the information you send is treated confidentially and is used only to prepare your report.</p>"),
         ("Can I book a consultation directly, without the audit?", f'<p>Yes, you can <a href="{CALENDLY}" rel="noopener">book a 60-minute consultation</a>.</p>'),
@@ -321,10 +321,10 @@ URL['fr']['auditWorker'] = '/audit-eclair-travailleur/'
 URL['en']['auditWorker'] = '/en/express-audit-worker/'
 T['fr']['titles']['auditWorker'] = "Audit Éclair : bilan de votre profil d'immigration"
 T['fr']['descs']['auditWorker'] = ("Audit Éclair, 49 $ CAD : une avocate du Barreau du Québec analyse votre profil et vous envoie "
-                                   "un bilan écrit sous 48 h ouvrables : points forts, points faibles, programmes à cibler.")
+                                   "un bilan écrit sous 24/48 h : points forts, points faibles, programmes à cibler.")
 T['en']['titles']['auditWorker'] = 'Express Audit: a review of your immigration profile'
 T['en']['descs']['auditWorker'] = ('Express Audit, CAD $49: a member of the Barreau du Québec reviews your profile and sends you '
-                                   'a written report within 48 business hours: strengths, weaknesses, programs to target.')
+                                   'a written report within 24-48 hours: strengths, weaknesses, programs to target.')
 T['fr'].update(
     awMore="Tout savoir sur l'Audit Éclair",
     awForEyebrow='Pour qui', awForTitle="À qui s'adresse cet audit ?",

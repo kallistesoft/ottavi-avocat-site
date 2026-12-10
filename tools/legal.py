@@ -48,7 +48,7 @@ LEGAL = {
                 "Ces avantages n'ont pas de date limite.",
             ]),
             ("7. Relation avocat-client", [
-                "Le bilan de l'Audit Éclair est une analyse personnalisée de votre situation, préparée par une avocate à partir de vos seules déclarations, sans examen de vos documents. Pour cette analyse, une relation avocat-client existe : l'avocate vérifie l'absence de conflit d'intérêts, est tenue au secret professionnel et conserve un dossier.",
+                "Le bilan de l'Audit Éclair est une analyse personnalisée de votre situation, préparée par Me Poughon à partir de vos seules déclarations, sans examen de vos documents. Pour cette analyse, une relation avocat-client existe : l'avocate vérifie l'absence de conflit d'intérêts, est tenue au secret professionnel et conserve un dossier.",
                 "Cette relation se limite au bilan. L'achat d'un audit ou du guide ne crée pas à lui seul un mandat de représentation : la préparation et le dépôt d'une demande auprès d'IRCC exigent un mandat distinct. Le guide est de l'information générale et ne constitue pas un avis juridique.",
                 "Si vous contestez un compte d'honoraires, vous pouvez demander la conciliation, puis l'arbitrage, auprès du Barreau du Québec, selon le Règlement sur la procédure de conciliation et d'arbitrage des comptes des avocats.",
             ]),
@@ -114,7 +114,7 @@ LEGAL = {
                 "These benefits have no time limit.",
             ]),
             ("7. Lawyer-client relationship", [
-                "The Express Audit report is a personalized analysis of your situation, prepared by a lawyer from your own statements only, without reviewing your documents. For this analysis, a lawyer-client relationship exists: the lawyer checks for conflicts of interest, is bound by professional secrecy and keeps a file.",
+                "The Express Audit report is a personalized analysis of your situation, prepared by Me Poughon from your own statements only, without reviewing your documents. For this analysis, a lawyer-client relationship exists: the lawyer checks for conflicts of interest, is bound by professional secrecy and keeps a file.",
                 "This relationship is limited to the report. Buying an audit or the guide does not in itself create a mandate of representation: preparing and filing an application with IRCC requires a separate mandate. The guide is general information and is not legal advice.",
                 "If you dispute a fee account, you may request conciliation, then arbitration, from the Barreau du Québec, under the Regulation respecting the procedure for the conciliation and arbitration of advocates' accounts.",
             ]),
