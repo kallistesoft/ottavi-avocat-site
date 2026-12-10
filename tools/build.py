@@ -15,8 +15,11 @@ import shutil
 import subprocess
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
+import guides as G
 from content import (ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
+
+G.register(T, URL, OFFER_PAGES)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -673,6 +676,13 @@ def ressources(lang):
   </div>
 </section>
 
+<section id="guides" class="section">
+  <div class="wrap legal guide-body">
+    <h2>{GUIDE_TXT[lang]["more"] if False else ("Guides pratiques" if lang == "fr" else "Practical guides")}</h2>
+    <ul class="guide-sources">{''.join(f'<li><a href="{URL[lang][g["key"]]}">{g[lang]["title"]}</a></li>' for g in G.GUIDES)}</ul>
+  </div>
+</section>
+
 {final_cta(lang)}'''
 
 
@@ -842,6 +852,60 @@ def legal_page(page):
 BODY.update({page: legal_page(page) for page in LEGAL_PAGES})
 
 
+GUIDE_TXT = {
+    'fr': dict(eyebrow='Guide', cta='Pour savoir ce qui correspond à votre profil, l\'Audit Éclair vous donne un bilan écrit de vos options.',
+               more='Autres guides', sources='Sources', note="Information générale, ne constitue pas un avis juridique. Les règles d'IRCC changent : vérifiez toujours la page officielle avant d'agir.",
+               cols=('Audit Éclair', 'Consultation Flash (20 min)', 'Consultation stratégique (1 h)'),
+               who=('Pour qui', ["Vous démarrez et voulez savoir quelles voies correspondent à votre profil.", "Vous avez une question précise.", "Vous voulez définir une stratégie complète."]),
+               fmt=('Format', ['Questionnaire en ligne, bilan écrit', 'Échange avec Me Poughon', 'Échange avec Me Poughon']),
+               pr='Prix',
+               after="L'audit est une pré-évaluation indicative, fondée sur vos déclarations : il ne remplace pas une consultation approfondie sur pièces. Si vous prenez ensuite une consultation, le montant de l'audit est crédité. Si vous savez déjà ce que vous cherchez, vous pouvez réserver directement une consultation."),
+    'en': dict(eyebrow='Guide', cta='To find out what fits your profile, the Express Audit gives you a written review of your options.',
+               more='More guides', sources='Sources', note="General information, not legal advice. IRCC rules change: always check the official page before acting.",
+               cols=('Express Audit', 'Flash consultation (20 min)', 'Strategy consultation (1 h)'),
+               who=('Who it is for', ["You are starting out and want to know which routes fit your profile.", "You have a specific question.", "You want to define a full strategy."]),
+               fmt=('Format', ['Online questionnaire, written review', 'Conversation with Me Poughon', 'Conversation with Me Poughon']),
+               pr='Price',
+               after="The audit is an indicative pre-assessment based on what you tell us: it does not replace an in-depth consultation based on documents. If you then book a consultation, the audit fee is credited. If you already know what you need, you can book a consultation directly."),
+}
+
+
+def guide_page(key):
+    def body(lang):
+        t, u, x = T[lang], URL[lang], GUIDE_TXT[lang]
+        g = next(g for g in G.GUIDES if g['key'] == key)
+        d = g[lang]
+        if d.get('table'):
+            prices = (t['auditPrice'] + ' ' + t['auditUnit'], t['flashPrice'] + ' ' + t['taxes'], t['consultPrice'] + ' ' + t['taxes'])
+            rows = ''.join(f'<tr><th scope="row">{lab}</th>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>'
+                           for lab, cells in ((x['who'][0], x['who'][1]), (x['fmt'][0], x['fmt'][1]), (x['pr'], prices)))
+            content = f'''<div class="guide-table"><table><thead><tr><td></td>{''.join(f'<th scope="col">{c}</th>' for c in x['cols'])}</tr></thead><tbody>{rows}</tbody></table></div>
+    <p>{x['after']}</p>'''
+            cta_text = ''
+        else:
+            content = d['body']
+            sources = ''.join(f'<li><a href="{url}" rel="noopener">{name}</a></li>' for name, url in d['sources'])
+            content += f'<h2>{x["sources"]}</h2><ul class="guide-sources">{sources}</ul>'
+            cta_text = x['cta']
+        others = ''.join(f'<li><a href="{u[o["key"]]}">{o[lang]["title"]}</a></li>' for o in G.GUIDES if o['key'] != key)
+        buttons = f'<a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a><a class="btn btn-ghost btn-lg" href="{CALENDLY}" rel="noopener">{t["consultCta"]}</a>'
+        return f'''{page_head(x["eyebrow"], d["title"], d["lead"])}
+<section class="section">
+  <div class="wrap legal guide-body">
+    {content}
+    {('<p class="callout">' + cta_text + '</p>') if cta_text else ''}
+    <div class="btn-row">{buttons}</div>
+    <h2>{x["more"]}</h2>
+    <ul class="guide-sources">{others}</ul>
+    <p class="fine disclaimer">{x["note"]}</p>
+  </div>
+</section>'''
+    return body
+
+
+BODY.update({k: guide_page(k) for k in G.KEYS})
+
+
 def plain(text):
     """Text without tags or entities, for the structured data."""
     return html.unescape(re.sub(r'<[^>]+>', ' ', text)).replace('\xa0', ' ').replace('\u2011', '-').strip()
@@ -890,6 +954,14 @@ def structured_data(lang, page):
         graph.append({'@type': 'Service', '@id': f'{SITE}{u[page]}#service', 'name': plain(t['audit']), 'description': t['descs'][page],
                       'serviceType': plain(t['specialty']), 'provider': {'@id': f'{SITE}/#firm'}, 'areaServed': {'@type': 'Country', 'name': 'Canada'},
                       'offers': {'@type': 'Offer', 'price': amount(t['auditPrice']), 'priceCurrency': 'CAD', 'url': SITE + u[page]}})
+    elif page in G.KEYS:
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': t['nav']['ressources'], 'item': SITE + u['ressources']},
+            {'@type': 'ListItem', 'position': 3, 'name': plain(t['titles'][page]), 'item': SITE + u[page]},
+        ]})
+        graph.append({'@type': 'Article', 'headline': plain(t['titles'][page]), 'description': t['descs'][page],
+                      'inLanguage': lang, 'mainEntityOfPage': SITE + u[page], 'author': {'@id': f'{SITE}/#lawyer'}, 'publisher': {'@id': f'{SITE}/#firm'}})
     else:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
