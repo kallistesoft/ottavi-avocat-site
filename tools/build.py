@@ -507,8 +507,10 @@ def services(lang):
 
 def gift_btn(t, small=False):
     """Big gift button: same path for everyone (audit page, then this button, then the gift order page)."""
-    gift = ('<svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-            'stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8c-2.5 0-4-1-4-2.5S9 3 10.5 3C12 3 12 5.5 12 8zm0 0c2.5 0 4-1 4-2.5S15 3 13.5 3C12 3 12 5.5 12 8z"/></svg>')
+    gift = ('<svg class="ico gift-ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+            'stroke-linecap="round" stroke-linejoin="round"><g class="gift-box"><path d="M5 12v9h14v-9M12 12v9"/></g>'
+            '<g class="gift-lid"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v4M12 8c-2.5 0-4-1-4-2.5S9 3 10.5 3C12 3 12 5.5 12 8zm0 0c2.5 0 4-1 4-2.5S15 3 13.5 3C12 3 12 5.5 12 8z"/></g>'
+            '<g class="gift-spark" stroke-width="1.5"><path d="M4 4l1.2 1.2M20 4l-1.2 1.2M12 0.8v1.4"/></g></svg>')
     note = '' if small else f'<p class="gift-note">{t["giftNote"]}</p>'
     return f'<a class="btn btn-gift btn-lg" href="{GIFT}" rel="noopener">{gift}<span>{t["giftCta"]}</span></a>{note}'
 
