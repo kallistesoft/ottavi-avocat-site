@@ -663,3 +663,7 @@ body { line-height: 1.5; }
 .short-bio p { margin: 4px 0 6px; line-height: 1.5; }
 .footer-brand p, .footer-contact address { line-height: 1.5; }
 :root { --section-pad: clamp(40px, 6vw, 72px); }
+
+/* Key words in bold italic, to make the text livelier to read. */
+.hl { font-weight: 700; font-style: italic; color: var(--gold-dark); }
+.section.dark .hl, .page-head .hl, .hero .hl, .about.wrap .hl, .choose-section .hl, .site-footer .hl { color: var(--gold-fill); }
