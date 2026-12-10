@@ -557,7 +557,6 @@ def audit_worker(lang):
       {section_head(t["awGetEyebrow"], t["awGetTitle"], t["awGetLead"])}
       <ul class="checks aw-report">{report}</ul>
       <p class="fine">{t["auditDisclaimer"]}</p>
-      <div class="fees-inline">{''.join(f'<p class="fine">{x}</p>' for x in t["feesNote"])}</div>
     </div>
     <aside class="price-card audit-card">
       {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
