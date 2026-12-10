@@ -711,3 +711,12 @@ body { line-height: 1.5; }
 /* Everything inside buttons is centred, icon and label together. */
 .btn, .btn-gift { display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: 10px; }
 .btn.btn-gift .gift-ico { flex: 0 0 auto; }
+
+/* Home hero: three small pills on the right instead of two big buttons and a link. */
+.hero-pills { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.hero-pills .pill { display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.2; text-decoration: none; transition: transform .2s, background-color .2s; }
+.hero-pills .pill:hover { transform: translateY(-2px); }
+.hero-pills .pill-main { background: #9B3F78; color: #fff; border: 1.5px solid #9B3F78; box-shadow: 0 6px 16px rgba(155, 63, 120, .5); }
+.hero-pills .pill-audit { color: #F4EFEA; border: 1.5px solid #D9B979; }
+.hero-pills .pill-tool { color: #D9B979; border: 1.5px dashed #D9B979; }
+.hero-pills .pill-audit:hover, .hero-pills .pill-tool:hover { background: rgba(217, 185, 121, .15); }
