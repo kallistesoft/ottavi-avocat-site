@@ -441,11 +441,9 @@ def services(lang):
         <p class="callout">{t["auditBonus"]}</p>
         <a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>
         {gift_btn(t)}
-        {audit_after(lang)}
         <a class="link-arrow" href="{u["auditWorker"]}">{t["awMore"]}{ico("arrow", 18)}</a>
       </aside>
     </div>
-    {short_bio(lang)}
   </div>
 </section>'''
     consult = offer_block('consultations', t['consult'], f'<p class="lead">{t["consultBlurb"]}</p>',
@@ -467,6 +465,16 @@ def services(lang):
   <div class="wrap faq-wrap">
     {section_head(t["faqEyebrow"], t["faqTitle"])}
     <div class="faq">{faq}</div>
+  </div>
+</section>
+
+<section class="section audit-again">
+  <div class="wrap">
+    <div class="btn-row audit-again-btns">
+      <a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>
+      {gift_btn(t, small=True)}
+    </div>
+    {short_bio(lang)}
   </div>
 </section>
 
