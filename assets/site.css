@@ -650,3 +650,16 @@ main p, main li, .site-footer p { text-align: justify; hyphens: auto; -webkit-hy
 @media (max-width: 600px) { .short-bio p { text-align: center; } }
 main p, main li { hyphenate-limit-chars: 7 3 3; }
 .hero-text p, .page-hero p, .lead { text-align: left; hyphens: manual; }
+
+/* Condensed rhythm: tighter lines, paragraph gaps and section spacing. */
+body { line-height: 1.5; }
+.lead { line-height: 1.5; }
+.legal p { margin-bottom: 8px; line-height: 1.5; }
+.audit-stakes li, .why li { line-height: 1.45; }
+.about-text, .lawyer-text { gap: 12px; }
+.hero-text { gap: 16px; }
+.aw-hero .hero-text { gap: 14px; }
+.section-head { gap: 10px; margin-bottom: clamp(22px, 3vw, 32px); }
+.short-bio p { margin: 4px 0 6px; line-height: 1.5; }
+.footer-brand p, .footer-contact address { line-height: 1.5; }
+:root { --section-pad: clamp(40px, 6vw, 72px); }
