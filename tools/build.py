@@ -275,11 +275,7 @@ def home(lang):
         rows += f'''
       <article class="choose-row{' featured' if o.get('featured') else ''}">
         <p class="choose-need">{o["need"]}</p>
-        <div class="choose-offer">
-          <h3>{o["title"]}</h3>
-          {o["price"]}
-        </div>
-        <a class="btn btn-primary" href="{o["href"]}"{external}>{t["bookShort"] if o["cta"] == t["consultCta"] else o["cta"]}</a>
+        <a class="btn btn-primary" href="{o["href"]}"{external}><span class="btn-name">{o["title"]}</span><span class="btn-price">{re.search(r'price-amount">(.*?)</span>', o["price"]).group(1)}</span></a>
       </article>'''
     return f'''<section class="hero">
   <div class="wrap hero-grid">
