@@ -43,7 +43,7 @@ T = {
         bar="Avocate au Barreau du Québec · Numéro de membre 381467&#8209;0",
         notAlberta="(Non membre du Barreau de l'Alberta)",
         photo='[Photo actuelle du site]', photoLabel='Me Vanessa Poughon, avocate en immigration canadienne',
-        audit="Audit Éclair — Travailleur", auditBlurb="Un questionnaire de 3 minutes, une analyse personnelle de vos réponses et un bilan détaillé sous 48 h.",
+        audit="Audit Éclair", auditBlurb="Un questionnaire de 3 minutes, une analyse personnelle de vos réponses et un bilan détaillé sous 48 h.",
         auditSteps=["Réglez votre audit en toute sécurité.", "Répondez au questionnaire personnalisé (3 minutes).", "J'analyse personnellement votre profil.", "Recevez votre bilan stratégique détaillé sous 48 h (points forts, points faibles, programmes ciblés)."],
         auditPrice='49 $', auditUnit='CAD + taxes applicables', auditEuro='Crédité en cas de consultation ultérieure', auditCta="Réserver mon audit", giftCta="Offrir l'audit à quelqu'un", giftNote='Un bon cadeau valable 3 mois, à offrir par courriel ou à imprimer.', auditCardCta='Obtenir un audit', heroAudit='Audit Éclair · 49 $ CAD',
         auditHook="Immigrer au Canada : connaissez vos options avant de vous lancer.",
@@ -87,7 +87,7 @@ T = {
         titles={'cgv': 'Conditions générales de vente', 'privacy': 'Politique de confidentialité', 'home': 'Avocate en immigration canadienne — Ottavi Law Firm', 'services': 'Audit et consultation en immigration', 'ressources': 'Guide gratuit pour immigrer au Canada', 'cabinet': 'Me Vanessa Poughon, avocate', 'contact': 'Contacter une avocate en immigration'},
         descs={
             'home': "Avocate en immigration canadienne, membre du Barreau du Québec. Audit de profil dès 49 $ et consultation stratégique à distance, partout au Canada.",
-            'services': "Audit Éclair Travailleur, consultation stratégique, mandat complet et ebook Alberta : l'accompagnement en immigration canadienne qu'il vous faut.",
+            'services': "Audit Éclair, consultation stratégique, mandat complet et ebook Alberta : l'accompagnement en immigration canadienne qu'il vous faut.",
             'ressources': "Guide gratuit « Immigrer au Canada » (édition 2026) : voies d'immigration, Entrée express, erreurs à éviter. Et un modèle de CV au format canadien.",
             'cabinet': "Me Vanessa Poughon, avocate au Barreau du Québec, 9 ans d'expérience : programmes fédéraux et provinciaux, Entrée express, Mobilité francophone.",
             'contact': "Écrivez à Me Vanessa Poughon ou réservez une consultation en immigration canadienne, à distance, où que vous soyez dans le monde.",
@@ -105,7 +105,7 @@ T = {
         bar='Member of the Barreau du Québec · Member no. 381467&#8209;0',
         notAlberta='(Not a member of the Law Society of Alberta)',
         photo='[Current site photo]', photoLabel='Vanessa Poughon, Canadian immigration lawyer',
-        audit='Express Audit — Worker', auditBlurb='A 3-minute questionnaire, a personal analysis of your answers and a detailed report within 48 hours.',
+        audit='Express Audit', auditBlurb='A 3-minute questionnaire, a personal analysis of your answers and a detailed report within 48 hours.',
         auditSteps=['Pay for your audit securely.', 'Answer the personalized questionnaire (3 minutes).', 'I personally analyze your profile.', 'Receive your detailed strategic report within 48 hours (strengths, weaknesses, programs to target).'],
         auditPrice='$49', auditUnit='CAD + applicable taxes', auditEuro='Credited toward a later consultation', auditCta='Book my audit', giftCta='Give the audit as a gift', giftNote='A gift voucher valid for 3 months, to send by email or print.', auditCardCta='Get an audit', heroAudit='Express audit · CAD $49',
         auditHook='Immigrating to Canada: know your options before you start.',
@@ -319,14 +319,14 @@ T['en'].update(
 OFFER_PAGES = ['auditWorker']
 URL['fr']['auditWorker'] = '/audit-eclair-travailleur/'
 URL['en']['auditWorker'] = '/en/express-audit-worker/'
-T['fr']['titles']['auditWorker'] = "Audit Éclair Travailleur : bilan de votre profil d'immigration"
-T['fr']['descs']['auditWorker'] = ("Audit Éclair Travailleur, 49 $ CAD : une avocate du Barreau du Québec analyse votre profil et vous envoie "
+T['fr']['titles']['auditWorker'] = "Audit Éclair : bilan de votre profil d'immigration"
+T['fr']['descs']['auditWorker'] = ("Audit Éclair, 49 $ CAD : une avocate du Barreau du Québec analyse votre profil et vous envoie "
                                    "un bilan écrit sous 48 h ouvrables : points forts, points faibles, programmes à cibler.")
-T['en']['titles']['auditWorker'] = 'Worker Express Audit: a review of your immigration profile'
-T['en']['descs']['auditWorker'] = ('Worker Express Audit, CAD $49: a member of the Barreau du Québec reviews your profile and sends you '
+T['en']['titles']['auditWorker'] = 'Express Audit: a review of your immigration profile'
+T['en']['descs']['auditWorker'] = ('Express Audit, CAD $49: a member of the Barreau du Québec reviews your profile and sends you '
                                    'a written report within 48 business hours: strengths, weaknesses, programs to target.')
 T['fr'].update(
-    awMore="Tout savoir sur l'Audit Éclair Travailleur",
+    awMore="Tout savoir sur l'Audit Éclair",
     awForEyebrow='Pour qui', awForTitle="À qui s'adresse cet audit ?",
     awFor=[('globe', "Vous travaillez à l'étranger", "et vous souhaitez immigrer au Canada pour y travailler ou vous y établir."),
            ('pin', 'Vous êtes travailleur temporaire au Canada', "et vous envisagez la résidence permanente."),
@@ -345,7 +345,7 @@ T['fr'].update(
     awFinalLead="49 $ CAD + taxes applicables, crédités sur votre consultation stratégique si vous poursuivez avec nous.",
 )
 T['en'].update(
-    awMore='Everything about the Worker Express Audit',
+    awMore='Everything about the Express Audit',
     awForEyebrow="Who it's for", awForTitle='Who is this audit for?',
     awFor=[('globe', 'You work abroad', 'and want to immigrate to Canada to work or settle there.'),
            ('pin', 'You are a temporary worker in Canada', 'and are considering permanent residence.'),

@@ -22,7 +22,7 @@ LEGAL = {
                 "Me Vanessa Poughon est avocate au Barreau du Québec (n° de membre 381467&#8209;0). Elle n'est pas membre du Barreau de l'Alberta.",
             ]),
             ("2. Les produits", [
-                "<strong>Audit Éclair — Travailleur (49 $ CAD + taxes) :</strong> questionnaire de 3 minutes, analyse personnelle de vos réponses et bilan détaillé : vos points forts, vos points faibles et les programmes ciblés.",
+                "<strong>Audit Éclair (49 $ CAD + taxes) :</strong> questionnaire de 3 minutes, analyse personnelle de vos réponses et bilan détaillé : vos points forts, vos points faibles et les programmes ciblés.",
                 "<strong>Guide Express : immigrer en Alberta en 2026 (19,99 $ CAD + taxes) :</strong> guide numérique en PDF téléchargeable.",
                 "Les audits constituent une pré-évaluation d'éligibilité indicative sur la base de vos déclarations. Ils ne remplacent pas une consultation stratégique approfondie sur pièces et ne garantissent aucune décision des autorités d'immigration. Le guide est fourni à titre d'information générale et ne constitue pas un avis juridique personnalisé.",
             ]),
@@ -43,7 +43,7 @@ LEGAL = {
                 "<strong>Clients résidant en France ou dans l'Union européenne :</strong> lorsque le droit de votre pays vous l'accorde, vous disposez d'un droit de rétractation de 14 jours à compter de votre achat, à exercer en écrivant à contact@vpavocat.com. Ce droit prend fin avant ce délai si vous demandez à recevoir le guide ou le bilan immédiatement et y renoncez expressément : pour le guide, dès que vous y avez accès ; pour un audit, dès que le bilan vous a été transmis.",
             ]),
             ("6. Avantages liés aux achats", [
-                "<strong>Audit Éclair — Travailleur :</strong> si vous réservez ensuite une consultation complète, vos 49 $ sont crédités à 100&nbsp;% sur votre séance.",
+                "<strong>Audit Éclair :</strong> si vous réservez ensuite une consultation complète, vos 49 $ sont crédités à 100&nbsp;% sur votre séance.",
                 "<strong>Guide :</strong> vous recevez par courriel un code de réduction de 20 $ CAD sur votre consultation individuelle de stratégie d'immigration.",
                 "Ces avantages n'ont pas de date limite.",
             ]),
@@ -88,7 +88,7 @@ LEGAL = {
                 "Vanessa Poughon is a lawyer and member of the Barreau du Québec (no. 381467&#8209;0). She is not a member of the Law Society of Alberta.",
             ]),
             ("2. The products", [
-                "<strong>Express Audit — Worker (CAD $49 + tax):</strong> a 3-minute questionnaire, a personal analysis of your answers and a detailed report: your strengths, your weaknesses and the programs to target.",
+                "<strong>Express Audit (CAD $49 + tax):</strong> a 3-minute questionnaire, a personal analysis of your answers and a detailed report: your strengths, your weaknesses and the programs to target.",
                 "<strong>Express guide: immigrating to Alberta in 2026 (CAD $19.99 + tax):</strong> a downloadable PDF guide, in French.",
                 "The audits are an indicative pre-assessment of eligibility based on your own statements. They do not replace an in-depth strategy consultation based on documents and do not guarantee any decision by immigration authorities. The guide provides general information and is not personalized legal advice.",
             ]),
@@ -109,7 +109,7 @@ LEGAL = {
                 "<strong>Clients living in France or the European Union:</strong> where the law of your country grants it, you have a 14-day right of withdrawal from your purchase, exercised by writing to contact@vpavocat.com. This right ends earlier if you ask to receive the guide or report immediately and expressly waive it: for the guide, once you have access to it; for an audit, once the report has been sent to you.",
             ]),
             ("6. Purchase benefits", [
-                "<strong>Express Audit — Worker:</strong> if you then book a full consultation, your $49 is fully credited toward your session.",
+                "<strong>Express Audit:</strong> if you then book a full consultation, your $49 is fully credited toward your session.",
                 "<strong>Guide:</strong> you receive by email a CAD $20 discount code for your individual immigration strategy consultation.",
                 "These benefits have no time limit.",
             ]),
