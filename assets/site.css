@@ -590,8 +590,12 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 @media print { .free-badge { background: none !important; color: #000 !important; border: 2px solid #000; box-shadow: none; } }
 
 /* Gift button: gold, with a soft pulse (off for reduced motion) */
-.btn-gift { background: var(--gold); border-color: var(--gold); color: var(--ink); gap: 10px; width: 100%; margin-top: 12px; font-weight: 600; animation: gift-pulse 2.6s ease-out infinite; }
-.btn-gift:hover { filter: brightness(.96); color: var(--ink); }
+.btn-gift { background: var(--surface, #fff); border: 2px solid var(--gold); color: var(--gold); gap: 12px; width: 100%; margin-top: 12px; font-weight: 600; animation: gift-pulse 2.6s ease-out infinite; }
+.btn-gift:hover, .btn-gift:focus-visible { background: var(--gold); color: #fff; }
+.btn-gift .gift-ico { width: 30px; height: 30px; stroke-width: 1.9; flex: none; }
+.btn-gift .gift-lid rect { fill: rgba(127, 97, 40, .14); }
+.btn-gift .gift-box path { stroke-width: 2; }
+.btn-gift:hover .gift-lid rect, .btn-gift:focus-visible .gift-lid rect { fill: rgba(255, 255, 255, .22); }
 .btn-row .btn-gift { width: auto; margin-top: 0; }
 .gift-note { margin: 8px 0 0; font-size: 14px; text-align: center; color: var(--muted, #5b5b5b); }
 @keyframes gift-pulse { 0% { box-shadow: 0 0 0 0 rgba(217, 185, 121, .55); } 70% { box-shadow: 0 0 0 14px rgba(217, 185, 121, 0); } 100% { box-shadow: 0 0 0 0 rgba(217, 185, 121, 0); } }
