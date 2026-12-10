@@ -162,7 +162,7 @@ T = {
 # Texts added with the Ivoire redesign.
 T['fr'].update(
     heroTitle="Votre projet au Canada,<br><em>porté par une professionnelle du droit de l'immigration.</em>",
-    heroPrimary='Réserver une consultation', heroSecondary="Faire l'Audit Éclair · 49 $",
+    heroPrimary='Réserver une consultation', heroSecondary="Faire l'Audit Éclair · 49 $", pillConsult='Consultation', pillAudit='Audit · 49 $', pillTool='Test gratuit',
     trust=["Membre du Barreau du Québec · n°&nbsp;381467&#8209;0", "Accompagnement à distance, où que vous soyez dans le monde"],
     chooseEyebrow='Services', chooseTitle='Par où commencer&nbsp;?',
     chooseLead="Choisissez l'accompagnement qui correspond à votre situation.",
@@ -198,7 +198,7 @@ T['fr'].update(
 )
 T['en'].update(
     heroTitle='Your project in Canada,<br><em>carried by a legal professional in immigration law.</em>',
-    heroPrimary='Book a consultation', heroSecondary='Take the Express Audit · $49',
+    heroPrimary='Book a consultation', heroSecondary='Take the Express Audit · $49', pillConsult='Consultation', pillAudit='Audit · $49', pillTool='Free test',
     trust=['Member of the Barreau du Québec · no.&nbsp;381467&#8209;0', 'Remote support, wherever you are in the world'],
     chooseEyebrow='Services', chooseTitle='Where to start?',
     chooseLead='Pick the support that fits your situation.',

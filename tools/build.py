@@ -284,11 +284,11 @@ def home(lang):
       <span class="eyebrow">{t["eyebrow"]}</span>
       <h1>{t["heroTitle"]}</h1>
       <p class="lead">{t["tagline"]}</p>
-      <div class="btn-row">
-        <a class="btn btn-primary btn-lg" href="{u["services"]}#consultations">{t["heroPrimary"]}</a>
-        <a class="btn btn-outline btn-lg" href="{u["auditWorker"]}">{t["heroSecondary"]}</a>
-      </div>
-      <a class="link-arrow hero-quiz" href="{URL[lang]["quiz"]}">{t["heroQuiz"]}{ico("arrow", 18)}</a>
+      <nav class="hero-pills" aria-label="{t["heroPrimary"]}">
+        <a class="pill pill-main" href="{u["services"]}#consultations">{t["pillConsult"]}</a>
+        <a class="pill pill-audit" href="{u["auditWorker"]}">{t["pillAudit"]}</a>
+        <a class="pill pill-tool" href="{URL[lang]["quiz"]}">{t["pillTool"]}</a>
+      </nav>
     </div>
     <figure class="hero-photo">
       <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" fetchpriority="high">
