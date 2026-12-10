@@ -425,16 +425,13 @@ def services(lang):
     <div class="audit-intro">
       <div class="offer-main">
         <span class="eyebrow">{t["audit"]}</span>
-        <h2>{t["auditHook"]}</h2>
-        <p class="audit-pitch">{t["auditPitch"]}</p>
-        <ul class="audit-stakes">{li(t["auditStakes"])}</ul>
+        <h2>{t["auditWhyH2"]}</h2>
+        <ul class="why">{why}</ul>
       </div>
       <img class="audit-photo" src="/assets/audit-brochure.jpg" alt="{t["auditImg"]}" width="1000" height="746">
     </div>
     <div class="offer-grid">
       <div class="offer-main">
-        <h3 class="mini-title">{t["auditWhyTitle"]}</h3>
-        <ul class="why">{why}</ul>
         <h3 class="mini-title">{t["howTitle"]}</h3>
         <ol class="steps steps-grid">{steps}</ol>
         <p class="fine">{t["auditDisclaimer"]}</p>
