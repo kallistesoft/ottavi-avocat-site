@@ -694,7 +694,7 @@ def cabinet(lang):
         f'<li><img src="/assets/logos/{img}.png" alt="{alt}" width="{w}" height="{h}" loading="lazy"><p>{text}</p>'
         + (f'<a class="link-arrow" href="{href}" rel="noopener">{t["affVisit"]}{ico("arrow", 18)}</a>' if href else '') + '</li>'
         for img, alt, w, h, text, href in t['affiliations'])
-    return f'''{page_head(t["nav"]["cabinet"], "Ottavi Law Firm", t["cabinetLead"])}
+    return f'''{page_head(t["nav"]["cabinet"], "Ottavi Law Firm : avocate en immigration canadienne" if lang == "fr" else "Ottavi Law Firm: Canadian immigration lawyer", t["cabinetLead"])}
 
 <section class="section">
   <div class="wrap lawyer">
