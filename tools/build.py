@@ -481,7 +481,6 @@ def services(lang):
 
 {mandate}
 
-{fees_note(lang)}
 
 <section id="alberta" class="section">
   <div class="wrap ebook-detail">
