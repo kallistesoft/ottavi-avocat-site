@@ -667,3 +667,6 @@ body { line-height: 1.5; }
 /* Key words in bold black (white on dark backgrounds), to make the text livelier to read. */
 .hl { font-weight: 700; font-style: normal; color: var(--ink); }
 .section.dark .hl, .page-head .hl, .hero .hl, .about.wrap .hl, .choose-section .hl, .site-footer .hl { color: #fff; }
+
+/* Audit disclaimer: smaller, italic, tight lines. */
+.fine.disclaimer { font-size: 12.5px; font-style: italic; line-height: 1.3; }
