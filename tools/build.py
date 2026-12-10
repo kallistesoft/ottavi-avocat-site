@@ -398,7 +398,7 @@ def services(lang):
         return ''.join(f'<li><span class="n">{i}</span><span>{s}</span></li>' for i, s in enumerate(items, 1))
 
     steps = numbered(t['auditSteps'])
-    chips = [('audit', t['audit']), ('faq', t['faqEyebrow']), ('consultations', t['consult']), ('flash', t['flash']),
+    chips = [('audit', t['audit']), ('consultations', t['consult']), ('flash', t['flash']),
              ('mandat', t['mandate']), ('alberta', 'Ebook')]
     faq = ''.join(f'<details><summary>{q}</summary><div class="faq-a">{a}</div></details>' for q, a in t['faq'])
     chip_html = ''.join(f'<a href="#{a}">{label}</a>' for a, label in chips)
