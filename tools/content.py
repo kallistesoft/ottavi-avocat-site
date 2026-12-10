@@ -58,7 +58,7 @@ T = {
         auditDisclaimer="Cet audit constitue une pré-évaluation d'éligibilité indicative sur la base de vos déclarations et ne remplace pas une consultation stratégique approfondie sur pièces.",
         auditImg="Brochure de l'Audit Éclair d'Ottavi Law Firm ouverte sur un bureau, avec ses quatre étapes",
         howTitle='Un processus simple et sécurisé',
-        tagline="Un accompagnement juridique pour concrétiser votre projet d'immigration au Canada.",
+        tagline="Un accompagnement dans votre projet d'immigration par un professionnel du droit.",
         bio=["Avocate franco-canadienne, forte de neuf années d'expérience en droit criminel et immigration en France, Me Vanessa Poughon a poursuivi son engagement juridique au Canada en obtenant son admission au Barreau du Québec.", "Aujourd'hui établie en Alberta après avoir vécu six ans au Québec, elle met son expérience au service des personnes et des familles souhaitant concrétiser leur projet d'immigration canadienne.", "À travers son cabinet Ottavi Law Firm, elle offre un accompagnement juridique stratégique, rigoureux et humain dans le droit de l'immigration canadienne.", "Ses domaines de prédilection sont les programmes d'immigration fédéraux et provinciaux, notamment l'Entrée express et la Mobilité francophone.", "L'accompagnement juridique dans votre projet d'immigration au Canada, d'un océan à l'autre."],
         phoneLabel='Téléphone', mailLabel='Courriel',
         consult='Consultation stratégique 1&nbsp;h', heroConsult='Consultation stratégique',
@@ -80,7 +80,7 @@ T = {
         installGuide="Guide «&nbsp;S'installer au Canada&nbsp;» : les 5 premières démarches",
         installPoints=["Les 5 premières démarches, dans le bon ordre", "Carte santé et permis de conduire, province par province", "Les fournisseurs d'eau, d'électricité, de gaz, d'assurance, de banque, de téléphone et d'Internet"],
         guideCta='Recevoir le guide', free='Gratuit', cv='Modèle de CV au format canadien', cvCta='Recevoir le modèle',
-        eyebrow='Me Vanessa Poughon, avocate', h1='Immigration <span>canadienne</span>',
+        eyebrow='Me Poughon, avocate en immigration', h1='Immigration <span>canadienne</span>',
         mailMe='Contactez-moi par courriel', facts='Coordonnées professionnelles',
         nlBlurb='Abonnez-vous à notre newsletter pour vous tenir informé des derniers changements en immigration canadienne.',
         subscribe="S'abonner", barLabel='Barreau', addrLabel='Adresse', specialty='Immigration canadienne',
@@ -120,7 +120,7 @@ T = {
         auditDisclaimer='This audit is an indicative pre-assessment of eligibility based on your own statements. It does not replace an in-depth strategy consultation based on documents.',
         auditImg='Ottavi Law Firm Express Audit brochure open on a desk, showing its four steps',
         howTitle='A simple, secure process',
-        tagline='Legal support to make your immigration project to Canada a reality.',
+        tagline='Support for your immigration project from a legal professional.',
         bio=['A French-Canadian lawyer with nine years of experience in criminal and immigration law in France, Vanessa Poughon continued her legal career in Canada by being admitted to the Barreau du Québec.', 'Now based in Alberta after living six years in Québec, she helps individuals and families make their Canadian immigration plans a reality.', 'Through her firm Ottavi Law Firm, she offers strategic, rigorous and human legal support in Canadian immigration law.', 'Her areas of focus are federal and provincial immigration programs, including Express Entry and Francophone Mobility.', 'Legal support for your immigration project in Canada, from coast to coast.'],
         phoneLabel='Phone', mailLabel='Email',
         consult='1-hour strategy consultation', heroConsult='Strategy consultation',
@@ -142,7 +142,7 @@ T = {
         installGuide='“Settling in Canada” guide: the first 5 steps (in French)',
         installPoints=['The first 5 steps, in the right order', 'Health card and driver’s licence, province by province', 'Providers for water, power, gas, insurance, banking, phone and internet'],
         guideCta='Get the guide', free='Free', cv='Canadian-format CV template', cvCta='Get the template',
-        eyebrow='Vanessa Poughon, lawyer', h1='Canadian <span>immigration</span>',
+        eyebrow='Me Poughon, immigration lawyer', h1='Canadian <span>immigration</span>',
         mailMe='Contact me by email', facts='Professional details',
         nlBlurb='Subscribe to our newsletter to stay informed about the latest changes in Canadian immigration.',
         subscribe='Subscribe', barLabel='Bar', addrLabel='Address', specialty='Canadian immigration',
@@ -161,7 +161,7 @@ T = {
 
 # Texts added with the Ivoire redesign.
 T['fr'].update(
-    heroTitle="Immigrer au Canada,<br><em>accompagné par Me Poughon, avocate en immigration.</em>",
+    heroTitle="Immigrer au Canada,<br><em>accompagné par Me&nbsp;Poughon.</em>",
     heroPrimary='Réserver une consultation', heroSecondary="Faire l'Audit Éclair · 49 $",
     trust=["Membre du Barreau du Québec · n°&nbsp;381467&#8209;0", "Accompagnement à distance, où que vous soyez dans le monde"],
     chooseEyebrow='Services', chooseTitle='Par où commencer&nbsp;?',
@@ -197,7 +197,7 @@ T['fr'].update(
     per='', priceFrom='',
 )
 T['en'].update(
-    heroTitle='Immigrate to Canada,<br><em>with Me Poughon, immigration lawyer, by your side.</em>',
+    heroTitle='Immigrate to Canada,<br><em>with Me Poughon by your side.</em>',
     heroPrimary='Book a consultation', heroSecondary='Take the Express Audit · $49',
     trust=['Member of the Barreau du Québec · no.&nbsp;381467&#8209;0', 'Remote support, wherever you are in the world'],
     chooseEyebrow='Services', chooseTitle='Where to start?',
