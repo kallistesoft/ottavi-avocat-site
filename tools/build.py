@@ -546,7 +546,7 @@ def audit_worker(lang):
 
 <section class="section">
   <div class="wrap">
-    {section_head(t["awForEyebrow"], t["awForTitle"], t["auditStakes"][0])}
+    {section_head(t["awForEyebrow"], t["awForTitle"], t["awForLead"])}
     <ul class="why aw-for">{audience}</ul>
   </div>
 </section>
