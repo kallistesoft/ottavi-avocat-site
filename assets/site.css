@@ -637,6 +637,33 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .choose-badge { animation: none; } }
 .choose-section .choose-row .btn { background: var(--gold-fill); border: 2px solid var(--gold-fill); color: var(--ink); box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.25; width: auto; min-width: 0; justify-self: center; padding: 7px 26px; }
 .choose-section .choose-row .btn:hover { background: #EBD7A8; border-color: #EBD7A8; color: var(--ink); }
-.choose-section .choose-row .btn-name { font-weight: 600; font-size: 14px; }
-.choose-section .choose-row .btn-price { font-size: 12px; font-weight: 500; }
+.choose-section .choose-row .btn-name { font-weight: 800; font-size: 15px; color: #000; letter-spacing: .01em; }
+.choose-section .choose-row .btn-price { font-size: 12px; font-weight: 400; color: #5A4426; }
 .choose-section .choose-note { margin: 14px 0 6px; font-size: 14px; color: var(--ink); }
+
+/* Justified body text across the site (French hyphenation keeps the gaps small on phones).
+   Centred blocks (cards, badges, notes) keep their own alignment. */
+main p, main li, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.section-head.center p, .audit-card p, .audit-card li, .gift-note, .choose-row p, .badge, .eyebrow, .btn, .price, .price *, .free-badge, .tag, .callout, .callout p, .callout li { text-align: inherit; hyphens: manual; }
+.audit-card, .gift-note, .choose-row { text-align: center; }
+.audit-card .callout, .audit-card .callout * { text-align: left; }
+@media (max-width: 600px) { .short-bio p { text-align: center; } }
+main p, main li { hyphenate-limit-chars: 7 3 3; }
+.hero-text p, .page-hero p, .lead { text-align: left; hyphens: manual; }
+
+/* Condensed rhythm: tighter lines, paragraph gaps and section spacing. */
+body { line-height: 1.5; }
+.lead { line-height: 1.5; }
+.legal p { margin-bottom: 8px; line-height: 1.5; }
+.audit-stakes li, .why li { line-height: 1.45; }
+.about-text, .lawyer-text { gap: 12px; }
+.hero-text { gap: 16px; }
+.aw-hero .hero-text { gap: 14px; }
+.section-head { gap: 10px; margin-bottom: clamp(22px, 3vw, 32px); }
+.short-bio p { margin: 4px 0 6px; line-height: 1.5; }
+.footer-brand p, .footer-contact address { line-height: 1.5; }
+:root { --section-pad: clamp(40px, 6vw, 72px); }
+
+/* Key words in bold black (white on dark backgrounds), to make the text livelier to read. */
+.hl { font-weight: 700; font-style: normal; color: var(--ink); }
+.section.dark .hl, .page-head .hl, .hero .hl, .about.wrap .hl, .choose-section .hl, .site-footer .hl { color: #fff; }
