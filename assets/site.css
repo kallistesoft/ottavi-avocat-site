@@ -731,3 +731,22 @@ body { line-height: 1.5; }
 .price-card .callout, .price-card .fine { text-align: center; }
 .chips a { justify-content: center; text-align: center; }
 .mobile-bar .btn { justify-content: center; text-align: center; }
+
+/* Guides pratiques */
+.guide-body { max-width: 760px; }
+.guide-body h2 { margin: 36px 0 12px; font-size: 24px; }
+.guide-body ul, .guide-body ol { margin: 0 0 14px; padding-left: 22px; line-height: 1.6; color: var(--ink-2); }
+.guide-body li { margin: 0 0 8px; }
+.guide-body ul.guide-sources { list-style: none; padding: 0; }
+.guide-body ul.guide-sources li a { color: var(--gold-dark); }
+.guide-body .btn-row { margin: 24px 0 8px; }
+.guide-table { overflow-x: auto; margin: 0 0 16px; }
+.guide-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.guide-table th, .guide-table td { padding: 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.guide-table thead th { background: var(--dark); color: var(--on-dark); font-weight: 700; }
+.guide-table tbody th { font-weight: 700; color: var(--ink); background: var(--surface); }
+@media (max-width: 600px) {
+  .guide-table table { font-size: 12.5px; table-layout: fixed; }
+  .guide-table th, .guide-table td { padding: 8px 6px; overflow-wrap: anywhere; hyphens: auto; }
+  .guide-table thead th { font-size: 12.5px; }
+}
