@@ -724,3 +724,10 @@ body { line-height: 1.5; }
 /* Buttons repeated under the FAQ on the Services page. */
 .audit-again { padding: clamp(28px, 4vw, 48px) 0; }
 .audit-again-btns { justify-content: center; margin-bottom: 28px; }
+
+/* Contenu des capsules et cartes de prix centré */
+.price-card { align-items: center; text-align: center; }
+.price-card .price { justify-content: center; }
+.price-card .callout, .price-card .fine { text-align: center; }
+.chips a { justify-content: center; text-align: center; }
+.mobile-bar .btn { justify-content: center; text-align: center; }
