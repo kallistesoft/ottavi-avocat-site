@@ -315,7 +315,6 @@ def home(lang):
       <span class="eyebrow">{t["aboutEyebrow"]}</span>
       <h2>{"Me " if lang == "fr" else ""}Vanessa Poughon</h2>
       <p>{t["bio"][0]}</p>
-      <p>{t["bio"][1]}</p>
       <a class="link-arrow" href="{u["cabinet"]}">{t["aboutCta"]}{ico("arrow", 18)}</a>
     </div>
     <blockquote class="about-quote">{t["bio"][-1]}<cite>{"Me " if lang == "fr" else ""}Vanessa Poughon</cite></blockquote>
@@ -342,7 +341,7 @@ def home(lang):
 <section class="section tint">
   <div class="wrap">
     {section_head(t["resEyebrow"], t["resTitle"], t["resLead"])}
-    {resource_cards(lang)}
+    <a class="link-arrow" href="{u["ressources"]}">{t["nav"]["ressources"]}{ico("arrow", 18)}</a>
   </div>
 </section>
 
@@ -537,41 +536,27 @@ def audit_worker(lang):
     <div class="hero-text">
       <span class="eyebrow">{t["audit"]}</span>
       <h1>{t["auditHook"]}</h1>
-      <p class="audit-pitch">{t["auditPitch"]}</p>
       <p class="lead">{t["auditBlurb"]}</p>
       {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
       <div class="btn-row">{buy}</div>
-      {audit_after(lang)}
     </div>
     <img class="audit-photo" src="/assets/audit-brochure.jpg" alt="{t["auditImg"]}" width="1000" height="746" fetchpriority="high">
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    {section_head(t["awForEyebrow"], t["awForTitle"], t["awForLead"])}
-    <ul class="why aw-for">{audience}</ul>
-  </div>
-</section>
-
 <section class="section tint">
-  <div class="wrap offer-grid">
+  <div class="wrap">
     <div class="offer-main">
       {section_head(t["awGetEyebrow"], t["awGetTitle"], t["awGetLead"])}
       <ul class="checks aw-report">{report}</ul>
       <p class="fine disclaimer">{t["auditDisclaimer"]}</p>
     </div>
-    <aside class="price-card audit-card">
-      {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
-      {buy}
-      {audit_after(lang)}
-    </aside>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    {section_head(t["awHowEyebrow"], t["howTitle"], t["auditStakes"][1])}
+    {section_head(t["awHowEyebrow"], t["howTitle"])}
     <ol class="steps steps-grid aw-steps">{steps}</ol>
   </div>
 </section>
@@ -600,8 +585,6 @@ def audit_worker(lang):
       <span class="eyebrow">{t["shortBioTitle"]}</span>
       <h2>{me}Vanessa Poughon</h2>
       <p>{t["shortBio"]}</p>
-      <p>{t["bio"][3]}</p>
-      <ul class="pills">{areas}</ul>
       <p class="fine">{t["bar"]}<br>{t["notAlberta"]}</p>
       <a class="link-arrow" href="{u["cabinet"]}">{t["shortBioCta"]}{ico("arrow", 18)}</a>
     </div>
@@ -619,7 +602,6 @@ def audit_worker(lang):
   <div class="wrap final-inner">
     <div>
       <h2>{t["awFinalTitle"]}</h2>
-      <p>{t["awFinalLead"]}</p>
     </div>
     <div class="btn-row">
       <a class="btn btn-light btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>
