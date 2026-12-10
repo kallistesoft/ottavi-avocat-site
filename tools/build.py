@@ -302,7 +302,7 @@ def home(lang):
   </div>
 </section>
 
-<section class="section">
+<section class="section choose-section">
   <div class="wrap">
     {section_head(t["chooseEyebrow"], t["chooseTitle"], t["chooseLead"])}
     <div class="choose">{rows}
