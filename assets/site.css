@@ -198,8 +198,10 @@ a:not([class]):focus-visible, .link-arrow:focus-visible { border-radius: 4px; }
 /* The audit is the entry offer: gold frame and a deeper shadow so it stands out first. */
 .choose-row.featured { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset, 0 4px 8px rgba(127, 97, 40, .25), 0 16px 32px rgba(127, 97, 40, .34), 0 32px 60px rgba(127, 97, 40, .24); }
 .choose-row.featured:hover { box-shadow: 0 0 0 1px var(--gold) inset, 0 6px 12px rgba(127, 97, 40, .3), 0 22px 42px rgba(127, 97, 40, .4), 0 38px 70px rgba(127, 97, 40, .28); }
-.choose-need { font-family: var(--serif); font-size: 20px; line-height: 1.35; font-style: italic; color: var(--ink-2); font-variation-settings: 'opsz' 36; }
-.choose-offer { display: flex; flex-direction: column; gap: 4px; }
+.choose-need { font-family: var(--serif); font-size: 26px; line-height: 1.2; font-weight: 500; color: var(--ink); font-variation-settings: 'opsz' 48; }
+.choose-offer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.choose-offer .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.choose-offer .price-note { display: none; }
 .choose-offer h3 { font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: 0; }
 .choose-offer .price-amount { font-size: 22px; }
 .choose-row .btn { min-width: 210px; }
@@ -616,3 +618,10 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 @keyframes gift-lid { 0%, 70%, 100% { transform: translateY(0) rotate(0); } 76%, 90% { transform: translateY(-3px) rotate(-16deg); } 96% { transform: translateY(0) rotate(0); } }
 @keyframes gift-spark { 0%, 74%, 94%, 100% { opacity: 0; } 80%, 88% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .btn-gift, .btn-gift .gift-ico, .btn-gift .gift-lid, .btn-gift .gift-spark, .btn-gift .gift-glints circle { animation: none; } }
+
+/* Services block on the home page: pink-to-dark gradient so the white cards stand out. */
+.choose-section { background: linear-gradient(180deg, #E7C3D5 0%, #A9708C 35%, #4A3340 70%, #1F1A1C 100%); }
+.choose-section .eyebrow { color: var(--gold-dark); }
+.choose-section .link-arrow { color: var(--gold-fill); }
+.choose-section .choose-row { box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.choose-section .choose-row.featured { border-color: var(--gold-fill); box-shadow: 0 0 0 2px var(--gold-fill), 0 0 30px rgba(217, 185, 121, .5), 0 14px 36px rgba(0, 0, 0, .4); }
