@@ -279,7 +279,7 @@ def home(lang):
           <h3>{o["title"]}</h3>
           {o["price"]}
         </div>
-        <a class="btn {'btn-primary' if o.get('featured') else 'btn-outline'}" href="{o["href"]}"{external}>{o["cta"]}</a>
+        <a class="btn btn-primary" href="{o["href"]}"{external}>{t["bookShort"] if o["cta"] == t["consultCta"] else o["cta"]}</a>
       </article>'''
     return f'''<section class="hero">
   <div class="wrap hero-grid">
@@ -307,6 +307,7 @@ def home(lang):
     {section_head(t["chooseEyebrow"], t["chooseTitle"], t["chooseLead"])}
     <div class="choose">{rows}
     </div>
+    <p class="choose-note">{t["feesShort"]}</p>
     <a class="link-arrow" href="{u["services"]}">{t["seeAll"]}{ico("arrow", 18)}</a>
   </div>
 </section>

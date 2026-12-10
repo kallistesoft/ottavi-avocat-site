@@ -198,16 +198,18 @@ a:not([class]):focus-visible, .link-arrow:focus-visible { border-radius: 4px; }
 /* The audit is the entry offer: gold frame and a deeper shadow so it stands out first. */
 .choose-row.featured { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset, 0 4px 8px rgba(127, 97, 40, .25), 0 16px 32px rgba(127, 97, 40, .34), 0 32px 60px rgba(127, 97, 40, .24); }
 .choose-row.featured:hover { box-shadow: 0 0 0 1px var(--gold) inset, 0 6px 12px rgba(127, 97, 40, .3), 0 22px 42px rgba(127, 97, 40, .4), 0 38px 70px rgba(127, 97, 40, .28); }
-.choose-need { font-family: var(--serif); font-size: 26px; line-height: 1.2; font-weight: 500; color: var(--ink); font-variation-settings: 'opsz' 48; }
+.choose-need { font-family: var(--serif); font-size: 22px; line-height: 1.2; font-weight: 500; color: var(--ink); font-variation-settings: 'opsz' 48; }
 .choose-offer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
 .choose-offer .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
 .choose-offer .price-note { display: none; }
 .choose-offer h3 { font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: 0; }
 .choose-offer .price-amount { font-size: 22px; }
+.choose-offer .price-unit { display: none; }
 .choose-row .btn { min-width: 210px; }
 @media (prefers-reduced-motion: reduce) { .choose-row, .choose-row:hover { transition: none; transform: none; } }
 @media (max-width: 860px) {
-  .choose-row { grid-template-columns: 1fr; padding: 22px; gap: 12px; }
+  .choose-row { grid-template-columns: 1fr; padding: 16px 18px; gap: 8px; }
+  .choose-row .btn { padding-top: 12px; padding-bottom: 12px; }
   .choose-row .btn { width: 100%; min-width: 0; }
 }
 
@@ -625,3 +627,5 @@ a.way:hover { border-color: var(--gold); color: var(--ink); }
 .choose-section .link-arrow { color: var(--gold-fill); }
 .choose-section .choose-row { box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
 .choose-section .choose-row.featured { border-color: var(--gold-fill); box-shadow: 0 0 0 2px var(--gold-fill), 0 0 30px rgba(217, 185, 121, .5), 0 14px 36px rgba(0, 0, 0, .4); }
+
+.choose-section .choose-note { margin: 14px 0 6px; font-size: 14px; color: var(--on-dark-2); }
