@@ -191,13 +191,13 @@ a:not([class]):focus-visible, .link-arrow:focus-visible { border-radius: 4px; }
 .choose-row {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto; gap: 16px 32px; align-items: center;
   padding: 24px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  box-shadow: 0 1px 2px rgba(31, 26, 28, .06), 0 6px 16px rgba(31, 26, 28, .08);
+  box-shadow: 0 2px 4px rgba(31, 26, 28, .12), 0 10px 24px rgba(31, 26, 28, .18), 0 24px 44px rgba(31, 26, 28, .10);
   transition: border-color .2s, box-shadow .2s, transform .2s;
 }
-.choose-row:hover { border-color: var(--gold-soft); box-shadow: 0 2px 4px rgba(31, 26, 28, .06), 0 12px 28px rgba(31, 26, 28, .12); transform: translateY(-2px); }
+.choose-row:hover { border-color: var(--gold-soft); box-shadow: 0 3px 6px rgba(31, 26, 28, .14), 0 16px 34px rgba(31, 26, 28, .22), 0 30px 54px rgba(31, 26, 28, .12); transform: translateY(-2px); }
 /* The audit is the entry offer: gold frame and a deeper shadow so it stands out first. */
-.choose-row.featured { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset, 0 4px 8px rgba(127, 97, 40, .12), 0 18px 40px rgba(127, 97, 40, .20); }
-.choose-row.featured:hover { box-shadow: 0 0 0 1px var(--gold) inset, 0 6px 12px rgba(127, 97, 40, .16), 0 22px 48px rgba(127, 97, 40, .26); }
+.choose-row.featured { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset, 0 4px 8px rgba(127, 97, 40, .25), 0 16px 32px rgba(127, 97, 40, .34), 0 32px 60px rgba(127, 97, 40, .24); }
+.choose-row.featured:hover { box-shadow: 0 0 0 1px var(--gold) inset, 0 6px 12px rgba(127, 97, 40, .3), 0 22px 42px rgba(127, 97, 40, .4), 0 38px 70px rgba(127, 97, 40, .28); }
 .choose-need { font-family: var(--serif); font-size: 20px; line-height: 1.35; font-style: italic; color: var(--ink-2); font-variation-settings: 'opsz' 36; }
 .choose-offer { display: flex; flex-direction: column; gap: 4px; }
 .choose-offer h3 { font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: 0; }
