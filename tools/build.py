@@ -903,6 +903,7 @@ def guide_page(key):
         others = ''.join(f'<li><a href="{u[o["key"]]}">{o[lang]["title"]}</a></li>' for o in G.GUIDES if o['key'] != key)
         buttons = f'<a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a><a class="btn btn-ghost btn-lg" href="{CALENDLY}" rel="noopener">{t["consultCta"]}</a>'
         if d.get('table'):
+            buttons = buttons.replace('btn btn-ghost btn-lg', 'btn btn-primary btn-lg')
             buttons += f'<a class="btn btn-ghost btn-lg" href="{u["auditWorker"]}">{x["auditMore"]}</a>'
         return f'''{page_head(x["eyebrow"], d["title"], d["lead"])}
 <section class="section">
