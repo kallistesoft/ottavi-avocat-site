@@ -929,7 +929,7 @@ def ebook_emploi(lang):
     steps = [("Votre autorisation de travail", "Les voies à vérifier avant de postuler, dont la Mobilité francophone."),
              ("Votre métier et votre code CNP", "Comment choisir, vérifier la profession réglementée et remplir votre fiche cible."),
              ("CV et LinkedIn canadiens", "La structure, la formule verbe + quoi + résultat, des exemples avant/après."),
-             ("Chercher et réseauter depuis l'Europe", "Où chercher, des messages de contact et de relance à adapter, un tableau de suivi."),
+             ("Chercher et réseauter depuis l'Europe", "Une liste de sites d'emploi avec leurs liens, des messages de contact et de relance à adapter, un tableau de suivi."),
              ("L'entrevue", "La méthode STAR, les questions à répéter et celles à poser."),
              ("L'offre et les arnaques", "Ce qu'il faut vérifier avant d'accepter, et les signaux d'alerte.")]
     probs = ''.join(f'<li class="eb-rv" style="--d:{i * 90}ms">{ico(k, 30)}<div><h3>{h}</h3><p>{p}</p></div></li>' for i, (k, h, p) in enumerate(problems))
