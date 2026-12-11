@@ -54,3 +54,5 @@ here with the default taken and keep working; ask only when it blocks.
 ## 2026-12-08 · Audit Éclair Étudiant retiré du site (propriétaire : « ça perd les gens »)
 - Retiré : la carte « Je veux étudier au Canada » de l'accueil, le bloc et la pastille sur Services, la note sur la page Audit Éclair Travailleur, la ligne sur Contact et l'offre dans les données structurées (SEO). Description SEO de Services : « Audit Éclair Travailleur, … ».
 - CGV : mentions retirées aussi (accord de la propriétaire, 2026-12-08), date de mise à jour au 8 décembre 2026. ManyChat et systeme.io : à faire dans son Chrome (voir FOLLOW-UP).
+
+- 2026-12-10 : l'ebook emploi se vend par un lien de paiement Stripe (pas systeme.io), donné par la propriétaire. Par défaut : livraison du PDF sur la page de confirmation Stripe, courriel collecté par Stripe, courriels promotionnels seulement avec la case de consentement.

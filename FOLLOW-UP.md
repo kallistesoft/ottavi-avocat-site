@@ -164,5 +164,5 @@ Waiting on Me Poughon:
       the privacy policy sentence (section 2) and the « 100 % gratuit » badge.
 
 ## Ebook « Décrocher un emploi au Canada depuis l'Europe » (2026-12-10)
-- Page /guide-emploi-canada/ prête. Mettre le lien de commande (Stripe / systeme.io) dans `EBOOK_EMPLOI` (tools/content.py), puis `python3 tools/build.py`. Tant qu'il est vide, les boutons mènent à Contact.
+- Page /guide-emploi-canada/ prête. Lien de paiement Stripe en place dans `EBOOK_EMPLOI` (tools/content.py).
 - 1er janvier 2027 : 27 $ CAD (page, produit, prix Stripe). Textes à relire par Me Poughon, dont la question remboursement.
