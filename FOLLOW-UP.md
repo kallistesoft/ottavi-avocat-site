@@ -162,3 +162,7 @@ Waiting on Me Poughon:
       POST /api/contacts/{id}/tags {tagId}, header X-API-Key. Check against the docs, then test once with her key (the copy shows OK/échec).
 - [ ] Me Poughon rereads the new wording: form labels and consent boxes, privacy line, email texts (`send*`, `email*` keys in programmes.js),
       the privacy policy sentence (section 2) and the « 100 % gratuit » badge.
+
+## Ebook « Décrocher un emploi au Canada depuis l'Europe » (2026-12-10)
+- Page /guide-emploi-canada/ prête. Mettre le lien de commande (Stripe / systeme.io) dans `EBOOK_EMPLOI` (tools/content.py), puis `python3 tools/build.py`. Tant qu'il est vide, les boutons mènent à Contact.
+- 1er janvier 2027 : 27 $ CAD (page, produit, prix Stripe). Textes à relire par Me Poughon, dont la question remboursement.
