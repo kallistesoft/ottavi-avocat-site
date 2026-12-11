@@ -164,5 +164,5 @@ Waiting on Me Poughon:
       the privacy policy sentence (section 2) and the « 100 % gratuit » badge.
 
 ## Ebook « Décrocher un emploi au Canada depuis l'Europe » (2026-12-10)
-- Page /guide-emploi-canada/ prête. Lien de paiement Stripe en place dans `EBOOK_EMPLOI` (tools/content.py).
+- Page /guide-emploi-canada/ prête. Achat via la page Systeme.io (`EBOOK_EMPLOI`, tools/content.py, depuis le 2026-12-11 ; l'ancien lien Stripe n'est plus utilisé). Workflow Systeme.io « Ebook emploi - suivi après achat » : tag `achat-ebook-emploi` + e-mail avec le lien du PDF. Mot-clé ManyChat TRAVAIL → /guide-emploi-canada/.
 - 1er janvier 2027 : 39 $ CAD (29 $ jusqu'au 31 décembre 2026) (page, produit, prix Stripe). Textes à relire par Me Poughon, dont la question remboursement.
