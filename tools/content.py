@@ -77,6 +77,9 @@ T = {
         ebookBonus="<strong>En cadeau :</strong> 20 $ CAD de réduction sur votre consultation individuelle de stratégie d'immigration. Vous recevrez votre code de réduction par courriel.",
         guide='Guide «&nbsp;Immigrer au Canada&nbsp;» (édition 2026)',
         guidePoints=["Les 5 principales voies d'immigration", "Le fonctionnement d'Entrée express", "Les 5 erreurs qui coûtent cher aux candidats"],
+        appTitle="CanImmiKit : l'appli pour suivre votre projet d'immigration",
+        appPoints=["Un chercheur de code CNP pour trouver le code de votre métier", "Les rondes d'invitations Entrée express et les délais de traitement d'IRCC", "Des questions pour vous exercer au test de citoyenneté et au test des valeurs du Québec", "Une appli bilingue, en français et en anglais"],
+        appAndroid="Télécharger sur Android", appIos="Télécharger sur iPhone", appThumb="Appli mobile",
         installGuide="Guide «&nbsp;S'installer au Canada&nbsp;» : les 5 premières démarches",
         installPoints=["Les 5 premières démarches, dans le bon ordre", "Carte santé et permis de conduire, province par province", "Les fournisseurs d'eau, d'électricité, de gaz, d'assurance, de banque, de téléphone et d'Internet"],
         guideCta='Recevoir le guide', free='Gratuit', cv='Modèle de CV au format canadien', cvCta='Recevoir le modèle',
@@ -139,6 +142,9 @@ T = {
         ebookBonus='<strong>Bonus:</strong> CAD $20 off your individual immigration strategy consultation. You will receive your discount code by email.',
         guide='“Immigrating to Canada” guide (2026 edition)',
         guidePoints=['The 5 main immigration pathways', 'How Express Entry works', 'The 5 costliest mistakes applicants make'],
+        appTitle='CanImmiKit: the app to follow your immigration project',
+        appPoints=['An NOC code finder to identify the code for your occupation', 'Express Entry draws and IRCC processing times', 'Practice questions for the citizenship test and the Quebec values test', 'A bilingual app, in French and English'],
+        appAndroid='Get it on Android', appIos='Get it on iPhone', appThumb='Mobile app',
         installGuide='“Settling in Canada” guide: the first 5 steps (in French)',
         installPoints=['The first 5 steps, in the right order', 'Health card and driver’s licence, province by province', 'Providers for water, power, gas, insurance, banking, phone and internet'],
         guideCta='Get the guide', free='Free', cv='Canadian-format CV template', cvCta='Get the template',
@@ -437,3 +443,6 @@ T['fr']['descs']['ebookEmploi'] = ("Guide PDF pour les francophones : droit de t
                                    "et plan sur 30 jours. 19 $ CAD jusqu'au 31 décembre 2026.")
 T['en']['titles']['ebookEmploi'] = T['fr']['titles']['ebookEmploi']
 T['en']['descs']['ebookEmploi'] = T['fr']['descs']['ebookEmploi']
+
+CANIMMIKIT_ANDROID = 'https://play.google.com/store/apps/details?id=ca.kallistesoft.canimmikit'
+CANIMMIKIT_IOS = 'https://apps.apple.com/app/id6837818169'

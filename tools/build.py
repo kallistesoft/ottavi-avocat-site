@@ -16,7 +16,7 @@ import subprocess
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 import guides as G
-from content import (EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
+from content import (CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 G.register(T, URL, OFFER_PAGES)
@@ -673,6 +673,18 @@ def ressources(lang):
       <ul class="checks">{li(t["installPoints"], "checks")}</ul>
       <a class="btn btn-primary" href="{INSTALL_GUIDE or URL[lang]['contact']}" rel="noopener">{t["guideCta"]}</a>
       <p class="fine">{t["resNote"]}</p>
+    </div>
+  </div>
+</section>
+
+<section id="appli" class="section">
+  <div class="wrap res-info">
+    <div class="res-thumb guide install lg" aria-hidden="true"><span>CanImmiKit</span><small>{t["appThumb"]}</small></div>
+    <div>
+      <span class="tag">{t["free"]}</span>
+      <h2>{t["appTitle"]}</h2>
+      <ul class="checks">{li(t["appPoints"], "checks")}</ul>
+      <div class="btn-row"><a class="btn btn-primary" href="{CANIMMIKIT_ANDROID}" rel="noopener">{t["appAndroid"]}</a> <a class="btn btn-primary" href="{CANIMMIKIT_IOS}" rel="noopener">{t["appIos"]}</a></div>
     </div>
   </div>
 </section>
