@@ -922,7 +922,7 @@ def ebook_emploi(lang):
     """Ebook sales page (French only). Mobile first; soft reveal animations (assets/site.js, off with reduced motion)."""
     t, u = T[lang], URL[lang]
     buy = EBOOK_EMPLOI or u['contact']
-    btn = lambda label='Obtenir le guide · 19 $ CAD': f'<a class="btn btn-primary btn-lg eb-pulse" href="{buy}" rel="noopener">{label}</a>'
+    btn = lambda label='Obtenir le guide · 29 $ CAD': f'<a class="btn btn-primary btn-lg eb-pulse" href="{buy}" rel="noopener">{label}</a>'
     problems = [('doc', "Un CV qui décrit des tâches", "En Europe, on liste souvent ses responsabilités. Au Canada, les employeurs lisent des résultats."),
                 ('globe', "Un droit de travailler à clarifier", "Un employeur voudra savoir comment et quand vous pourrez commencer. Mieux vaut préparer la réponse avant de postuler."),
                 ('search', "Un métier mal classé", "Le code CNP se choisit selon vos tâches réelles, pas selon votre titre de poste.")]
@@ -938,7 +938,7 @@ def ebook_emploi(lang):
            ("Le guide remplace-t-il un avis juridique ?", f'Non. C\'est une information générale. Pour faire le point sur votre situation d\'immigration, l\'<a href="{AUDIT}" rel="noopener">Audit Éclair</a> est un service distinct.'),
            ("Comment recevrai-je le guide ?", "C'est un fichier PDF. Le lien de téléchargement s'affiche après le paiement, et il vous est aussi envoyé par courriel."),
            ("Puis-je être remboursé ?", "Le guide est un produit numérique : il est livré tout de suite et n'est pas remboursable une fois téléchargé. Une question avant d'acheter ? <a href=\"" + u['contact'] + "\">Écrivez-nous</a>."),
-           ("Le prix est-il en dollars canadiens ?", "Oui, 19 $ CAD jusqu'au 31 décembre 2026, puis 27 $ CAD à partir du 1er janvier 2027. Les taxes applicables peuvent s'ajouter.")]
+           ("Le prix est-il en dollars canadiens ?", "Oui, 29 $ CAD jusqu'au 31 décembre 2026, puis 39 $ CAD à partir du 1er janvier 2027. Les taxes applicables peuvent s'ajouter.")]
     faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in faq)
     return f'''<section class="hero eb-hero">
   <div class="wrap hero-grid">
@@ -946,7 +946,7 @@ def ebook_emploi(lang):
       <span class="eyebrow eb-in" style="--d:0ms">Guide pratique · PDF</span>
       <h1 class="eb-in" style="--d:80ms">Vous postulez au Canada et <em>personne ne répond</em>&nbsp;?</h1>
       <p class="lead eb-in" style="--d:160ms">Ce guide vous aide à préparer votre recherche d'emploi depuis l'Europe, dans le bon ordre : le droit de travailler, le métier, le dossier, puis la recherche.</p>
-      <div class="eb-price eb-in" style="--d:240ms"><span class="price-amount">19&nbsp;$ <small>CAD</small></span><span class="price-note">jusqu'au 31 décembre 2026, puis 27&nbsp;$ CAD</span></div>
+      <div class="eb-price eb-in" style="--d:240ms"><span class="price-amount">29&nbsp;$ <small>CAD</small></span><span class="price-note">jusqu'au 31 décembre 2026, puis 39&nbsp;$ CAD</span></div>
       <div class="btn-row eb-in" style="--d:320ms">{btn()}</div>
       <ul class="eb-trust eb-in" style="--d:400ms"><li>{ico("check", 16)}PDF, accès immédiat</li><li>{ico("check", 16)}Écrit par une avocate en immigration</li><li>{ico("check", 16)}Sans promesse d'emploi</li></ul>
     </div>
@@ -983,7 +983,7 @@ def ebook_emploi(lang):
 <section class="section dark eb-buy">
   <div class="wrap eb-buy-in eb-rv">
     <h2>Prêt à préparer votre recherche ?</h2>
-    <div class="eb-price big"><span class="price-amount">19&nbsp;$ <small>CAD</small></span><span class="price-note">jusqu'au 31 décembre 2026, puis 27&nbsp;$ CAD</span></div>
+    <div class="eb-price big"><span class="price-amount">29&nbsp;$ <small>CAD</small></span><span class="price-note">jusqu'au 31 décembre 2026, puis 39&nbsp;$ CAD</span></div>
     {btn()}
     <p class="eb-small">Le guide ne garantit ni emploi, ni permis, ni résidence permanente. Il ne remplace pas un avis juridique.</p>
   </div>
