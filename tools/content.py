@@ -446,3 +446,7 @@ T['en']['descs']['ebookEmploi'] = T['fr']['descs']['ebookEmploi']
 
 CANIMMIKIT_ANDROID = 'https://play.google.com/store/apps/details?id=ca.kallistesoft.canimmikit'
 CANIMMIKIT_IOS = 'https://apps.apple.com/app/id6837818169'
+
+# Ebook sale switch: False = the page shows "available today around noon" and the buy buttons are off.
+EBOOK_OPEN = False
+EBOOK_SOON = "Disponible aujourd'hui, vendredi 11 décembre, vers 12 h (13 h au Québec, 19 h en France)"

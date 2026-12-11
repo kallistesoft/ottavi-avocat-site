@@ -809,3 +809,6 @@ body { line-height: 1.5; }
   .eb-cover img, .eb-arrow, .eb-pulse, .eb-in { animation: none; }
   .eb-js .eb-rv { opacity: 1; transform: none; transition: none; }
 }
+
+.eb-soon { display: inline-block; margin: 0 0 12px; padding: 8px 14px; border: 1px solid #D9B979; border-radius: 999px; color: #F3EEE6; background: rgba(217, 185, 121, .14); font-weight: 600; font-size: .95rem; }
+.btn.eb-off { opacity: .85; cursor: default; pointer-events: none; background: #4A4347; color: #F3EEE6; box-shadow: none; }

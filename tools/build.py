@@ -16,7 +16,7 @@ import subprocess
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 import guides as G
-from content import (CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
+from content import (EBOOK_OPEN, EBOOK_SOON, CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 G.register(T, URL, OFFER_PAGES)
@@ -111,7 +111,7 @@ def footer(lang, page=''):
     t, u = T[lang], URL[lang]
     # On the services and worker audit pages the phone bar sells the audit; elsewhere it books a consultation.
     book = (f'<a class="btn btn-primary" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>' if page in ('services', 'auditWorker')
-            else f'<a class="btn btn-primary" href="{EBOOK_EMPLOI or u["contact"]}" rel="noopener">Obtenir le guide</a>' if page == 'ebookEmploi'
+            else (f'<a class="btn btn-primary" href="{EBOOK_EMPLOI or u["contact"]}" rel="noopener">Obtenir le guide</a>' if EBOOK_OPEN else '<span class="btn btn-primary eb-off" aria-disabled="true">Disponible vers 12 h</span>') if page == 'ebookEmploi'
             else f'<a class="btn btn-primary" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>')
     # On the worker audit page the other button books a consultation instead of linking to the audit.
     second = (f'<a class="btn btn-ghost" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>' if page == 'auditWorker'
@@ -922,7 +922,8 @@ def ebook_emploi(lang):
     """Ebook sales page (French only). Mobile first; soft reveal animations (assets/site.js, off with reduced motion)."""
     t, u = T[lang], URL[lang]
     buy = EBOOK_EMPLOI or u['contact']
-    btn = lambda label='Obtenir le guide · 29 $ CAD': f'<a class="btn btn-primary btn-lg eb-pulse" href="{buy}" rel="noopener">{label}</a>'
+    btn = (lambda label='Obtenir le guide · 29 $ CAD': f'<a class="btn btn-primary btn-lg eb-pulse" href="{buy}" rel="noopener">{label}</a>') if EBOOK_OPEN else (lambda label='': '<span class="btn btn-primary btn-lg eb-off" aria-disabled="true">Disponible aujourd\'hui vers 12 h</span>')
+    soon = '' if EBOOK_OPEN else f'<p class="eb-soon eb-in" style="--d:120ms">{EBOOK_SOON}</p>'
     problems = [('doc', "Un CV qui décrit des tâches", "En Europe, on liste souvent ses responsabilités. Au Canada, les employeurs lisent des résultats."),
                 ('globe', "Un droit de travailler à clarifier", "Un employeur voudra savoir comment et quand vous pourrez commencer. Mieux vaut préparer la réponse avant de postuler."),
                 ('search', "Un métier mal classé", "Le code CNP se choisit selon vos tâches réelles, pas selon votre titre de poste.")]
@@ -944,6 +945,7 @@ def ebook_emploi(lang):
   <div class="wrap hero-grid">
     <div class="hero-text">
       <span class="eyebrow eb-in" style="--d:0ms">Guide pratique · PDF</span>
+      {soon}
       <h1 class="eb-in" style="--d:80ms">Vous postulez au Canada et <em>personne ne répond</em>&nbsp;?</h1>
       <p class="lead eb-in" style="--d:160ms">Ce guide vous aide à préparer votre recherche d'emploi depuis l'Europe, dans le bon ordre : le droit de travailler, le métier, le dossier, puis la recherche.</p>
       <div class="eb-price eb-in" style="--d:240ms"><span class="price-amount">29&nbsp;$ <small>CAD</small></span><span class="price-note">jusqu'au 31 décembre 2026, puis 39&nbsp;$ CAD</span></div>
