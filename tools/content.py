@@ -432,9 +432,9 @@ T['en'].update(
 )
 
 
-# Ebook sales page (/guide-emploi-canada/, owner 2026-12-10), French only. EBOOK_EMPLOI is the systeme.io / Stripe order link:
+# Ebook sales page (/guide-emploi-canada/, owner 2026-12-10), French only. EBOOK_EMPLOI is the systeme.io order link (the Stripe link buy.stripe.com/14A00kciedSDeWzfxZ2ZO0g is no longer used by the site):
 # empty until it exists (the buttons then lead to the contact page). Price: 19 $ CAD until 2026-12-31, 27 $ CAD from 2027-01-01.
-EBOOK_EMPLOI = 'https://buy.stripe.com/14A00kciedSDeWzfxZ2ZO0g'
+EBOOK_EMPLOI = 'https://a5c6-contact.systeme.io/commande-22ec70a7-9816d2e8'
 OFFER_PAGES.append('ebookEmploi')
 URL['fr']['ebookEmploi'] = '/guide-emploi-canada/'
 URL['en']['ebookEmploi'] = '/en/'

@@ -43,6 +43,7 @@ python3 -m http.server 8000
 - Free guide: `https://a5c6-contact.systeme.io/guidegratuit`
 - Free CV template: `https://a5c6-contact.systeme.io/cvcanadien-e5451c58-4a4b1be3`
 - Alberta ebook (order page): `https://a5c6-contact.systeme.io/guidealbertaachat-ee964b16`
+- Jobs ebook (order page): `https://a5c6-contact.systeme.io/commande-22ec70a7-9816d2e8`
 
 ## Still to do
 
