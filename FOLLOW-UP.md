@@ -165,4 +165,4 @@ Waiting on Me Poughon:
 
 ## Ebook « Décrocher un emploi au Canada depuis l'Europe » (2026-12-10)
 - Page /guide-emploi-canada/ prête. Lien de paiement Stripe en place dans `EBOOK_EMPLOI` (tools/content.py).
-- 1er janvier 2027 : 27 $ CAD (page, produit, prix Stripe). Textes à relire par Me Poughon, dont la question remboursement.
+- 1er janvier 2027 : 39 $ CAD (29 $ jusqu'au 31 décembre 2026) (page, produit, prix Stripe). Textes à relire par Me Poughon, dont la question remboursement.
