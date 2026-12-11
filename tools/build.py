@@ -66,11 +66,19 @@ BRAND = ('<span class="brand-rule" aria-hidden="true"></span>'
 FORM_PAGES = ('form', 'formRP')
 
 
+def nav_keys(lang):
+    """Menu entries: the French site also has an "Emploi" tab (the job-search guide page, French only)."""
+    keys = list(PAGES)
+    if lang == 'fr':
+        keys.insert(keys.index('ressources') + 1, 'ebookEmploi')
+    return keys
+
+
 def header(lang, page):
     t, u = T[lang], URL[lang]
     nav = '\n'.join(
         f'        <a href="{u[k]}"' + (' aria-current="page"' if k == page else '') + f'>{t["nav"][k]}</a>'
-        for k in PAGES[1:])
+        for k in nav_keys(lang)[1:])
 
     def lang_item(code):
         if code == lang:
@@ -116,7 +124,7 @@ def footer(lang, page=''):
     # On the worker audit page the other button books a consultation instead of linking to the audit.
     second = (f'<a class="btn btn-ghost" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>' if page == 'auditWorker'
               else f'<a class="btn btn-ghost" href="{"#audit" if page == "services" else u["auditWorker"]}">{t["mobileAudit"]}</a>')
-    links = '\n'.join(f'        <a href="{u[k]}">{t["nav"][k]}</a>' for k in PAGES)
+    links = '\n'.join(f'        <a href="{u[k]}">{t["nav"][k]}</a>' for k in nav_keys(lang))
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="footer-cols">
