@@ -92,7 +92,23 @@ GUIDES = [
 <li>IRCC rend sa décision. Son objectif est de traiter 80 % des demandes en six mois ou moins.</li>
 </ol>
 <h2>La note : le SCG</h2>
-<p>Le Système de classement global classe tous les profils du bassin. Il tient compte de facteurs comme l'<strong class=hl>âge</strong>, les <strong class=hl>études</strong>, la <strong class=hl>maîtrise d'une langue officielle</strong> et l'<strong class=hl>expérience de travail</strong>, avec des points supplémentaires dans certains cas. Les invitations vont aux notes les plus élevées lors de chaque ronde. Les critères évoluent : consultez la page officielle du SCG pour la grille à jour, et utilisez la calculatrice d'IRCC pour estimer votre note.</p>
+<p>Le Système de classement global (SCG) est un système de points qui sert à <strong class=hl>noter et classer</strong> votre profil dans le bassin. Il se compose de quatre parties :</p>
+<ul>
+<li><strong class=hl>Facteurs de base :</strong> âge, niveau de scolarité, maîtrise d'une langue officielle et, depuis le 3 novembre 2026, un facteur d'intégration au marché du travail. Maximum de 530 points avec époux ou conjoint de fait, et de 570 points sans.</li>
+<li><strong class=hl>Facteurs liés à l'époux ou conjoint de fait :</strong> scolarité, langue et expérience de travail au Canada, jusqu'à 40 points.</li>
+<li><strong class=hl>Transférabilité des compétences :</strong> combinaisons d'études, d'expérience et de langue, jusqu'à 100 points.</li>
+<li><strong class=hl>Points supplémentaires :</strong> désignation par une province ou un territoire (600 points), compétences en français (jusqu'à 50 points), études postsecondaires au Canada (jusqu'à 30 points) et frère ou sœur vivant au Canada (15 points).</li>
+</ul>
+<p>Depuis le 3 novembre 2026, IRCC a modifié la façon d'attribuer les points pour l'expérience de travail au Canada et les offres d'emploi valides, et l'évaluation de l'impact sur le marché du travail (EIMT) n'est plus exigée pour les offres d'emploi dans Entrée express. Les critères évoluent : consultez la page officielle du SCG pour la grille à jour et utilisez la calculatrice d'IRCC pour estimer votre note.</p>
+<h2>Les rondes par catégories</h2>
+<p>En plus des rondes générales, IRCC organise des rondes ciblées sur une catégorie, liée à un objectif économique. Vous devez aussi être admissible à l'un des trois programmes. Les catégories actuelles sont :</p>
+<ul>
+<li>Compétences en français (niveau 7 minimum dans les quatre habiletés).</li>
+<li>Professions de la santé et des services sociaux, des STIM, des métiers, de l'éducation et des transports (au moins 12 mois d'expérience à temps plein dans une profession visée, dans les 3 dernières années, au Canada ou à l'étranger).</li>
+<li>Médecins, cadres supérieurs et chercheurs, avec de l'expérience de travail au Canada.</li>
+<li>Recrues militaires qualifiées.</li>
+</ul>
+<p>Les catégories changent : vérifiez la liste à jour sur la page d'IRCC.</p>
 <h2>À savoir</h2>
 <ul>
 <li>Être dans le bassin ne garantit pas une invitation : tout dépend de votre classement lors des rondes.</li>
@@ -105,6 +121,7 @@ GUIDES = [
                      ("IRCC : Catégorie de l'expérience canadienne", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/qui-presenter-demande/categorie-experience-canadienne.html"),
                      ("IRCC : Programme des travailleurs qualifiés (fédéral)", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/qui-presenter-demande/travailleurs-qualifies-federal.html"),
                      ("IRCC : critères du Système de classement global", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/verifier-note/criteries-scg.html"),
+                     ("IRCC : sélection axée sur les catégories (en anglais)", I + "/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html"),
                      ("IRCC : aperçu d'Entrée express", I + "/fr/immigration-refugies-citoyennete/organisation/publications-guides/bulletins-guides-operationnels/resdience-permanente/entree-express.html"),
                      ("IRCC : note sur Entrée express", "https://rechercher.ouvert.canada.ca/notespq/record/cic%2CIRCC-2025-QP-00004")]),
         en=dict(
@@ -147,7 +164,23 @@ GUIDES = [
 <li>IRCC makes its decision. Its goal is to process 80% of applications in six months or less.</li>
 </ol>
 <h2>The score: the CRS</h2>
-<p>The Comprehensive Ranking System ranks every profile in the pool. It considers factors such as <strong class=hl>age</strong>, <strong class=hl>education</strong>, <strong class=hl>official language proficiency</strong> and <strong class=hl>work experience</strong>, with additional points in some cases. In each draw, invitations go to the highest scores. The criteria change: check IRCC's official CRS page for the current grid, and use IRCC's calculator to estimate your score.</p>
+<p>The Comprehensive Ranking System (CRS) is a points system used to <strong class=hl>score and rank</strong> your profile in the pool. It has four parts:</p>
+<ul>
+<li><strong class=hl>Core factors:</strong> age, level of education, official language proficiency and, since November 3, 2026, a labour market integration factor. Maximum of 530 points with a spouse or common-law partner, and 570 points without.</li>
+<li><strong class=hl>Spouse or common-law partner factors:</strong> education, language and Canadian work experience, up to 40 points.</li>
+<li><strong class=hl>Skill transferability:</strong> combinations of education, experience and language, up to 100 points.</li>
+<li><strong class=hl>Additional points:</strong> provincial or territorial nomination (600 points), French-language skills (up to 50 points), post-secondary education in Canada (up to 30 points) and a sibling living in Canada (15 points).</li>
+</ul>
+<p>Since November 3, 2026, IRCC has changed how points are awarded for Canadian work experience and valid job offers, and a labour market impact assessment (LMIA) is no longer required for job offers in Express Entry. The criteria change: check IRCC's official CRS page for the current grid, and use IRCC's calculator to estimate your score.</p>
+<h2>Category-based draws</h2>
+<p>Besides general draws, IRCC holds draws targeted at a category tied to an economic goal. You must also be eligible for one of the three programs. The current categories are:</p>
+<ul>
+<li>French-language proficiency (minimum level 7 in all four abilities).</li>
+<li>Healthcare and social services, STEM, trades, education and transport occupations (at least 12 months of full-time experience in a listed occupation in the past 3 years, in Canada or abroad).</li>
+<li>Physicians, senior managers and researchers, with Canadian work experience.</li>
+<li>Skilled military recruits.</li>
+</ul>
+<p>Categories change: check the current list on IRCC's page.</p>
 <h2>Good to know</h2>
 <ul>
 <li>Being in the pool does not guarantee an invitation: everything depends on your ranking in the draws.</li>
@@ -160,6 +193,7 @@ GUIDES = [
                      ("IRCC: Canadian Experience Class", I + "/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html"),
                      ("IRCC: Federal Skilled Worker Program", I + "/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-workers.html"),
                      ("IRCC: CRS criteria (in French)", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/verifier-note/criteries-scg.html"),
+                     ("IRCC: Category-based selection", I + "/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html"),
                      ("IRCC: Express Entry overview (in French)", I + "/fr/immigration-refugies-citoyennete/organisation/publications-guides/bulletins-guides-operationnels/resdience-permanente/entree-express.html"),
                      ("IRCC: note on Express Entry (in French)", "https://rechercher.ouvert.canada.ca/notespq/record/cic%2CIRCC-2025-QP-00004")]),
     ),
