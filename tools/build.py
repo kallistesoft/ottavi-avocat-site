@@ -866,20 +866,20 @@ BODY.update({page: legal_page(page) for page in LEGAL_PAGES})
 
 
 GUIDE_TXT = {
-    'fr': dict(eyebrow='Guide', cta='Pour savoir ce qui correspond à votre profil, l\'Audit Éclair vous donne un bilan écrit de vos options.',
+    'fr': dict(auditMore="En savoir plus sur l'audit", eyebrow='Guide', cta='Pour savoir ce qui correspond à votre profil, l\'Audit Éclair vous donne un bilan écrit de vos options.',
                more='Autres guides', sources='Sources', note="Information générale, ne constitue pas un avis juridique. Les règles d'IRCC changent : vérifiez toujours la page officielle avant d'agir.",
                cols=('Audit Éclair', 'Consultation Flash (20 min)', 'Consultation stratégique (1 h)'),
                who=('Pour qui', ["Vous démarrez et voulez savoir quelles voies correspondent à votre profil.", "Vous avez une question précise.", "Vous voulez définir une stratégie complète."]),
-               fmt=('Format', ['Questionnaire en ligne, bilan écrit', 'Échange avec Me Poughon', 'Échange avec Me Poughon']),
+               fmt=('Format', ['Questionnaire en ligne, puis bilan écrit rédigé par Me Poughon', 'Échange avec Me Poughon', 'Échange avec Me Poughon']),
                pr='Prix',
-               after="L'audit est une pré-évaluation indicative, fondée sur vos déclarations : il ne remplace pas une consultation approfondie sur pièces. Si vous prenez ensuite une consultation, le montant de l'audit est crédité. Si vous savez déjà ce que vous cherchez, vous pouvez réserver directement une consultation."),
-    'en': dict(eyebrow='Guide', cta='To find out what fits your profile, the Express Audit gives you a written review of your options.',
+               after="L'audit est une pré-évaluation indicative, fondée sur vos déclarations : il ne remplace pas une consultation approfondie sur pièces. Si vous prenez ensuite une consultation, le montant de l'audit est crédité. Si vous savez déjà ce que vous cherchez, vous pouvez réserver directement une consultation. Chaque audit et chaque consultation sont réalisés personnellement par Me Poughon : aucune étape n'est automatisée ni confiée à l'intelligence artificielle."),
+    'en': dict(auditMore='Learn more about the audit', eyebrow='Guide', cta='To find out what fits your profile, the Express Audit gives you a written review of your options.',
                more='More guides', sources='Sources', note="General information, not legal advice. IRCC rules change: always check the official page before acting.",
                cols=('Express Audit', 'Flash consultation (20 min)', 'Strategy consultation (1 h)'),
                who=('Who it is for', ["You are starting out and want to know which routes fit your profile.", "You have a specific question.", "You want to define a full strategy."]),
-               fmt=('Format', ['Online questionnaire, written review', 'Conversation with Me Poughon', 'Conversation with Me Poughon']),
+               fmt=('Format', ['Online questionnaire, then a written review by Me Poughon', 'Conversation with Me Poughon', 'Conversation with Me Poughon']),
                pr='Price',
-               after="The audit is an indicative pre-assessment based on what you tell us: it does not replace an in-depth consultation based on documents. If you then book a consultation, the audit fee is credited. If you already know what you need, you can book a consultation directly."),
+               after="The audit is an indicative pre-assessment based on what you tell us: it does not replace an in-depth consultation based on documents. If you then book a consultation, the audit fee is credited. If you already know what you need, you can book a consultation directly. Every audit and every consultation is done personally by Me Poughon: no step is automated or handed to artificial intelligence."),
 }
 
 
@@ -889,7 +889,7 @@ def guide_page(key):
         g = next(g for g in G.GUIDES if g['key'] == key)
         d = g[lang]
         if d.get('table'):
-            prices = (t['auditPrice'] + ' ' + t['auditUnit'], t['flashPrice'] + ' ' + t['taxes'], t['consultPrice'] + ' ' + t['taxes'])
+            prices = tuple(t[k] + ' ' + t['auditUnit'] for k in ('auditPrice', 'flashPrice', 'consultPrice'))
             rows = ''.join(f'<tr><th scope="row">{lab}</th>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>'
                            for lab, cells in ((x['who'][0], x['who'][1]), (x['fmt'][0], x['fmt'][1]), (x['pr'], prices)))
             content = f'''<div class="guide-table"><table><thead><tr><td></td>{''.join(f'<th scope="col">{c}</th>' for c in x['cols'])}</tr></thead><tbody>{rows}</tbody></table></div>
@@ -902,6 +902,8 @@ def guide_page(key):
             cta_text = x['cta']
         others = ''.join(f'<li><a href="{u[o["key"]]}">{o[lang]["title"]}</a></li>' for o in G.GUIDES if o['key'] != key)
         buttons = f'<a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a><a class="btn btn-ghost btn-lg" href="{CALENDLY}" rel="noopener">{t["consultCta"]}</a>'
+        if d.get('table'):
+            buttons += f'<a class="btn btn-ghost btn-lg" href="{u["auditWorker"]}">{x["auditMore"]}</a>'
         return f'''{page_head(x["eyebrow"], d["title"], d["lead"])}
 <section class="section">
   <div class="wrap legal guide-body">
