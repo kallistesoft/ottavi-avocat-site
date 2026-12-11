@@ -57,22 +57,71 @@ GUIDES = [
             desc="Entrée express : profil, bassin de candidats, score SCG, invitation à présenter une demande. Le fonctionnement du système, étape par étape.",
             lead="Le système en ligne d'IRCC pour gérer les demandes de résidence permanente des travailleurs qualifiés.",
             body="""<p>Entrée express n'est pas un programme en soi : c'est le <strong class=hl>système en ligne</strong> qu'IRCC utilise pour gérer les demandes de résidence permanente de travailleurs qualifiés, dans le cadre de programmes fédéraux d'immigration économique. Les programmes économiques du Québec n'y passent pas.</p>
+<h2>Les trois programmes</h2>
+<ul>
+<li><strong class=hl>Catégorie de l'expérience canadienne (CEC).</strong> Pour les travailleurs qualifiés qui ont de l'expérience de travail <strong class=hl>au Canada</strong>.</li>
+<li><strong class=hl>Programme des travailleurs qualifiés (fédéral).</strong> Pour les travailleurs qualifiés qui ont de l'expérience de travail <strong class=hl>à l'étranger ou au Canada</strong>.</li>
+<li><strong class=hl>Programme des travailleurs de métiers spécialisés (fédéral).</strong> Pour les personnes qui exercent un métier spécialisé.</li>
+</ul>
+<p>Vous ne choisissez pas le programme : <strong class=hl>IRCC détermine</strong> ceux pour lesquels votre profil est admissible.</p>
+<h2>Les principales conditions</h2>
+<ul>
+<li><strong class=hl>Expérience de travail qualifié :</strong> un travail rémunéré, d'au moins une année de travail ou 1 560 heures au total (30 heures par semaine). Dans la CEC, cette expérience doit avoir été acquise au Canada dans les 3 années précédant la demande. Dans le Programme des travailleurs qualifiés (fédéral), elle peut l'être au Canada ou à l'étranger, dans les 10 dernières années.</li>
+<li><strong class=hl>Type d'emploi :</strong> pour la CEC et le Programme des travailleurs qualifiés (fédéral), un emploi des catégories FEER 0, 1, 2 ou 3 de la CNP (FEER : formation, études, expérience et responsabilités).</li>
+<li><strong class=hl>Langue :</strong> CEC, NCLC 7 pour un emploi FEER 0 ou 1, NCLC 5 pour un emploi FEER 2 ou 3. Travailleurs qualifiés (fédéral), NCLC 7. Métiers spécialisés, NCLC 5 à l'oral et NCLC 4 à l'écrit.</li>
+<li><strong class=hl>Études :</strong> des études secondaires sont requises pour le Programme des travailleurs qualifiés (fédéral). Des études postsecondaires peuvent vous donner des points supplémentaires.</li>
+</ul>
+<h2>Les documents à préparer</h2>
+<ul>
+<li>Les <strong class=hl>résultats d'un test de langue</strong>, qui doivent être valides.</li>
+<li>Une <strong class=hl>évaluation des diplômes d'études (EDE)</strong>, qui doit être valide, si elle s'applique à votre situation.</li>
+<li>La <strong class=hl>preuve de fonds suffisants</strong>, si elle s'applique à votre programme.</li>
+<li>Les détails de votre <strong class=hl>expérience de travail</strong> et, le cas échéant, votre permis de travail valide.</li>
+<li>Une offre d'emploi valide, qui est facultative et peut améliorer votre note dans certains cas.</li>
+</ul>
+<p>IRCC détaille la liste complète sur sa page « Préparer vos documents ».</p>
 <h2>Les étapes</h2>
 <ol>
 <li><strong class=hl>Vérifiez votre admissibilité</strong> à l'un des programmes gérés par Entrée express.</li>
-<li><strong class=hl>Créez un profil</strong> dans votre compte sécurisé IRCC et entrez dans le bassin de candidats.</li>
+<li><strong class=hl>Préparez vos documents</strong> : test de langue, EDE, preuve de fonds, expérience de travail.</li>
+<li><strong class=hl>Créez un profil</strong> dans votre compte sécurisé IRCC. Vous pouvez l'interrompre et le reprendre plus tard, car vos données sont sauvegardées. Déclarez votre époux, conjoint de fait ou partenaire conjugal, même s'il ne fait pas de demande avec vous.</li>
+<li><strong class=hl>Soumettez votre profil</strong> dans un délai de 60 jours. Passé ce délai, il faut tout recommencer.</li>
 <li><strong class=hl>IRCC vous attribue une note</strong> avec le Système de classement global (SCG), un système de points fondé sur votre profil, vos compétences et votre expérience.</li>
 <li><strong class=hl>IRCC procède à des sélections</strong> : seuls les candidats les mieux classés reçoivent une invitation à présenter une demande (IPD). Les rondes peuvent être générales, propres à un programme ou ciblées sur une catégorie.</li>
-<li>Vous avez <strong class=hl>60 jours</strong> pour déposer votre demande complète après l'invitation.</li>
+<li><strong class=hl>Après l'invitation</strong>, vous avez 60 jours pour déposer votre demande complète. Les enfants à charge ne sont à déclarer qu'à ce moment. Refuser une invitation vous remet dans le bassin.</li>
 <li>IRCC rend sa décision. Son objectif est de traiter 80 % des demandes en six mois ou moins.</li>
 </ol>
+<h2>La note : le SCG</h2>
+<p>Le Système de classement global (SCG) est un système de points qui sert à <strong class=hl>noter et classer</strong> votre profil dans le bassin. Il se compose de quatre parties :</p>
+<ul>
+<li><strong class=hl>Facteurs de base :</strong> âge, niveau de scolarité, maîtrise d'une langue officielle et, depuis le 3 novembre 2026, un facteur d'intégration au marché du travail. Maximum de 530 points avec époux ou conjoint de fait, et de 570 points sans.</li>
+<li><strong class=hl>Facteurs liés à l'époux ou conjoint de fait :</strong> scolarité, langue et expérience de travail au Canada, jusqu'à 40 points.</li>
+<li><strong class=hl>Transférabilité des compétences :</strong> combinaisons d'études, d'expérience et de langue, jusqu'à 100 points.</li>
+<li><strong class=hl>Points supplémentaires :</strong> désignation par une province ou un territoire (600 points), compétences en français (jusqu'à 50 points), études postsecondaires au Canada (jusqu'à 30 points) et frère ou sœur vivant au Canada (15 points).</li>
+</ul>
+<p>Depuis le 3 novembre 2026, IRCC a modifié la façon d'attribuer les points pour l'expérience de travail au Canada et les offres d'emploi valides, et l'évaluation de l'impact sur le marché du travail (EIMT) n'est plus exigée pour les offres d'emploi dans Entrée express. Les critères évoluent : consultez la page officielle du SCG pour la grille à jour et utilisez la calculatrice d'IRCC pour estimer votre note.</p>
+<h2>Les rondes par catégories</h2>
+<p>En plus des rondes générales, IRCC organise des rondes ciblées sur une catégorie, liée à un objectif économique. Vous devez aussi être admissible à l'un des trois programmes. Les catégories actuelles sont :</p>
+<ul>
+<li>Compétences en français (niveau 7 minimum dans les quatre habiletés).</li>
+<li>Professions de la santé et des services sociaux, des STIM, des métiers, de l'éducation et des transports (au moins 12 mois d'expérience à temps plein dans une profession visée, dans les 3 dernières années, au Canada ou à l'étranger).</li>
+<li>Médecins, cadres supérieurs et chercheurs, avec de l'expérience de travail au Canada.</li>
+<li>Recrues militaires qualifiées.</li>
+</ul>
+<p>Les catégories changent : vérifiez la liste à jour sur la page d'IRCC.</p>
 <h2>À savoir</h2>
 <ul>
-<li>Une invitation n'est jamais garantie : tout dépend de votre classement lors des rondes.</li>
+<li>Être dans le bassin ne garantit pas une invitation : tout dépend de votre classement lors des rondes.</li>
+<li>Certains éléments (test de langue, EDE, fonds, expérience) peuvent expirer. Il faut alors mettre votre profil à jour.</li>
 <li>Les règles et les critères du SCG évoluent. Vérifiez la page officielle d'IRCC avant d'agir.</li>
-<li>Un profil mal rempli ou des informations inexactes peuvent mener à un refus.</li>
+<li>Une fausse déclaration peut entraîner un refus, une interdiction de territoire ou une interdiction de présenter une demande pendant 5 ans.</li>
 </ul>""",
             sources=[("IRCC : créer un profil et entrer dans le bassin", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/soumettre-profil.html"),
+                     ("IRCC : qui peut présenter une demande", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/qui-presenter-demande.html"),
+                     ("IRCC : Catégorie de l'expérience canadienne", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/qui-presenter-demande/categorie-experience-canadienne.html"),
+                     ("IRCC : Programme des travailleurs qualifiés (fédéral)", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/qui-presenter-demande/travailleurs-qualifies-federal.html"),
+                     ("IRCC : critères du Système de classement global", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/verifier-note/criteries-scg.html"),
+                     ("IRCC : sélection axée sur les catégories (en anglais)", I + "/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html"),
                      ("IRCC : aperçu d'Entrée express", I + "/fr/immigration-refugies-citoyennete/organisation/publications-guides/bulletins-guides-operationnels/resdience-permanente/entree-express.html"),
                      ("IRCC : note sur Entrée express", "https://rechercher.ouvert.canada.ca/notespq/record/cic%2CIRCC-2025-QP-00004")]),
         en=dict(
@@ -80,22 +129,71 @@ GUIDES = [
             desc='Express Entry: profile, candidate pool, CRS score, invitation to apply. How the system works, step by step.',
             lead="IRCC's online system for managing permanent residence applications from skilled workers.",
             body="""<p>Express Entry is not a program in itself: it is the <strong class=hl>online system</strong> IRCC uses to manage permanent residence applications from skilled workers, under federal economic immigration programs. Quebec's economic programs do not go through it.</p>
+<h2>The three programs</h2>
+<ul>
+<li><strong class=hl>Canadian Experience Class (CEC).</strong> For skilled workers with eligible work experience <strong class=hl>in Canada</strong>.</li>
+<li><strong class=hl>Federal Skilled Worker Program.</strong> For skilled workers with eligible work experience <strong class=hl>abroad or in Canada</strong>.</li>
+<li><strong class=hl>Federal Skilled Trades Program.</strong> For people who work in a skilled trade.</li>
+</ul>
+<p>You do not choose the program: <strong class=hl>IRCC determines</strong> the ones your profile qualifies for.</p>
+<h2>The main requirements</h2>
+<ul>
+<li><strong class=hl>Skilled work experience:</strong> paid work, at least one year of work or 1,560 hours in total (30 hours per week). For the CEC, it must have been gained in Canada in the 3 years before you apply. For the Federal Skilled Worker Program, it can be gained in Canada or abroad, within the last 10 years.</li>
+<li><strong class=hl>Type of job:</strong> for the CEC and the Federal Skilled Worker Program, a job in TEER category 0, 1, 2 or 3 of the NOC (TEER: training, education, experience and responsibilities).</li>
+<li><strong class=hl>Language:</strong> CEC, CLB 7 for a TEER 0 or 1 job, CLB 5 for a TEER 2 or 3 job. Federal Skilled Worker, CLB 7. Federal Skilled Trades, CLB 5 for speaking and listening and CLB 4 for reading and writing.</li>
+<li><strong class=hl>Education:</strong> high school is required for the Federal Skilled Worker Program. Post-secondary studies can earn you extra points.</li>
+</ul>
+<h2>The documents to prepare</h2>
+<ul>
+<li>Your <strong class=hl>language test results</strong>, which must be valid.</li>
+<li>An <strong class=hl>educational credential assessment (ECA)</strong>, which must be valid, if it applies to your situation.</li>
+<li><strong class=hl>Proof of funds</strong>, if it applies to your program.</li>
+<li>The details of your <strong class=hl>work experience</strong> and, if applicable, your valid work permit.</li>
+<li>A valid job offer, which is optional and can improve your score in some cases.</li>
+</ul>
+<p>IRCC gives the complete list on its “Prepare your documents” page.</p>
 <h2>The steps</h2>
 <ol>
 <li><strong class=hl>Check your eligibility</strong> for one of the programs managed through Express Entry.</li>
-<li><strong class=hl>Create a profile</strong> in your secure IRCC account and enter the candidate pool.</li>
+<li><strong class=hl>Prepare your documents</strong>: language test, ECA, proof of funds, work experience.</li>
+<li><strong class=hl>Create a profile</strong> in your secure IRCC account. You can pause and resume later, because your data is saved. Declare your spouse, common-law or conjugal partner, even if they are not applying with you.</li>
+<li><strong class=hl>Submit your profile</strong> within 60 days. After that, you must start over.</li>
 <li><strong class=hl>IRCC gives you a score</strong> using the Comprehensive Ranking System (CRS), a points system based on your profile, skills and experience.</li>
 <li><strong class=hl>IRCC holds draws</strong>: only the top-ranked candidates receive an invitation to apply (ITA). Draws can be general, program-specific or category-based.</li>
-<li>You have <strong class=hl>60 days</strong> to submit your complete application after the invitation.</li>
+<li><strong class=hl>After the invitation</strong>, you have 60 days to submit your complete application. Dependent children only need to be declared at that point. Declining an invitation puts you back in the pool.</li>
 <li>IRCC makes its decision. Its goal is to process 80% of applications in six months or less.</li>
 </ol>
+<h2>The score: the CRS</h2>
+<p>The Comprehensive Ranking System (CRS) is a points system used to <strong class=hl>score and rank</strong> your profile in the pool. It has four parts:</p>
+<ul>
+<li><strong class=hl>Core factors:</strong> age, level of education, official language proficiency and, since November 3, 2026, a labour market integration factor. Maximum of 530 points with a spouse or common-law partner, and 570 points without.</li>
+<li><strong class=hl>Spouse or common-law partner factors:</strong> education, language and Canadian work experience, up to 40 points.</li>
+<li><strong class=hl>Skill transferability:</strong> combinations of education, experience and language, up to 100 points.</li>
+<li><strong class=hl>Additional points:</strong> provincial or territorial nomination (600 points), French-language skills (up to 50 points), post-secondary education in Canada (up to 30 points) and a sibling living in Canada (15 points).</li>
+</ul>
+<p>Since November 3, 2026, IRCC has changed how points are awarded for Canadian work experience and valid job offers, and a labour market impact assessment (LMIA) is no longer required for job offers in Express Entry. The criteria change: check IRCC's official CRS page for the current grid, and use IRCC's calculator to estimate your score.</p>
+<h2>Category-based draws</h2>
+<p>Besides general draws, IRCC holds draws targeted at a category tied to an economic goal. You must also be eligible for one of the three programs. The current categories are:</p>
+<ul>
+<li>French-language proficiency (minimum level 7 in all four abilities).</li>
+<li>Healthcare and social services, STEM, trades, education and transport occupations (at least 12 months of full-time experience in a listed occupation in the past 3 years, in Canada or abroad).</li>
+<li>Physicians, senior managers and researchers, with Canadian work experience.</li>
+<li>Skilled military recruits.</li>
+</ul>
+<p>Categories change: check the current list on IRCC's page.</p>
 <h2>Good to know</h2>
 <ul>
-<li>An invitation is never guaranteed: everything depends on your ranking in the draws.</li>
+<li>Being in the pool does not guarantee an invitation: everything depends on your ranking in the draws.</li>
+<li>Some items (language test, ECA, funds, experience) can expire. You then need to update your profile.</li>
 <li>The rules and CRS criteria change. Check IRCC's official page before acting.</li>
-<li>An incomplete profile or inaccurate information can lead to a refusal.</li>
+<li>A false statement can lead to a refusal, inadmissibility, or a 5-year ban on applying.</li>
 </ul>""",
             sources=[("IRCC: create a profile and enter the pool (in French)", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/soumettre-profil.html"),
+                     ("IRCC: Express Entry, who can apply", I + "/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply.html"),
+                     ("IRCC: Canadian Experience Class", I + "/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html"),
+                     ("IRCC: Federal Skilled Worker Program", I + "/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-workers.html"),
+                     ("IRCC: CRS criteria (in French)", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/verifier-note/criteries-scg.html"),
+                     ("IRCC: Category-based selection", I + "/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html"),
                      ("IRCC: Express Entry overview (in French)", I + "/fr/immigration-refugies-citoyennete/organisation/publications-guides/bulletins-guides-operationnels/resdience-permanente/entree-express.html"),
                      ("IRCC: note on Express Entry (in French)", "https://rechercher.ouvert.canada.ca/notespq/record/cic%2CIRCC-2025-QP-00004")]),
     ),
