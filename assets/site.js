@@ -103,3 +103,16 @@
   });
   box.querySelector('.quiz-teaser-cta').addEventListener('click', remember);
 })();
+
+// Ebook sales page: soft reveal of the blocks as they scroll into view. Without JS, or with reduced motion, everything shows at once.
+(function () {
+  var items = document.querySelectorAll('.eb-rv');
+  if (!items.length) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !('IntersectionObserver' in window)) return;
+  document.body.classList.add('eb-js');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  items.forEach(function (el) { io.observe(el); });
+})();

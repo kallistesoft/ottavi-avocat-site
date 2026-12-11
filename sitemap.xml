@@ -37,6 +37,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/audit-eclair-travailleur/"/>
   </url>
   <url>
+    <loc>https://www.ottavilawfirm.com/guide-emploi-canada/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/guide-emploi-canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/guide-emploi-canada/"/>
+  </url>
+  <url>
     <loc>https://www.ottavilawfirm.com/guides/mobilite-francophone/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/guides/mobilite-francophone/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/guides/francophone-mobility/"/>

@@ -16,7 +16,7 @@ import subprocess
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 import guides as G
-from content import (ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
+from content import (EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 G.register(T, URL, OFFER_PAGES)
@@ -111,6 +111,7 @@ def footer(lang, page=''):
     t, u = T[lang], URL[lang]
     # On the services and worker audit pages the phone bar sells the audit; elsewhere it books a consultation.
     book = (f'<a class="btn btn-primary" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>' if page in ('services', 'auditWorker')
+            else f'<a class="btn btn-primary" href="{EBOOK_EMPLOI or u["contact"]}" rel="noopener">Obtenir le guide</a>' if page == 'ebookEmploi'
             else f'<a class="btn btn-primary" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>')
     # On the worker audit page the other button books a consultation instead of linking to the audit.
     second = (f'<a class="btn btn-ghost" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>' if page == 'auditWorker'
@@ -150,7 +151,7 @@ def footer(lang, page=''):
 
 def quiz_teaser(lang, page):
     """Discreet box for the free tool: slides in after a delay or half a page, once per visitor (assets/site.js)."""
-    if page in ('quiz', 'auditWorker') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
+    if page in ('quiz', 'auditWorker', 'ebookEmploi') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
         return ''
     t = T[lang]
     return f'''
@@ -905,6 +906,90 @@ def guide_page(key):
 
 BODY.update({k: guide_page(k) for k in G.KEYS})
 
+def ebook_emploi(lang):
+    """Ebook sales page (French only). Mobile first; soft reveal animations (assets/site.js, off with reduced motion)."""
+    t, u = T[lang], URL[lang]
+    buy = EBOOK_EMPLOI or u['contact']
+    btn = lambda label='Obtenir le guide · 19 $ CAD': f'<a class="btn btn-primary btn-lg eb-pulse" href="{buy}" rel="noopener">{label}</a>'
+    problems = [('doc', "Un CV qui décrit des tâches", "En Europe, on liste souvent ses responsabilités. Au Canada, les employeurs lisent des résultats."),
+                ('globe', "Un droit de travailler à clarifier", "Un employeur voudra savoir comment et quand vous pourrez commencer. Mieux vaut préparer la réponse avant de postuler."),
+                ('search', "Un métier mal classé", "Le code CNP se choisit selon vos tâches réelles, pas selon votre titre de poste.")]
+    steps = [("Votre autorisation de travail", "Les voies à vérifier avant de postuler, dont la Mobilité francophone."),
+             ("Votre métier et votre code CNP", "Comment choisir, vérifier la profession réglementée et remplir votre fiche cible."),
+             ("CV et LinkedIn canadiens", "La structure, la formule verbe + quoi + résultat, des exemples avant/après."),
+             ("Chercher et réseauter depuis l'Europe", "Où chercher, des messages de contact et de relance à adapter, un tableau de suivi."),
+             ("L'entrevue", "La méthode STAR, les questions à répéter et celles à poser."),
+             ("L'offre et les arnaques", "Ce qu'il faut vérifier avant d'accepter, et les signaux d'alerte.")]
+    probs = ''.join(f'<li class="eb-rv" style="--d:{i * 90}ms">{ico(k, 30)}<div><h3>{h}</h3><p>{p}</p></div></li>' for i, (k, h, p) in enumerate(problems))
+    stp = ''.join(f'<li class="eb-rv" style="--d:{i * 70}ms"><span class="eb-n">{i}</span><div><h3>{h}</h3><p>{p}</p></div></li>' for i, (h, p) in enumerate(steps, 1))
+    faq = [("Garantissez-vous un emploi ?", "Non. Personne ne peut le garantir. Le guide vous aide à préparer et à mener votre recherche."),
+           ("Le guide remplace-t-il un avis juridique ?", f'Non. C\'est une information générale. Pour faire le point sur votre situation d\'immigration, l\'<a href="{AUDIT}" rel="noopener">Audit Éclair</a> est un service distinct.'),
+           ("Comment recevrai-je le guide ?", "C'est un fichier PDF. Le lien de téléchargement s'affiche après le paiement, et il vous est aussi envoyé par courriel."),
+           ("Puis-je être remboursé ?", "Le guide est un produit numérique : il est livré tout de suite et n'est pas remboursable une fois téléchargé. Une question avant d'acheter ? <a href=\"" + u['contact'] + "\">Écrivez-nous</a>."),
+           ("Le prix est-il en dollars canadiens ?", "Oui, 19 $ CAD jusqu'au 31 décembre 2026, puis 27 $ CAD à partir du 1er janvier 2027. Les taxes applicables peuvent s'ajouter.")]
+    faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in faq)
+    return f'''<section class="hero eb-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow eb-in" style="--d:0ms">Guide pratique · PDF</span>
+      <h1 class="eb-in" style="--d:80ms">Vous postulez au Canada et <em>personne ne répond</em>&nbsp;?</h1>
+      <p class="lead eb-in" style="--d:160ms">Ce guide vous aide à préparer votre recherche d'emploi depuis l'Europe, dans le bon ordre : le droit de travailler, le métier, le dossier, puis la recherche.</p>
+      <div class="eb-price eb-in" style="--d:240ms"><span class="price-amount">19&nbsp;$ <small>CAD</small></span><span class="price-note">jusqu'au 31 décembre 2026, puis 27&nbsp;$ CAD</span></div>
+      <div class="btn-row eb-in" style="--d:320ms">{btn()}</div>
+      <ul class="eb-trust eb-in" style="--d:400ms"><li>{ico("check", 16)}PDF, accès immédiat</li><li>{ico("check", 16)}Écrit par une avocate en immigration</li><li>{ico("check", 16)}Sans promesse d'emploi</li></ul>
+    </div>
+    <div class="eb-cover eb-in" style="--d:200ms"><img src="/assets/ebook-emploi-cover.jpg" alt="Couverture du guide « Décrocher un emploi au Canada depuis l'Europe »" width="640" height="828"></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {section_head("Pourquoi les candidatures restent sans réponse", "Souvent, ce n'est pas votre profil. C'est la façon de le présenter.", center=True)}
+    <ul class="eb-grid">{probs}</ul>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap eb-split">
+    <div class="eb-rv">
+      <span class="eyebrow">Un exemple, dans le guide</span>
+      <h2>Du CV européen au CV canadien</h2>
+      <p class="lead">La formule : un verbe d'action, quoi, et le résultat. Avec un chiffre vrai, que vous pouvez expliquer en entrevue.</p>
+    </div>
+    <div class="eb-ba eb-rv" style="--d:120ms">
+      <div class="eb-before"><span>Avant</span><p><s>Responsable d'un portefeuille clients</s></p></div>
+      <div class="eb-arrow" aria-hidden="true">{ico("arrow", 26)}</div>
+      <div class="eb-after"><span>Après</span><p>Géré un portefeuille de 250 clients et dépassé les objectifs 3 années de suite</p></div>
+      <p class="fine">Exemple fictif : n'inscrivez que vos propres chiffres.</p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {section_head("Dans le guide", "Six étapes, dans l'ordre", "Un plan sur 30 jours, des modèles de messages et des tableaux à remplir complètent le tout.", center=True)}
+    <ol class="eb-steps">{stp}</ol>
+  </div>
+</section>
+<section class="section dark eb-buy">
+  <div class="wrap eb-buy-in eb-rv">
+    <h2>Prêt à préparer votre recherche ?</h2>
+    <div class="eb-price big"><span class="price-amount">19&nbsp;$ <small>CAD</small></span><span class="price-note">jusqu'au 31 décembre 2026, puis 27&nbsp;$ CAD</span></div>
+    {btn()}
+    <p class="eb-small">Le guide ne garantit ni emploi, ni permis, ni résidence permanente. Il ne remplace pas un avis juridique.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap eb-who eb-rv">{short_bio(lang)}</div>
+</section>
+<section class="section tint">
+  <div class="wrap legal">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">{faqh}</div>
+    <p class="fine disclaimer">Information générale à jour en décembre 2026. Les règles d'immigration changent : vérifiez toujours les sources officielles avant d'agir. Je suis Vanessa POUGHON, avocate en immigration canadienne. Ce guide ne constitue pas un avis juridique.</p>
+  </div>
+</section>'''
+
+BODY['ebookEmploi'] = ebook_emploi
+
+
 
 def plain(text):
     """Text without tags or entities, for the structured data."""
@@ -954,6 +1039,11 @@ def structured_data(lang, page):
         graph.append({'@type': 'Service', '@id': f'{SITE}{u[page]}#service', 'name': plain(t['audit']), 'description': t['descs'][page],
                       'serviceType': plain(t['specialty']), 'provider': {'@id': f'{SITE}/#firm'}, 'areaServed': {'@type': 'Country', 'name': 'Canada'},
                       'offers': {'@type': 'Offer', 'price': amount(t['auditPrice']), 'priceCurrency': 'CAD', 'url': SITE + u[page]}})
+    elif page == 'ebookEmploi':
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': plain(t['titles'][page]), 'item': SITE + u[page]},
+        ]})
     elif page in G.KEYS:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
@@ -1003,7 +1093,7 @@ def render(lang, page):
         assets = ''.join(f'\n<link rel="stylesheet" href="/{a}?v={asset_version(a)}">' if a.endswith('.css')
                          else f'\n<script src="/{a}?v={asset_version(a)}" defer></script>' for a in PAGE_ASSETS[page])
     title = t['titles'][page] if page == 'home' else f'{t["titles"][page]} — Ottavi Law Firm'
-    alts = '' if page in HIDDEN_PAGES else '\n'.join(f'<link rel="alternate" hreflang="{code}" href="{SITE}{URL[code][page]}">' for code in ('fr', 'en'))
+    alts = '' if page in HIDDEN_PAGES else '\n'.join(f'<link rel="alternate" hreflang="{code}" href="{SITE}{URL[code][page]}">' for code in (('fr',) if page in FR_ONLY else ('fr', 'en')))
     other = 'en' if lang == 'fr' else 'fr'
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -1065,7 +1155,9 @@ def sitemap():
     entries = ''
     for lang in ('fr', 'en'):
         for page in PAGES + OFFER_PAGES + TOOL_PAGES + LEGAL_PAGES:
-            links = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{code}" href="{SITE}{URL[code][page]}"/>' for code in ('fr', 'en'))
+            if lang != 'fr' and page in FR_ONLY:
+                continue
+            links = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{code}" href="{SITE}{URL[code][page]}"/>' for code in (('fr',) if page in FR_ONLY else ('fr', 'en')))
             links += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{URL["fr"][page]}"/>'
             entries += f'  <url>\n    <loc>{SITE}{URL[lang][page]}</loc>{links}\n  </url>\n'
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'

@@ -27,7 +27,7 @@ LEGAL_PAGES = ['cgv', 'privacy']
 # Reachable only by a link Me Poughon sends: noindex, not in the nav, the sitemap or robots-allowed paths.
 HIDDEN_PAGES = ['form', 'formRP', 'outil']
 # French only: no English version is generated.
-FR_ONLY = ['form', 'formRP', 'outil']
+FR_ONLY = ['form', 'formRP', 'outil', 'ebookEmploi']
 URL = {
     'fr': {'home': '/', 'services': '/services/', 'ressources': '/ressources/', 'cabinet': '/cabinet/', 'contact': '/contact/', 'cgv': '/cgv/', 'privacy': '/confidentialite/', 'form': '/formulaire/mobilite-francophone/', 'formRP': '/formulaire/immigration-permanente/', 'outil': '/outil/mobilite-francophone/'},
     'en': {'home': '/en/', 'services': '/en/services/', 'ressources': '/en/resources/', 'cabinet': '/en/firm/', 'contact': '/en/contact/', 'cgv': '/en/terms/', 'privacy': '/en/privacy/', 'form': '/en/', 'formRP': '/en/', 'outil': '/en/'},
@@ -424,3 +424,16 @@ T['en'].update(
     teaserText='A few questions, pathways to explore right away.', teaserCta='Take the test', teaserClose='Close',
     heroQuiz='Which program could fit you? Take the free test',
 )
+
+
+# Ebook sales page (/guide-emploi-canada/, owner 2026-12-10), French only. EBOOK_EMPLOI is the systeme.io / Stripe order link:
+# empty until it exists (the buttons then lead to the contact page). Price: 19 $ CAD until 2026-12-31, 27 $ CAD from 2027-01-01.
+EBOOK_EMPLOI = 'https://buy.stripe.com/14A00kciedSDeWzfxZ2ZO0g'
+OFFER_PAGES.append('ebookEmploi')
+URL['fr']['ebookEmploi'] = '/guide-emploi-canada/'
+URL['en']['ebookEmploi'] = '/en/'
+T['fr']['titles']['ebookEmploi'] = "Guide : décrocher un emploi au Canada depuis l'Europe"
+T['fr']['descs']['ebookEmploi'] = ("Guide PDF pour les francophones : droit de travailler, métier et code CNP, CV canadien, réseautage, entrevue "
+                                   "et plan sur 30 jours. 19 $ CAD jusqu'au 31 décembre 2026.")
+T['en']['titles']['ebookEmploi'] = T['fr']['titles']['ebookEmploi']
+T['en']['descs']['ebookEmploi'] = T['fr']['descs']['ebookEmploi']
