@@ -35,7 +35,7 @@ URL = {
 T = {
     'fr': dict(
         legalNav={'cgv': 'CGV', 'privacy': 'Confidentialité'}, legalEyebrow='Informations légales',
-        nav={'home': 'Accueil', 'services': 'Services', 'ressources': 'Ressources', 'ebookEmploi': 'Emploi', 'cabinet': 'Le cabinet', 'contact': 'Contact'},
+        nav={'home': 'Accueil', 'services': 'Services', 'ressources': 'Ressources', 'ebookEmploi': 'Trouver un emploi', 'cabinet': 'Le cabinet', 'contact': 'Contact'},
         homeLabel='Ottavi Law Firm — accueil', navLabel='Principale', langLabel='Langue', cta='Consultation',
         skip='Aller au contenu', footNav='Pied de page', footNavTitle='Navigation', footContact='Nous joindre',
         address='236 Paint Horse Drive<br>Cochrane (Alberta) T4C 0X1',
