@@ -883,7 +883,7 @@ GUIDE_TXT = {
                            items=["Un échange de 20 minutes avec Me Poughon", "Des réponses ciblées, sans détour"]),
                       dict(icon='compass', name='Consultation stratégique', tag='1 heure · la plus complète', price='consultPrice', best=True, who="Vous voulez faire le point sur votre projet, de A à Z.",
                            items=["Bilan approfondi de votre situation familiale", "Étude des voies possibles", "Recherche de votre code CNP ensemble", "Comment naviguer sur les sites officiels", "Conseils pour vos démarches"])],
-               after="L'audit est une pré-évaluation indicative, fondée sur vos déclarations : il ne remplace pas une consultation approfondie sur pièces. Si vous savez déjà ce que vous cherchez, vous pouvez réserver directement une consultation. Aucune intelligence artificielle n'est utilisée : le bilan de l'audit et les consultations sont réalisés par Me Poughon."),
+               after="L'audit est une pré-évaluation indicative, fondée sur vos déclarations : il ne remplace pas une consultation approfondie sur pièces. Aucune intelligence artificielle n'est utilisée : le bilan de l'audit et les consultations sont réalisés par Me Poughon."),
     'en': dict(auditMore='Learn more about the audit', eyebrow='Guide', cta='To find out what fits your profile, the Express Audit gives you a written review of your options.',
                more='More guides', sources='Sources', note="General information, not legal advice. IRCC rules change: always check the official page before acting.",
                cards=[dict(icon='doc', name='Express Audit', tag='Online · written review', price='auditPrice', who="You are starting out and want to know which routes fit your profile.",
@@ -892,7 +892,7 @@ GUIDE_TXT = {
                            items=["A 20-minute conversation with Me Poughon", "Focused answers, straight to the point"]),
                       dict(icon='compass', name='Strategy consultation', tag='1 hour · the most complete', price='consultPrice', best=True, who="You want to review your project from A to Z.",
                            items=["In-depth review of your family situation", "The possible routes, studied together", "Finding your NOC code together", "How to navigate the official websites", "Tips for your applications"])],
-               after="The audit is an indicative pre-assessment based on what you tell us: it does not replace an in-depth consultation based on documents. If you already know what you need, you can book a consultation directly. No artificial intelligence is used: the audit review and the consultations are done by Me Poughon."),
+               after="The audit is an indicative pre-assessment based on what you tell us: it does not replace an in-depth consultation based on documents. No artificial intelligence is used: the audit review and the consultations are done by Me Poughon."),
 }
 
 
