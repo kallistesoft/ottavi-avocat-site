@@ -910,7 +910,8 @@ def guide_page(key):
       <p class="cmp-tag">{c['tag']}</p>
       <p class="cmp-price"><strong>{t[c['price']]}</strong> <small>{t['auditUnit']}</small></p>
       <p class="cmp-who">{c['who']}</p>
-      <ul class="cmp-list">{li(c['items'], 'checks')}</ul>
+      <ul class="cmp-list">{li([i for i in c['items'] if not i.startswith(('Montant crédité', 'Fee credited'))], 'checks')}</ul>
+      {''.join(f'<p class="cmp-credit">{ico("money", 22)}<span>{i}</span></p>' for i in c['items'] if i.startswith(('Montant crédité', 'Fee credited')))}
     </li>''' for i, c in enumerate(x['cards']))
             content = f'''<ul class="cmp">{cards}</ul>
     <p class="cmp-after">{x['after']}</p>'''
