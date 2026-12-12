@@ -45,6 +45,7 @@ ICONS = {
     'doc': '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
     'timer': '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 3h4M12 3v2.5M18.5 6.5l1.5-1.5"/>',
     'money': '<circle cx="12" cy="9" r="6"/><path d="M14 7h-2.8a1.4 1.4 0 0 0 0 2.8h1.6a1.4 1.4 0 0 1 0 2.8H10M12 5.8v1.2M12 12.6v1.2"/><path d="M3 21l3-3h5"/>',
+    'compass': '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
     'search': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5l2 2 3.5-4"/>',
 }
 
@@ -876,18 +877,22 @@ BODY.update({page: legal_page(page) for page in LEGAL_PAGES})
 GUIDE_TXT = {
     'fr': dict(auditMore="En savoir plus sur l'audit", eyebrow='Guide', cta='Pour savoir ce qui correspond à votre profil, l\'Audit Éclair vous donne un bilan écrit de vos options.',
                more='Autres guides', sources='Sources', note="Information générale, ne constitue pas un avis juridique. Les règles d'IRCC changent : vérifiez toujours la page officielle avant d'agir.",
-               cols=('Audit Éclair', 'Consultation Flash (20 min)', 'Consultation stratégique (1 h)'),
-               who=('Pour qui', ["Vous démarrez et voulez savoir quelles voies correspondent à votre profil.", "Vous avez une question précise.", "Vous voulez définir une stratégie complète."]),
-               fmt=('Format', ['Questionnaire en ligne, puis bilan écrit rédigé par Me Poughon', 'Échange avec Me Poughon', 'Échange avec Me Poughon']),
-               pr='Prix',
-               after="L'audit est une pré-évaluation indicative, fondée sur vos déclarations : il ne remplace pas une consultation approfondie sur pièces. Si vous prenez ensuite une consultation, le montant de l'audit est crédité. Si vous savez déjà ce que vous cherchez, vous pouvez réserver directement une consultation. Chaque audit et chaque consultation sont réalisés personnellement par Me Poughon : aucune étape n'est automatisée ni confiée à l'intelligence artificielle."),
+               cards=[dict(icon='doc', name='Audit Éclair', tag='En ligne · bilan écrit', price='auditPrice', who="Vous démarrez et voulez savoir quelles voies correspondent à votre profil.",
+                           items=["Un questionnaire en ligne", "Un bilan écrit rédigé par Me Poughon", "Montant crédité si vous prenez ensuite une consultation"]),
+                      dict(icon='timer', name='Consultation Flash', tag='20 minutes', price='flashPrice', who="Vous avez une ou deux questions précises.",
+                           items=["Un échange de 20 minutes avec Me Poughon", "Des réponses ciblées, sans détour"]),
+                      dict(icon='compass', name='Consultation stratégique', tag='1 heure · la plus complète', price='consultPrice', best=True, who="Vous voulez faire le point sur votre projet, de A à Z.",
+                           items=["Bilan approfondi de votre situation familiale", "Étude des voies possibles", "Recherche de votre code CNP ensemble", "Comment naviguer sur les sites officiels", "Conseils pour vos démarches"])],
+               after="L'audit est une pré-évaluation indicative, fondée sur vos déclarations : il ne remplace pas une consultation approfondie sur pièces. Aucune intelligence artificielle n'est utilisée : le bilan de l'audit et les consultations sont réalisés par Me Poughon."),
     'en': dict(auditMore='Learn more about the audit', eyebrow='Guide', cta='To find out what fits your profile, the Express Audit gives you a written review of your options.',
                more='More guides', sources='Sources', note="General information, not legal advice. IRCC rules change: always check the official page before acting.",
-               cols=('Express Audit', 'Flash consultation (20 min)', 'Strategy consultation (1 h)'),
-               who=('Who it is for', ["You are starting out and want to know which routes fit your profile.", "You have a specific question.", "You want to define a full strategy."]),
-               fmt=('Format', ['Online questionnaire, then a written review by Me Poughon', 'Conversation with Me Poughon', 'Conversation with Me Poughon']),
-               pr='Price',
-               after="The audit is an indicative pre-assessment based on what you tell us: it does not replace an in-depth consultation based on documents. If you then book a consultation, the audit fee is credited. If you already know what you need, you can book a consultation directly. Every audit and every consultation is done personally by Me Poughon: no step is automated or handed to artificial intelligence."),
+               cards=[dict(icon='doc', name='Express Audit', tag='Online · written review', price='auditPrice', who="You are starting out and want to know which routes fit your profile.",
+                           items=["An online questionnaire", "A written review by Me Poughon", "Fee credited if you then book a consultation"]),
+                      dict(icon='timer', name='Flash consultation', tag='20 minutes', price='flashPrice', who="You have one or two specific questions.",
+                           items=["A 20-minute conversation with Me Poughon", "Focused answers, straight to the point"]),
+                      dict(icon='compass', name='Strategy consultation', tag='1 hour · the most complete', price='consultPrice', best=True, who="You want to review your project from A to Z.",
+                           items=["In-depth review of your family situation", "The possible routes, studied together", "Finding your NOC code together", "How to navigate the official websites", "Tips for your applications"])],
+               after="The audit is an indicative pre-assessment based on what you tell us: it does not replace an in-depth consultation based on documents. No artificial intelligence is used: the audit review and the consultations are done by Me Poughon."),
 }
 
 
@@ -897,11 +902,18 @@ def guide_page(key):
         g = next(g for g in G.GUIDES if g['key'] == key)
         d = g[lang]
         if d.get('table'):
-            prices = tuple(t[k] + ' ' + t['auditUnit'] for k in ('auditPrice', 'flashPrice', 'consultPrice'))
-            rows = ''.join(f'<tr><th scope="row">{lab}</th>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>'
-                           for lab, cells in ((x['who'][0], x['who'][1]), (x['fmt'][0], x['fmt'][1]), (x['pr'], prices)))
-            content = f'''<div class="guide-table"><table><thead><tr><td></td>{''.join(f'<th scope="col">{c}</th>' for c in x['cols'])}</tr></thead><tbody>{rows}</tbody></table></div>
-    <p>{x['after']}</p>'''
+            cards = ''.join(
+                f'''<li class="cmp-card{' cmp-best' if c.get('best') else ''} eb-rv" style="--d:{i * 110}ms">
+      {'<span class="cmp-flag">' + ('Le plus complet' if lang == 'fr' else 'Most complete') + '</span>' if c.get('best') else ''}
+      <span class="cmp-ico">{ico(c['icon'], 34)}</span>
+      <h2>{c['name']}</h2>
+      <p class="cmp-tag">{c['tag']}</p>
+      <p class="cmp-price"><strong>{t[c['price']]}</strong> <small>{t['auditUnit']}</small></p>
+      <p class="cmp-who">{c['who']}</p>
+      <ul class="cmp-list">{li(c['items'], 'checks')}</ul>
+    </li>''' for i, c in enumerate(x['cards']))
+            content = f'''<ul class="cmp">{cards}</ul>
+    <p class="cmp-after">{x['after']}</p>'''
             cta_text = ''
         else:
             content = d['body']
@@ -914,7 +926,7 @@ def guide_page(key):
             buttons += f'<a class="btn btn-ghost btn-lg" href="{u["auditWorker"]}">{x["auditMore"]}</a>'
         return f'''{page_head(x["eyebrow"], d["title"], d["lead"])}
 <section class="section">
-  <div class="wrap legal guide-body">
+  <div class="wrap legal guide-body{' guide-wide' if d.get('table') else ''}">
     {content}
     {('<p class="callout">' + cta_text + '</p>') if cta_text else ''}
     <div class="btn-row">{buttons}</div>

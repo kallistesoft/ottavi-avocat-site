@@ -809,3 +809,33 @@ body { line-height: 1.5; }
   .eb-cover img, .eb-arrow, .eb-pulse, .eb-in { animation: none; }
   .eb-js .eb-rv { opacity: 1; transform: none; transition: none; }
 }
+
+/* Audit or consultation guide (2026-12-12): three cards instead of a table, readable at a glance. Soft reveal reuses .eb-rv. */
+.guide-body.guide-wide { max-width: 1040px; }
+.guide-wide > p, .guide-wide > .callout, .guide-wide > h2, .guide-wide > ul.guide-sources, .guide-wide > .btn-row { max-width: 760px; }
+.cmp { list-style: none; margin: 8px 0 28px; padding: 0; display: grid; gap: 22px; grid-template-columns: 1fr; counter-reset: none; }
+.guide-body .cmp li { margin: 0; }
+.cmp-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 28px 24px 24px; background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--gold-soft); border-radius: 18px; box-shadow: 0 10px 28px rgba(31, 26, 28, .07); transition: transform .3s ease, box-shadow .3s ease; }
+.cmp-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(31, 26, 28, .12); }
+.cmp-best { border-top-color: var(--gold-fill); background: linear-gradient(180deg, var(--gold-tint), var(--surface) 55%); box-shadow: 0 0 0 1px var(--gold-soft), 0 14px 34px rgba(127, 97, 40, .18); }
+.cmp-flag { position: absolute; top: -14px; right: 18px; padding: 5px 14px; border-radius: 999px; background: var(--gold-fill); color: var(--on-gold); font-size: 13px; font-weight: 700; letter-spacing: .03em; }
+.cmp-ico { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--gold-tint); color: var(--gold-dark); box-shadow: 0 0 0 1px var(--gold-soft); animation: cmp-float 4.5s ease-in-out infinite; }
+.cmp-card:nth-child(2) .cmp-ico { animation-delay: -1.5s; }
+.cmp-card:nth-child(3) .cmp-ico { animation-delay: -3s; }
+.cmp-card h2, .guide-body .cmp-card h2 { margin: 12px 0 0; font-size: 26px; line-height: 1.15; }
+.cmp-tag { margin: 0; font-size: 15px; font-weight: 700; color: var(--gold-dark); letter-spacing: .02em; }
+.cmp-price { margin: 10px 0 4px; line-height: 1.1; color: var(--ink-2); }
+.cmp-price strong { font-size: 44px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.cmp-price small { font-size: 14px; color: var(--ink-3); }
+.cmp-who { margin: 4px 0 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.45; color: var(--ink); font-weight: 600; }
+.guide-body ul.cmp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cmp-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.4; color: var(--ink-2); }
+.cmp-list .ico { flex: 0 0 auto; margin-top: 1px; color: var(--gold-dark); }
+.cmp-after { font-size: 16px; }
+@keyframes cmp-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (min-width: 900px) { .cmp { grid-template-columns: repeat(3, 1fr); align-items: stretch; } .cmp-best { transform: translateY(-8px); } .cmp-best:hover { transform: translateY(-13px); } }
+@media (prefers-reduced-motion: reduce) { .cmp-ico { animation: none; } .cmp-card, .cmp-card:hover, .cmp-best:hover { transition: none; transform: none; } }
+.cmp-card, .cmp-card p, .cmp-card li { text-align: left; hyphens: manual; word-spacing: normal; }
+.cmp-price small { display: block; margin-top: 4px; }
+.cmp { margin-bottom: 40px; }
+.cmp-after { margin-top: 12px; }
