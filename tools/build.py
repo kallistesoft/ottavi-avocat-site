@@ -16,7 +16,7 @@ import subprocess
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 import guides as G
-from content import (CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_FREE, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
+from content import (CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 G.register(T, URL, OFFER_PAGES)
@@ -250,12 +250,12 @@ def resource_cards(lang, heading='h3'):
         </div>
       </article>
       <article class="res-card">
-        <div class="res-thumb guide" aria-hidden="true"><span>Immigrer au Canada</span><small>Édition 2026</small></div>
+        <div class="res-thumb guide" aria-hidden="true"><span>Immigrer au Canada</span><small>Édition 2026-2027</small></div>
         <div class="res-body">
-          <span class="tag">{t["free"]}</span>
+          <span class="tag">{t["guidePrice"]}</span>
           <{heading}>{t["guide"]}</{heading}>
           <ul class="checks">{li(t["guidePoints"], "checks")}</ul>
-          <a class="link-arrow" href="{GUIDE_FREE}" rel="noopener">{t["guideCta"]}{ico("arrow", 18)}</a>
+          <a class="link-arrow" href="{GUIDE_IMMIGRER}" rel="noopener">{t["guideCta"]}{ico("arrow", 18)}</a>
         </div>
       </article>
       <article class="res-card">
@@ -650,13 +650,13 @@ def ressources(lang):
 
 <section id="guide" class="section tint">
   <div class="wrap res-info">
-    <div class="res-thumb guide lg" aria-hidden="true"><span>Immigrer au Canada</span><small>Édition 2026</small></div>
+    <div class="res-thumb guide lg" aria-hidden="true"><span>Immigrer au Canada</span><small>Édition 2026-2027</small></div>
     <div>
-      <span class="tag">{t["free"]}</span>
+      <span class="tag">{t["guidePrice"]}</span>
       <h2>{t["guide"]}</h2>
       <ul class="checks">{li(t["guidePoints"], "checks")}</ul>
-      <a class="btn btn-primary" href="{GUIDE_FREE}" rel="noopener">{t["guideCta"]}</a>
-      <p class="fine">{t["resNote"]}</p>
+      <a class="btn btn-primary" href="{GUIDE_IMMIGRER}" rel="noopener">{t["guideCta"]}</a>
+      <p class="fine">{t["guideNote"]}</p>
     </div>
   </div>
 </section>
