@@ -936,14 +936,14 @@ def ebook_emploi(lang):
     problems = [('doc', "Un CV qui décrit des tâches", "En Europe, on liste souvent ses responsabilités. Au Canada, les employeurs lisent des résultats."),
                 ('globe', "Un droit de travailler à clarifier", "Un employeur voudra savoir comment et quand vous pourrez commencer. Mieux vaut préparer la réponse avant de postuler."),
                 ('search', "Un métier mal classé", "Le code CNP se choisit selon vos tâches réelles, pas selon votre titre de poste.")]
-    steps = [("Votre autorisation de travail", "Les voies à vérifier avant de postuler, dont la Mobilité francophone."),
-             ("Votre métier et votre code CNP", "Comment choisir, vérifier la profession réglementée et remplir votre fiche cible."),
-             ("CV et LinkedIn canadiens", "La structure, la formule verbe + quoi + résultat, des exemples avant/après."),
-             ("Chercher et réseauter depuis l'Europe", "Une liste de sites d'emploi avec leurs liens, des messages de contact et de relance à adapter, un tableau de suivi."),
-             ("L'entrevue", "La méthode STAR, les questions à répéter et celles à poser."),
-             ("L'offre et les arnaques", "Ce qu'il faut vérifier avant d'accepter, et les signaux d'alerte.")]
+    steps = [("Votre autorisation de travail", ""),
+             ("Votre métier et votre code CNP", ""),
+             ("CV et LinkedIn canadiens", ""),
+             ("Chercher et réseauter depuis l'Europe", ""),
+             ("L'entrevue", ""),
+             ("L'offre et les arnaques", "")]
     probs = ''.join(f'<li class="eb-rv" style="--d:{i * 90}ms">{ico(k, 30)}<div><h3>{h}</h3><p>{p}</p></div></li>' for i, (k, h, p) in enumerate(problems))
-    stp = ''.join(f'<li class="eb-rv" style="--d:{i * 70}ms"><span class="eb-n">{i}</span><div><h3>{h}</h3><p>{p}</p></div></li>' for i, (h, p) in enumerate(steps, 1))
+    stp = ''.join(f'<li class="eb-rv" style="--d:{i * 70}ms"><span class="eb-n">{i}</span><div><h3>{h}</h3></div></li>' for i, (h, p) in enumerate(steps, 1))
     faq = [("Garantissez-vous un emploi ?", "Non. Personne ne peut le garantir. Le guide vous aide à préparer et à mener votre recherche."),
            ("Le guide remplace-t-il un avis juridique ?", f'Non. C\'est une information générale. Pour faire le point sur votre situation d\'immigration, l\'<a href="{AUDIT}" rel="noopener">Audit Éclair</a> est un service distinct.'),
            ("Comment recevrai-je le guide ?", "C'est un fichier PDF. Le lien de téléchargement s'affiche après le paiement, et il vous est aussi envoyé par courriel."),
@@ -955,7 +955,7 @@ def ebook_emploi(lang):
     <div class="hero-text">
       <span class="eyebrow eb-in" style="--d:0ms">Guide pratique · PDF</span>
       <h1 class="eb-in" style="--d:80ms">Vous postulez au Canada et <em>personne ne répond</em>&nbsp;?</h1>
-      <p class="lead eb-in" style="--d:160ms">Ce guide vous aide à préparer votre recherche d'emploi depuis l'Europe, dans le bon ordre : le droit de travailler, le métier, le dossier, puis la recherche.</p>
+      <p class="lead eb-in" style="--d:160ms">Un guide pratique pour préparer votre recherche d'emploi au Canada depuis l'Europe.</p>
       <div class="eb-price eb-in" style="--d:240ms"><span class="price-amount">29&nbsp;$ <small>CAD</small></span><span class="price-note">jusqu'au 31 décembre 2026, puis 39&nbsp;$ CAD</span></div>
       <div class="btn-row eb-in" style="--d:320ms">{btn()}</div>
       <ul class="eb-trust eb-in" style="--d:400ms"><li>{ico("check", 16)}PDF, accès immédiat</li><li>{ico("check", 16)}Écrit par une avocate en immigration</li><li>{ico("check", 16)}Sans promesse d'emploi</li></ul>
@@ -969,24 +969,9 @@ def ebook_emploi(lang):
     <ul class="eb-grid">{probs}</ul>
   </div>
 </section>
-<section class="section tint">
-  <div class="wrap eb-split">
-    <div class="eb-rv">
-      <span class="eyebrow">Un exemple, dans le guide</span>
-      <h2>Du CV européen au CV canadien</h2>
-      <p class="lead">La formule : un verbe d'action, quoi, et le résultat. Avec un chiffre vrai, que vous pouvez expliquer en entrevue.</p>
-    </div>
-    <div class="eb-ba eb-rv" style="--d:120ms">
-      <div class="eb-before"><span>Avant</span><p><s>Responsable d'un portefeuille clients</s></p></div>
-      <div class="eb-arrow" aria-hidden="true">{ico("arrow", 26)}</div>
-      <div class="eb-after"><span>Après</span><p>Géré un portefeuille de 250 clients et dépassé les objectifs 3 années de suite</p></div>
-      <p class="fine">Exemple fictif : n'inscrivez que vos propres chiffres.</p>
-    </div>
-  </div>
-</section>
 <section class="section">
   <div class="wrap">
-    {section_head("Dans le guide", "Six étapes, dans l'ordre", "Un plan sur 30 jours, des modèles de messages et des tableaux à remplir complètent le tout.", center=True)}
+    {section_head("Dans le guide", "Six étapes, dans l'ordre", center=True)}
     <ol class="eb-steps">{stp}</ol>
   </div>
 </section>

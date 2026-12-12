@@ -439,8 +439,8 @@ OFFER_PAGES.append('ebookEmploi')
 URL['fr']['ebookEmploi'] = '/guide-emploi-canada/'
 URL['en']['ebookEmploi'] = '/en/'
 T['fr']['titles']['ebookEmploi'] = "Guide : décrocher un emploi au Canada depuis l'Europe"
-T['fr']['descs']['ebookEmploi'] = ("Guide PDF pour les francophones : droit de travailler, métier et code CNP, CV canadien, réseautage, entrevue "
-                                   "et plan sur 30 jours. 29 $ CAD jusqu'au 31 décembre 2026.")
+T['fr']['descs']['ebookEmploi'] = ("Guide PDF pour les francophones : préparer sa recherche d'emploi au Canada depuis l'Europe. "
+                                   "29 $ CAD jusqu'au 31 décembre 2026.")
 T['en']['titles']['ebookEmploi'] = T['fr']['titles']['ebookEmploi']
 T['en']['descs']['ebookEmploi'] = T['fr']['descs']['ebookEmploi']
 
