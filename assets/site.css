@@ -839,8 +839,8 @@ body { line-height: 1.5; }
 .cmp-price small { display: block; margin-top: 4px; }
 .cmp { margin-bottom: 40px; }
 .cmp-after { margin-top: 12px; }
-.cmp-credit { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--gold-fill); color: var(--on-gold); font-size: 16px; font-weight: 700; line-height: 1.3; text-align: left; }
-.cmp-credit .ico { flex: 0 0 auto; }
-.cmp-card .cmp-credit { margin-top: auto; }
+.cmp-credit { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--gold-fill); color: var(--on-gold); box-shadow: 0 0 0 2px var(--gold-dark), 0 6px 16px rgba(127, 97, 40, .25); font-size: 18px; font-weight: 800; line-height: 1.3; text-align: left; }
+.cmp-credit .ico { flex: 0 0 auto; width: 30px; height: 30px; stroke-width: 1.8; }
 .cmp-list { margin-bottom: 18px; }
 .guide-body ul.cmp-list { margin-bottom: 20px; }
+.cmp-card .cmp-credit, .cmp-card .cmp-credit span { color: var(--ink); }
