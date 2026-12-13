@@ -54,3 +54,7 @@ python3 -m http.server 8000
 The site is on the client's own GoDaddy cPanel hosting. Every push to `main` runs the **Deploy to GoDaddy** workflow, which uploads the
 site over FTPS with the `OTTAVI_FTP_*` organization secrets (without `design/`, `tools/`, `.github` and the Markdown files).
 `.htaccess` sends `http://` and the bare domain to `https://www.ottavilawfirm.com`.
+
+## Actualités and audience
+- One article per file in `tools/actus/AAAA-MM-JJ-slug.json` (format in `tools/actus.py`), then `python3 tools/build.py`.
+- Visits without cookies: `api/visite.php` writes on the server (`api/donnees/`), totals at `api/stats.php?cle=…&jours=7` (only the key's hash is in the repo).

@@ -136,7 +136,13 @@ a:not([class]):focus-visible, .link-arrow:focus-visible { border-radius: 4px; }
 .menu-btn[aria-expanded="true"] .ico-open { display: none; }
 .menu-btn[aria-expanded="true"] .ico-close { display: block; }
 
-@media (max-width: 900px) {
+@media (min-width: 901px) and (max-width: 1140px) {
+  .header-panel { gap: 12px; }
+  .nav { gap: 0; }
+  .nav a { padding: 0 7px; font-size: 14px; white-space: nowrap; }
+}
+
+@media (max-width: 1000px) {
   :root { --header-h: 64px; }
   .menu-btn { display: inline-flex; }
   .header-panel {

@@ -1,0 +1,31 @@
+{
+ "slug": "entree-express-rondes-7-et-9-decembre-2026",
+ "date": "2026-12-09",
+ "title": "Entrée express : 6 000 invitations le 9 décembre, note de 550",
+ "description": "Rondes Entrée express des 7 et 9 décembre 2026 : nombre d'invitations et note SCG minimale, selon IRCC.",
+ "body": [
+  "Le 9 décembre 2026, Immigration, Réfugiés et Citoyenneté Canada (IRCC) a invité 6 000 candidats de la catégorie de l'expérience canadienne à demander la résidence permanente. La note minimale au Système de classement global (SCG) était de 550.",
+  {
+   "h": "Les deux dernières rondes"
+  },
+  [
+   "9 décembre, catégorie de l'expérience canadienne : 6 000 invitations, note minimale de 550.",
+   "7 décembre, Programme des candidats des provinces : 717 invitations, note minimale de 688."
+  ],
+  {
+   "h": "Ce qu'il faut retenir"
+  },
+  "Une note minimale ne vaut que pour la ronde et le groupe visés. Les rondes du Programme des candidats des provinces affichent une note élevée parce qu'une désignation provinciale ajoute des points au dossier : on ne peut pas les comparer avec les autres rondes.",
+  "En cas d'égalité à 550 points le 9 décembre, IRCC a départagé les profils selon leur date de soumission : la limite était le 30 novembre 2026 à 7 h 58 min 29 s (temps universel)."
+ ],
+ "sources": [
+  [
+   "IRCC : rondes d'invitations Entrée express",
+   "https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/mandat/politiques-directives-operationnelles-ententes-accords/instructions-ministerielles/entree-express-rondes.html"
+  ],
+  [
+   "IRCC : données des rondes (en anglais)",
+   "https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_123_en.json"
+  ]
+ ]
+}

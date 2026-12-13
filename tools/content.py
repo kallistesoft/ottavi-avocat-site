@@ -448,3 +448,17 @@ T['en']['descs']['ebookEmploi'] = T['fr']['descs']['ebookEmploi']
 
 CANIMMIKIT_ANDROID = 'https://play.google.com/store/apps/details?id=ca.kallistesoft.canimmikit'
 CANIMMIKIT_IOS = 'https://apps.apple.com/app/id6837818169'
+
+# Actualités (French only), one page per article in tools/actus/.
+from actus import ARTICLES
+
+T['fr']['nav']['actualites'] = 'Actualités'
+for _key, _title, _desc, _path in [('actualites', "Actualités de l'immigration canadienne",
+        "Les nouvelles d'IRCC expliquées simplement : Entrée express, Mobilité francophone, permis et frais, avec les sources officielles.", '/actualites/')] + [
+        ('actu:' + a['slug'], a['title'], a['description'], f"/actualites/{a['slug']}/") for a in ARTICLES]:
+    OFFER_PAGES.append(_key)
+    FR_ONLY.append(_key)
+    URL['fr'][_key] = _path
+    URL['en'][_key] = '/en/'
+    T['fr']['titles'][_key] = T['en']['titles'][_key] = _title
+    T['fr']['descs'][_key] = T['en']['descs'][_key] = _desc
