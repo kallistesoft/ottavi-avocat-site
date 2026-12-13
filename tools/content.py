@@ -13,8 +13,6 @@ AUDIT = 'https://a5c6-contact.systeme.io/commande-22ec70a7'
 # Gift voucher order page (Canada, valid 3 months): same path for everyone, from the audit page.
 GIFT = 'https://a5c6-contact.systeme.io/commande-22ec70a7-5cb49b03'
 GUIDE_IMMIGRER = 'https://a5c6-contact.systeme.io/guide-immigrer-canada'
-# systeme.io page of the "S'installer au Canada" guide, to come; while empty, its buttons go to the contact page.
-INSTALL_GUIDE = 'https://a5c6-contact.systeme.io/sinstaller-au-canada'
 CV_FREE = 'https://a5c6-contact.systeme.io/cvcanadien-e5451c58-4a4b1be3'
 NEWSLETTER = 'https://a5c6-contact.systeme.io/newsletter'
 EBOOK = 'https://a5c6-contact.systeme.io/guidealbertaachat-ee964b16'
@@ -77,12 +75,10 @@ T = {
         ebookBonus="<strong>En cadeau :</strong> 20 $ CAD de réduction sur votre consultation individuelle de stratégie d'immigration. Vous recevrez votre code de réduction par courriel.",
         guide='Guide «&nbsp;Immigrer au Canada&nbsp;» (édition 2026-2027)',
         guidePrice='9 $ CAD + taxes', guideNote='Paiement sécurisé sur la page suivante. Téléchargement du PDF juste après l’achat.',
-        guidePoints=["Les 5 principales voies d'immigration", "Le fonctionnement d'Entrée express", "Les 5 erreurs qui coûtent cher aux candidats", "Les documents à réunir pour Entrée express depuis la France"],
+        guidePoints=["Les 5 principales voies d'immigration", "Le fonctionnement d'Entrée express", "Les 5 erreurs qui coûtent cher aux candidats", "Les documents à réunir pour Entrée express depuis la France", "En option au paiement (+10 $) : « S'installer au Canada », les 5 premières démarches"],
         appTitle="CanImmiKit : l'appli pour suivre votre projet d'immigration",
         appPoints=["Un chercheur de code CNP pour trouver le code de votre métier", "Les rondes d'invitations Entrée express et les délais de traitement d'IRCC", "Des questions pour vous exercer au test de citoyenneté et au test des valeurs du Québec", "Une appli bilingue, en français et en anglais"],
         appAndroid="Télécharger sur Android", appIos="Télécharger sur iPhone", appThumb="Appli mobile",
-        installGuide="Guide «&nbsp;S'installer au Canada&nbsp;» : les 5 premières démarches",
-        installPoints=["Les 5 premières démarches, dans le bon ordre", "Carte santé et permis de conduire, province par province", "Les fournisseurs d'eau, d'électricité, de gaz, d'assurance, de banque, de téléphone et d'Internet"],
         guideCta='Obtenir le guide', free='Gratuit', cv='Modèle de CV au format canadien', cvCta='Recevoir le modèle',
         eyebrow='Me Poughon, avocate en immigration', h1='Immigration <span>canadienne</span>',
         mailMe='Contactez-moi par courriel', facts='Coordonnées professionnelles',
@@ -143,12 +139,10 @@ T = {
         ebookBonus='<strong>Bonus:</strong> CAD $20 off your individual immigration strategy consultation. You will receive your discount code by email.',
         guide='“Immigrating to Canada” guide (2026-2027 edition, in French)',
         guidePrice='CAD $9 + taxes', guideNote='Secure payment on the next page. Download the PDF right after your purchase.',
-        guidePoints=['The 5 main immigration pathways', 'How Express Entry works', 'The 5 costliest mistakes applicants make', 'Documents to gather for Express Entry from France'],
+        guidePoints=['The 5 main immigration pathways', 'How Express Entry works', 'The 5 costliest mistakes applicants make', 'Documents to gather for Express Entry from France', 'Optional at checkout (+$10): “Settling in Canada”, the first 5 steps (in French)'],
         appTitle='CanImmiKit: the app to follow your immigration project',
         appPoints=['An NOC code finder to identify the code for your occupation', 'Express Entry draws and IRCC processing times', 'Practice questions for the citizenship test and the Quebec values test', 'A bilingual app, in French and English'],
         appAndroid='Get it on Android', appIos='Get it on iPhone', appThumb='Mobile app',
-        installGuide='“Settling in Canada” guide: the first 5 steps (in French)',
-        installPoints=['The first 5 steps, in the right order', 'Health card and driver’s licence, province by province', 'Providers for water, power, gas, insurance, banking, phone and internet'],
         guideCta='Get the guide', free='Free', cv='Canadian-format CV template', cvCta='Get the template',
         eyebrow='Me Poughon, immigration lawyer', h1='Canadian <span>immigration</span>',
         mailMe='Contact me by email', facts='Professional details',

@@ -2,12 +2,13 @@
 
 {"slug", "date": "AAAA-MM-JJ", "title", "description", "body": ["paragraph", ["list item", …], {"h": "subtitle"}],
  "sources": [["name", "https://…"]]}
-Plain text only (it is escaped). Every figure must come from one of the listed official sources.
+Plain text (it is escaped); [label](https://…) makes a link. Every figure must come from one of the listed official sources.
 """
 import glob
 import html
 import json
 import os
+import re
 
 MONTHS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
 
@@ -28,13 +29,17 @@ def date_fr(iso):
     return f'{"1er" if d == 1 else d} {MONTHS[m - 1]} {y}'
 
 
+def rich(text):
+    return re.sub(r'\[([^\]]+)\]\((https://[^)\s"]+)\)', r'<a href="\2" rel="noopener">\1</a>', html.escape(text, quote=False))
+
+
 def body_html(blocks):
     out = ''
     for b in blocks:
         if isinstance(b, str):
-            out += f'<p>{html.escape(b, quote=False)}</p>'
+            out += f'<p>{rich(b)}</p>'
         elif isinstance(b, list):
-            out += '<ul>' + ''.join(f'<li>{html.escape(i, quote=False)}</li>' for i in b) + '</ul>'
+            out += '<ul>' + ''.join(f'<li>{rich(i)}</li>' for i in b) + '</ul>'
         else:
             out += f'<h2>{html.escape(b["h"], quote=False)}</h2>'
     return out
