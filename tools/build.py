@@ -17,7 +17,7 @@ import subprocess
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 import guides as G
 from actus import ARTICLES, body_html, date_fr
-from content import (CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
+from content import (CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 G.register(T, URL, OFFER_PAGES)
@@ -240,6 +240,7 @@ def offers(lang):
 
 def resource_cards(lang, heading='h3'):
     t = T[lang]
+    install_href = INSTALL_GUIDE or URL[lang]['contact']
     return f'''<div class="res-grid">
       <article class="res-card">
         <div class="res-thumb guide quiz" aria-hidden="true"><span>{t["quizThumb"]}</span><small>{t["quizThumbSub"]}</small></div>
@@ -265,6 +266,15 @@ def resource_cards(lang, heading='h3'):
           <span class="tag">{t["free"]}</span>
           <{heading}>{t["cv"]}</{heading}>
           <a class="link-arrow" href="{CV_FREE}" rel="noopener">{t["cvCta"]}{ico("arrow", 18)}</a>
+        </div>
+      </article>
+      <article class="res-card">
+        <div class="res-thumb guide install" aria-hidden="true"><span>S'installer au Canada</span><small>Guide pratique</small></div>
+        <div class="res-body">
+          <span class="tag">{t["free"]}</span>
+          <{heading}>{t["installGuide"]}</{heading}>
+          <ul class="checks">{li(t["installPoints"], "checks")}</ul>
+          <a class="link-arrow" href="{install_href}" rel="noopener">{t["guideCta"]}{ico("arrow", 18)}</a>
         </div>
       </article>
     </div>'''
@@ -641,7 +651,6 @@ def ressources(lang):
 </section>
 
 <section id="guide" class="section tint">
-  <span id="installation"></span>
   <div class="wrap res-info">
     <div class="res-thumb guide lg" aria-hidden="true"><span>Immigrer au Canada</span><small>Édition 2026-2027</small></div>
     <div>
@@ -661,6 +670,19 @@ def ressources(lang):
       <span class="tag">{t["free"]}</span>
       <h2>{t["cv"]}</h2>
       <a class="btn btn-primary" href="{CV_FREE}" rel="noopener">{t["cvCta"]}</a>
+      <p class="fine">{t["resNote"]}</p>
+    </div>
+  </div>
+</section>
+
+<section id="installation" class="section tint">
+  <div class="wrap res-info">
+    <div class="res-thumb guide install lg" aria-hidden="true"><span>S'installer au Canada</span><small>Guide pratique</small></div>
+    <div>
+      <span class="tag">{t["free"]}</span>
+      <h2>{t["installGuide"]}</h2>
+      <ul class="checks">{li(t["installPoints"], "checks")}</ul>
+      <a class="btn btn-primary" href="{INSTALL_GUIDE or URL[lang]['contact']}" rel="noopener">{t["guideCta"]}</a>
       <p class="fine">{t["resNote"]}</p>
     </div>
   </div>
