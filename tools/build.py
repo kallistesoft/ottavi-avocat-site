@@ -16,6 +16,7 @@ import subprocess
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 import guides as G
+from actus import ARTICLES, body_html, date_fr
 from content import (CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
@@ -72,6 +73,7 @@ def nav_keys(lang):
     keys = list(PAGES)
     if lang == 'fr':
         keys.insert(keys.index('ressources') + 1, 'ebookEmploi')
+        keys.insert(keys.index('ebookEmploi') + 1, 'actualites')
     return keys
 
 
@@ -1010,6 +1012,40 @@ def ebook_emploi(lang):
 BODY['ebookEmploi'] = ebook_emploi
 
 
+def news_list(lang):
+    u = URL[lang]
+    items = ''.join(f'<h2><a href="{u["actu:" + a["slug"]]}">{html.escape(a["title"], quote=False)}</a></h2>'
+                    f'<p class="muted"><time datetime="{a["date"]}">{date_fr(a["date"])}</time></p>'
+                    f'<p>{html.escape(a["description"], quote=False)}</p>' for a in ARTICLES)
+    return f'''{page_head("Actualités", "Immigration canadienne : les nouvelles d'IRCC", "Ce qui change, expliqué simplement, avec les sources officielles.")}
+<section class="section">
+  <div class="wrap legal">
+    {items}
+  </div>
+</section>'''
+
+
+def news_page(a):
+    def body(lang):
+        t, u = T[lang], URL[lang]
+        sources = ''.join(f'<li><a href="{html.escape(url)}" rel="noopener">{html.escape(name, quote=False)}</a></li>' for name, url in a['sources'])
+        return f'''{page_head("Actualités", html.escape(a["title"], quote=False), date_fr(a["date"]))}
+<section class="section">
+  <div class="wrap legal guide-body">
+    {body_html(a["body"])}
+    <h2>Sources</h2>
+    <ul class="guide-sources">{sources}</ul>
+    <div class="btn-row"><a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a><a class="btn btn-ghost btn-lg" href="{u["actualites"]}">Toutes les actualités</a></div>
+    <p class="fine disclaimer">Information générale à la date de publication, ne constitue pas un avis juridique. Les règles changent : vérifiez la source officielle avant d'agir.</p>
+  </div>
+</section>'''
+    return body
+
+
+BODY['actualites'] = news_list
+BODY.update({'actu:' + a['slug']: news_page(a) for a in ARTICLES})
+
+
 
 def plain(text):
     """Text without tags or entities, for the structured data."""
@@ -1037,7 +1073,7 @@ def structured_data(lang, page):
         'memberOf': [{'@type': 'Organization', 'name': name} for name in ('Barreau du Québec', 'AQAADI', 'Canadian Immigration Lawyers Association')],
     }
     graph = []
-    if page in PAGES + OFFER_PAGES:
+    if page in PAGES + OFFER_PAGES and not page.startswith('actu:'):
         graph += [firm, lawyer]
     if page in TOOL_PAGES:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
@@ -1064,6 +1100,17 @@ def structured_data(lang, page):
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
             {'@type': 'ListItem', 'position': 2, 'name': plain(t['titles'][page]), 'item': SITE + u[page]},
         ]})
+    elif page.startswith('actu:'):
+        a = next(a for a in ARTICLES if page == 'actu:' + a['slug'])
+        graph += [firm, lawyer]
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': t['nav']['actualites'], 'item': SITE + u['actualites']},
+            {'@type': 'ListItem', 'position': 3, 'name': a['title'], 'item': SITE + u[page]},
+        ]})
+        graph.append({'@type': 'NewsArticle', 'headline': a['title'], 'description': a['description'], 'datePublished': a['date'],
+                      'inLanguage': lang, 'image': f'{SITE}/assets/og-{lang}.jpg', 'mainEntityOfPage': SITE + u[page],
+                      'author': {'@id': f'{SITE}/#lawyer'}, 'publisher': {'@id': f'{SITE}/#firm'}})
     elif page in G.KEYS:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
@@ -1145,7 +1192,7 @@ def render(lang, page):
 <script src="/assets/site.js?v={asset_version("assets/site.js")}" defer></script>{assets}
 {'' if hidden else structured_data(lang, page)}
 </head>
-<body class="page-{'form' if page == 'formRP' else page}">
+<body class="page-{'form' if page == 'formRP' else page.split(':')[0]}">
 {header(lang, page)}
 <main id="main">
 {BODY[page](lang)}

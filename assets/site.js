@@ -116,3 +116,29 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
   items.forEach(function (el) { io.observe(el); });
 })();
+
+// Audience measurement without cookies or identifiers (api/visite.php): page views and clicks to booking/payment links.
+(function () {
+  if (window.self !== window.top || !navigator.sendBeacon) return;
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  if (!/(^|\.)ottavilawfirm\.com$/.test(location.hostname)) return;
+  if (document.querySelector('meta[name="robots"][content*="noindex"]')) return;   // private questionnaires and tool
+  var script = document.querySelector('script[src*="assets/site.js"]');
+  if (!script) return;
+  var endpoint = new URL('../api/visite.php', script.src).href;
+  var send = function (data) {
+    data.p = location.pathname;
+    try { navigator.sendBeacon(endpoint, JSON.stringify(data)); } catch (e) {}
+  };
+  var ref = '';
+  try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+  var zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  send({ t: 'vue', r: ref === location.hostname ? 'interne' : ref, z: zone,
+         s: new URLSearchParams(location.search).get('utm_source') || '' });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.hostname === location.hostname) return;
+    send({ t: 'clic', c: a.protocol === 'mailto:' ? 'courriel' : a.protocol === 'tel:' ? 'telephone' : a.hostname + a.pathname });
+  });
+})();

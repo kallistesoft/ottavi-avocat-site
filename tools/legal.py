@@ -8,7 +8,7 @@ def todo(text):
     return f'<mark class="legal-todo">{text}</mark>'
 
 
-UPDATED = {'fr': 'Dernière mise à jour : 8 décembre 2026', 'en': 'Last updated: December 8, 2026'}
+UPDATED = {'fr': 'Dernière mise à jour : 12 décembre 2026', 'en': 'Last updated: December 12, 2026'}
 DRAFT_NOTE = {
     'fr': "<strong>Projet :</strong> ce document doit être validé par Me Poughon. Les passages surlignés sont à confirmer.",
     'en': "<strong>Draft:</strong> this document must be approved by Me Poughon. Highlighted passages need confirmation.",
@@ -78,7 +78,10 @@ LEGAL = {
             ("5. Conservation", ["Nous conservons vos renseignements uniquement le temps nécessaire pour traiter vos demandes, sous réserve des durées que la loi nous impose (comptabilité et tenue de dossiers de l'avocate)."]),
             ("6. Vos droits", ["Vos renseignements sont traités conformément à la Loi sur la protection des renseignements personnels dans le secteur privé du Québec. Vous pouvez demander l'accès à vos renseignements, leur rectification, ou retirer votre consentement en écrivant à contact@vpavocat.com. Vous pouvez aussi déposer une plainte auprès de la Commission d'accès à l'information du Québec."]),
             ("7. Sécurité", ["Nous prenons des mesures raisonnables pour protéger vos renseignements. Évitez toutefois d'envoyer des documents sensibles par courriel sans y être invité."]),
-            ("8. Modifications", ["Cette politique peut être mise à jour. La date de la dernière mise à jour figure sur cette page."]),
+            ("8. Mesure d'audience", [
+                "Pour savoir quelles pages sont utiles, le site compte les visites sans témoins (cookies) ni identifiant : page consultée, date, site de provenance, fuseau horaire du navigateur et liens sortants cliqués. L'adresse IP n'est pas conservée dans ces statistiques, qui restent chez notre hébergeur. Si votre navigateur demande de ne pas être suivi, rien n'est compté.",
+            ]),
+            ("9. Modifications", ["Cette politique peut être mise à jour. La date de la dernière mise à jour figure sur cette page."]),
         ]),
     },
     'en': {
@@ -144,7 +147,10 @@ LEGAL = {
             ("5. Retention", ["We keep your information only as long as needed to process your requests, subject to periods required by law (accounting and the lawyer's record-keeping)."]),
             ("6. Your rights", ["Your information is handled in accordance with Québec's Act respecting the protection of personal information in the private sector. You may request access to your information, have it corrected, or withdraw your consent by writing to contact@vpavocat.com. You may also file a complaint with the Commission d'accès à l'information du Québec."]),
             ("7. Security", ["We take reasonable measures to protect your information. Please avoid emailing sensitive documents unless invited to."]),
-            ("8. Changes", ["This policy may be updated. The date of the last update appears on this page."]),
+            ("8. Audience measurement", [
+                "To learn which pages are useful, the site counts visits without cookies or identifiers: page viewed, date, referring site, browser time zone and outgoing links clicked. Your IP address is not kept in these statistics, which stay with our hosting provider. If your browser asks not to be tracked, nothing is counted.",
+            ]),
+            ("9. Changes", ["This policy may be updated. The date of the last update appears on this page."]),
         ]),
     },
 }
