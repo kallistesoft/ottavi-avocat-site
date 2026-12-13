@@ -850,3 +850,11 @@ body { line-height: 1.5; }
 .cmp-list { margin-bottom: 18px; }
 .guide-body ul.cmp-list { margin-bottom: 20px; }
 .cmp-card .cmp-credit, .cmp-card .cmp-credit span { color: var(--ink); }
+
+/* Credit line: highlighted text, not a box (2026-12-13); booking button at the bottom of each card. */
+.cmp-card .cmp-credit { padding: 0; background: none; box-shadow: none; border-radius: 0; margin: 16px 0 22px; gap: 10px; align-items: flex-start; font-size: 19px; font-weight: 800; }
+.cmp-card .cmp-credit span { color: var(--gold-dark); }
+.cmp-card .cmp-credit .ico { color: var(--gold-dark); width: 26px; height: 26px; margin-top: 1px; }
+.cmp-card .cmp-btn { margin-top: auto; align-self: stretch; justify-content: center; text-align: center; }
+.cmp-card { gap: 6px; }
+.cmp-list { margin-bottom: 4px; }

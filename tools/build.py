@@ -914,6 +914,7 @@ def guide_page(key):
       <p class="cmp-who">{c['who']}</p>
       <ul class="cmp-list">{li([i for i in c['items'] if not i.startswith(('Montant crédité', 'Fee credited'))], 'checks')}</ul>
       {''.join(f'<p class="cmp-credit">{ico("money", 22)}<span>{i}</span></p>' for i in c['items'] if i.startswith(('Montant crédité', 'Fee credited')))}
+      <a class="btn btn-primary btn-lg cmp-btn" href="{(AUDIT, CALENDLY_FLASH, CALENDLY)[i]}" rel="noopener">{t['auditCta'] if i == 0 else t['consultCta']}</a>
     </li>''' for i, c in enumerate(x['cards']))
             content = f'''<ul class="cmp">{cards}</ul>
     <p class="cmp-after">{x['after']}</p>'''
@@ -926,7 +927,7 @@ def guide_page(key):
         others = ''.join(f'<li><a href="{u[o["key"]]}">{o[lang]["title"]}</a></li>' for o in G.GUIDES if o['key'] != key)
         buttons = f'<a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a><a class="btn btn-ghost btn-lg" href="{CALENDLY}" rel="noopener">{t["consultCta"]}</a>'
         if d.get('table'):
-            buttons += f'<a class="btn btn-ghost btn-lg" href="{u["auditWorker"]}">{x["auditMore"]}</a>'
+            buttons = f'<a class="btn btn-ghost btn-lg" href="{u["auditWorker"]}">{x["auditMore"]}</a>'
         return f'''{page_head(x["eyebrow"], d["title"], d["lead"])}
 <section class="section">
   <div class="wrap legal guide-body{' guide-wide' if d.get('table') else ''}">
