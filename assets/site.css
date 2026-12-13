@@ -833,7 +833,7 @@ body { line-height: 1.5; }
 .cmp-price { margin: 10px 0 4px; line-height: 1.1; color: var(--ink-2); }
 .cmp-price strong { font-size: 44px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
 .cmp-price small { font-size: 14px; color: var(--ink-3); }
-.cmp-who { margin: 4px 0 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.45; color: var(--ink); font-weight: 600; }
+.guide-body .cmp-card .cmp-who { margin: 4px 0 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.45; color: var(--plum-dark); font-weight: 600; font-style: italic; }
 .guide-body ul.cmp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .cmp-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.4; color: var(--ink-2); }
 .cmp-list .ico { flex: 0 0 auto; margin-top: 1px; color: var(--gold-dark); }
