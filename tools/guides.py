@@ -1,4 +1,4 @@
-"""Seven practical guides (FR + EN), written from IRCC's public pages. General information only, no legal advice.
+"""Eight practical guides (FR + EN), written from IRCC's public pages. General information only, no legal advice.
 
 Each guide: slugs, SEO title and description, H1, lead, body (HTML) and IRCC sources, per language.
 build.py registers them as pages « guide1 » … « guide6 » (see register()).
@@ -350,6 +350,69 @@ GUIDES = [
 <p>You first create and submit your IEC profile, then send proof of the offer. An eligible offer improves your chances of receiving an invitation, without guaranteeing it. An invitation received through this draw lets you apply for the open work permit. Without a job offer, you can still enter the pool and take part in the regular draws.</p>
 <p>The rules may still change: always check IRCC's official page before acting.</p>""",
             sources=[("IRCC: draws for Working Holiday candidates with a job offer (in French)", I + "/fr/immigration-refugies-citoyennete/services/travailler-canada/eic/admisibilite/vt-offre-emploi.html")]),
+    ),
+    dict(
+        key='guide8', slug={'fr': 'score-scg-entree-express', 'en': 'crs-score-express-entry'},
+        fr=dict(
+            title="Score SCG Entrée express : comment il est calculé",
+            desc="Score SCG d'Entrée express : les quatre blocs de points (capital humain, conjoint, transférabilité, points supplémentaires) et le nouveau facteur du 3 novembre 2026.",
+            lead="Le Système de classement global (SCG) note votre profil et vous classe dans le bassin d'Entrée express. Voici comment les points sont répartis, selon IRCC.",
+            body="""<p>Le SCG est un <strong class=hl>système de points</strong> : IRCC évalue votre profil et vous classe dans le bassin de candidats d'Entrée express. Le détail ci-dessous reprend les maximums publiés par IRCC. Le calcul de votre note exacte dépend de votre situation : utilisez toujours le calculateur officiel.</p>
+<h2>Les quatre blocs</h2>
+<ul>
+<li><strong class=hl>A. Capital humain</strong> : au maximum 570 points sans époux ou conjoint de fait, 530 avec.</li>
+<li><strong class=hl>B. Facteurs liés à l'époux ou conjoint de fait</strong> : jusqu'à 40 points (uniquement si vous avez un conjoint).</li>
+<li><strong class=hl>C. Transférabilité des compétences</strong> : jusqu'à 100 points.</li>
+<li><strong class=hl>D. Points supplémentaires</strong> : jusqu'à 600 points.</li>
+</ul>
+<h2>Dans le bloc A (sans conjoint / avec conjoint)</h2>
+<ul>
+<li>Âge : jusqu'à 110 / 100 points.</li>
+<li>Niveau de scolarité : jusqu'à 150 / 140.</li>
+<li>Langues officielles : jusqu'à 160 / 150, dont 136 / 128 pour la première langue et 24 / 22 pour la seconde.</li>
+<li>Facteur d'intégration au marché du travail : jusqu'à 150 / 140.</li>
+</ul>
+<h2>Nouveau depuis le 3 novembre 2026</h2>
+<p>Le facteur d'intégration au marché du travail combine l'expérience de travail au Canada et les professions à salaire élevé, ou bien une offre d'emploi à salaire élevé, mais jamais les deux. Selon IRCC, une étude d'impact sur le marché du travail (EIMT) n'est plus exigée pour ces offres d'emploi.</p>
+<h2>Les points supplémentaires (bloc D)</h2>
+<ul>
+<li>Désignation d'une province ou d'un territoire : jusqu'à 600 points.</li>
+<li>Frère ou sœur au Canada (18 ans ou plus, citoyen ou résident permanent) : 15 points.</li>
+<li>Français (NCLC 7 ou plus dans les quatre habiletés) : 25 points, ou 50 points si votre niveau d'anglais est CLB 5 ou plus dans les quatre habiletés.</li>
+<li>Études postsecondaires au Canada : 15 points pour un titre de un ou deux ans, 30 points pour un titre de trois ans ou plus.</li>
+</ul>
+<p>Une note élevée ne garantit rien : IRCC invite les candidats par rondes, et la note minimale change à chaque ronde. Vérifiez toujours la page officielle avant d'agir.</p>""",
+            sources=[("IRCC : critères du Système de classement global (SCG)", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/verifier-note/criteries-scg.html")]),
+        en=dict(
+            title='Express Entry CRS score: how it is calculated',
+            desc='Express Entry CRS score: the four blocks of points (human capital, spouse, skill transferability, additional points) and the new factor from November 3, 2026.',
+            lead="The Comprehensive Ranking System (CRS) scores your profile and ranks you in the Express Entry pool. Here is how the points are split, according to IRCC.",
+            body="""<p>The CRS is a <strong class=hl>points system</strong>: IRCC assesses your profile and ranks you in the Express Entry pool. The breakdown below uses the maximums published by IRCC. Your exact score depends on your situation: always use the official calculator.</p>
+<h2>The four blocks</h2>
+<ul>
+<li><strong class=hl>A. Human capital</strong>: at most 570 points without a spouse or common-law partner, 530 with one.</li>
+<li><strong class=hl>B. Spouse or common-law partner factors</strong>: up to 40 points (only if you have a partner).</li>
+<li><strong class=hl>C. Skill transferability</strong>: up to 100 points.</li>
+<li><strong class=hl>D. Additional points</strong>: up to 600 points.</li>
+</ul>
+<h2>Inside block A (without / with a partner)</h2>
+<ul>
+<li>Age: up to 110 / 100 points.</li>
+<li>Level of education: up to 150 / 140.</li>
+<li>Official languages: up to 160 / 150, including 136 / 128 for the first language and 24 / 22 for the second.</li>
+<li>Labour market integration factor: up to 150 / 140.</li>
+</ul>
+<h2>New since November 3, 2026</h2>
+<p>The labour market integration factor combines Canadian work experience and high-wage occupations, or else a high-wage job offer, but never both. According to IRCC, a labour market impact assessment (LMIA) is no longer required for these job offers.</p>
+<h2>Additional points (block D)</h2>
+<ul>
+<li>Provincial or territorial nomination: up to 600 points.</li>
+<li>Brother or sister in Canada (18 or older, citizen or permanent resident): 15 points.</li>
+<li>French (NCLC 7 or higher in all four abilities): 25 points, or 50 points if your English is CLB 5 or higher in all four abilities.</li>
+<li>Canadian post-secondary education: 15 points for a one- or two-year credential, 30 points for a credential of three years or more.</li>
+</ul>
+<p>A high score guarantees nothing: IRCC invites candidates in rounds, and the cut-off changes every round. Always check the official page before acting.</p>""",
+            sources=[("IRCC: Comprehensive Ranking System (CRS) criteria (in French)", I + "/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/verifier-note/criteries-scg.html")]),
     ),
     dict(
         key='guide6', slug={'fr': 'audit-ou-consultation', 'en': 'audit-or-consultation'},

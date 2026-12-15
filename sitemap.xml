@@ -108,6 +108,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/guides/pvt-canada-2027-offre-emploi/"/>
   </url>
   <url>
+    <loc>https://www.ottavilawfirm.com/guides/score-scg-entree-express/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/guides/score-scg-entree-express/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/guides/crs-score-express-entry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/guides/score-scg-entree-express/"/>
+  </url>
+  <url>
     <loc>https://www.ottavilawfirm.com/guides/audit-ou-consultation/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/guides/audit-ou-consultation/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/guides/audit-or-consultation/"/>
@@ -202,6 +208,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/guides/pvt-canada-2027-offre-emploi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/guides/working-holiday-2027-job-offer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/guides/pvt-canada-2027-offre-emploi/"/>
+  </url>
+  <url>
+    <loc>https://www.ottavilawfirm.com/en/guides/crs-score-express-entry/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/guides/score-scg-entree-express/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/guides/crs-score-express-entry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/guides/score-scg-entree-express/"/>
   </url>
   <url>
     <loc>https://www.ottavilawfirm.com/en/guides/audit-or-consultation/</loc>
