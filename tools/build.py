@@ -1066,6 +1066,7 @@ def structured_data(lang, page):
         'address': {'@type': 'PostalAddress', 'streetAddress': ADDRESS['street'], 'addressLocality': ADDRESS['city'], 'addressRegion': ADDRESS['region'],
                     'postalCode': ADDRESS['postcode'], 'addressCountry': ADDRESS['country']},
         'areaServed': {'@type': 'Country', 'name': 'Canada'}, 'sameAs': [INSTA],
+        'availableLanguage': ['fr', 'en'],
     }
     lawyer = {
         '@type': 'Person', '@id': f'{SITE}/#lawyer', 'name': 'Vanessa Poughon', 'jobTitle': t['eyebrow'].split(', ')[-1].capitalize(),
@@ -1119,7 +1120,7 @@ def structured_data(lang, page):
             {'@type': 'ListItem', 'position': 3, 'name': plain(t['titles'][page]), 'item': SITE + u[page]},
         ]})
         graph.append({'@type': 'Article', 'headline': plain(t['titles'][page]), 'description': t['descs'][page],
-                      'inLanguage': lang, 'mainEntityOfPage': SITE + u[page], 'author': {'@id': f'{SITE}/#lawyer'}, 'publisher': {'@id': f'{SITE}/#firm'}})
+                      'inLanguage': lang, 'image': f'{SITE}/assets/og-{lang}.jpg', 'mainEntityOfPage': SITE + u[page], 'author': {'@id': f'{SITE}/#lawyer'}, 'publisher': {'@id': f'{SITE}/#firm'}})
     else:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
@@ -1171,7 +1172,7 @@ def render(lang, page):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{t["descs"][page]}">
-<link rel="canonical" href="{SITE}{URL[lang][page]}">
+{'' if hidden else '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">' + chr(10)}<link rel="canonical" href="{SITE}{URL[lang][page]}">
 <meta name="theme-color" content="#FAF7F2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ottavi Law Firm">
@@ -1183,7 +1184,11 @@ def render(lang, page):
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{'fr_CA' if lang == 'fr' else 'en_CA'}">
 <meta property="og:locale:alternate" content="{'fr_CA' if other == 'fr' else 'en_CA'}">
+<meta property="og:image:alt" content="Ottavi Law Firm — {t["photoLabel"]}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{t["descs"][page]}">
+<meta name="twitter:image" content="{SITE}/assets/og-{lang}.jpg">
 {alts}
 {'' if page in HIDDEN_PAGES else f'<link rel="alternate" hreflang="x-default" href="{SITE}{URL["fr"][page]}">'}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

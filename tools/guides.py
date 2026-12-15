@@ -126,7 +126,7 @@ GUIDES = [
                      ("IRCC : note sur Entrée express", "https://rechercher.ouvert.canada.ca/notespq/record/cic%2CIRCC-2025-QP-00004")]),
         en=dict(
             title='Express Entry: how it works',
-            desc='Express Entry: profile, candidate pool, CRS score, invitation to apply. How the system works, step by step.',
+            desc='Express Entry: profile, candidate pool, CRS score, invitation to apply. How the system works, step by step, with IRCC sources.',
             lead="IRCC's online system for managing permanent residence applications from skilled workers.",
             body="""<p>Express Entry is not a program in itself: it is the <strong class=hl>online system</strong> IRCC uses to manage permanent residence applications from skilled workers, under federal economic immigration programs. Quebec's economic programs do not go through it.</p>
 <h2>The three programs</h2>
@@ -200,7 +200,7 @@ GUIDES = [
     dict(
         key='guide3', slug={'fr': 'immigrer-depuis-la-france', 'en': 'immigrate-from-france'},
         fr=dict(
-            title='Immigrer au Canada depuis la France : les voies possibles',
+            title='Immigrer au Canada depuis la France : les voies',
             desc="Depuis la France, plusieurs voies mènent au Canada : Expérience internationale Canada, Mobilité francophone, Entrée express. Les repères pour choisir.",
             lead="Il n'existe pas une seule porte d'entrée. Le bon choix dépend de votre âge, de votre situation et de votre projet.",
             body="""<p>Depuis la France, vous pouvez faire ces démarches <strong class=hl>en ligne, à distance</strong>. Voici trois pistes courantes.</p>
@@ -313,13 +313,13 @@ GUIDES = [
     dict(
         key='guide6', slug={'fr': 'audit-ou-consultation', 'en': 'audit-or-consultation'},
         fr=dict(
-            title="Audit ou consultation en immigration : lequel choisir ?",
-            desc="Audit Éclair ou consultation : à quoi sert chacun, et lequel choisir selon votre situation.",
+            title="Audit ou consultation : lequel choisir ?",
+            desc="Audit Éclair ou consultation en immigration : à quoi sert chacun, ce qu'ils couvrent et lequel choisir selon votre situation.",
             lead="Vous hésitez ? Voici les repères.",
             body=None, table=True),
         en=dict(
             title='Audit or consultation: which one to choose?',
-            desc='Express Audit or consultation: what each one is for, and which to choose depending on your situation.',
+            desc='Express Audit or consultation: what each one is for, what it covers, and which to choose depending on your situation.',
             lead='Not sure? Here is how to decide.',
             body=None, table=True),
     ),
