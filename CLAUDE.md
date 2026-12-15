@@ -19,7 +19,7 @@ hosted on HER GoDaddy cPanel (not the Kallistesoft hosting); vpavocat.com and ww
 - systeme.io work happens in Chrome, one subagent at a time.
 
 ## Branches and PRs
-- Feature branch → push → PR against `main` (never stacked). The owner merges; never `gh pr merge`, never `--admin`.
+- Feature branch → push → PR against `main` (never stacked). The owner merges, never `--admin`. Exception (owner, 2026-12-15): the daily `actus/brouillon` article PR (only a new `tools/actus/*.json` + regenerated pages) is merged by Claude via `gh api -X PUT repos/kallistesoft/ottavi-avocat-site/pulls/N/merge -f merge_method=squash`, after the owner was sent the text to proofread; never `gh pr merge`.
 
 ## Autonomy, to-dos, decisions
 - One subagent per update when the owner asks for several. Ask before copy or legal wording changes.
