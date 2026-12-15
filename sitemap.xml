@@ -102,6 +102,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/guides/residence-permanente-voies/"/>
   </url>
   <url>
+    <loc>https://www.ottavilawfirm.com/guides/pvt-canada-2027-offre-emploi/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/guides/pvt-canada-2027-offre-emploi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/guides/working-holiday-2027-job-offer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/guides/pvt-canada-2027-offre-emploi/"/>
+  </url>
+  <url>
     <loc>https://www.ottavilawfirm.com/guides/audit-ou-consultation/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/guides/audit-ou-consultation/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/guides/audit-or-consultation/"/>
@@ -190,6 +196,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/guides/residence-permanente-voies/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/guides/permanent-residence-routes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/guides/residence-permanente-voies/"/>
+  </url>
+  <url>
+    <loc>https://www.ottavilawfirm.com/en/guides/working-holiday-2027-job-offer/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/guides/pvt-canada-2027-offre-emploi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/guides/working-holiday-2027-job-offer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/guides/pvt-canada-2027-offre-emploi/"/>
   </url>
   <url>
     <loc>https://www.ottavilawfirm.com/en/guides/audit-or-consultation/</loc>
