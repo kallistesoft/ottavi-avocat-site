@@ -1,4 +1,4 @@
-"""Six practical guides (FR + EN), written from IRCC's public pages. General information only, no legal advice.
+"""Seven practical guides (FR + EN), written from IRCC's public pages. General information only, no legal advice.
 
 Each guide: slugs, SEO title and description, H1, lead, body (HTML) and IRCC sources, per language.
 build.py registers them as pages « guide1 » … « guide6 » (see register()).
@@ -309,6 +309,47 @@ GUIDES = [
             sources=[("IRCC: explore programs", "https://ircc.canada.ca/explorer-programmes"),
                      ("IRCC: economic immigration categories (in French)", I + "/fr/immigration-refugies-citoyennete/organisation/publications-guides/bulletins-guides-operationnels/resdience-permanente/categories-immigration-economique.html"),
                      ("IRCC: current and future pathways (in French)", I + "/fr/immigration-refugies-citoyennete/organisation/transparence/comites/cimm-07-nov-2023/voies-acces-rp-actuelles-futures.html")]),
+    ),
+    dict(
+        key='guide7', slug={'fr': 'pvt-canada-2027-offre-emploi', 'en': 'working-holiday-2027-job-offer'},
+        fr=dict(
+            title="PVT Canada 2027 : les tirages avec offre d'emploi",
+            desc="PVT Canada 2027 : une partie des places est réservée par tirage aux candidats avec offre d'emploi admissible. Conditions, dates et limites, selon IRCC.",
+            lead="Nouveauté de la saison 2027 d'Expérience internationale Canada : des tirages réservés aux candidats du volet Vacances-travail qui ont une offre d'emploi.",
+            body="""<p>Pour la saison 2027, IRCC réserve une <strong class=hl>petite partie du quota</strong> du volet Vacances-travail (le PVT) à des tirages visant les candidats qui ont reçu une offre d'emploi admissible. Aucun nombre de places n'est annoncé. Ces tirages ont lieu <strong class=hl>chaque semaine</strong>.</p>
+<h2>Quelle offre d'emploi ?</h2>
+<p>L'offre doit répondre à au moins une condition : l'emploi appartient à un groupe admissible de la Classification nationale des professions (profession hautement spécialisée ou secteur en pénurie de main-d'œuvre), ou le lieu de travail se trouve dans un petit centre de population, hors des grandes régions métropolitaines.</p>
+<ul>
+<li>Elle indique le nom et les coordonnées de l'employeur, votre nom, le titre du poste et l'adresse de travail.</li>
+<li>Elle est signée et datée par l'employeur.</li>
+<li>L'employeur ne figure pas sur la liste des employeurs non conformes.</li>
+<li>Une offre conditionnelle est admissible.</li>
+</ul>
+<h2>Calendrier</h2>
+<p>Pour l'instant, IRCC n'accepte pas encore les offres : la marche à suivre sera publiée pendant la saison 2027. Les offres seront acceptées jusqu'au <strong class=hl>31 mars 2027</strong>.</p>
+<h2>Ce que cela change</h2>
+<p>Il faut d'abord créer et soumettre son profil EIC, puis transmettre la preuve de l'offre. Une offre admissible augmente les chances de recevoir une invitation, sans la garantir. Une invitation obtenue par ce tirage permet de demander le permis de travail ouvert. Sans offre d'emploi, vous pouvez toujours entrer dans le bassin et participer aux tirages habituels.</p>
+<p>Les règles peuvent encore changer : vérifiez toujours la page officielle d'IRCC avant d'agir.</p>""",
+            sources=[("IRCC : tirages pour les candidats du volet Vacances-travail ayant une offre d'emploi", I + "/fr/immigration-refugies-citoyennete/services/travailler-canada/eic/admisibilite/vt-offre-emploi.html")]),
+        en=dict(
+            title='Working Holiday 2027: draws for candidates with a job offer',
+            desc='Canada Working Holiday 2027: part of the places is reserved by draw for candidates with an eligible job offer. Conditions, dates and limits, per IRCC.',
+            lead='New for the 2027 International Experience Canada season: draws reserved for Working Holiday candidates who have a job offer.',
+            body="""<p>For the 2027 season, IRCC reserves a <strong class=hl>small part of the quota</strong> of the Working Holiday category for draws aimed at candidates who have received an eligible job offer. No number of places has been announced. These draws are held <strong class=hl>every week</strong>.</p>
+<h2>Which job offer?</h2>
+<p>The offer must meet at least one condition: the job belongs to an eligible group of the National Occupational Classification (highly skilled occupation or labour-shortage sector), or the workplace is in a small population centre, outside the large metropolitan areas.</p>
+<ul>
+<li>It shows the employer's name and contact details, your name, the job title and the work address.</li>
+<li>It is signed and dated by the employer.</li>
+<li>The employer is not on the list of non-compliant employers.</li>
+<li>A conditional offer is eligible.</li>
+</ul>
+<h2>Timeline</h2>
+<p>For now, IRCC is not accepting offers yet: how to submit one will be published during the 2027 season. Offers will be accepted until <strong class=hl>March 31, 2027</strong>.</p>
+<h2>What it changes</h2>
+<p>You first create and submit your IEC profile, then send proof of the offer. An eligible offer improves your chances of receiving an invitation, without guaranteeing it. An invitation received through this draw lets you apply for the open work permit. Without a job offer, you can still enter the pool and take part in the regular draws.</p>
+<p>The rules may still change: always check IRCC's official page before acting.</p>""",
+            sources=[("IRCC: draws for Working Holiday candidates with a job offer (in French)", I + "/fr/immigration-refugies-citoyennete/services/travailler-canada/eic/admisibilite/vt-offre-emploi.html")]),
     ),
     dict(
         key='guide6', slug={'fr': 'audit-ou-consultation', 'en': 'audit-or-consultation'},
