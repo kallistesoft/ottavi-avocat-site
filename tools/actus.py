@@ -1,6 +1,6 @@
 """Actualités (French only): one JSON file per article in tools/actus/, newest first.
 
-{"slug", "date": "AAAA-MM-JJ", "title", "description", "body": ["paragraph", ["list item", …], {"h": "subtitle"}],
+{"slug", "date": "AAAA-MM-JJ", "seoTitle" (optional, ≤ 46 characters: the <title> and search-result title; defaults to "title"), "title", "description", "body": ["paragraph", ["list item", …], {"h": "subtitle"}],
  "sources": [["name", "https://…"]]}
 Plain text (it is escaped); [label](https://…) makes a link. Every figure must come from one of the listed official sources.
 """

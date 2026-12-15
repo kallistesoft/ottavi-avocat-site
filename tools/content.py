@@ -88,7 +88,7 @@ T = {
         mailMe='Contactez-moi par courriel', facts='Coordonnées professionnelles',
         nlBlurb='Abonnez-vous à notre newsletter pour vous tenir informé des derniers changements en immigration canadienne.',
         subscribe="S'abonner", barLabel='Barreau', addrLabel='Adresse', specialty='Immigration canadienne',
-        titles={'cgv': 'Conditions générales de vente', 'privacy': 'Politique de confidentialité', 'home': 'Avocate immigration Canada, Mobilité francophone — Ottavi Law Firm', 'services': 'Audit et consultation en immigration canadienne', 'ressources': 'Guide pour immigrer au Canada et modèle de CV canadien', 'cabinet': 'Me Vanessa Poughon, avocate en immigration canadienne', 'contact': 'Contacter une avocate en immigration'},
+        titles={'cgv': 'Conditions générales de vente', 'privacy': 'Politique de confidentialité', 'home': 'Avocate immigration Canada — Ottavi Law Firm', 'services': 'Audit et consultation en immigration canadienne', 'ressources': 'Guide immigrer au Canada et CV canadien', 'cabinet': 'Vanessa Poughon, avocate en immigration', 'contact': 'Contacter une avocate en immigration'},
         descs={
             'home': "Avocate en immigration canadienne, membre du Barreau du Québec. Audit de profil dès 49 $ et consultation stratégique à distance, partout au Canada.",
             'services': "Audit Éclair, consultation stratégique, mandat complet et ebook Alberta : l'accompagnement en immigration canadienne qu'il vous faut.",
@@ -154,7 +154,7 @@ T = {
         mailMe='Contact me by email', facts='Professional details',
         nlBlurb='Subscribe to our newsletter to stay informed about the latest changes in Canadian immigration.',
         subscribe='Subscribe', barLabel='Bar', addrLabel='Address', specialty='Canadian immigration',
-        titles={'cgv': 'Terms of sale', 'privacy': 'Privacy policy', 'home': 'Canadian Immigration Lawyer, Francophone Mobility — Ottavi Law Firm', 'services': 'Canadian immigration audit and consultation', 'ressources': 'Immigrating to Canada guide and Canadian CV template', 'cabinet': 'Vanessa Poughon, Canadian immigration lawyer', 'contact': 'Contact an immigration lawyer'},
+        titles={'cgv': 'Terms of sale', 'privacy': 'Privacy policy', 'home': 'Canadian Immigration Lawyer — Ottavi Law Firm', 'services': 'Canadian immigration audit and consultation', 'ressources': 'Immigrate to Canada guide and CV template', 'cabinet': 'Vanessa Poughon, Canadian immigration lawyer', 'contact': 'Contact an immigration lawyer'},
         descs={
             'home': 'Canadian immigration lawyer, member of the Barreau du Québec. Profile audit from $49 and remote strategy consultations, anywhere in Canada.',
             'services': 'Express Audit for workers, strategy consultation, full mandate and Alberta ebook: the Canadian immigration support that fits your situation.',
@@ -323,12 +323,12 @@ T['en'].update(
 OFFER_PAGES = ['auditWorker']
 URL['fr']['auditWorker'] = '/audit-eclair-travailleur/'
 URL['en']['auditWorker'] = '/en/express-audit-worker/'
-T['fr']['titles']['auditWorker'] = "Audit Éclair : bilan de votre profil d'immigration"
-T['fr']['descs']['auditWorker'] = ("Audit Éclair, 49 $ CAD : une avocate du Barreau du Québec analyse votre profil et vous envoie "
-                                   "un bilan écrit sous 24/48 h : points forts, points faibles, programmes à cibler.")
-T['en']['titles']['auditWorker'] = 'Express Audit: a review of your immigration profile'
-T['en']['descs']['auditWorker'] = ('Express Audit, CAD $49: a member of the Barreau du Québec reviews your profile and sends you '
-                                   'a written report within 24-48 hours: strengths, weaknesses, programs to target.')
+T['fr']['titles']['auditWorker'] = "Audit Éclair immigration : bilan de profil"
+T['fr']['descs']['auditWorker'] = ("Audit Éclair, 49 $ CAD : une avocate du Barreau du Québec analyse votre profil et envoie "
+                                   "un bilan écrit sous 24/48 h, avec les programmes à cibler.")
+T['en']['titles']['auditWorker'] = 'Express Audit: immigration profile review'
+T['en']['descs']['auditWorker'] = ('Express Audit, CAD $49: a member of the Barreau du Québec reviews your profile and sends '
+                                   'a written report in 24-48 hours, with the programs to target.')
 T['fr'].update(
     awMore="Tout savoir sur l'Audit Éclair",
     awForEyebrow='Pour qui', awForTitle="À qui s'adresse cet audit ?",
@@ -393,11 +393,11 @@ TOOL_PAGES = ['quiz']
 URL['fr']['quiz'] = '/quel-programme/'
 URL['en']['quiz'] = '/en/which-program/'
 T['fr']['titles']['quiz'] = "Quel programme d'immigration pour vous ?"
-T['fr']['descs']['quiz'] = ("Outil gratuit : répondez à quelques questions et voyez quels programmes d'immigration canadienne explorer "
-                            "(Entrée express, Mobilité francophone, PVT, parrainage…). Vos réponses restent dans votre navigateur.")
+T['fr']['descs']['quiz'] = ("Outil gratuit : quelques questions pour voir quels programmes d'immigration explorer "
+                            "(Entrée express, Mobilité francophone, PVT…). Vos réponses restent dans votre navigateur.")
 T['en']['titles']['quiz'] = 'Which immigration program could fit you?'
-T['en']['descs']['quiz'] = ('Free tool: answer a few questions and see which Canadian immigration programs to explore '
-                            '(Express Entry, Francophone Mobility, working holiday, sponsorship…). Your answers stay in your browser.')
+T['en']['descs']['quiz'] = ('Free tool: a few questions to see which Canadian immigration programs to explore '
+                            '(Express Entry, Francophone Mobility, working holiday…). Answers stay in your browser.')
 T['fr'].update(
     quizEyebrow='Outil gratuit', quizCrumb='Quel programme ?',
     quizTitle="Quel programme d'immigration pour vous&nbsp;?",
@@ -440,7 +440,7 @@ EBOOK_EMPLOI = 'https://a5c6-contact.systeme.io/commande-22ec70a7-9816d2e8'
 OFFER_PAGES.append('ebookEmploi')
 URL['fr']['ebookEmploi'] = '/guide-emploi-canada/'
 URL['en']['ebookEmploi'] = '/en/'
-T['fr']['titles']['ebookEmploi'] = "Guide : décrocher un emploi au Canada depuis l'Europe"
+T['fr']['titles']['ebookEmploi'] = "Décrocher un emploi au Canada depuis l'Europe"
 T['fr']['descs']['ebookEmploi'] = ("Guide PDF pour les francophones : préparer sa recherche d'emploi au Canada depuis l'Europe. "
                                    "29 $ CAD jusqu'au 31 décembre 2026.")
 T['en']['titles']['ebookEmploi'] = T['fr']['titles']['ebookEmploi']
@@ -455,7 +455,7 @@ from actus import ARTICLES
 T['fr']['nav']['actualites'] = 'Actualités'
 for _key, _title, _desc, _path in [('actualites', "Actualités de l'immigration canadienne",
         "Les nouvelles d'IRCC expliquées simplement : Entrée express, Mobilité francophone, permis et frais, avec les sources officielles.", '/actualites/')] + [
-        ('actu:' + a['slug'], a['title'], a['description'], f"/actualites/{a['slug']}/") for a in ARTICLES]:
+        ('actu:' + a['slug'], a.get('seoTitle', a['title']), a['description'], f"/actualites/{a['slug']}/") for a in ARTICLES]:
     OFFER_PAGES.append(_key)
     FR_ONLY.append(_key)
     URL['fr'][_key] = _path
