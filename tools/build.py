@@ -619,6 +619,31 @@ def ressources(lang):
     t = T[lang]
     return f'''{page_head(t["nav"]["ressources"], t["resourcesTitle"], t["resourcesLead"])}
 
+<section id="installation" class="section">
+  <div class="wrap res-info">
+    <div class="res-thumb guide install lg" aria-hidden="true"><span>S'installer au Canada</span><small>Guide pratique</small></div>
+    <div>
+      <span class="tag">{t["free"]}</span>
+      <h2>{t["installGuide"]}</h2>
+      <ul class="checks">{li(t["installPoints"], "checks")}</ul>
+      <a class="btn btn-primary" href="{INSTALL_GUIDE or URL[lang]['contact']}" rel="noopener">{t["guideCta"]}</a>
+      <p class="fine">{t["resNote"]} <a href="{URL[lang]["privacy"]}">{t["resPrivacy"]}</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="cv" class="section tint">
+  <div class="wrap res-info">
+    <div class="res-thumb cv lg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div>
+      <span class="tag">{t["free"]}</span>
+      <h2>{t["cv"]}</h2>
+      <a class="btn btn-primary" href="{CV_FREE}" rel="noopener">{t["cvCta"]}</a>
+      <p class="fine">{t["resNote"]} <a href="{URL[lang]["privacy"]}">{t["resPrivacy"]}</a></p>
+    </div>
+  </div>
+</section>
+
 <section id="quel-programme" class="section tool-section">
   <div class="wrap res-info tool-info">
     <div class="tool-mock" aria-hidden="true">
@@ -638,32 +663,7 @@ def ressources(lang):
   </div>
 </section>
 
-<section id="cv" class="section">
-  <div class="wrap res-info">
-    <div class="res-thumb cv lg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div>
-      <span class="tag">{t["free"]}</span>
-      <h2>{t["cv"]}</h2>
-      <a class="btn btn-primary" href="{CV_FREE}" rel="noopener">{t["cvCta"]}</a>
-      <p class="fine">{t["resNote"]}</p>
-    </div>
-  </div>
-</section>
-
-<section id="installation" class="section tint">
-  <div class="wrap res-info">
-    <div class="res-thumb guide install lg" aria-hidden="true"><span>S'installer au Canada</span><small>Guide pratique</small></div>
-    <div>
-      <span class="tag">{t["free"]}</span>
-      <h2>{t["installGuide"]}</h2>
-      <ul class="checks">{li(t["installPoints"], "checks")}</ul>
-      <a class="btn btn-primary" href="{INSTALL_GUIDE or URL[lang]['contact']}" rel="noopener">{t["guideCta"]}</a>
-      <p class="fine">{t["resNote"]}</p>
-    </div>
-  </div>
-</section>
-
-<section id="appli" class="section">
+<section id="appli" class="section tint">
   <div class="wrap res-info">
     <div class="res-thumb guide install lg" aria-hidden="true"><span>CanImmiKit</span><small>{t["appThumb"]}</small></div>
     <div>

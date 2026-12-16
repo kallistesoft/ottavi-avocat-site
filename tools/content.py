@@ -258,9 +258,11 @@ T['en'].update(
 # Free resources: visitors continue on her systeme.io pages.
 T['fr'].update(
     resNote='Indiquez votre courriel sur la page suivante pour recevoir le document.',
+    resPrivacy='Politique de confidentialité',
 )
 T['en'].update(
     resNote='Enter your email on the next page to receive the document.',
+    resPrivacy='Privacy policy',
 )
 
 # Intake form page (/formulaire/mobilite-francophone/, French only for now): the questions are in assets/formulaire/form-def.js.
