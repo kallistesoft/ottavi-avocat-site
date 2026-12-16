@@ -166,3 +166,8 @@ Waiting on Me Poughon:
 ## Ebook « Décrocher un emploi au Canada depuis l'Europe » (2026-12-10)
 - Page /guide-emploi-canada/ prête. Achat via la page Systeme.io (`EBOOK_EMPLOI`, tools/content.py, depuis le 2026-12-11 ; l'ancien lien Stripe n'est plus utilisé). Workflow Systeme.io « Ebook emploi - suivi après achat » : tag `achat-ebook-emploi` + e-mail avec le lien du PDF. Mot-clé ManyChat TRAVAIL → /guide-emploi-canada/.
 - 1er janvier 2027 : 39 $ CAD (29 $ jusqu'au 31 décembre 2026) (page, produit, prix Stripe). Textes à relire par Me Poughon, dont la question remboursement.
+
+## Consentement infolettre sur les pages Systeme.io gratuites (2026-12-16)
+- [ ] Guide « S'installer au Canada » et modèle de CV : ajouter sur le formulaire Systeme.io une case infolettre facultative, non cochée,
+      avec nom et adresse du cabinet, désabonnement possible et lien vers /confidentialite/. N'ajouter à la liste que les personnes qui cochent.
+      (LCAP, Loi 25, RGPD : à valider par Me Poughon.)
