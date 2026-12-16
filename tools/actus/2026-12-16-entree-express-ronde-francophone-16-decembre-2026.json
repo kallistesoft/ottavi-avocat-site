@@ -1,0 +1,36 @@
+{
+ "slug": "entree-express-ronde-francophone-16-decembre-2026",
+ "date": "2026-12-16",
+ "seoTitle": "Ronde francophone : 3 000 invitations, 424",
+ "title": "Entrée express francophone : 3 000 invitations, note de 424 (16 décembre 2026)",
+ "description": "Ronde Entrée express pour francophones du 16 décembre 2026 : 3 000 invitations, note SCG minimale de 424, niveau de français demandé.",
+ "body": [
+  "Le 16 décembre 2026, Immigration, Réfugiés et Citoyenneté Canada (IRCC) a tenu une ronde d'invitations Entrée express réservée à la compétence en français. 3 000 candidats ont été invités à demander la résidence permanente. La note minimale au Système de classement global (SCG) était de 424.",
+  "En cas d'égalité à 424 points, IRCC a départagé les profils selon leur date de soumission : la limite était le 30 novembre 2026 à 16 h 33 min 44 s (temps universel).",
+  {
+   "h": "Les dernières rondes francophones"
+  },
+  [
+   "16 décembre : 3 000 invitations, note minimale de 424.",
+   "25 novembre : 6 000 invitations, note minimale de 401.",
+   "27 octobre : 5 000 invitations, note minimale de 407.",
+   "16 octobre : 5 000 invitations, note minimale de 435."
+  ],
+  "La note minimale change d'une ronde à l'autre. Une note passée ne garantit pas la note de la prochaine ronde.",
+  {
+   "h": "Quel niveau de français ?"
+  },
+  "Pour cette catégorie, il faut des résultats à un test de français d'au moins 7 aux Niveaux de compétence linguistique canadiens (NCLC) dans les quatre compétences. Il faut aussi remplir toutes les conditions des instructions de la ronde.",
+  "Vérifiez que votre profil Entrée express est à jour et que vos résultats de test y figurent."
+ ],
+ "sources": [
+  [
+   "IRCC : données des rondes (en anglais)",
+   "https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_123_en.json"
+  ],
+  [
+   "IRCC : sélection par catégorie (en anglais)",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html"
+  ]
+ ]
+}
