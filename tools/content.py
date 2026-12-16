@@ -22,20 +22,20 @@ INSTA = 'https://www.instagram.com/poughon_immigration'
 # Same address as T[...]['address'], split for the structured data.
 ADDRESS = dict(street='236 Paint Horse Drive', city='Cochrane', region='AB', postcode='T4C 0X1', country='CA')
 
-PAGES = ['home', 'services', 'ressources', 'cabinet', 'contact']
+PAGES = ['home', 'services', 'guidesPdf', 'ressources', 'cabinet', 'contact']
 LEGAL_PAGES = ['cgv', 'privacy']
 # Reachable only by a link Me Poughon sends: noindex, not in the nav, the sitemap or robots-allowed paths.
 HIDDEN_PAGES = ['form', 'formRP', 'outil']
 # French only: no English version is generated.
 FR_ONLY = ['form', 'formRP', 'outil', 'ebookEmploi']
 URL = {
-    'fr': {'home': '/', 'services': '/services/', 'ressources': '/ressources/', 'cabinet': '/cabinet/', 'contact': '/contact/', 'cgv': '/cgv/', 'privacy': '/confidentialite/', 'form': '/formulaire/mobilite-francophone/', 'formRP': '/formulaire/immigration-permanente/', 'outil': '/outil/mobilite-francophone/'},
-    'en': {'home': '/en/', 'services': '/en/services/', 'ressources': '/en/resources/', 'cabinet': '/en/firm/', 'contact': '/en/contact/', 'cgv': '/en/terms/', 'privacy': '/en/privacy/', 'form': '/en/', 'formRP': '/en/', 'outil': '/en/'},
+    'fr': {'home': '/', 'services': '/services/', 'guidesPdf': '/guides-pdf/', 'ressources': '/ressources/', 'cabinet': '/cabinet/', 'contact': '/contact/', 'cgv': '/cgv/', 'privacy': '/confidentialite/', 'form': '/formulaire/mobilite-francophone/', 'formRP': '/formulaire/immigration-permanente/', 'outil': '/outil/mobilite-francophone/'},
+    'en': {'home': '/en/', 'services': '/en/services/', 'guidesPdf': '/en/pdf-guides/', 'ressources': '/en/resources/', 'cabinet': '/en/firm/', 'contact': '/en/contact/', 'cgv': '/en/terms/', 'privacy': '/en/privacy/', 'form': '/en/', 'formRP': '/en/', 'outil': '/en/'},
 }
 T = {
     'fr': dict(
         legalNav={'cgv': 'CGV', 'privacy': 'Confidentialité'}, legalEyebrow='Informations légales',
-        nav={'home': 'Accueil', 'services': 'Services', 'ressources': 'Ressources', 'ebookEmploi': 'Trouver un emploi', 'cabinet': 'Le cabinet', 'contact': 'Contact'},
+        nav={'home': 'Accueil', 'services': 'Services', 'guidesPdf': 'Guides PDF', 'ressources': 'Ressources gratuites', 'ebookEmploi': 'Trouver un emploi', 'cabinet': 'Le cabinet', 'contact': 'Contact'},
         homeLabel='Ottavi Law Firm — accueil', navLabel='Principale', langLabel='Langue', cta='Consultation',
         skip='Aller au contenu', footNav='Pied de page', footNavTitle='Navigation', footContact='Nous joindre',
         address='236 Paint Horse Drive<br>Cochrane (Alberta) T4C 0X1',
@@ -88,8 +88,9 @@ T = {
         mailMe='Contactez-moi par courriel', facts='Coordonnées professionnelles',
         nlBlurb='Abonnez-vous à notre newsletter pour vous tenir informé des derniers changements en immigration canadienne.',
         subscribe="S'abonner", barLabel='Barreau', addrLabel='Adresse', specialty='Immigration canadienne',
-        titles={'cgv': 'Conditions générales de vente', 'privacy': 'Politique de confidentialité', 'home': 'Avocate immigration Canada — Ottavi Law Firm', 'services': 'Audit et consultation en immigration canadienne', 'ressources': 'Guide immigrer au Canada et CV canadien', 'cabinet': 'Vanessa Poughon, avocate en immigration', 'contact': 'Contacter une avocate en immigration'},
+        titles={'guidesPdf': "Guides PDF sur l'immigration au Canada", 'cgv': 'Conditions générales de vente', 'privacy': 'Politique de confidentialité', 'home': 'Avocate immigration Canada — Ottavi Law Firm', 'services': 'Audit et consultation en immigration canadienne', 'ressources': 'Guide immigrer au Canada et CV canadien', 'cabinet': 'Vanessa Poughon, avocate en immigration', 'contact': 'Contacter une avocate en immigration'},
         descs={
+            'guidesPdf': "Guides PDF écrits par une avocate en immigration : immigrer au Canada, emploi depuis l'Europe, immigrer en Alberta. Paiement sécurisé, PDF immédiat.",
             'home': "Avocate en immigration canadienne, membre du Barreau du Québec. Audit de profil dès 49 $ et consultation stratégique à distance, partout au Canada.",
             'services': "Audit Éclair, consultation stratégique, mandat complet et ebook Alberta : l'accompagnement en immigration canadienne qu'il vous faut.",
             'ressources': "Guide « Immigrer au Canada » 2026-2027 : voies d'immigration, Entrée express, documents depuis la France. Et un modèle de CV canadien gratuit.",
@@ -101,7 +102,7 @@ T = {
     ),
     'en': dict(
         legalNav={'cgv': 'Terms of sale', 'privacy': 'Privacy'}, legalEyebrow='Legal',
-        nav={'home': 'Home', 'services': 'Services', 'ressources': 'Resources', 'cabinet': 'The firm', 'contact': 'Contact'},
+        nav={'home': 'Home', 'services': 'Services', 'guidesPdf': 'PDF guides', 'ressources': 'Free resources', 'cabinet': 'The firm', 'contact': 'Contact'},
         homeLabel='Ottavi Law Firm — home', navLabel='Main', langLabel='Language', cta='Consultation',
         skip='Skip to content', footNav='Footer', footNavTitle='Navigate', footContact='Contact',
         address='236 Paint Horse Drive<br>Cochrane, AB T4C 0X1',
@@ -154,8 +155,9 @@ T = {
         mailMe='Contact me by email', facts='Professional details',
         nlBlurb='Subscribe to our newsletter to stay informed about the latest changes in Canadian immigration.',
         subscribe='Subscribe', barLabel='Bar', addrLabel='Address', specialty='Canadian immigration',
-        titles={'cgv': 'Terms of sale', 'privacy': 'Privacy policy', 'home': 'Canadian Immigration Lawyer — Ottavi Law Firm', 'services': 'Canadian immigration audit and consultation', 'ressources': 'Immigrate to Canada guide and CV template', 'cabinet': 'Vanessa Poughon, Canadian immigration lawyer', 'contact': 'Contact an immigration lawyer'},
+        titles={'guidesPdf': 'PDF guides on immigrating to Canada', 'cgv': 'Terms of sale', 'privacy': 'Privacy policy', 'home': 'Canadian Immigration Lawyer — Ottavi Law Firm', 'services': 'Canadian immigration audit and consultation', 'ressources': 'Immigrate to Canada guide and CV template', 'cabinet': 'Vanessa Poughon, Canadian immigration lawyer', 'contact': 'Contact an immigration lawyer'},
         descs={
+            'guidesPdf': 'PDF guides written by an immigration lawyer: immigrating to Canada, finding a job from Europe, immigrating to Alberta. Secure payment, instant PDF.',
             'home': 'Canadian immigration lawyer, member of the Barreau du Québec. Profile audit from $49 and remote strategy consultations, anywhere in Canada.',
             'services': 'Express Audit for workers, strategy consultation, full mandate and Alberta ebook: the Canadian immigration support that fits your situation.',
             'ressources': '“Immigrating to Canada” guide 2026-2027 (in French): immigration pathways, Express Entry, documents from France. Plus a free Canadian CV template.',
@@ -184,6 +186,13 @@ T['fr'].update(
     finalTitle='Votre projet mérite une stratégie solide.',
     finalLead="Réservez un rendez-vous avec Me Poughon ou écrivez-nous : nous vous répondons rapidement.",
     servicesLead="De la première vérification à la prise en charge complète : choisissez le niveau d'accompagnement dont vous avez besoin.",
+    guidesPdfTitle='Guides PDF pour préparer votre projet', guidesPdfLead='Des guides pratiques écrits par une avocate en immigration. Paiement sécurisé, PDF téléchargé juste après l’achat.',
+    guidesPdfFree='Vous cherchez du gratuit ? Retrouvez le modèle de CV, l’outil « Quel programme » et les guides pratiques dans les',
+    guidesPdfFreeLink='ressources gratuites', guidesPdfFreeEnd='.',
+    jobBlurb="Un guide pratique pour préparer votre recherche d’emploi au Canada depuis l’Europe : autorisation de travail, code CNP, CV et LinkedIn canadiens, entrevue.",
+    jobPrice='29 $ CAD jusqu’au 31 décembre 2026, puis 39 $ CAD', jobCta='Découvrir le guide',
+    servicesGuides='Retrouvez l’ebook Alberta et tous nos guides PDF sur une page dédiée.', servicesGuidesCta='Voir les guides PDF',
+    resToGuides='Vous cherchez un guide plus complet ?', resToGuidesCta='Découvrir nos guides PDF',
     servicesTitle='Nos services en immigration canadienne', resourcesTitle='Ressources pour les nouveaux arrivants au Canada', contactTitle='Contacter votre avocate en immigration',
     jump='Aller à', mandateMore='Sur devis, selon votre dossier.',
     menu='Menu', close='Fermer', mobileBook='Consultation', mobileAudit='Audit 49 $',
@@ -220,6 +229,11 @@ T['en'].update(
     finalTitle='Your project deserves a solid strategy.',
     finalLead='Book an appointment with Vanessa Poughon or write to us: we reply quickly.',
     servicesLead='From a first check to full support: choose the level of help you need.',
+    guidesPdfTitle='PDF guides to prepare your project', guidesPdfLead='Practical guides written by an immigration lawyer. Secure payment, PDF download right after your purchase.',
+    guidesPdfFree='Looking for something free? Find the CV template, the “Which program?” tool and the practical guides in the',
+    guidesPdfFreeLink='free resources', guidesPdfFreeEnd='.',
+    servicesGuides='Find the Alberta ebook and all our PDF guides on a dedicated page.', servicesGuidesCta='See the PDF guides',
+    resToGuides='Looking for a more complete guide?', resToGuidesCta='Discover our PDF guides',
     servicesTitle='Our Canadian immigration services', resourcesTitle='Resources for newcomers to Canada', contactTitle='Contact your immigration lawyer',
     jump='Jump to', mandateMore='On quote, depending on your file.',
     menu='Menu', close='Close', mobileBook='Consultation', mobileAudit='Audit $49',

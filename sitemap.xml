@@ -13,6 +13,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/services/"/>
   </url>
   <url>
+    <loc>https://www.ottavilawfirm.com/guides-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/guides-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/pdf-guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/guides-pdf/"/>
+  </url>
+  <url>
     <loc>https://www.ottavilawfirm.com/ressources/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/ressources/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/resources/"/>
@@ -153,6 +159,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/services/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/services/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/services/"/>
+  </url>
+  <url>
+    <loc>https://www.ottavilawfirm.com/en/pdf-guides/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/guides-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/pdf-guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/guides-pdf/"/>
   </url>
   <url>
     <loc>https://www.ottavilawfirm.com/en/resources/</loc>
