@@ -72,8 +72,7 @@ def nav_keys(lang):
     """Menu entries: the French site also has an "Emploi" tab (the job-search guide page, French only)."""
     keys = list(PAGES)
     if lang == 'fr':
-        keys.insert(keys.index('ressources') + 1, 'ebookEmploi')
-        keys.insert(keys.index('ebookEmploi') + 1, 'actualites')
+        keys.insert(keys.index('ressources') + 1, 'actualites')
     return keys
 
 
@@ -346,7 +345,7 @@ def home(lang):
       {price(t["ebookPrice"], "CAD")}
       <div class="btn-row">
         <a class="btn btn-primary" href="{EBOOK}" rel="noopener">{t["ebookCta"]}</a>
-        <a class="btn btn-text" href="{u["services"]}#alberta">{t["ebookMore"]}{ico("arrow", 18)}</a>
+        <a class="btn btn-text" href="{u["guidesPdf"]}#alberta">{t["ebookMore"]}{ico("arrow", 18)}</a>
       </div>
       <p class="fine">{t["notAlberta"]}</p>
     </div>
@@ -411,7 +410,7 @@ def services(lang):
 
     steps = numbered(t['auditSteps'])
     chips = [('audit', t['audit']), ('consultations', t['consult']), ('flash', t['flash']),
-             ('mandat', t['mandate']), ('alberta', 'Ebook')]
+             ('mandat', t['mandate']), ('alberta', 'Guides PDF' if lang == 'fr' else 'PDF guides')]
     faq = ''.join(f'<details><summary>{q}</summary><div class="faq-a">{a}</div></details>' for q, a in t['faq'])
     chip_html = ''.join(f'<a href="#{a}">{label}</a>' for a, label in chips)
 
@@ -500,22 +499,11 @@ def services(lang):
 
 <section class="section fees"><div class="wrap"><p class="fine">{t["feesShort"]} <a href="{URL[lang]["cgv"]}">{t["feesLink"]}</a></p></div></section>
 
-<section id="alberta" class="section">
-  <div class="wrap ebook-detail">
-    <img class="ebook-cover" src="/assets/ebook-alberta.jpg" alt="{t["ebookCover"]}" width="600" height="848" loading="lazy">
-    <div class="offer-main">
-      <span class="eyebrow">{t["ebookEyebrow"]} · {t["ebookSub"]}</span>
-      <h2>{t["ebook"]}</h2>
-      <p class="lead">{t["ebookPitch"]}</p>
-      <h3 class="mini-title">{t["ebookListTitle"]}</h3>
-      <ul class="checks">{li(t["ebookPoints"], "checks")}</ul>
-      <p class="callout">{t["ebookBonus"]}</p>
-      <div class="buy-row">
-        <div class="price"><span class="price-amount">{t["ebookPrice"]}</span><span class="price-unit">CAD</span></div>
-        <a class="btn btn-primary" href="{EBOOK}" rel="noopener">{t["ebookCta"]}</a>
-      </div>
-      <p class="fine">{t["notAlberta"]}</p>
-    </div>
+<section id="alberta" class="section tint">
+  <div class="wrap">
+    <h2>{"Guides PDF" if lang == "fr" else "PDF guides"}</h2>
+    <p class="lead">{t["servicesGuides"]}</p>
+    <a class="btn btn-primary" href="{u["guidesPdf"]}">{t["servicesGuidesCta"]}</a>
   </div>
 </section>
 
@@ -650,19 +638,6 @@ def ressources(lang):
   </div>
 </section>
 
-<section id="guide" class="section tint">
-  <div class="wrap res-info">
-    <div class="res-thumb guide lg" aria-hidden="true"><span>Immigrer au Canada</span><small>Édition 2026-2027</small></div>
-    <div>
-      <span class="tag">{t["guidePrice"]}</span>
-      <h2>{t["guide"]}</h2>
-      <ul class="checks">{li(t["guidePoints"], "checks")}</ul>
-      <a class="btn btn-primary" href="{GUIDE_IMMIGRER}" rel="noopener">{t["guideCta"]}</a>
-      <p class="fine">{t["guideNote"]}</p>
-    </div>
-  </div>
-</section>
-
 <section id="cv" class="section">
   <div class="wrap res-info">
     <div class="res-thumb cv lg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -704,6 +679,13 @@ def ressources(lang):
   <div class="wrap legal guide-body">
     <h2>{GUIDE_TXT[lang]["more"] if False else ("Guides pratiques" if lang == "fr" else "Practical guides")}</h2>
     <ul class="guide-sources">{''.join(f'<li><a href="{URL[lang][g["key"]]}">{g[lang]["title"]}</a></li>' for g in G.GUIDES)}</ul>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <p class="lead">{t["resToGuides"]}</p>
+    <a class="btn btn-primary" href="{URL[lang]["guidesPdf"]}">{t["resToGuidesCta"]}</a>
   </div>
 </section>
 
@@ -1011,6 +993,73 @@ def ebook_emploi(lang):
 </section>'''
 
 BODY['ebookEmploi'] = ebook_emploi
+
+def guides_pdf(lang):
+    """Paid PDF guides, one card each (the free resources stay on the Resources page)."""
+    t, u = T[lang], URL[lang]
+    immigrer = f'''<section id="immigrer" class="section">
+  <div class="wrap res-info">
+    <div class="res-thumb guide lg" aria-hidden="true"><span>{"Immigrer au Canada" if lang == "fr" else "Immigrating to Canada"}</span><small>{"Édition 2026-2027" if lang == "fr" else "2026-2027 edition"}</small></div>
+    <div>
+      <span class="tag">{t["guidePrice"]}</span>
+      <h2>{t["guide"]}</h2>
+      <ul class="checks">{li(t["guidePoints"], "checks")}</ul>
+      <a class="btn btn-primary" href="{GUIDE_IMMIGRER}" rel="noopener">{t["guideCta"]}</a>
+      <p class="fine">{t["guideNote"]}</p>
+    </div>
+  </div>
+</section>'''
+    job = ''
+    if lang == 'fr':
+        job = f'''<section id="emploi" class="section tint">
+  <div class="wrap ebook-detail">
+    <img class="ebook-cover" src="/assets/ebook-emploi-cover.jpg" alt="Couverture du guide « Décrocher un emploi au Canada depuis l'Europe »" width="640" height="828" loading="lazy">
+    <div class="offer-main">
+      <span class="eyebrow">Guide pratique · PDF</span>
+      <h2>{t["titles"]["ebookEmploi"]}</h2>
+      <p class="lead">{t["jobBlurb"]}</p>
+      <p class="fine">{t["jobPrice"]}</p>
+      <div class="btn-row"><a class="btn btn-primary" href="{u["ebookEmploi"]}">{t["jobCta"]}</a></div>
+    </div>
+  </div>
+</section>'''
+    alberta = f'''<section id="alberta" class="section{" tint" if lang != "fr" else ""}">
+  <div class="wrap ebook-detail">
+    <img class="ebook-cover" src="/assets/ebook-alberta.jpg" alt="{t["ebookCover"]}" width="600" height="848" loading="lazy">
+    <div class="offer-main">
+      <span class="eyebrow">{t["ebookEyebrow"]} · {t["ebookSub"]}</span>
+      <h2>{t["ebook"]}</h2>
+      <p class="lead">{t["ebookPitch"]}</p>
+      <h3 class="mini-title">{t["ebookListTitle"]}</h3>
+      <ul class="checks">{li(t["ebookPoints"], "checks")}</ul>
+      <p class="callout">{t["ebookBonus"]}</p>
+      <div class="buy-row">
+        <div class="price"><span class="price-amount">{t["ebookPrice"]}</span><span class="price-unit">CAD</span></div>
+        <a class="btn btn-primary" href="{EBOOK}" rel="noopener">{t["ebookCta"]}</a>
+      </div>
+      <p class="fine">{t["notAlberta"]}</p>
+    </div>
+  </div>
+</section>'''
+    return f'''{page_head(t["nav"]["guidesPdf"], t["guidesPdfTitle"], t["guidesPdfLead"])}
+
+{immigrer}
+
+{job}
+
+{alberta}
+
+<section class="section">
+  <div class="wrap">
+    <p>{t["guidesPdfFree"]} <a href="{u["ressources"]}">{t["guidesPdfFreeLink"]}</a>{t["guidesPdfFreeEnd"]}</p>
+  </div>
+</section>
+
+{final_cta(lang)}'''
+
+
+BODY['guidesPdf'] = guides_pdf
+
 
 
 def news_list(lang):
