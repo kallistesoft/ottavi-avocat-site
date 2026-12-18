@@ -25,12 +25,12 @@ ADDRESS = dict(street='236 Paint Horse Drive', city='Cochrane', region='AB', pos
 PAGES = ['home', 'services', 'guidesPdf', 'ressources', 'cabinet', 'contact']
 LEGAL_PAGES = ['cgv', 'privacy']
 # Reachable only by a link Me Poughon sends: noindex, not in the nav, the sitemap or robots-allowed paths.
-HIDDEN_PAGES = ['form', 'formRP', 'outil']
+HIDDEN_PAGES = ['form', 'formRP', 'formHV', 'outil']
 # French only: no English version is generated.
-FR_ONLY = ['form', 'formRP', 'outil', 'ebookEmploi']
+FR_ONLY = ['form', 'formRP', 'formHV', 'outil', 'ebookEmploi']
 URL = {
-    'fr': {'home': '/', 'services': '/services/', 'guidesPdf': '/guides-pdf/', 'ressources': '/ressources/', 'cabinet': '/cabinet/', 'contact': '/contact/', 'cgv': '/cgv/', 'privacy': '/confidentialite/', 'form': '/formulaire/mobilite-francophone/', 'formRP': '/formulaire/immigration-permanente/', 'outil': '/outil/mobilite-francophone/'},
-    'en': {'home': '/en/', 'services': '/en/services/', 'guidesPdf': '/en/pdf-guides/', 'ressources': '/en/resources/', 'cabinet': '/en/firm/', 'contact': '/en/contact/', 'cgv': '/en/terms/', 'privacy': '/en/privacy/', 'form': '/en/', 'formRP': '/en/', 'outil': '/en/'},
+    'fr': {'home': '/', 'services': '/services/', 'guidesPdf': '/guides-pdf/', 'ressources': '/ressources/', 'cabinet': '/cabinet/', 'contact': '/contact/', 'cgv': '/cgv/', 'privacy': '/confidentialite/', 'form': '/formulaire/mobilite-francophone/', 'formRP': '/formulaire/immigration-permanente/', 'formHV': '/formulaire/historique-voyages/', 'outil': '/outil/mobilite-francophone/'},
+    'en': {'home': '/en/', 'services': '/en/services/', 'guidesPdf': '/en/pdf-guides/', 'ressources': '/en/resources/', 'cabinet': '/en/firm/', 'contact': '/en/contact/', 'cgv': '/en/terms/', 'privacy': '/en/privacy/', 'form': '/en/', 'formRP': '/en/', 'formHV': '/en/', 'outil': '/en/'},
 }
 T = {
     'fr': dict(
@@ -285,6 +285,11 @@ T['en']['titles']['form'] = 'Client questionnaire'
 T['en']['descs']['form'] = 'Ottavi Law Firm client questionnaire: your answers stay on your device.'
 T['en']['titles']['formRP'] = T['en']['titles']['form']
 T['en']['descs']['formRP'] = T['en']['descs']['form']
+# Travel and address history questionnaire (/formulaire/historique-voyages/): same page, questions in assets/formulaire/form-def-hv.js.
+T['fr']['titles']['formHV'] = T['fr']['titles']['form']
+T['fr']['descs']['formHV'] = T['fr']['descs']['form']
+T['en']['titles']['formHV'] = T['en']['titles']['form']
+T['en']['descs']['formHV'] = T['en']['descs']['form']
 
 # Private tool page (/outil/mobilite-francophone/), French only: Me Poughon turns a client's questionnaire PDF into the filled IMM 5710 (in Canada) or IMM 1295 (outside Canada).
 T['fr']['titles']['outil'] = 'Mobilité francophone : IMM 5710 ou IMM 1295'
