@@ -17,7 +17,7 @@ import subprocess
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 import guides as G
 from actus import ARTICLES, body_html, date_fr
-from content import (CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
+from content import (PORTAL, CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 G.register(T, URL, OFFER_PAGES)
@@ -781,7 +781,7 @@ def form(lang, page='form'):
 
 <section class="intake-section">
   <div class="wrap intake-wrap">
-    <div id="intake" data-email="{EMAIL}" data-assets="{assets}">
+    <div id="intake" data-email="{EMAIL}" data-portal="{PORTAL}" data-assets="{assets}">
       <noscript><p class="intake-noscript">{t["formNoscript"]} <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></noscript>
     </div>
   </div>

@@ -44,12 +44,14 @@
       pdfError: "Le PDF n'a pas pu être créé. Réessayez ; si cela continue, enregistrez votre avancement et écrivez-nous.",
       doneTitle: 'Votre PDF est prêt', doneLead: "Il a été créé sur votre appareil. Rien n'a été envoyé sur Internet.",
       doneWhere: (pages) => `Dans vos Téléchargements · ${pages} page${pages > 1 ? 's' : ''}`,
-      sendTitle: 'Dernière étape : envoyez-le à Me Poughon',
-      sendSteps: ['Cliquez sur « Écrire le courriel » ci-dessous : le courriel s’ouvre, adressé à Me Poughon.', 'Joignez le PDF : il est dans vos Téléchargements (un lien de courriel ne peut pas joindre de fichier).', 'Envoyez.'],
-      shareSteps: ['Cliquez sur « Envoyer le PDF » et choisissez votre application de courriel : le PDF est déjà joint.', 'Collez l’adresse de Me Poughon comme destinataire : elle est copiée.', 'Envoyez.'],
-      share: 'Envoyer le PDF',
+      sendTitle: 'Dernière étape : déposez-le sur votre portail sécurisé',
+      sendSteps: ['Connectez-vous à votre portail sécurisé.', 'Ouvrez l’onglet « Partage de fichiers ».', 'Déposez le PDF : il est dans vos Téléchargements.'],
+      shareSteps: null,
+      share: '',
+      portalBtn: 'Ouvrir mon portail sécurisé',
+      secureNote: 'Pour protéger vos données, n’envoyez pas ce PDF par courriel : déposez-le uniquement dans l’onglet « Partage de fichiers » de votre portail sécurisé.',
       writeMail: 'Écrire le courriel', again: 'Télécharger à nouveau', edit: 'Modifier mes réponses', clearDevice: 'Effacer mes réponses de cet appareil',
-      doneNote: (email) => `Adresse : ${email}. Vos réponses restent enregistrées sur cet appareil jusqu'à ce que vous les effaciez.`,
+      doneNote: () => `Vos réponses restent enregistrées sur cet appareil jusqu'à ce que vous les effaciez.`,
       mailSubject: (name) => `Questionnaire – ${name}`,
       mailBody: (name) => `Bonjour Me Poughon,\n\nVous trouverez en pièce jointe mon questionnaire rempli.\n\n${name}`,
       clearTitle: 'Effacer toutes vos réponses ?',
@@ -89,12 +91,14 @@
       pdfError: "The PDF couldn't be created. Try again; if it keeps failing, save your progress and write to us.",
       doneTitle: 'Your PDF is ready', doneLead: 'It was created on your device. Nothing was sent over the Internet.',
       doneWhere: (pages) => `In your Downloads · ${pages} page${pages > 1 ? 's' : ''}`,
-      sendTitle: 'Last step: send it to Ms. Poughon',
-      sendSteps: ['Click “Write the email” below: the email opens, addressed to Ms. Poughon.', 'Attach the PDF: it is in your Downloads (an email link cannot attach a file).', 'Send.'],
-      shareSteps: ['Click “Send the PDF” and pick your email app: the PDF is already attached.', 'Paste Ms. Poughon’s address as the recipient: it is copied.', 'Send.'],
-      share: 'Send the PDF',
+      sendTitle: 'Last step: upload it to your secure portal',
+      sendSteps: ['Sign in to your secure portal.', 'Open the “File sharing” tab.', 'Upload the PDF: it is in your Downloads.'],
+      shareSteps: null,
+      share: '',
+      portalBtn: 'Open my secure portal',
+      secureNote: 'To protect your data, do not email this PDF: upload it only in the “File sharing” tab of your secure portal.',
       writeMail: 'Write the email', again: 'Download again', edit: 'Edit my answers', clearDevice: 'Clear my answers from this device',
-      doneNote: (email) => `Address: ${email}. Your answers stay saved on this device until you clear them.`,
+      doneNote: () => `Your answers stay saved on this device until you clear them.`,
       mailSubject: (name) => `Questionnaire – ${name}`,
       mailBody: (name) => `Hello Ms. Poughon,\n\nPlease find my completed questionnaire attached.\n\n${name}`,
       clearTitle: 'Clear all your answers?',
@@ -640,21 +644,7 @@
     renderBanners(false);
     renderSteps('done');
     const name = clientName();
-    const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(UI.mailSubject(name))}&body=${encodeURIComponent(UI.mailBody(name))}`;
-    // A mailto: link can't attach a file. Where the device can share files (phones, Safari, Edge…), the share sheet
-    // opens the email app with the PDF already attached; the recipient can't be set that way, so the address is copied.
-    const file = new File([lastPdf.blob], lastPdf.name, { type: 'application/pdf' });
-    let canShare = false;
-    try { canShare = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canShare = false; }
-    const copyAddress = async () => {
-      try { await navigator.clipboard.writeText(EMAIL); return true; } catch (e) { return false; }
-    };
-    const shareBtn = h('button', { type: 'button', class: 'btn btn-primary', onclick: async () => {
-      await copyAddress();
-      try {
-        await navigator.share({ files: [file], title: UI.mailSubject(name), text: UI.mailBody(name) + '\n\n' + EMAIL });
-      } catch (e) { /* closed by the client */ }
-    } }, [icon('mail'), UI.share]);
+    const portal = root.dataset.portal || '';
     main.textContent = '';
     main.append(h('div', { class: 'ik-card ik-done' }, [
       h('div', { class: 'ik-big-ok', 'aria-hidden': 'true' }, icon('check')),
@@ -662,14 +652,12 @@
       h('p', { class: 'ik-lead', text: UI.doneLead }),
       h('div', { class: 'ik-file' }, [icon('doc'), h('span', {}, [h('strong', { text: lastPdf.name }), h('small', { text: UI.doneWhere(lastPdf.pages) })])]),
       h('p', { class: 'ik-send-title', text: UI.sendTitle }),
-      h('ol', { class: 'ik-how' }, (canShare ? UI.shareSteps : UI.sendSteps).map((s) => h('li', { text: s }))),
-      h('div', { class: 'btn-row' }, canShare
-        ? [shareBtn]
-        : [
-          h('a', { class: 'btn btn-primary', href: mailto }, [icon('mail'), UI.writeMail]),
-          h('button', { type: 'button', class: 'btn btn-outline', onclick: () => download(lastPdf.blob, lastPdf.name) }, [icon('down'), UI.again])
-        ]),
-      h('p', { class: 'ik-note', text: UI.doneNote(EMAIL) }),
+      h('ol', { class: 'ik-how' }, UI.sendSteps.map((s) => h('li', { text: s }))),
+      h('p', { class: 'ik-note', text: UI.secureNote }),
+      h('div', { class: 'btn-row' }, [
+        h('button', { type: 'button', class: 'btn ' + (portal ? 'btn-outline' : 'btn-primary'), onclick: () => download(lastPdf.blob, lastPdf.name) }, [icon('down'), UI.again])
+      ].concat(portal ? [h('a', { class: 'btn btn-primary', href: portal, target: '_blank', rel: 'noopener' }, UI.portalBtn)] : [])),
+      h('p', { class: 'ik-note', text: UI.doneNote() }),
       h('div', { class: 'ik-done-links' }, [
         h('button', { type: 'button', class: 'ik-link', onclick: () => goTo(0) }, '← ' + UI.edit),
         h('button', { type: 'button', class: 'ik-link muted', onclick: clearAll }, UI.clearDevice)

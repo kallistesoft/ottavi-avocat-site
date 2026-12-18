@@ -59,3 +59,7 @@ here with the default taken and keep working; ask only when it blocks.
 
 ## 2026-12-17 Travel and address history questionnaire
 - Default taken: vouvoiement, like the other client forms; added a « Qui a voyagé? » field (client or family member) and a first section with name and email so the PDF is identifiable. Dates are full dates (year, month, day) as in her wording.
+
+## 2026-12-17 Questionnaires: last step = secure portal, not email
+- Owner: clients must NOT email the PDF; they upload it in the « Partage de fichiers » tab of her secure portal (data protection). All 3 questionnaires changed. The portal button appears once `PORTAL` is set in `tools/content.py` (empty for now: link not given yet).
+- The privacy page (`tools/legal.py`) still says clients « send it by email yourself »: legal wording, to change only with her yes.
