@@ -4,6 +4,8 @@ Edit this file, then run `python3 tools/build.py` to regenerate the pages.
 """
 
 EMAIL = 'contact@vpavocat.com'
+# Her secure client portal (login page); the questionnaires' last step shows a button to it once this is set.
+PORTAL = ''
 SITE = 'https://www.ottavilawfirm.com'
 PHONE = '+1 579-372-8150'
 PHONE_TEL = '+15793728150'
@@ -268,14 +270,14 @@ T['en'].update(
 # Intake form page (/formulaire/mobilite-francophone/, French only for now): the questions are in assets/formulaire/form-def.js.
 T['fr'].update(
     formEyebrow='Questionnaire client', formTitle="Votre questionnaire",
-    formLead="Répondez à votre rythme : vos réponses s'enregistrent sur votre appareil et ne sont envoyées nulle part. À la fin, vous créez un PDF et vous l'envoyez à Me Poughon par courriel.",
+    formLead="Répondez à votre rythme : vos réponses s'enregistrent sur votre appareil et ne sont envoyées nulle part. À la fin, vous créez un PDF et vous le déposez sur votre portail sécurisé.",
     formNoscript="Ce questionnaire a besoin de JavaScript. Activez-le dans votre navigateur, ou écrivez-nous à",
 )
 T['fr']['titles']['form'] = 'Questionnaire client'
 T['fr']['descs']['form'] = "Questionnaire client d'Ottavi Law Firm : vos réponses restent sur votre appareil."
 T['en'].update(
     formEyebrow='Client questionnaire', formTitle='Your questionnaire',
-    formLead='Answer at your own pace: your answers are saved on your device and sent nowhere. At the end, you create a PDF and email it to Ms. Poughon.',
+    formLead='Answer at your own pace: your answers are saved on your device and sent nowhere. At the end, you create a PDF and upload it to your secure portal.',
     formNoscript='This questionnaire needs JavaScript. Turn it on in your browser, or write to us at',
 )
 # Permanent residence questionnaire (/formulaire/immigration-permanente/): same page, questions in assets/formulaire/form-def-rp.js.
