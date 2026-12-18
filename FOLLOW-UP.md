@@ -38,6 +38,10 @@ device, and the PDF is made in the browser and emailed by the client. Nothing re
 - [ ] Me Poughon reads the questions (merged from her « Création de profil Entrée express » and the detailed questionnaire), especially the choices in `DECISIONS.md` (2026-11-25).
 - [ ] Phone/Safari test, like the mobility form.
 
+## Travel and address history questionnaire (`/formulaire/historique-voyages/`, French only)
+- [ ] Me Poughon reads the questions (her IRCC-style wording: trips over 10 years / since 18th birthday for the client and family, then all addresses with no gap).
+- [ ] Phone/Safari test, like the other forms. No IRCC tool reads these answers (PDF + `reponses.json` only).
+
 ## 2. Content to confirm with her
 
 - [x] Address: 236 Paint Horse Drive, Cochrane (Alberta) T4C 0X1 since 2026-12-08 (owner); Info-Barreau confirmed an address outside Québec is allowed

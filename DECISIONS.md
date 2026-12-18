@@ -56,3 +56,6 @@ here with the default taken and keep working; ask only when it blocks.
 - CGV : mentions retirées aussi (accord de la propriétaire, 2026-12-08), date de mise à jour au 8 décembre 2026. ManyChat et systeme.io : à faire dans son Chrome (voir FOLLOW-UP).
 
 - 2026-12-10 : l'ebook emploi se vend par un lien de paiement Stripe (pas systeme.io), donné par la propriétaire. Par défaut : livraison du PDF sur la page de confirmation Stripe, courriel collecté par Stripe, courriels promotionnels seulement avec la case de consentement.
+
+## 2026-12-17 Travel and address history questionnaire
+- Default taken: vouvoiement, like the other client forms; added a « Qui a voyagé? » field (client or family member) and a first section with name and email so the PDF is identifiable. Dates are full dates (year, month, day) as in her wording.
