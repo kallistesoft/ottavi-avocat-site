@@ -161,7 +161,7 @@ def footer(lang, page=''):
 
 def quiz_teaser(lang, page):
     """Discreet CanImmiKit box: slides in after a delay or half a page, once per visitor (assets/site.js). The free-tool box was retired (owner, 2026-12-20)."""
-    if page in ('quiz', 'auditWorker', 'ebookEmploi', 'canimmikit') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
+    if page in ('quiz', 'auditWorker', 'ebookEmploi', 'canimmikit', 'relecture') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
         return ''
     t = T[lang]
     html_ = f'''
@@ -1054,6 +1054,64 @@ def canimmikit_page(lang):
 
 BODY['canimmikit'] = canimmikit_page
 
+
+def relecture_page(lang):
+    """Entrée express file review page (French only): two steps, prices for a family of 4, contact by e-mail (owner, 2026-12-21)."""
+    mail = f'mailto:{EMAIL}?subject=Relecture%20de%20dossier%20Entr%C3%A9e%20express'
+    btn = f'<a class="btn btn-primary btn-lg" href="{mail}">Écrire à Me Poughon</a>'
+    checks = ["Vos tests de langue", "L'évaluation de vos diplômes", "Votre expérience de travail", "Votre admissibilité, y compris au volet francophone",
+              "Le calcul de vos points", "La cohérence de toutes les informations du profil"]
+    checks_html = ''.join(f'<li>{c}</li>' for c in checks)
+    docs = ["Les passeports de toute la famille", "Vos résultats de tests de langue", "Le rapport d'évaluation de diplôme", "Vos lettres d'emploi",
+            "Les captures de votre profil avant de le soumettre"]
+    docs_html = ''.join(f'<li>{d}</li>' for d in docs)
+    faq = [("Pourquoi faire relire son profil avant de le soumettre ?", "Pour repérer une erreur ou une déclaration inexacte avant l'envoi, plutôt que de le découvrir plus tard. Je vérifie vos documents et la cohérence de tout le profil."),
+           ("Quand dois-je vous envoyer mes documents ?", "Au moins 48 h avant votre soumission pour le tarif de base. Pour un traitement le jour même, le tarif est de 1 350 $ + taxes."),
+           ("La relecture garantit-elle une invitation à présenter une demande ?", "Non. Elle vérifie votre profil, mais l'invitation dépend des tirages d'Entrée express et du classement des candidats. Aucun résultat n'est garanti."),
+           ("Les tarifs valent pour quelle situation ?", "Ils sont indiqués pour une famille de 4 (2 adultes et 2 enfants). Pour une autre situation, écrivez-moi : je vous confirme le montant."),
+           ("Et si l'un de nous est travailleur autonome ?", "Les preuves d'une expérience de travail autonome (travailleur autonome, entreprise à votre nom, contrats) demandent davantage de vérifications. Prévoyez un budget supplémentaire : le montant est confirmé sur devis, selon vos documents, à l'étape 1 comme à l'étape 2."),
+           ("Dois-je payer l'étape 2 tout de suite ?", "Non. Vous ne payez l'étape 2 que si vous recevez une invitation à présenter une demande, et vous choisissez l'option à ce moment-là.")]
+    faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in faq)
+    return f'''{page_head("Entrée express", "Relecture de votre dossier avant de cliquer sur « soumettre »", "Une vérification complète de votre profil, pour éviter toute erreur ou déclaration qui pourrait vous coûter cher plus tard. Tarifs pour une famille de 4 (2 adultes et 2 enfants).")}
+<section class="section">
+  <div class="wrap">
+    {section_head("Étape 1", "La relecture de votre profil", "Avant la soumission, je vérifie :")}
+    <ul style="margin:0 0 28px;padding-left:22px;line-height:1.8;columns:2 280px">{checks_html}</ul>
+    <ul class="steps steps-grid">
+      <li class="eb-rv"><span class="n">1</span><div><strong>Documents reçus au moins 48 h avant votre soumission</strong>{price("1&nbsp;000&nbsp;$", "+ taxes")}</div></li>
+      <li class="eb-rv"><span class="n">2</span><div><strong>Traitement le jour même</strong>{price("1&nbsp;350&nbsp;$", "+ taxes")}</div></li>
+    </ul>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap">
+    {section_head("Étape 2", "Seulement si vous recevez une invitation à présenter une demande", "À la réception de l'invitation, vous avez 60 jours pour déposer. Vous ne payez l'étape 2 que si vous êtes invité, et vous choisissez l'option à ce moment-là.")}
+    <ul class="steps steps-grid">
+      <li class="eb-rv"><span class="n">A</span><div><strong>Je prépare et je dépose votre dossier complet</strong>{price("3&nbsp;750&nbsp;$", "+ taxes", "Le montant de base de l'étape 1 est déduit.")}</div></li>
+      <li class="eb-rv"><span class="n">B</span><div><strong>Vous préparez le dossier, je le vérifie avant l'envoi</strong>{price("2&nbsp;300&nbsp;$", "+ taxes")}</div></li>
+    </ul>
+    <p class="fine" style="margin-top:24px"><strong>Travail autonome :</strong> si vous ou votre conjoint avez une expérience de travail autonome, il y a davantage de vérifications. Prévoyez un budget supplémentaire, à l'étape 1 comme à l'étape 2. Le montant est confirmé sur devis, selon vos documents.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {section_head("Pour démarrer", "Ce que je vous demande d'envoyer")}
+    <ul style="margin:0 0 20px;padding-left:22px;line-height:1.8">{docs_html}</ul>
+    <p>Je vous envoie ensuite l'entente à signer et le lien de paiement. <strong>Merci de ne pas cliquer sur « soumettre » avant ma relecture.</strong></p>
+    <div class="btn-row">{btn}</div>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap legal">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">{faqh}</div>
+    <p class="fine disclaimer">Je suis Vanessa POUGHON, avocate en immigration canadienne. Information générale, ne constitue pas un avis juridique. Tarifs en dollars canadiens, taxes en sus.</p>
+  </div>
+</section>'''
+
+BODY['relecture'] = relecture_page
+
+
 def guides_pdf(lang):
     """Paid PDF guides, one card each (the free resources stay on the Resources page)."""
     t, u = T[lang], URL[lang]
@@ -1231,6 +1289,14 @@ def structured_data(lang, page):
         graph.append({'@type': 'NewsArticle', 'headline': a['title'], 'description': a['description'], 'datePublished': a['date'],
                       'inLanguage': lang, 'image': f'{SITE}/assets/og-{lang}.jpg', 'mainEntityOfPage': SITE + u[page],
                       'author': {'@id': f'{SITE}/#lawyer'}, 'publisher': {'@id': f'{SITE}/#firm'}})
+    elif page == 'relecture':
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': t['nav']['services'], 'item': SITE + u['services']},
+            {'@type': 'ListItem', 'position': 3, 'name': plain(t['titles'][page]), 'item': SITE + u[page]},
+        ]})
+        graph.append({'@type': 'Service', '@id': f'{SITE}{u[page]}#service', 'name': plain(t['titles'][page]), 'description': t['descs'][page],
+                      'serviceType': plain(t['specialty']), 'provider': {'@id': f'{SITE}/#firm'}, 'areaServed': {'@type': 'Country', 'name': 'Canada'}})
     elif page in G.KEYS:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
