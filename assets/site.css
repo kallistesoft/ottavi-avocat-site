@@ -858,3 +858,7 @@ body { line-height: 1.5; }
 .cmp-card .cmp-btn { margin-top: auto; align-self: stretch; justify-content: center; text-align: center; }
 .cmp-card { gap: 6px; }
 .cmp-list { margin-bottom: 4px; }
+
+/* CanImmiKit page: iPhone visitors see the App Store button first */
+.app-btns.is-ios .app-ios { order: -1; }
+.eb-grid li p { margin: 4px 0 0; }

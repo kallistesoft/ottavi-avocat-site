@@ -161,7 +161,7 @@ def footer(lang, page=''):
 
 def quiz_teaser(lang, page):
     """Discreet box for the free tool: slides in after a delay or half a page, once per visitor (assets/site.js)."""
-    if page in ('quiz', 'auditWorker', 'ebookEmploi') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
+    if page in ('quiz', 'auditWorker', 'ebookEmploi', 'canimmikit') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
         return ''
     t = T[lang]
     return f'''
@@ -670,7 +670,7 @@ def ressources(lang):
       <span class="tag">{t["free"]}</span>
       <h2>{t["appTitle"]}</h2>
       <ul class="checks">{li(t["appPoints"], "checks")}</ul>
-      <div class="btn-row"><a class="btn btn-primary" href="{CANIMMIKIT_ANDROID}" rel="noopener">{t["appAndroid"]}</a> <a class="btn btn-primary" href="{CANIMMIKIT_IOS}" rel="noopener">{t["appIos"]}</a></div>
+      <div class="btn-row"><a class="btn btn-primary" href="{CANIMMIKIT_ANDROID}" rel="noopener">{t["appAndroid"]}</a> <a class="btn btn-primary" href="{CANIMMIKIT_IOS}" rel="noopener">{t["appIos"]}</a>{'' if lang != 'fr' else ' <a class="btn btn-ghost" href="/canimmikit/">En savoir plus</a>'}</div>
     </div>
   </div>
 </section>
@@ -996,6 +996,61 @@ def ebook_emploi(lang):
 
 BODY['ebookEmploi'] = ebook_emploi
 
+def canimmikit_page(lang):
+    """Dedicated CanImmiKit page (French only): one link for both stores, what the app does (Google Play listing)."""
+    t, u = T[lang], URL[lang]
+    btns = (f'<div class="btn-row app-btns"><a class="btn btn-primary btn-lg app-android" href="{CANIMMIKIT_ANDROID}" rel="noopener">Télécharger sur Android</a>'
+            f' <a class="btn btn-primary btn-lg app-ios" href="{CANIMMIKIT_IOS}" rel="noopener">Télécharger sur iPhone</a></div>')
+    feats = [('doc', "TCF et TEF Canada", "Compréhension écrite et orale, expression écrite et orale, avec un niveau NCLC estimé. 300 questions de compréhension écrite, 300 de compréhension orale (230 enregistrements avec des voix canadiennes et françaises), 150 sujets d'expression écrite et 132 sujets d'expression orale. Des examens blancs minutés. Le NCLC affiché est une estimation pour vous entraîner, pas un résultat officiel."),
+             ('check', "Examen de citoyenneté et test des valeurs québécoises", "Plus de 400 questions tirées du guide officiel Découvrir le Canada et plus de 200 questions tirées du guide pratique du Québec. Chaque réponse est expliquée, avec son chapitre. 10 examens blancs par test, avec minuterie et note de passage."),
+             ('compass', "Tirages Entrée express", "Pour chaque tirage : la date, la catégorie, le nombre d'invitations, le SCG minimum et le lien officiel. Des alertes pour les catégories que vous choisissez parmi 11 (expérience canadienne, français, santé, STIM, métiers…)."),
+             ('clock', "Délais de traitement d'IRCC", "Citoyenneté, résidence permanente, parrainage, permis de travail et d'études, visiteurs, AVE et carte de RP. Un historique et un graphique pour voir si les délais montent ou baissent."),
+             ('doc', "Mon dossier", "Suivez autant de demandes que vous voulez : citoyenneté, RP, parrainage, permis, visas. Cochez les étapes au fil de l'eau et voyez quand attendre la suivante. Tout reste sur votre téléphone : aucun compte, aucune connexion à IRCC ou à CléGC."),
+             ('money', "Budget par province", "Répondez à 6 questions sur votre famille, puis consultez le coût de la vie dans les 10 provinces, le salaire du ménage nécessaire (impôts 2026 et prestations compris) et la somme à apporter (preuve de fonds d'IRCC). Sources : Statistique Canada, ARC, IRCC (estimation)."),
+             ('search', "Trouver mon code CNP", "516 codes CNP 2021 : trouvez le vôtre en quelques touches, ou cherchez par emploi. La CNP 2021 (utilisée par IRCC aujourd'hui) et la CNP 2026 (horizon prévu : automne 2027). La catégorie FEER est expliquée."),
+             ('globe', "8 guides et les nouvelles d'IRCC", "Entrée express, candidats des provinces, travailleurs qualifiés du Québec, parrainage familial, travail, études, visiteurs, citoyenneté. Les nouvelles d'IRCC en une liste, lisibles hors ligne.")]
+    cards = ''.join(f'<li class="eb-rv" style="--d:{i % 2 * 90}ms">{ico(k, 30)}<div><h3>{h}</h3><p>{p}</p></div></li>' for i, (k, h, p) in enumerate(feats))
+    faq = [("L'appli est-elle gratuite ?", "Oui. Elle est gratuite avec des publicités. Certains détails (reprises d'examens blancs, codes CNP, détail du budget, graphiques) s'ouvrent après une courte publicité. L'achat unique « Sans pub » retire les publicités et ouvre tout d'un coup. Les alertes de tirage restent toujours gratuites."),
+           ("Faut-il créer un compte ?", "Non. Aucun compte n'est nécessaire, et la pratique est gratuite. Vos données de suivi restent sur votre téléphone."),
+           ("L'appli est-elle en français ?", "Oui. Elle est bilingue, en français et en anglais."),
+           ("Peut-on corriger ses réponses au TCF et au TEF ?", "Oui. L'appli corrige vos textes et vos réponses orales (NCLC estimé, erreurs expliquées, conseils). 3 corrections sont offertes. Prépa Plus, un abonnement optionnel, permet jusqu'à 10 corrections par jour, à l'écrit et à l'oral, sans publicité."),
+           ("L'appli est-elle officielle ?", "Non. CanImmiKit est une application indépendante de KallisteSoft. Elle n'est ni affiliée à Immigration, Réfugiés et Citoyenneté Canada (IRCC), ni au gouvernement du Canada ou du Québec, ni approuvée par eux."),
+           ("L'appli remplace-t-elle un avis juridique ?", f'Non. C\'est de l\'information générale, et les estimations ne sont pas des garanties. Vérifiez toujours les sources officielles (canada.ca, quebec.ca). Pour faire le point sur votre situation, l\'<a href="{AUDIT}" rel="noopener">Audit Éclair</a> est un service distinct.')]
+    faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in faq)
+    return f'''<section class="hero eb-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow eb-in" style="--d:0ms">Appli mobile · Gratuite · iPhone et Android</span>
+      <h1 class="eb-in" style="--d:80ms">CanImmiKit : votre projet d'immigration <em>dans la poche</em></h1>
+      <p class="lead eb-in" style="--d:160ms">TCF et TEF Canada, examen de citoyenneté, tirages Entrée express, délais d'IRCC et suivi de vos demandes : tout est dans une seule application, en français et en anglais.</p>
+      <div class="eb-in" style="--d:260ms">{btns}</div>
+      <ul class="eb-trust eb-in" style="--d:340ms"><li>{ico("check", 16)}Sans compte</li><li>{ico("check", 16)}Pratique gratuite, option « Sans pub »</li><li>{ico("check", 16)}Alertes de tirage toujours gratuites</li></ul>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {section_head("Ce que fait l'appli", "Huit outils dans une seule appli", center=True)}
+    <ul class="eb-grid">{cards}</ul>
+  </div>
+</section>
+<section class="section dark eb-buy">
+  <div class="wrap eb-buy-in eb-rv">
+    <h2>Téléchargez CanImmiKit</h2>
+    <p class="lead">Disponible sur l'App Store et sur Google Play.</p>
+    {btns}
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap legal">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">{faqh}</div>
+    <p class="fine disclaimer">Information générale, ne constitue pas un avis juridique. Les estimations ne sont pas des garanties : vérifiez toujours les sources officielles. Politique de confidentialité de l'appli : <a href="https://kallistesoft.ca/canimmikit/privacy" rel="noopener">kallistesoft.ca/canimmikit/privacy</a>.</p>
+  </div>
+</section>'''
+
+BODY['canimmikit'] = canimmikit_page
+
 def guides_pdf(lang):
     """Paid PDF guides, one card each (the free resources stay on the Resources page)."""
     t, u = T[lang], URL[lang]
@@ -1148,6 +1203,15 @@ def structured_data(lang, page):
         graph.append({'@type': 'Service', '@id': f'{SITE}{u[page]}#service', 'name': plain(t['audit']), 'description': t['descs'][page],
                       'serviceType': plain(t['specialty']), 'provider': {'@id': f'{SITE}/#firm'}, 'areaServed': {'@type': 'Country', 'name': 'Canada'},
                       'offers': {'@type': 'Offer', 'price': amount(t['auditPrice']), 'priceCurrency': 'CAD', 'url': SITE + u[page]}})
+    elif page == 'canimmikit':
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': t['nav']['ressources'], 'item': SITE + u['ressources']},
+            {'@type': 'ListItem', 'position': 3, 'name': 'CanImmiKit', 'item': SITE + u[page]},
+        ]})
+        graph.append({'@type': 'MobileApplication', 'name': 'CanImmiKit', 'description': t['descs'][page], 'inLanguage': ['fr', 'en'],
+                      'operatingSystem': 'Android, iOS', 'applicationCategory': 'UtilitiesApplication', 'url': SITE + u[page],
+                      'downloadUrl': [CANIMMIKIT_ANDROID, CANIMMIKIT_IOS], 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'CAD'}})
     elif page == 'ebookEmploi':
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},

@@ -471,6 +471,16 @@ T['en']['descs']['ebookEmploi'] = T['fr']['descs']['ebookEmploi']
 
 CANIMMIKIT_ANDROID = 'https://play.google.com/store/apps/details?id=ca.kallistesoft.canimmikit'
 CANIMMIKIT_IOS = 'https://apps.apple.com/app/id6837818169'
+# Dedicated CanImmiKit page (/canimmikit/, owner 2026-12-20), French only. One link to share for both stores; texts from the Google Play listing.
+OFFER_PAGES.append('canimmikit')
+FR_ONLY.append('canimmikit')
+URL['fr']['canimmikit'] = '/canimmikit/'
+URL['en']['canimmikit'] = '/en/'
+T['fr']['titles']['canimmikit'] = "CanImmiKit : l'appli gratuite pour votre projet d'immigration au Canada"
+T['fr']['descs']['canimmikit'] = ("TCF et TEF Canada, examen de citoyenneté, tirages Entrée express, délais d'IRCC, budget par province et code CNP : "
+                                  "tout dans une appli gratuite, en français et en anglais. Sur iPhone et Android.")
+T['en']['titles']['canimmikit'] = T['fr']['titles']['canimmikit']
+T['en']['descs']['canimmikit'] = T['fr']['descs']['canimmikit']
 
 # Actualités (French only), one page per article in tools/actus/.
 from actus import ARTICLES
