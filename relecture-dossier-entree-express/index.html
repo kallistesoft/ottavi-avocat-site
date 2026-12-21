@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Relecture de votre dossier Entrée express avant soumission — Ottavi Law Firm</title>
@@ -31,6 +33,8 @@
 <link rel="stylesheet" href="../assets/fonts/fonts.css?v=bd6a6085">
 <link rel="stylesheet" href="../assets/site.css?v=5bb55b1f">
 <script src="../assets/site.js?v=0127b079" defer></script>
+<link rel="stylesheet" href="../assets/relecture/relecture.css?v=9fe99176">
+<script src="../assets/relecture/relecture.js?v=63549646" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LegalService","@id":"https://www.ottavilawfirm.com/#firm","name":"Ottavi Law Firm","url":"https://www.ottavilawfirm.com/","description":"Avocate en immigration canadienne, membre du Barreau du Québec. Audit de profil dès 49 $ et consultation stratégique à distance, partout au Canada.","image":"https://www.ottavilawfirm.com/assets/og-fr.jpg","telephone":"+15793728150","email":"contact@vpavocat.com","address":{"@type":"PostalAddress","streetAddress":"236 Paint Horse Drive","addressLocality":"Cochrane","addressRegion":"AB","postalCode":"T4C 0X1","addressCountry":"CA"},"areaServed":{"@type":"Country","name":"Canada"},"sameAs":["https://www.instagram.com/poughon_immigration"],"availableLanguage":["fr","en"]},{"@type":"Person","@id":"https://www.ottavilawfirm.com/#lawyer","name":"Vanessa Poughon","jobTitle":"Avocate en immigration","url":"https://www.ottavilawfirm.com/cabinet/","image":"https://www.ottavilawfirm.com/assets/vanessa-poughon-toge.jpg","worksFor":{"@id":"https://www.ottavilawfirm.com/#firm"},"knowsAbout":["Entrée express","Mobilité francophone","Programmes d'immigration fédéraux"],"sameAs":["https://www.barreau.qc.ca/fr/trouver-un-avocat/membre/?id=1a98d38602211a4c099e6c84482e4f6abdf1a2d61cd007e1affc97580604c684&backUrl=%2Ffr%2Ftrouver-un-avocat%2Fresultats%2F%3Fn%3DPoughon%252C%2BVanessa"],"memberOf":[{"@type":"Organization","name":"Barreau du Québec"},{"@type":"Organization","name":"AQAADI"},{"@type":"Organization","name":"Canadian Immigration Lawyers Association"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.ottavilawfirm.com/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://www.ottavilawfirm.com/services/"},{"@type":"ListItem","position":3,"name":"Relecture de votre dossier Entrée express avant soumission","item":"https://www.ottavilawfirm.com/relecture-dossier-entree-express/"}]},{"@type":"Service","@id":"https://www.ottavilawfirm.com/relecture-dossier-entree-express/#service","name":"Relecture de votre dossier Entrée express avant soumission","description":"Faites relire votre profil Entrée express avant de cliquer sur « soumettre » : tests de langue, diplômes, expérience, points. Tarifs pour une famille de 4, en deux étapes.","serviceType":"Immigration canadienne","provider":{"@id":"https://www.ottavilawfirm.com/#firm"},"areaServed":{"@type":"Country","name":"Canada"}}]}</script>
 </head>
 <body class="page-relecture">
@@ -77,6 +81,7 @@
       <li class="eb-rv"><span class="n">1</span><div><strong>Documents reçus au moins 48 h avant votre soumission</strong><div class="price"><span class="price-amount">1&nbsp;000&nbsp;$</span><span class="price-unit">+ taxes</span></div></div></li>
       <li class="eb-rv"><span class="n">2</span><div><strong>Traitement le jour même</strong><div class="price"><span class="price-amount">1&nbsp;350&nbsp;$</span><span class="price-unit">+ taxes</span></div></div></li>
     </ul>
+    <div class="btn-row rv-cta"><a class="btn btn-primary btn-lg" href="#demande">Demander ma relecture</a></div>
   </div>
 </section>
 <section class="section tint">
@@ -102,7 +107,31 @@
     </div>
     <ul style="margin:0 0 20px;padding-left:22px;line-height:1.8"><li>Les passeports de toute la famille</li><li>Vos résultats de tests de langue</li><li>Le rapport d'évaluation de diplôme</li><li>Vos lettres d'emploi</li><li>Les captures de votre profil avant de le soumettre</li></ul>
     <p>Je vous envoie ensuite l'entente à signer et le lien de paiement. <strong>Merci de ne pas cliquer sur « soumettre » avant ma relecture.</strong></p>
-    <div class="btn-row"><a class="btn btn-primary btn-lg" href="mailto:contact@vpavocat.com?subject=Relecture%20de%20dossier%20Entr%C3%A9e%20express">Écrire à Me Poughon</a></div>
+  </div>
+</section>
+<section id="demande" class="rv-section">
+  <div class="wrap rv-wrap">
+    <div class="rv-card">
+      <h2>Demandez votre relecture</h2>
+      <p class="rv-lead" id="rv-lead">Quatre réponses, 30 secondes. Je vous réponds personnellement, avec l'entente à signer et le lien de paiement.</p>
+      <div class="rv-ok" id="rv-done" tabindex="-1" hidden role="status"><h3>Demande bien reçue.</h3><p>Je vous réponds personnellement. Un courriel de confirmation vient de vous être envoyé. En attendant, merci de ne pas cliquer sur « soumettre » avant ma relecture.</p></div>
+      <form id="rv-form" data-api="/api/relecture.php" novalidate>
+        <div class="rv-grid">
+          <div class="rv-field"><label for="rv-name">Prénom</label><input id="rv-name" name="name" type="text" autocomplete="given-name" maxlength="60" required></div>
+          <div class="rv-field"><label for="rv-email">Courriel</label><input id="rv-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+          <div class="rv-field"><label for="rv-people">Personnes dans la demande</label><select id="rv-people" name="people"><option value="1">1 personne</option><option value="2">2 personnes</option><option value="3">3 personnes</option><option value="4" selected>4 personnes (2 adultes, 2 enfants)</option><option value="5">5 personnes ou plus</option></select></div>
+          <div class="rv-field"><label for="rv-delay">Vous prévoyez de soumettre</label><select id="rv-delay" name="delay"><option value="u48">Dans moins de 48 h</option><option value="w1">Dans 2 à 7 jours</option><option value="later">Plus tard</option><option value="nsp">Pas encore décidé</option></select></div>
+          <div class="rv-field wide"><label for="rv-self">Y a-t-il un travailleur autonome dans la famille ?</label><select id="rv-self" name="selfemp"><option value="non">Non</option><option value="oui">Oui</option><option value="nsp">Je ne sais pas</option></select></div>
+          <div class="rv-field wide"><label for="rv-msg">Un mot sur votre situation (facultatif)</label><textarea id="rv-msg" name="message" maxlength="600"></textarea></div>
+          <div class="rv-hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <label class="rv-consent"><input type="checkbox" name="consent"><span>J'accepte que Me Poughon utilise ces renseignements pour me répondre au sujet de la relecture de mon dossier.</span></label>
+        <p class="rv-err" id="rv-err" role="alert" hidden></p>
+        <div class="btn-row rv-actions"><button class="btn btn-primary btn-lg" id="rv-send" type="submit">Envoyer ma demande</button></div>
+        <p class="rv-fine">Ces renseignements ne sont pas conservés sur le site : ils me sont envoyés par courriel. Vous préférez écrire ? <a href="mailto:contact@vpavocat.com?subject=Relecture%20de%20dossier%20Entr%C3%A9e%20express">contact@vpavocat.com</a></p>
+      </form>
+      <noscript><p class="rv-fine">Ce formulaire a besoin de JavaScript. Écrivez-moi à <a href="mailto:contact@vpavocat.com?subject=Relecture%20de%20dossier%20Entr%C3%A9e%20express">contact@vpavocat.com</a>.</p></noscript>
+    </div>
   </div>
 </section>
 <section class="section tint">
