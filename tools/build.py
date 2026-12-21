@@ -469,6 +469,12 @@ def services(lang):
     mandate = offer_block('mandat', t['mandate'], f'<p class="lead">{t["mandateBlurb"]}</p>',
                           price(t['mandatePrice']), u['contact'], t['mandateCta'], tint=True,
                           side_extra=f'<p class="fine">{t["mandateMore"]}</p>')
+    relecture_block = '' if lang != 'fr' else f'''<section id="relecture" class="section">
+  <div class="wrap">
+    {section_head("Entrée express", "Relecture de votre dossier avant soumission", "Je vérifie votre profil avant que vous cliquiez sur « soumettre » : tests de langue, diplômes, expérience, calcul des points et cohérence des informations.")}
+    <a class="btn btn-primary" href="{URL['fr']['relecture']}">Voir les tarifs et le déroulement</a>
+  </div>
+</section>'''
     return f'''{page_head(t["nav"]["services"], t["servicesTitle"], t["servicesLead"])}
 
 <nav class="chips-bar" aria-label="{t["jump"]}">
@@ -499,6 +505,8 @@ def services(lang):
 {flash}
 
 {mandate}
+
+{relecture_block}
 
 <section class="section fees"><div class="wrap"><p class="fine">{t["feesShort"]} <a href="{URL[lang]["cgv"]}">{t["feesLink"]}</a></p></div></section>
 
