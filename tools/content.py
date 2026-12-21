@@ -486,6 +486,17 @@ T['fr']['descs']['canimmikit'] = ("TCF et TEF Canada, examen de citoyenneté, ti
 T['en']['titles']['canimmikit'] = T['fr']['titles']['canimmikit']
 T['en']['descs']['canimmikit'] = T['fr']['descs']['canimmikit']
 
+# Dedicated page for the Entrée express file review (/relecture-dossier-entree-express/, owner 2026-12-21), French only. Prices from the owner's quote (family of 4).
+OFFER_PAGES.append('relecture')
+FR_ONLY.append('relecture')
+URL['fr']['relecture'] = '/relecture-dossier-entree-express/'
+URL['en']['relecture'] = '/en/'
+T['fr']['titles']['relecture'] = "Relecture de votre dossier Entrée express avant soumission"
+T['fr']['descs']['relecture'] = ("Faites relire votre profil Entrée express avant de cliquer sur « soumettre » : tests de langue, diplômes, expérience, points. "
+                                 "Tarifs pour une famille de 4, en deux étapes.")
+T['en']['titles']['relecture'] = T['fr']['titles']['relecture']
+T['en']['descs']['relecture'] = T['fr']['descs']['relecture']
+
 # Actualités (French only), one page per article in tools/actus/.
 from actus import ARTICLES
 
