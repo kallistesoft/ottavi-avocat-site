@@ -242,12 +242,12 @@ function rv_main(): void
     if (!rv_send_mail(RV_LAWYER, '[Relecture] ' . $name . $urgent, $text, $html, $email)) rv_fail('send', 502);
 
     // Short confirmation to the visitor (a failure here never blocks the request, she already has it).
-    $ctext = "Bonjour $name,\n\nJ'ai bien reçu votre demande de relecture de dossier Entrée express. Je vous réponds personnellement, avec l'entente à signer et le lien de paiement.\n\n"
+    $ctext = "Bonjour $name,\n\nJ'ai bien reçu votre demande de relecture de dossier Entrée express. Je vous réponds personnellement sous 24 h, avec l'entente à signer et le lien de paiement.\n\n"
         . "En attendant, merci de ne pas cliquer sur « soumettre » avant ma relecture.\n\nMe Vanessa POUGHON\nAvocate en immigration canadienne\nOttavi Law Firm\n"
         . RV_SITE . "\n\nInformation générale, ne constitue pas un avis juridique.\n";
     $chtml = '<div style="max-width:560px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1F1A1C">'
         . '<p>Bonjour ' . rv_h($name) . ',</p>'
-        . '<p>J\'ai bien reçu votre demande de relecture de dossier Entrée express. Je vous réponds personnellement, avec l\'entente à signer et le lien de paiement.</p>'
+        . '<p>J\'ai bien reçu votre demande de relecture de dossier Entrée express. Je vous réponds personnellement sous 24 h, avec l\'entente à signer et le lien de paiement.</p>'
         . '<p><strong>En attendant, merci de ne pas cliquer sur « soumettre » avant ma relecture.</strong></p>'
         . '<p>Me Vanessa POUGHON<br>Avocate en immigration canadienne<br>Ottavi Law Firm<br><a href="' . RV_SITE . '">ottavilawfirm.com</a></p>'
         . '<p style="font-size:13px;color:#6E6569">Information générale, ne constitue pas un avis juridique.</p></div>';
