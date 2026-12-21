@@ -160,20 +160,11 @@ def footer(lang, page=''):
 
 
 def quiz_teaser(lang, page):
-    """Discreet box for the free tool: slides in after a delay or half a page, once per visitor (assets/site.js)."""
+    """Discreet CanImmiKit box: slides in after a delay or half a page, once per visitor (assets/site.js). The free-tool box was retired (owner, 2026-12-20)."""
     if page in ('quiz', 'auditWorker', 'ebookEmploi', 'canimmikit') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
         return ''
     t = T[lang]
     html_ = f'''
-<aside class="quiz-teaser" hidden aria-label="{t["teaserLabel"]}">
-  <div class="quiz-teaser-text">
-    <span class="free-badge on-dark">{t["freeBadge"]}</span>
-    <strong>{t["teaserTitle"]}</strong>
-    <span>{t["teaserText"]}</span>
-  </div>
-  <a class="btn quiz-teaser-cta" href="{URL[lang]["quiz"]}">{t["teaserCta"]}</a>
-  <button type="button" class="quiz-teaser-close" aria-label="{t["teaserClose"]}">{ico("close", 18)}</button>
-</aside>
 <aside class="quiz-teaser app-teaser" hidden aria-label="{t["appTeaserLabel"]}">
   <div class="quiz-teaser-text">
     <span class="free-badge on-dark">{t["appTeaserBadge"]}</span>
@@ -184,7 +175,7 @@ def quiz_teaser(lang, page):
   <button type="button" class="quiz-teaser-close" aria-label="{t["teaserClose"]}">{ico("close", 18)}</button>
 </aside>'''
     if page == 'ressources':   # the Resources page already holds the CanImmiKit section
-        html_ = html_.split('<aside class="quiz-teaser app-teaser"')[0]
+        return ''
     return html_
 
 
