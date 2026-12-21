@@ -175,3 +175,4 @@ Waiting on Me Poughon:
 - [ ] Guide « S'installer au Canada » et modèle de CV : ajouter sur le formulaire Systeme.io une case infolettre facultative, non cochée,
       avec nom et adresse du cabinet, désabonnement possible et lien vers /confidentialite/. N'ajouter à la liste que les personnes qui cochent.
       (LCAP, Loi 25, RGPD : à valider par Me Poughon.)
+- [ ] Page `/canimmikit/` (owner 2026-12-20): texts taken from the Google Play listing; Me Poughon to reread them. Add the screenshots of the app and the icon when available (not on the page yet).

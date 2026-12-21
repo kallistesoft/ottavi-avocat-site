@@ -142,3 +142,9 @@
     send({ t: 'clic', c: a.protocol === 'mailto:' ? 'courriel' : a.protocol === 'tel:' ? 'telephone' : a.hostname + a.pathname });
   });
 })();
+
+// CanImmiKit page: show the store of the visitor's phone first (the two buttons stay visible).
+(function () {
+  var bar = document.querySelector('.app-btns');
+  if (bar && /iPhone|iPad|iPod/i.test(navigator.userAgent)) bar.classList.add('is-ios');
+})();

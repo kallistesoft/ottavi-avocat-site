@@ -12,6 +12,7 @@ version followed the mockup in [`design/`](design/README.md).
 | `/audit-eclair-travailleur/` | `/en/express-audit-worker/` | Worker express audit (sales page, not in the nav) |
 | `/guides-pdf/` | `/en/pdf-guides/` | Paid PDF guides (Immigrer au Canada, job-search guide card, Alberta ebook) |
 | `/ressources/` | `/en/resources/` | Free resources (« Quel programme » tool, CV template, install guide, CanImmiKit, practical guides) |
+| `/canimmikit/` | (French only) | CanImmiKit app page: one link for the App Store and Google Play, features from the Play listing (not in the nav) |
 | `/quel-programme/` | `/en/which-program/` | Free tool « Quel programme ? » (not in the nav; texts and rules in `assets/outil-programmes/programmes.js`; results email by `api/resultats.php`, texts generated into `api/programmes-data.php` by the build, secrets in `api/config.php` written at deploy) |
 | `/cabinet/` | `/en/firm/` | The firm and the lawyer |
 | `/contact/` | `/en/contact/` | Email and Calendly booking |
