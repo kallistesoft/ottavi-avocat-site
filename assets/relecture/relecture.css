@@ -1,0 +1,26 @@
+/* Request form of the Entrée express review page. Uses the Ivoire tokens from site.css: gold accents, plum only on the primary button. */
+.rv-cta { margin-top: 32px; }
+.rv-section { padding: clamp(32px, 5vw, 56px) 0 var(--section-pad); }
+.rv-wrap { max-width: 760px; }
+#demande { scroll-margin-top: calc(var(--header-h) + 16px); }
+.rv-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 4vw, 36px); box-shadow: var(--shadow); }
+.rv-card h2 { font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 8px; }
+.rv-lead { color: var(--ink-2); margin-bottom: 24px; }
+.rv-grid { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rv-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rv-field.wide { grid-column: 1 / -1; }
+.rv-field label { font-weight: 600; font-size: 15px; color: var(--ink); }
+.rv-field input, .rv-field select, .rv-field textarea { width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius-sm); }
+.rv-field textarea { min-height: 96px; resize: vertical; }
+.rv-field input:focus, .rv-field select:focus, .rv-field textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-tint); }
+.rv-field [aria-invalid="true"] { border-color: #B3261E; }
+.rv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.rv-consent { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.rv-consent input { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--gold); }
+.rv-actions { margin-top: 24px; }
+.rv-err { margin-top: 14px; font-size: 15px; font-weight: 600; color: #B3261E; }
+.rv-fine { margin-top: 16px; font-size: 14px; line-height: 1.55; color: var(--ink-3); }
+.rv-ok { padding: 18px 22px; border-left: 3px solid var(--gold); border-radius: var(--radius-sm); background: var(--gold-tint); color: var(--ink); }
+.rv-ok h3 { font-size: 22px; margin-bottom: 6px; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .rv-grid { grid-template-columns: 1fr; } }

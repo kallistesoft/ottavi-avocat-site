@@ -848,6 +848,9 @@ FORM_CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; font-src '
             "img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'")
 # The free tool: same, except requests to the site itself (api/resultats.php, the results email the visitor asks for).
 QUIZ_CSP = FORM_CSP.replace("connect-src 'none'", "connect-src 'self'")
+# Review page: same as the free tool (requests to the site itself: api/relecture.php), plus the page's own inline styles.
+RELECTURE_CSP = QUIZ_CSP.replace("style-src 'self'", "style-src 'self' 'unsafe-inline'")
+RELECTURE_ASSETS = ['assets/relecture/relecture.css', 'assets/relecture/relecture.js']
 
 
 def legal_page(page):
@@ -1066,7 +1069,37 @@ BODY['canimmikit'] = canimmikit_page
 def relecture_page(lang):
     """Entrée express file review page (French only): two steps, prices for a family of 4, contact by e-mail (owner, 2026-12-21)."""
     mail = f'mailto:{EMAIL}?subject=Relecture%20de%20dossier%20Entr%C3%A9e%20express'
-    btn = f'<a class="btn btn-primary btn-lg" href="{mail}">Écrire à Me Poughon</a>'
+    top_btn = '<div class="btn-row rv-cta"><a class="btn btn-primary btn-lg" href="#demande">Demander ma relecture</a></div>'
+    people = ''.join(f'<option value="{k}"{" selected" if k == "4" else ""}>{v}</option>' for k, v in
+                     (("1", "1 personne"), ("2", "2 personnes"), ("3", "3 personnes"), ("4", "4 personnes (2 adultes, 2 enfants)"), ("5", "5 personnes ou plus")))
+    delay = ''.join(f'<option value="{k}">{v}</option>' for k, v in
+                    (("u48", "Dans moins de 48 h"), ("w1", "Dans 2 à 7 jours"), ("later", "Plus tard"), ("nsp", "Pas encore décidé")))
+    selfemp = ''.join(f'<option value="{k}">{v}</option>' for k, v in (("non", "Non"), ("oui", "Oui"), ("nsp", "Je ne sais pas")))
+    request = f'''<section id="demande" class="rv-section">
+  <div class="wrap rv-wrap">
+    <div class="rv-card">
+      <h2>Demandez votre relecture</h2>
+      <p class="rv-lead" id="rv-lead">Quatre réponses, 30 secondes. Je vous réponds personnellement sous 24 h, avec l'entente à signer et le lien de paiement.</p>
+      <div class="rv-ok" id="rv-done" tabindex="-1" hidden role="status"><h3>Demande bien reçue.</h3><p>Je vous réponds personnellement sous 24 h. Un courriel de confirmation vient de vous être envoyé. En attendant, merci de ne pas cliquer sur « soumettre » avant ma relecture.</p></div>
+      <form id="rv-form" data-api="/api/relecture.php" novalidate>
+        <div class="rv-grid">
+          <div class="rv-field"><label for="rv-name">Prénom</label><input id="rv-name" name="name" type="text" autocomplete="given-name" maxlength="60" required></div>
+          <div class="rv-field"><label for="rv-email">Courriel</label><input id="rv-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+          <div class="rv-field"><label for="rv-people">Personnes dans la demande</label><select id="rv-people" name="people">{people}</select></div>
+          <div class="rv-field"><label for="rv-delay">Vous prévoyez de soumettre</label><select id="rv-delay" name="delay">{delay}</select></div>
+          <div class="rv-field wide"><label for="rv-self">Y a-t-il un travailleur autonome dans la famille ?</label><select id="rv-self" name="selfemp">{selfemp}</select></div>
+          <div class="rv-field wide"><label for="rv-msg">Un mot sur votre situation (facultatif)</label><textarea id="rv-msg" name="message" maxlength="600"></textarea></div>
+          <div class="rv-hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <label class="rv-consent"><input type="checkbox" name="consent"><span>J'accepte que Me Poughon utilise ces renseignements pour me répondre au sujet de la relecture de mon dossier.</span></label>
+        <p class="rv-err" id="rv-err" role="alert" hidden></p>
+        <div class="btn-row rv-actions"><button class="btn btn-primary btn-lg" id="rv-send" type="submit">Envoyer ma demande</button></div>
+        <p class="rv-fine">Ces renseignements ne sont pas conservés sur le site : ils me sont envoyés par courriel. Vous préférez écrire ? <a href="{mail}">{EMAIL}</a></p>
+      </form>
+      <noscript><p class="rv-fine">Ce formulaire a besoin de JavaScript. Écrivez-moi à <a href="{mail}">{EMAIL}</a>.</p></noscript>
+    </div>
+  </div>
+</section>'''
     checks = ["Vos tests de langue", "L'évaluation de vos diplômes", "Votre expérience de travail", "Votre admissibilité, y compris au volet francophone",
               "Le calcul de vos points", "La cohérence de toutes les informations du profil"]
     checks_html = ''.join(f'<li>{c}</li>' for c in checks)
@@ -1089,6 +1122,7 @@ def relecture_page(lang):
       <li class="eb-rv"><span class="n">1</span><div><strong>Documents reçus au moins 48 h avant votre soumission</strong>{price("1&nbsp;000&nbsp;$", "+ taxes")}</div></li>
       <li class="eb-rv"><span class="n">2</span><div><strong>Traitement le jour même</strong>{price("1&nbsp;350&nbsp;$", "+ taxes")}</div></li>
     </ul>
+    {top_btn}
   </div>
 </section>
 <section class="section tint">
@@ -1106,9 +1140,9 @@ def relecture_page(lang):
     {section_head("Pour démarrer", "Ce que je vous demande d'envoyer")}
     <ul style="margin:0 0 20px;padding-left:22px;line-height:1.8">{docs_html}</ul>
     <p>Je vous envoie ensuite l'entente à signer et le lien de paiement. <strong>Merci de ne pas cliquer sur « soumettre » avant ma relecture.</strong></p>
-    <div class="btn-row">{btn}</div>
   </div>
 </section>
+{request}
 <section class="section tint">
   <div class="wrap legal">
     <h2>Questions fréquentes</h2>
@@ -1353,6 +1387,10 @@ def render(lang, page):
                  + '<meta name="referrer" content="no-referrer">\n')
         assets = ''.join(f'\n<link rel="stylesheet" href="/{a}?v={asset_version(a)}">' if a.endswith('.css')
                          else f'\n<script src="/{a}?v={asset_version(a)}" defer></script>' for a in PAGE_ASSETS[page])
+    elif page == 'relecture':
+        extra = (f'<meta http-equiv="Content-Security-Policy" content="{RELECTURE_CSP}">\n<meta name="referrer" content="no-referrer">\n')
+        assets = ''.join(f'\n<link rel="stylesheet" href="/{a}?v={asset_version(a)}">' if a.endswith('.css')
+                         else f'\n<script src="/{a}?v={asset_version(a)}" defer></script>' for a in RELECTURE_ASSETS)
     title = t['titles'][page] if page == 'home' else f'{t["titles"][page]} — Ottavi Law Firm'
     alts = '' if page in HIDDEN_PAGES else '\n'.join(f'<link rel="alternate" hreflang="{code}" href="{SITE}{URL[code][page]}">' for code in (('fr',) if page in FR_ONLY else ('fr', 'en')))
     other = 'en' if lang == 'fr' else 'fr'
