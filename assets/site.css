@@ -862,3 +862,10 @@ body { line-height: 1.5; }
 /* CanImmiKit page: iPhone visitors see the App Store button first */
 .app-btns.is-ios .app-ios { order: -1; }
 .eb-grid li p { margin: 4px 0 0; }
+
+/* CanImmiKit teaser (owner, 2026-12-20): same box as the free-tool one, in the brand dark with a gold button.
+   White on #2A2326 = 14:1; dark on gold #D9B979 = 9.1:1. */
+.app-teaser { background: #2A2326; border: 1px solid rgba(217, 185, 121, .45); }
+.app-teaser .quiz-teaser-text > span:last-child { color: #E9E1DC; }
+.app-teaser .quiz-teaser-cta { background: #D9B979; color: #1F1A1C; }
+.app-teaser .quiz-teaser-cta:hover { background: #E6CB93; color: #1F1A1C; }

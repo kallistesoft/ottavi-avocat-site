@@ -63,3 +63,4 @@ here with the default taken and keep working; ask only when it blocks.
 ## 2026-12-17 Questionnaires: last step = secure portal, not email
 - Owner: clients must NOT email the PDF; they upload it in the « Partage de fichiers » tab of her secure portal (data protection). All 3 questionnaires changed. The portal button appears once `PORTAL` is set in `tools/content.py` (empty for now: link not given yet).
 - The privacy page (`tools/legal.py`) still says clients « send it by email yourself »: legal wording, to change only with her yes.
+- 2026-12-20: CanImmiKit pop-up (small box, same mechanism as the free-tool teaser, owner's choice: all pages). Only one box at a time: the CanImmiKit one first, the free-tool one on a later visit. Not shown on /ressources/ (already holds the CanImmiKit section) nor on the pages that already hide the free-tool box. Default taken; swap the order in `assets/site.js` (`boxes`) if wanted.

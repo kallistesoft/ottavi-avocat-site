@@ -446,11 +446,15 @@ T['en'].update(
 
 # Discreet teaser for the tool, bottom of the screen, once per visitor (owner, 2026-12-08), and a link in the home hero.
 T['fr'].update(
+    appTeaserLabel='Appli gratuite', appTeaserBadge='Appli gratuite', appTeaserTitle="CanImmiKit : l'appli de votre projet d'immigration",
+    appTeaserText="Tirages Entrée express, délais d'IRCC, TCF et TEF, examen de citoyenneté.", appTeaserCta="Découvrir l'appli",
     teaserLabel='Outil gratuit', teaserTitle="Quel programme d'immigration pour vous&nbsp;?",
     teaserText='Quelques questions, des pistes à explorer tout de suite.', teaserCta='Faire le test', teaserClose='Fermer',
     heroQuiz='Quel programme pour vous ? Faites le test gratuit',
 )
 T['en'].update(
+    appTeaserLabel='Free app', appTeaserBadge='Free app', appTeaserTitle='CanImmiKit: the app for your immigration project',
+    appTeaserText='Express Entry draws, IRCC processing times, TCF and TEF practice, citizenship test.', appTeaserCta='Discover the app',
     teaserLabel='Free tool', teaserTitle='Which immigration program could fit you?',
     teaserText='A few questions, pathways to explore right away.', teaserCta='Take the test', teaserClose='Close',
     heroQuiz='Which program could fit you? Take the free test',

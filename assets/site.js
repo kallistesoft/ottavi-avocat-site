@@ -75,12 +75,20 @@
   }
 })();
 
-// Free-tool teaser: slides in after 15 s or half a page, once per visitor. Only a "seen" flag is kept in the browser.
+// Teasers (free tool, CanImmiKit app): one box at a time, after 15 s or half a page, once per visitor per box.
+// The app box comes first; the free-tool box follows on a later visit. Only "seen" flags are kept in the browser.
 (function () {
-  var box = document.querySelector('.quiz-teaser');
-  if (!box || window.self !== window.top) return;
-  var KEY = 'ottavi-quiz-teaser';
-  try { if (localStorage.getItem(KEY)) return; } catch (e) { /* storage blocked: show it, but only this page view */ }
+  if (window.self !== window.top) return;
+  var boxes = [['.app-teaser', 'ottavi-app-teaser'], ['.quiz-teaser:not(.app-teaser)', 'ottavi-quiz-teaser']];
+  var box = null, KEY = '';
+  for (var i = 0; i < boxes.length && !box; i++) {
+    var el = document.querySelector(boxes[i][0]);
+    if (!el) continue;
+    var seen = false;
+    try { seen = !!localStorage.getItem(boxes[i][1]); } catch (e) { /* storage blocked: show it, but only this page view */ }
+    if (!seen) { box = el; KEY = boxes[i][1]; }
+  }
+  if (!box) return;
   var remember = function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
   var shown = false;
   var show = function () {

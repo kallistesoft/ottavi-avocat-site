@@ -164,7 +164,7 @@ def quiz_teaser(lang, page):
     if page in ('quiz', 'auditWorker', 'ebookEmploi', 'canimmikit') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
         return ''
     t = T[lang]
-    return f'''
+    html_ = f'''
 <aside class="quiz-teaser" hidden aria-label="{t["teaserLabel"]}">
   <div class="quiz-teaser-text">
     <span class="free-badge on-dark">{t["freeBadge"]}</span>
@@ -173,7 +173,19 @@ def quiz_teaser(lang, page):
   </div>
   <a class="btn quiz-teaser-cta" href="{URL[lang]["quiz"]}">{t["teaserCta"]}</a>
   <button type="button" class="quiz-teaser-close" aria-label="{t["teaserClose"]}">{ico("close", 18)}</button>
+</aside>
+<aside class="quiz-teaser app-teaser" hidden aria-label="{t["appTeaserLabel"]}">
+  <div class="quiz-teaser-text">
+    <span class="free-badge on-dark">{t["appTeaserBadge"]}</span>
+    <strong>{t["appTeaserTitle"]}</strong>
+    <span>{t["appTeaserText"]}</span>
+  </div>
+  <a class="btn quiz-teaser-cta" href="{URL['fr']['canimmikit'] if lang == 'fr' else URL[lang]['ressources'] + '#appli'}">{t["appTeaserCta"]}</a>
+  <button type="button" class="quiz-teaser-close" aria-label="{t["teaserClose"]}">{ico("close", 18)}</button>
 </aside>'''
+    if page == 'ressources':   # the Resources page already holds the CanImmiKit section
+        html_ = html_.split('<aside class="quiz-teaser app-teaser"')[0]
+    return html_
 
 
 def page_head(eyebrow, title, lead='', badge=''):
