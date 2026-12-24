@@ -27,12 +27,12 @@ ADDRESS = dict(street='236 Paint Horse Drive', city='Cochrane', region='AB', pos
 PAGES = ['home', 'services', 'guidesPdf', 'ressources', 'cabinet', 'contact']
 LEGAL_PAGES = ['cgv', 'privacy']
 # Reachable only by a link Me Poughon sends: noindex, not in the nav, the sitemap or robots-allowed paths.
-HIDDEN_PAGES = ['form', 'formRP', 'formHV', 'outil']
+HIDDEN_PAGES = ['form', 'formRP', 'formHV', 'formIEC', 'outil']
 # French only: no English version is generated.
-FR_ONLY = ['form', 'formRP', 'formHV', 'outil', 'ebookEmploi']
+FR_ONLY = ['form', 'formRP', 'formHV', 'formIEC', 'outil', 'ebookEmploi']
 URL = {
-    'fr': {'home': '/', 'services': '/services/', 'guidesPdf': '/guides-pdf/', 'ressources': '/ressources/', 'cabinet': '/cabinet/', 'contact': '/contact/', 'cgv': '/cgv/', 'privacy': '/confidentialite/', 'form': '/formulaire/mobilite-francophone/', 'formRP': '/formulaire/immigration-permanente/', 'formHV': '/formulaire/historique-voyages/', 'outil': '/outil/mobilite-francophone/'},
-    'en': {'home': '/en/', 'services': '/en/services/', 'guidesPdf': '/en/pdf-guides/', 'ressources': '/en/resources/', 'cabinet': '/en/firm/', 'contact': '/en/contact/', 'cgv': '/en/terms/', 'privacy': '/en/privacy/', 'form': '/en/', 'formRP': '/en/', 'formHV': '/en/', 'outil': '/en/'},
+    'fr': {'home': '/', 'services': '/services/', 'guidesPdf': '/guides-pdf/', 'ressources': '/ressources/', 'cabinet': '/cabinet/', 'contact': '/contact/', 'cgv': '/cgv/', 'privacy': '/confidentialite/', 'form': '/formulaire/mobilite-francophone/', 'formRP': '/formulaire/immigration-permanente/', 'formHV': '/formulaire/historique-voyages/', 'formIEC': '/formulaire/pvt-jeunes-professionnels/', 'outil': '/outil/mobilite-francophone/'},
+    'en': {'home': '/en/', 'services': '/en/services/', 'guidesPdf': '/en/pdf-guides/', 'ressources': '/en/resources/', 'cabinet': '/en/firm/', 'contact': '/en/contact/', 'cgv': '/en/terms/', 'privacy': '/en/privacy/', 'form': '/en/', 'formRP': '/en/', 'formHV': '/en/', 'formIEC': '/en/', 'outil': '/en/'},
 }
 T = {
     'fr': dict(
@@ -292,6 +292,11 @@ T['fr']['titles']['formHV'] = T['fr']['titles']['form']
 T['fr']['descs']['formHV'] = T['fr']['descs']['form']
 T['en']['titles']['formHV'] = T['en']['titles']['form']
 T['en']['descs']['formHV'] = T['en']['descs']['form']
+# Working Holiday / Young Professionals questionnaire (/formulaire/pvt-jeunes-professionnels/): same page, questions in assets/formulaire/form-def-iec.js.
+T['fr']['titles']['formIEC'] = T['fr']['titles']['form']
+T['fr']['descs']['formIEC'] = T['fr']['descs']['form']
+T['en']['titles']['formIEC'] = T['en']['titles']['form']
+T['en']['descs']['formIEC'] = T['en']['descs']['form']
 
 # Private tool page (/outil/mobilite-francophone/), French only: Me Poughon turns a client's questionnaire PDF into the filled IMM 5710 (in Canada) or IMM 1295 (outside Canada).
 T['fr']['titles']['outil'] = 'Mobilité francophone : IMM 5710 ou IMM 1295'

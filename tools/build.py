@@ -65,7 +65,7 @@ BRAND = ('<span class="brand-rule" aria-hidden="true"></span>'
 
 
 # Client questionnaires under /formulaire/.
-FORM_PAGES = ('form', 'formRP', 'formHV')
+FORM_PAGES = ('form', 'formRP', 'formHV', 'formIEC')
 
 
 def nav_keys(lang):
@@ -828,7 +828,7 @@ def quiz(lang):
 </section>'''
 
 
-BODY = {'quiz': quiz, 'home': home, 'services': services, 'auditWorker': audit_worker, 'ressources': ressources, 'cabinet': cabinet, 'contact': contact, 'form': form, 'formRP': lambda lang: form(lang, 'formRP'), 'formHV': lambda lang: form(lang, 'formHV'), 'outil': outil}
+BODY = {'quiz': quiz, 'home': home, 'services': services, 'auditWorker': audit_worker, 'ressources': ressources, 'cabinet': cabinet, 'contact': contact, 'form': form, 'formRP': lambda lang: form(lang, 'formRP'), 'formHV': lambda lang: form(lang, 'formHV'), 'formIEC': lambda lang: form(lang, 'formIEC'), 'outil': outil}
 
 # Scripts and styles of the hidden pages, after site.css/site.js.
 PAGE_ASSETS = {
@@ -837,6 +837,8 @@ PAGE_ASSETS = {
     'formRP': ['assets/formulaire/form.css', 'assets/formulaire/ircc-lists.js', 'assets/formulaire/form-def-rp.js', 'assets/formulaire/form.js'],
     # Travel and address history: same engine, its own questions.
     'formHV': ['assets/formulaire/form.css', 'assets/formulaire/ircc-lists.js', 'assets/formulaire/form-def-hv.js', 'assets/formulaire/form.js'],
+    # Working Holiday / Young Professionals: same engine, its own questions.
+    'formIEC': ['assets/formulaire/form.css', 'assets/formulaire/ircc-lists.js', 'assets/formulaire/form-def-iec.js', 'assets/formulaire/form.js'],
     'outil': ['assets/ircc/outil.css', 'assets/formulaire/vendor/pdf-lib.min.js', 'assets/formulaire/ircc-lists.js', 'assets/formulaire/form-def.js', 'assets/ircc/imm5710f.js',
               'assets/ircc/imm1295f.js', 'assets/ircc/imm5710-map.js', 'assets/ircc/imm1295-map.js', 'assets/ircc/outil.js'],
     # Free tool « Quel programme ? »: data file (questions, texts, rules) first, then the engine.
@@ -1428,7 +1430,7 @@ def render(lang, page):
 <script src="/assets/site.js?v={asset_version("assets/site.js")}" defer></script>{assets}
 {'' if hidden else structured_data(lang, page)}
 </head>
-<body class="page-{'form' if page in ('formRP', 'formHV') else page.split(':')[0]}">
+<body class="page-{'form' if page in ('formRP', 'formHV', 'formIEC') else page.split(':')[0]}">
 {header(lang, page)}
 <main id="main">
 {BODY[page](lang)}
