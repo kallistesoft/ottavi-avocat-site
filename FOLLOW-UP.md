@@ -176,3 +176,4 @@ Waiting on Me Poughon:
       avec nom et adresse du cabinet, désabonnement possible et lien vers /confidentialite/. N'ajouter à la liste que les personnes qui cochent.
       (LCAP, Loi 25, RGPD : à valider par Me Poughon.)
 - [ ] Page `/canimmikit/` (owner 2026-12-20): texts taken from the Google Play listing; Me Poughon to reread them. Add the screenshots of the app and the icon when available (not on the page yet).
+- [ ] Working Holiday / Young Professionals questionnaire (`/formulaire/pvt-jeunes-professionnels/`, 2026-12-24): Me Poughon reads the questions (wording follows IRCC, facts checked on canada.ca); confirm the age limits per country (not asked on the form, she checks eligibility with the client) and the portal link (`PORTAL` still empty)
