@@ -97,10 +97,10 @@
         lead: t('Répondez avec attention : toutes les informations doivent être strictement conformes à vos documents officiels. Ne nous donnez jamais le mot de passe de votre compte.', 'Answer carefully: every answer must match your official documents exactly. Never give us your account password.'),
         fields: [
           { id: 'category', type: 'radio', required: true, label: t('Quelle catégorie vous intéresse?', 'Which category interests you?'),
-            options: opts([['pvt', 'Vacances-travail : permis ouvert, sans offre d’emploi', 'Working Holiday: open permit, no job offer'],
+            options: opts([['pvt', 'PVT (Vacances-travail)', 'PVT (Working Holiday)'],
               ['jp', 'Jeunes professionnels : offre d’emploi au Canada liée à votre perfectionnement professionnel', 'Young Professionals: a job offer in Canada tied to your professional development'],
               ['unsure', 'Je ne sais pas encore', 'I do not know yet']]) },
-          yn('hasOffer', 'Avez-vous une offre d’emploi au Canada?', 'Do you have a job offer in Canada?', { showIf: { field: 'category', in: ['unsure'] } }),
+          yn('hasOffer', 'Avez-vous une offre d’emploi au Canada?', 'Do you have a job offer in Canada?', { showIf: { field: 'category', in: ['pvt', 'unsure'] }, hint: t('Elle n’est pas obligatoire pour le PVT, mais indiquez-la si vous en avez une.', 'It is not required for the Working Holiday permit, but tell us if you have one.') }),
           { id: 'statusNote', type: 'note', text: t('Les conditions (âge, pays, nombre de places) dépendent de votre pays de citoyenneté. Me Poughon vérifie votre admissibilité avec vous.', 'The conditions (age, country, number of places) depend on your country of citizenship. Ms. Poughon will check your eligibility with you.') },
           { id: 'stage', type: 'radio', required: true, label: t('Où en êtes-vous?', 'Where are you in the process?'),
             options: opts([['none', 'Je n’ai pas encore créé de profil', 'I have not created a profile yet'],
@@ -148,6 +148,24 @@
           address('home', t('Adresse résidentielle actuelle', 'Current residential address'), { field: 'sameAddress', in: ['N'] }),
           { id: 'phone', type: 'tel', required: true, autocomplete: 'tel', label: t('Téléphone cellulaire (avec l’indicatif du pays)', 'Mobile phone (with the country code)') },
           { id: 'email', type: 'email', required: true, autocomplete: 'email', label: t('Adresse courriel', 'Email address') }
+        ]
+      },
+      {
+        id: 'adresses',
+        title: t('Adresses des dix dernières années', 'Addresses of the past ten years'),
+        fields: [
+          { id: 'addrNote', type: 'note',
+            text: t('Toutes les adresses où vous avez habité au cours des dix dernières années, ou depuis votre dix-huitième anniversaire, selon l’éventualité la plus récente. Ne laissez aucun espace vide : la plus récente en premier, sans période manquante.',
+              'Every address where you have lived in the past ten years, or since your 18th birthday, whichever is more recent. Leave no gap: most recent first, with no missing period.') },
+          {
+            id: 'addresses', type: 'repeat', min: 1, max: 30,
+            label: t('Adresse', 'Address'), add: t('Ajouter une adresse', 'Add an address'),
+            fields: [
+              date('since', 'Depuis quand (année, mois, jour)', 'Since when (year, month, day)', { notFuture: true }),
+              { id: 'address', type: 'textarea', required: true, label: t('Adresse complète', 'Full address'),
+                hint: t('Numéro, rue, appartement, ville, province, état ou région, code postal et pays.', 'Number, street, apartment, city, province, state or region, postal code and country.') }
+            ]
+          }
         ]
       },
       {
@@ -207,7 +225,7 @@
       {
         id: 'parcours',
         title: t('Études et activités', 'Studies and activities'),
-        lead: t('Toutes vos activités depuis 10 ans (ou depuis vos 18 ans), la plus récente en premier : emplois rémunérés ou non, stages, études, recherche d’emploi, inactivité. Aucune période ne doit manquer.', 'All your activities over the past 10 years (or since you turned 18), most recent first: paid or unpaid jobs, internships, studies, job search, inactivity. No period may be missing.'),
+        lead: t('Toutes vos activités depuis 10 ans (ou depuis vos 18 ans), la plus récente en premier : emplois rémunérés ou non, stages, études, recherche d’emploi, inactivité, périodes de voyage. Aucune période ne doit manquer : indiquez aussi toutes les absences et les dates de voyage.', 'All your activities over the past 10 years (or since you turned 18), most recent first: paid or unpaid jobs, internships, studies, job search, inactivity, travel periods. No period may be missing: include all absences and travel dates.'),
         fields: [
           { id: 'eduLevel', type: 'select', required: true, label: t('Plus haut niveau d’études atteint', 'Highest level of education'),
             options: opts([['secondary', 'Études secondaires', 'Secondary school'], ['trade', 'Formation professionnelle ou technique', 'Vocational or technical training'], ['bachelor', 'Licence ou baccalauréat', 'Bachelor’s degree'],
@@ -221,10 +239,10 @@
         id: 'offre',
         title: t('Offre d’emploi au Canada', 'Job offer in Canada'),
         fields: [
-          { id: 'offerNone', type: 'note', showIf: { field: 'category', in: ['pvt'] }, text: t('Le permis ouvert Vacances-travail ne demande pas d’offre d’emploi : cette section ne vous concerne pas, passez à la suivante.', 'The open Working Holiday permit does not need a job offer: this section does not apply to you, go to the next one.') },
+          { id: 'offerNone', type: 'note', showIf: { field: 'hasOffer', in: ['N'] }, text: t('Vous n’avez pas d’offre d’emploi : cette section ne vous concerne pas, passez à la suivante.', 'You have no job offer: this section does not apply to you, go to the next one.') },
           { id: 'offerBox', type: 'group', label: t('Votre offre d’emploi', 'Your job offer'), showIf: [CAT, { field: 'hasOffer', in: ['Y'] }],
             fields: [
-              { id: 'offerNote', type: 'note', text: t('Pour la catégorie Jeunes professionnels, l’emploi doit être rémunéré, contribuer à votre perfectionnement professionnel et respecter les normes d’emploi de la province.', 'For the Young Professionals category, the job must be paid, contribute to your professional development and meet the province’s employment standards.') },
+              { id: 'offerNote', type: 'note', text: t('Pour la catégorie Jeunes professionnels, l’offre est obligatoire et l’emploi doit être rémunéré, contribuer à votre perfectionnement professionnel et respecter les normes d’emploi de la province.', 'For the Young Professionals category, the offer is required and the job must be paid, contribute to your professional development and meet the province’s employment standards.') },
             txt('employer', 'Nom de l’employeur', 'Employer’s name'),
             txt('employerContact', 'Personne-ressource (nom et poste)', 'Contact person (name and position)'),
             { id: 'employerEmail', type: 'email', required: true, label: t('Courriel de l’employeur', 'Employer’s email') },
