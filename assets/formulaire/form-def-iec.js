@@ -97,10 +97,10 @@
         lead: t('Répondez avec attention : toutes les informations doivent être strictement conformes à vos documents officiels. Ne nous donnez jamais le mot de passe de votre compte.', 'Answer carefully: every answer must match your official documents exactly. Never give us your account password.'),
         fields: [
           { id: 'category', type: 'radio', required: true, label: t('Quelle catégorie vous intéresse?', 'Which category interests you?'),
-            options: opts([['pvt', 'Vacances-travail : permis ouvert, sans offre d’emploi', 'Working Holiday: open permit, no job offer'],
+            options: opts([['pvt', 'PVT (Vacances-travail)', 'PVT (Working Holiday)'],
               ['jp', 'Jeunes professionnels : offre d’emploi au Canada liée à votre perfectionnement professionnel', 'Young Professionals: a job offer in Canada tied to your professional development'],
               ['unsure', 'Je ne sais pas encore', 'I do not know yet']]) },
-          yn('hasOffer', 'Avez-vous une offre d’emploi au Canada?', 'Do you have a job offer in Canada?', { showIf: { field: 'category', in: ['pvt', 'unsure'] }, hint: t('Elle n’est pas obligatoire pour le permis Vacances-travail, mais indiquez-la si vous en avez une.', 'It is not required for the Working Holiday permit, but tell us if you have one.') }),
+          yn('hasOffer', 'Avez-vous une offre d’emploi au Canada?', 'Do you have a job offer in Canada?', { showIf: { field: 'category', in: ['pvt', 'unsure'] }, hint: t('Elle n’est pas obligatoire pour le PVT, mais indiquez-la si vous en avez une.', 'It is not required for the Working Holiday permit, but tell us if you have one.') }),
           { id: 'statusNote', type: 'note', text: t('Les conditions (âge, pays, nombre de places) dépendent de votre pays de citoyenneté. Me Poughon vérifie votre admissibilité avec vous.', 'The conditions (age, country, number of places) depend on your country of citizenship. Ms. Poughon will check your eligibility with you.') },
           { id: 'stage', type: 'radio', required: true, label: t('Où en êtes-vous?', 'Where are you in the process?'),
             options: opts([['none', 'Je n’ai pas encore créé de profil', 'I have not created a profile yet'],
