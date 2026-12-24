@@ -225,7 +225,7 @@
       {
         id: 'parcours',
         title: t('Études et activités', 'Studies and activities'),
-        lead: t('Toutes vos activités depuis 10 ans (ou depuis vos 18 ans), la plus récente en premier : emplois rémunérés ou non, stages, études, recherche d’emploi, inactivité. Aucune période ne doit manquer.', 'All your activities over the past 10 years (or since you turned 18), most recent first: paid or unpaid jobs, internships, studies, job search, inactivity. No period may be missing.'),
+        lead: t('Toutes vos activités depuis 10 ans (ou depuis vos 18 ans), la plus récente en premier : emplois rémunérés ou non, stages, études, recherche d’emploi, inactivité, périodes de voyage. Aucune période ne doit manquer : indiquez aussi toutes les absences et les dates de voyage.', 'All your activities over the past 10 years (or since you turned 18), most recent first: paid or unpaid jobs, internships, studies, job search, inactivity, travel periods. No period may be missing: include all absences and travel dates.'),
         fields: [
           { id: 'eduLevel', type: 'select', required: true, label: t('Plus haut niveau d’études atteint', 'Highest level of education'),
             options: opts([['secondary', 'Études secondaires', 'Secondary school'], ['trade', 'Formation professionnelle ou technique', 'Vocational or technical training'], ['bachelor', 'Licence ou baccalauréat', 'Bachelor’s degree'],
@@ -260,29 +260,6 @@
             txt('offerNo', 'Numéro d’offre d’emploi', 'Job offer number', { showIf: yes('offerFiled'), pattern: '^[Aa][0-9]{7}$',
               patternMsg: t('La lettre A suivie de 7 chiffres, par exemple A1234567.', 'The letter A followed by 7 digits, for example A1234567.'),
               hint: t('Votre employeur vous le remet une fois l’offre déposée.', 'Your employer gives it to you once the offer is filed.') })
-            ]
-          }
-        ]
-      },
-      {
-        id: 'voyages',
-        title: t('Voyages des dix dernières années', 'Travel in the past ten years'),
-        fields: [
-          yn('travelYN',
-            'Vous et, s’il y a lieu, les membres de votre famille avez-vous voyagé hors de votre pays d’origine ou de résidence au cours des dix dernières années (ou depuis votre 18e anniversaire, s’il a eu lieu il y a moins de dix ans)?',
-            'Have you and, if applicable, your family members travelled outside your country of origin or residence in the past ten years (or since your 18th birthday, if it was less than ten years ago)?'),
-          { id: 'travelNote', type: 'note', showIf: { field: 'travelYN', in: ['Y'] },
-            text: t('Incluez tous les voyages : tourisme, affaires, formation, etc. Un voyage par ligne.', 'Include every trip: tourism, business, training, etc. One trip per entry.') },
-          {
-            id: 'trips', type: 'repeat', min: 1, max: 80, showIf: { field: 'travelYN', in: ['Y'] },
-            label: t('Voyage', 'Trip'), add: t('Ajouter un voyage', 'Add a trip'),
-            fields: [
-              txt('who', 'Qui a voyagé?', 'Who travelled?', { hint: t('« Moi », ou le prénom et le nom du membre de la famille.', '“Me”, or the family member’s first and last name.') }),
-              date('from', 'De (année, mois, jour)', 'From (year, month, day)', { notFuture: true }),
-              date('to', 'À (année, mois, jour)', 'To (year, month, day)', { notFuture: true, notBefore: 'from' }),
-              { id: 'country', type: 'select', list: 'Country', required: true, label: t('Pays de la visite', 'Country visited') },
-              txt('city', 'Ville ou région de la visite', 'City or region visited'),
-              txt('purpose', 'Objet du voyage', 'Purpose of the trip', { hint: t('Par exemple : tourisme, affaires, formation, visite à la famille.', 'For example: tourism, business, training, visiting family.') })
             ]
           }
         ]
