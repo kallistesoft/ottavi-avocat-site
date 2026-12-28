@@ -1,0 +1,36 @@
+{
+ "slug": "delais-traitement-ircc-verifier-etat-demande",
+ "date": "2026-12-28",
+ "seoTitle": "Délais IRCC : vérifier l'état de sa demande",
+ "title": "Délais de traitement IRCC : comment vérifier l'état de votre demande",
+ "description": "Permis de travail, résidence permanente, Entrée express : où consulter les délais de traitement d'IRCC et comment suivre l'état de votre demande, selon le gouvernement du Canada.",
+ "body": [
+  "Vous avez déposé une demande de permis de travail ou de résidence permanente et vous vous demandez combien de temps elle va prendre ? Voici où trouver l'information officielle.",
+  {
+   "h": "Consulter les délais de traitement"
+  },
+  "Le délai varie selon le type de demande. Il est aussi différent si la demande est faite au Canada ou à l'étranger. IRCC met ces délais à jour régulièrement : il est utile de les revérifier de temps en temps. Vous les trouvez sur la page officielle « Vérifier les délais de traitement ».",
+  {
+   "h": "Suivre l'état de votre demande"
+  },
+  [
+   "L'outil « État de la demande du client » est mis à jour tous les jours. Il demande les numéros qui figurent sur vos documents (IUC ou numéro de demande).",
+   "Votre compte sécurisé IRCC permet aussi de suivre l'état de la demande et de recevoir des messages.",
+   "Vous pouvez vérifier l'état seulement après avoir reçu votre accusé de réception. Le courriel de confirmation de soumission n'en est pas un."
+  ],
+  {
+   "h": "À retenir"
+  },
+  "Les délais affichés sont des estimations : ils peuvent changer. Les changements d'adresse ou de coordonnées envoyés par la poste ne sont pas pris en compte, utilisez le formulaire Web ou votre compte. Pour une situation précise, référez-vous toujours aux pages officielles d'IRCC."
+ ],
+ "sources": [
+  [
+   "IRCC : combien de temps durera le traitement de ma demande de permis de travail ?",
+   "https://ircc.canada.ca/francais/centre-aide/reponse.asp?qnum=170&top=17"
+  ],
+  [
+   "IRCC : comment vérifier l'état de votre demande",
+   "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/demande/verifier-etat.html"
+  ]
+ ]
+}
