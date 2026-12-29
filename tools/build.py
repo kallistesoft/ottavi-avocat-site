@@ -17,7 +17,7 @@ import subprocess
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 import guides as G
 from actus import ARTICLES, body_html, date_fr
-from content import (PORTAL, CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, NEWSLETTER, OFFER_PAGES, PAGES,
+from content import (PORTAL, CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, COACHING_BOOKING, MASTERCLASS_ORDER, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 G.register(T, URL, OFFER_PAGES)
@@ -122,6 +122,8 @@ def footer(lang, page=''):
     # On the services and worker audit pages the phone bar sells the audit; elsewhere it books a consultation.
     book = (f'<a class="btn btn-primary" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>' if page in ('services', 'auditWorker')
             else f'<a class="btn btn-primary" href="{EBOOK_EMPLOI or u["contact"]}" rel="noopener">Obtenir le guide</a>' if page == 'ebookEmploi'
+            else f'<a class="btn btn-primary" href="{MASTERCLASS_ORDER}" rel="noopener">Réserver ma place</a>' if page == 'masterclass'
+            else f'<a class="btn btn-primary" href="{COACHING_BOOKING}" rel="noopener">Réserver</a>' if page == 'coaching'
             else f'<a class="btn btn-primary" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>')
     # On the worker audit page the other button books a consultation instead of linking to the audit.
     second = (f'<a class="btn btn-ghost" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>' if page == 'auditWorker'
@@ -161,7 +163,7 @@ def footer(lang, page=''):
 
 def quiz_teaser(lang, page):
     """Discreet CanImmiKit box: slides in after a delay or half a page, once per visitor (assets/site.js). The free-tool box was retired (owner, 2026-12-20)."""
-    if page in ('quiz', 'auditWorker', 'ebookEmploi', 'canimmikit', 'relecture') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
+    if page in ('quiz', 'auditWorker', 'ebookEmploi', 'canimmikit', 'relecture', 'masterclass', 'coaching') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
         return ''
     t = T[lang]
     html_ = f'''
@@ -1156,6 +1158,118 @@ def relecture_page(lang):
 BODY['relecture'] = relecture_page
 
 
+def masterclass_page(lang):
+    """Masterclass « Comprendre l'argent au Canada » (French only). Educational session: no financial advice, no product."""
+    btn = f'<a class="btn btn-primary btn-lg" href="{MASTERCLASS_ORDER}" rel="noopener">Réserver ma place</a>'
+    notice = ("Cette séance est strictement éducative et informative. Elle explique le fonctionnement de la banque, du crédit, de l'épargne et de l'immobilier au Canada. "
+              "Elle ne constitue ni un conseil financier personnalisé, ni une recommandation d'achat ou de vente de produits, ni un conseil fiscal, juridique ou d'immigration.")
+    modules = [('money', "Poser ses bases bancaires", "Compte chèques, frais, virements Interac, cartes de débit et de crédit, et les pièges des premiers mois."),
+               ('shield', "La cote de crédit", "Ce qui fait monter ou descendre la cote, et comment louer un logement ou obtenir un forfait sans historique canadien."),
+               ('doc', "Épargne et comptes enregistrés", "La logique des comptes enregistrés et l'épargne de précaution."),
+               ('clock', "La retraite", "Les régimes publics, les régimes de l'employeur, l'épargne individuelle et ce qu'il faut vérifier dans un contrat de travail."),
+               ('search', "Acheter une maison", "Mise de fonds, assurance prêt hypothécaire, frais de clôture et ce que la banque regarde avant de prêter."),
+               ('compass', "Synthèse et questions", "Un ordre de priorités pour réfléchir, puis vos questions générales, sans étude de dossier individuel.")]
+    cards = ''.join(f'<li class="eb-rv" style="--d:{i % 3 * 90}ms">{ico(k, 30)}<div><h3>{i + 1}. {h}</h3><p>{p}</p></div></li>' for i, (k, h, p) in enumerate(modules))
+    faq = [("À qui s'adresse la masterclass ?", "À toute personne au Canada qui veut comprendre comment l'argent fonctionne : Canadiens, résidents et nouveaux arrivants, ainsi qu'aux personnes qui préparent leur installation."),
+           ("Faut-il déjà avoir un compte bancaire ou un historique de crédit au Canada ?", "Non. La séance part du début."),
+           ("Puis-je poser des questions sur ma situation ?", "Les questions sur le fonctionnement des règles sont bienvenues. L'analyse d'une situation individuelle relève d'un professionnel accrédité."),
+           ("L'intervenant est-il conseiller financier ?", "Non. Il n'est pas accrédité en conseil financier. Il explique comment les mécanismes fonctionnent et ne recommande aucun produit."),
+           ("Comment accéder à la séance ?", "Elle se tient en direct sur Teams. Le lien vous sera envoyé par courriel quelques jours avant la masterclass."),
+           ("Combien de temps dure la séance ?", "Entre 60 et 75 minutes, dont un temps de questions."),
+           ("Quel est le tarif ?", "50 $ CAD + taxes en prévente jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes."),
+           ("Puis-je annuler mon inscription ?", "Oui. Jusqu'au 16 janvier 2027 inclus, vous êtes remboursé intégralement. Ensuite, seuls les frais réellement engagés et la valeur des services déjà rendus sont retenus. Une fois la séance tenue, le prix n'est pas remboursé. Écrivez à contact@vpavocat.com."),
+           ("Quand a lieu la séance ?", "Le samedi 23 janvier 2027 à 12 h, heure de Cochrane (Alberta), soit 13 h à Montréal et Toronto et 19 h à Paris."),
+           ("Et si je ne peux pas être là en direct ?", "Un replay sera proposé en option payante. Nous en préparons encore la formule et vous communiquerons ses modalités et son tarif très bientôt.")]
+    faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in faq)
+    return f"""<section class="hero eb-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow eb-in" style="--d:0ms">Masterclass en ligne · Samedi 23 janvier 2027 à 12 h (Cochrane)</span>
+      <h1 class="eb-in" style="--d:80ms">L'argent au Canada : <em>les règles que personne ne vous explique</em></h1>
+      <p class="lead eb-in" style="--d:140ms"><strong>Banque, crédit, épargne et achat d'une maison.</strong></p>
+      <p class="lead eb-in" style="--d:160ms">Que vous viviez ici depuis toujours ou que vous veniez d'arriver, les règles de l'argent sont rarement expliquées clairement. Au Canada, le crédit ouvre des portes, les comptes enregistrés ont leur propre logique fiscale et la banque étudie votre dossier de près avant de vous prêter. Cette masterclass vous donne la carte du terrain.</p>
+      <p class="lead eb-in" style="--d:220ms"><strong>Prévente : 50 $ CAD + taxes</strong> jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes.</p>
+      <div class="btn-row eb-in" style="--d:260ms">{btn}</div>
+      <ul class="eb-trust eb-in" style="--d:340ms"><li>{ico("check", 16)}60 à 75 minutes</li><li>{ico("check", 16)}En direct sur Teams, en français</li><li>{ico("check", 16)}Aucun produit vendu ni recommandé</li></ul>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <p class="callout"><strong>Cadre de la masterclass.</strong> {notice}</p>
+    {section_head("Au programme", "Six modules pour bien démarrer au Canada", center=True)}
+    <ul class="eb-grid">{cards}</ul>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap legal">
+    <h2>L'intervenant</h2>
+    <p><strong>Jean-François Poughon</strong>, développeur, vulgarise la mécanique financière au Canada. Il n'est pas accrédité en conseil financier : la séance explique les règles, elle ne vous dit pas où placer votre argent.</p>
+    <h2>Questions fréquentes</h2>
+    <div class="faq">{faqh}</div>
+  </div>
+</section>
+<section class="section dark eb-buy">
+  <div class="wrap eb-buy-in eb-rv">
+    <h2>Rendez-vous le samedi 23 janvier 2027 à 12 h</h2>
+    <p class="lead">Heure de Cochrane (Alberta), en direct sur Teams. Le lien vous sera envoyé par courriel quelques jours avant la masterclass. Prévente à 50 $ CAD + taxes jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes.</p>
+    <p class="lead">Un empêchement ? Un replay payant sera proposé : nous vous en dirons plus très bientôt.</p>
+    <div class="btn-row">{btn}</div>
+    <p class="fine disclaimer">{notice}</p>
+  </div>
+</section>"""
+
+
+BODY['masterclass'] = masterclass_page
+
+
+def coaching_page(lang):
+    """Coaching « S'installer au Canada » (French only). Settling-in help: no immigration advice, no personal financial advice."""
+    btn = f'<a class="btn btn-primary btn-lg" href="{COACHING_BOOKING}" rel="noopener">Réserver mon coaching</a>'
+    notice = ("Aucun conseil en immigration n'est donné pendant ce coaching : pour ce volet, il faut réserver une Consultation Stratégique. "
+              "Le volet financier reste une information générale, sans conseil personnalisé.")
+    topics = [('compass', "Choisir sa province", "Comparer les provinces selon votre métier, votre famille et votre budget."),
+              ('clock', "Avant le départ", "Les documents et les démarches à préparer depuis votre pays."),
+              ('check', "À l'arrivée", "Les premières démarches à faire une fois au Canada."),
+              ('search', "Logement, emploi, école", "Où chercher, ce qui est demandé et dans quel ordre avancer."),
+              ('money', "Le plan financier", "Les grands postes à prévoir et le fonctionnement des règles, à titre d'information.")]
+    cards = ''.join(f'<li class="eb-rv" style="--d:{i % 3 * 90}ms">{ico(k, 30)}<div><h3>{h}</h3><p>{p}</p></div></li>' for i, (k, h, p) in enumerate(topics))
+    faq = [("Quel est le tarif ?", "150 $ CAD pour une heure. Pour les résidents du Canada, les taxes applicables sont facturées ensuite. Aucune taxe si vous résidez hors du Canada."),
+           ("Quand ont lieu les séances ?", "Le samedi et le dimanche à 12 h, heure de Cochrane (Alberta)."),
+           ("Comment se déroule la séance ?", "En français, sur Teams, pendant une heure."),
+           ("J'ai une question sur mon permis ou ma résidence permanente.", f'Elle relève de la <a href="{CALENDLY}" rel="noopener">Consultation Stratégique</a>, et non de ce coaching.')]
+    faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in faq)
+    return f"""<section class="hero eb-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow eb-in" style="--d:0ms">Coaching individuel · 1 h sur Teams</span>
+      <h1 class="eb-in" style="--d:80ms">S'installer au Canada : <em>arrivez avec un plan</em></h1>
+      <p class="lead eb-in" style="--d:160ms">Choix de la province, démarches, logement, emploi, école et budget : une heure pour mettre vos idées dans l'ordre et savoir par quoi commencer.</p>
+      <p class="lead eb-in" style="--d:220ms"><strong>150 $ CAD</strong> l'heure.</p>
+      <div class="btn-row eb-in" style="--d:260ms">{btn}</div>
+      <ul class="eb-trust eb-in" style="--d:340ms"><li>{ico("check", 16)}Samedi et dimanche à 12 h (Cochrane)</li><li>{ico("check", 16)}En français</li></ul>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <p class="callout"><strong>À savoir.</strong> {notice}</p>
+    {section_head("Au programme", "Ce que nous préparons ensemble", center=True)}
+    <ul class="eb-grid">{cards}</ul>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap legal">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">{faqh}</div>
+    <div class="btn-row">{btn}</div>
+  </div>
+</section>"""
+
+
+BODY['coaching'] = coaching_page
+
+
 def guides_pdf(lang):
     """Paid PDF guides, one card each (the free resources stay on the Resources page)."""
     t, u = T[lang], URL[lang]
@@ -1333,6 +1447,16 @@ def structured_data(lang, page):
         graph.append({'@type': 'NewsArticle', 'headline': a['title'], 'description': a['description'], 'datePublished': a['date'],
                       'inLanguage': lang, 'image': f'{SITE}/assets/og-{lang}.jpg', 'mainEntityOfPage': SITE + u[page],
                       'author': {'@id': f'{SITE}/#lawyer'}, 'publisher': {'@id': f'{SITE}/#firm'}})
+    elif page == 'masterclass':
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Masterclass', 'item': SITE + u[page]},
+        ]})
+    elif page == 'coaching':
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Coaching installation', 'item': SITE + u[page]},
+        ]})
     elif page == 'relecture':
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},

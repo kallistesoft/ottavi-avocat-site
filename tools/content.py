@@ -504,6 +504,18 @@ T['fr']['descs']['relecture'] = ("Faites relire votre profil Entrée express ava
 T['en']['titles']['relecture'] = T['fr']['titles']['relecture']
 T['en']['descs']['relecture'] = T['fr']['descs']['relecture']
 
+# Masterclass page (/masterclass-argent-au-canada/, owner 2026-12-28), French only. The buttons lead to her systeme.io order page (50 $ until 15 January 2027, then 70 $).
+OFFER_PAGES.append('masterclass')
+FR_ONLY.append('masterclass')
+URL['fr']['masterclass'] = '/masterclass-argent-au-canada/'
+URL['en']['masterclass'] = '/en/'
+MASTERCLASS_ORDER = 'https://a5c6-contact.systeme.io/commande-22ec70a7-9816d2e8-4c2465f6'
+T['fr']['titles']['masterclass'] = "L'argent au Canada : banque, crédit, maison"
+T['fr']['descs']['masterclass'] = ("Masterclass en ligne du 23 janvier 2027 pour les Canadiens et les nouveaux arrivants : compte bancaire, cote de crédit, épargne, retraite et achat d'une maison au Canada. "
+                                   "Séance éducative.")
+T['en']['titles']['masterclass'] = T['fr']['titles']['masterclass']
+T['en']['descs']['masterclass'] = T['fr']['descs']['masterclass']
+
 # Actualités (French only), one page per article in tools/actus/.
 from actus import ARTICLES
 
@@ -517,3 +529,14 @@ for _key, _title, _desc, _path in [('actualites', "Actualités de l'immigration 
     URL['en'][_key] = '/en/'
     T['fr']['titles'][_key] = T['en']['titles'][_key] = _title
     T['fr']['descs'][_key] = T['en']['descs'][_key] = _desc
+
+# Coaching « S'installer au Canada » (/coaching-installation-canada/, owner 2026-12-28), French only. No immigration advice.
+OFFER_PAGES.append('coaching')
+FR_ONLY.append('coaching')
+URL['fr']['coaching'] = '/coaching-installation-canada/'
+URL['en']['coaching'] = '/en/'
+COACHING_BOOKING = 'https://calendly.com/vanessa-poughon-avocat/coaching-s-installer-au-canada-1-h-150-taxes'
+T['fr']['titles']['coaching'] = "Coaching pour s'installer au Canada (1 h, 150 $)"
+T['fr']['descs']['coaching'] = ("Coaching d'une heure sur Teams pour préparer votre installation au Canada : choix de la province, démarches, logement, emploi, école et budget. 150 $ CAD + taxes.")
+T['en']['titles']['coaching'] = T['fr']['titles']['coaching']
+T['en']['descs']['coaching'] = T['fr']['descs']['coaching']

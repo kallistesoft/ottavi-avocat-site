@@ -58,6 +58,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/relecture-dossier-entree-express/"/>
   </url>
   <url>
+    <loc>https://www.ottavilawfirm.com/masterclass-argent-au-canada/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/masterclass-argent-au-canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/masterclass-argent-au-canada/"/>
+  </url>
+  <url>
     <loc>https://www.ottavilawfirm.com/actualites/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/actualites/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/actualites/"/>
@@ -156,6 +161,11 @@
     <loc>https://www.ottavilawfirm.com/actualites/eimt-suspension-permis-de-travail-traitement-simplifie/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/actualites/eimt-suspension-permis-de-travail-traitement-simplifie/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/actualites/eimt-suspension-permis-de-travail-traitement-simplifie/"/>
+  </url>
+  <url>
+    <loc>https://www.ottavilawfirm.com/coaching-installation-canada/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/coaching-installation-canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/coaching-installation-canada/"/>
   </url>
   <url>
     <loc>https://www.ottavilawfirm.com/guides/mobilite-francophone/</loc>
