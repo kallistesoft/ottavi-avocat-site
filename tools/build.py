@@ -782,45 +782,61 @@ def ressources(lang):
 
 
 def story_section(lang):
-    """« Notre histoire » and who does what (owner, 2026-12-28). Jean-François gives no legal, immigration or investment advice."""
+    """Family project and complete support (owner, 2026-12-28)."""
+    u = URL['fr']
     if lang == 'fr':
-        return f'''<section class="section tint" id="notre-histoire">
-  <div class="wrap legal">
-    <h2>Notre histoire : de la France au Canada, en famille</h2>
-    <p>Nous sommes arrivés de France au Canada en 2019, avec notre enfant de 3 ans. Après six ans au Québec, nous nous sommes établis en Alberta, à Cochrane. S'installer au Canada en famille, repartir sur de nouvelles bases, comprendre un nouveau système bancaire : ce parcours, nous l'avons vécu.</p>
-    <h2>À chacun sa compétence</h2>
-    <div class="role-card">
-      <h3>Droit et immigration</h3>
-      <p><strong>Me Vanessa Poughon</strong>, avocate en immigration canadienne (Barreau du Québec) : le volet juridique et les dossiers d'immigration.</p>
-    </div>
-    <div class="role-card">
-      <h3>Installation et culture financière</h3>
-      <p style="display:flex;align-items:center;gap:16px;text-align:left">
-        <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, coach en installation et culture financière canadienne, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
-        <a href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">Jean-François Poughon sur LinkedIn</a>
-      </p>
-      <p><strong>Jean-François Poughon</strong>, coach en installation et culture financière canadienne : il gère la logistique de la famille depuis notre arrivée au Canada. C'est lui qui anime le <a href="{URL["fr"]["coaching"]}">coaching « S'installer au Canada »</a> : choix de la province, démarches, logement, emploi et budget. Développeur, il gère aussi les outils numériques et les automatisations du cabinet. Passionné de finances et de placement, il s'occupe de ceux de la famille. Il partage son expérience, comme un mentor, sous forme d'information générale.</p>
-      <p>Jean-François n'est ni avocat ni consultant réglementé en immigration, et n'est pas accrédité en conseil financier. Il ne donne aucun conseil juridique, en immigration ou en placement. Toute question d'immigration relève de la <a href="{CALENDLY}" rel="noopener">consultation avec Me Poughon</a>.</p>
+        ident, eyebrow, title = 'notre-histoire', 'Un projet familial', "Un accompagnement complet, de l'immigration à l'installation"
+        intro = "Ottavi Law Firm est un projet familial. Arrivés de France en 2019 avec leur enfant, Vanessa et Jean-François Poughon ont vécu ce que vous préparez : les démarches d'immigration, puis l'installation. Le cabinet réunit les deux."
+        steps = [('Immigrer', 'La stratégie et le dossier d\'immigration, avec Me Poughon.', URL[lang]['services'], 'Voir les services'),
+                 ('S\'installer', 'Province, premières démarches, logement et emploi, en coaching avec Jean-François.', u['coaching'], 'Voir le coaching'),
+                 ('Comprendre', 'Le système financier canadien, en masterclass d\'information générale avec Jean-François.', u['masterclass'], 'Voir la masterclass')]
+    else:
+        ident, eyebrow, title = 'our-story', 'A family project', 'Complete support, from immigration to settlement'
+        intro = "Ottavi Law Firm is a family project. Having arrived from France in 2019 with their child, Vanessa and Jean-François Poughon have been through what you are preparing: the immigration process, then settling in. The firm brings the two together."
+        steps = [('Immigrate', 'Immigration strategy and file, with Vanessa Poughon.', URL[lang]['services'], 'See services'),
+                 ('Settle', 'Province, first steps, housing and work, in coaching with Jean-François (in French).', u['coaching'], 'See coaching'),
+                 ('Understand', 'The Canadian financial system, in a general-information masterclass with Jean-François (in French).', u['masterclass'], 'See the masterclass')]
+    cards = ''.join(f'''
+      <article class="role-card">
+        <h3>{name}</h3>
+        <p>{text}</p>
+        <a class="link-arrow" href="{href}">{cta}{ico("arrow", 18)}</a>
+      </article>''' for name, text, href, cta in steps)
+    return f'''<section class="section team" id="{ident}">
+  <div class="wrap">
+    {section_head(eyebrow, title, intro)}
+    <div class="role-grid">{cards}
     </div>
   </div>
 </section>'''
-    return f'''<section class="section tint" id="our-story">
-  <div class="wrap legal">
-    <h2>Our story: from France to Canada, as a family</h2>
-    <p>We arrived in Canada from France in 2019, with our 3-year-old child. After six years in Quebec, we settled in Cochrane, Alberta. Moving to Canada as a family, starting over, learning a new banking system: we have been through it ourselves.</p>
-    <h2>Two distinct roles</h2>
-    <div class="role-card">
-      <h3>Law and immigration</h3>
-      <p><strong>Vanessa Poughon</strong>, Canadian immigration lawyer (Barreau du Québec): all legal matters and immigration files.</p>
-    </div>
-    <div class="role-card">
-      <h3>Settlement and financial literacy</h3>
-      <p style="display:flex;align-items:center;gap:16px;text-align:left">
-        <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, settlement and Canadian financial literacy coach, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
-        <a href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">Jean-François Poughon on LinkedIn</a>
-      </p>
-      <p><strong>Jean-François Poughon</strong>, settlement and Canadian financial literacy coach: he has managed the family's logistics since we arrived in Canada. He runs the <a href="{URL["fr"]["coaching"]}">settlement coaching sessions</a> (in French): choosing a province, first steps, housing, work and budget. A developer, he also looks after the firm's digital tools and automations. Keen on finance and investing, he handles the family's. He shares his experience, like a mentor, as general information.</p>
-      <p>Jean-François is neither a lawyer nor a regulated immigration consultant, and holds no financial advice accreditation. He gives no legal, immigration or investment advice. All immigration questions belong to a <a href="{CALENDLY}" rel="noopener">consultation with Vanessa Poughon</a>.</p>
+
+
+def coach_section(lang):
+    """Jean-François, on the dark background (owner, 2026-12-28). He gives no legal, immigration or investment advice."""
+    u = URL['fr']
+    if lang == 'fr':
+        eyebrow, role = 'Installation et culture financière', 'Coach en installation et culture financière canadienne'
+        text = "Depuis l'arrivée au Canada, il gère la logistique de la famille, ses finances et ses placements. Développeur, il s'occupe aussi des outils numériques du cabinet. Il partage son expérience, comme un mentor, sous forme d'information générale."
+        note = "Jean-François n'est ni avocat ni consultant réglementé en immigration, et n'est pas accrédité en conseil financier. Il ne donne aucun conseil juridique, en immigration ou en placement."
+        cta, linkedin = 'Réserver un coaching', 'Jean-François Poughon sur LinkedIn'
+    else:
+        eyebrow, role = 'Settlement and financial literacy', 'Settlement and Canadian financial literacy coach'
+        text = "Since the family arrived in Canada, he has managed its logistics, finances and investments. A developer, he also looks after the firm's digital tools. He shares his experience, like a mentor, as general information."
+        note = "Jean-François is neither a lawyer nor a regulated immigration consultant, and holds no financial advice accreditation. He gives no legal, immigration or investment advice."
+        cta, linkedin = 'Book a coaching session (in French)', 'Jean-François Poughon on LinkedIn'
+    return f'''<section class="section dark team">
+  <div class="wrap lawyer">
+    <figure class="lawyer-photo round">
+      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, {role.lower()}, Ottavi Law Firm" width="480" height="480" loading="lazy">
+    </figure>
+    <div class="lawyer-text">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2>Jean-François Poughon</h2>
+      <p><strong class="hl">{role}</strong></p>
+      <p>{text}</p>
+      <p>{note}</p>
+      <p><a class="btn btn-primary" href="{u["coaching"]}">{cta}</a></p>
+      <p><a href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">{linkedin}</a></p>
     </div>
   </div>
 </section>'''
@@ -828,7 +844,7 @@ def story_section(lang):
 
 def cabinet(lang):
     t = T[lang]
-    bio = ''.join(f'<p>{b}</p>' for b in t['bio'][:-1])
+    bio = ''.join(f'<p>{b}</p>' for b in t['bio'][:2])
     areas = ''.join(f'<li>{a}</li>' for a in t['areas'])
     affiliations = ''.join(
         f'<li><img src="/assets/logos/{img}.png" alt="{alt}" width="{w}" height="{h}" loading="lazy"><p>{text}</p>'
@@ -836,7 +852,9 @@ def cabinet(lang):
         for img, alt, w, h, text, href in t['affiliations'])
     return f'''{page_head(t["nav"]["cabinet"], "Ottavi Law Firm : avocate en immigration canadienne" if lang == "fr" else "Ottavi Law Firm: Canadian immigration lawyer", t["cabinetLead"])}
 
-<section class="section">
+{story_section(lang)}
+
+<section class="section tint-light team">
   <div class="wrap lawyer">
     <figure class="lawyer-photo round">
       <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" fetchpriority="high">
@@ -845,16 +863,15 @@ def cabinet(lang):
       <span class="eyebrow">{t["specialty"]}</span>
       <h2>{"Me " if lang == "fr" else ""}Vanessa Poughon</h2>
       {bio}
-      <blockquote>{t["bio"][-1]}</blockquote>
       <h3 class="mini-title">{t["areasTitle"]}</h3>
       <ul class="pills">{areas}</ul>
     </div>
   </div>
 </section>
 
-{story_section(lang)}
+{coach_section(lang)}
 
-<section class="section tint">
+<section class="section">
   <div class="wrap">
     <dl class="facts">
       <div><dt>{t["barLabel"]}</dt><dd>{t["bar"]}<br><span class="muted">{t["notAlberta"]}</span></dd></div>
