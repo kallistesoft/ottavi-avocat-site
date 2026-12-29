@@ -504,6 +504,17 @@ T['fr']['descs']['relecture'] = ("Faites relire votre profil Entrée express ava
 T['en']['titles']['relecture'] = T['fr']['titles']['relecture']
 T['en']['descs']['relecture'] = T['fr']['descs']['relecture']
 
+# Masterclass page (/masterclass-argent-au-canada/, owner 2026-12-28), French only. Date and price not set yet: the button leads to the newsletter.
+OFFER_PAGES.append('masterclass')
+FR_ONLY.append('masterclass')
+URL['fr']['masterclass'] = '/masterclass-argent-au-canada/'
+URL['en']['masterclass'] = '/en/'
+T['fr']['titles']['masterclass'] = "Masterclass : comprendre l'argent au Canada, nouveaux arrivants"
+T['fr']['descs']['masterclass'] = ("Masterclass en ligne pour nouveaux arrivants : compte bancaire, cote de crédit, CELI, REER, CELIAPP, retraite et achat d'une maison au Canada. "
+                                   "Séance éducative.")
+T['en']['titles']['masterclass'] = T['fr']['titles']['masterclass']
+T['en']['descs']['masterclass'] = T['fr']['descs']['masterclass']
+
 # Actualités (French only), one page per article in tools/actus/.
 from actus import ARTICLES
 

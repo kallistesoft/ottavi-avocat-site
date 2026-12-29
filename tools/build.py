@@ -122,6 +122,7 @@ def footer(lang, page=''):
     # On the services and worker audit pages the phone bar sells the audit; elsewhere it books a consultation.
     book = (f'<a class="btn btn-primary" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>' if page in ('services', 'auditWorker')
             else f'<a class="btn btn-primary" href="{EBOOK_EMPLOI or u["contact"]}" rel="noopener">Obtenir le guide</a>' if page == 'ebookEmploi'
+            else f'<a class="btn btn-primary" href="{NEWSLETTER}" rel="noopener">Me prévenir</a>' if page == 'masterclass'
             else f'<a class="btn btn-primary" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>')
     # On the worker audit page the other button books a consultation instead of linking to the audit.
     second = (f'<a class="btn btn-ghost" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>' if page == 'auditWorker'
@@ -161,7 +162,7 @@ def footer(lang, page=''):
 
 def quiz_teaser(lang, page):
     """Discreet CanImmiKit box: slides in after a delay or half a page, once per visitor (assets/site.js). The free-tool box was retired (owner, 2026-12-20)."""
-    if page in ('quiz', 'auditWorker', 'ebookEmploi', 'canimmikit', 'relecture') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
+    if page in ('quiz', 'auditWorker', 'ebookEmploi', 'canimmikit', 'relecture', 'masterclass') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
         return ''
     t = T[lang]
     html_ = f'''
@@ -1156,6 +1157,64 @@ def relecture_page(lang):
 BODY['relecture'] = relecture_page
 
 
+def masterclass_page(lang):
+    """Masterclass « Comprendre l'argent au Canada » (French only). Educational session: no financial advice, no product."""
+    btn = f'<a class="btn btn-primary btn-lg" href="{NEWSLETTER}" rel="noopener">Être prévenu de l\'ouverture des inscriptions</a>'
+    notice = ("Cette séance est strictement éducative et informative. Elle explique le fonctionnement de la banque, du crédit, de l'épargne et de l'immobilier au Canada. "
+              "Elle ne constitue ni un conseil financier personnalisé, ni une recommandation d'achat ou de vente de produits, ni un conseil fiscal, juridique ou d'immigration.")
+    modules = [('money', "Poser ses bases bancaires", "Compte chèques, frais, virements Interac, cartes de débit et de crédit, et les pièges des premiers mois."),
+               ('shield', "La cote de crédit", "Equifax et TransUnion, ce qui fait monter ou descendre la cote, et comment louer un logement ou obtenir un forfait sans historique canadien."),
+               ('doc', "Épargne et comptes enregistrés", "La logique du CELI, du REER, du CELIAPP et du REEE, et l'épargne de précaution."),
+               ('clock', "La retraite", "Les régimes publics, les régimes de l'employeur, l'épargne individuelle et ce qu'il faut vérifier dans un contrat de travail."),
+               ('search', "Acheter une maison", "Mise de fonds, assurance prêt hypothécaire, frais de clôture et ce que la banque regarde avant de prêter."),
+               ('compass', "Synthèse et questions", "Un ordre de priorités pour réfléchir, puis vos questions générales, sans étude de dossier individuel.")]
+    cards = ''.join(f'<li class="eb-rv" style="--d:{i % 3 * 90}ms">{ico(k, 30)}<div><h3>{i + 1}. {h}</h3><p>{p}</p></div></li>' for i, (k, h, p) in enumerate(modules))
+    faq = [("À qui s'adresse la masterclass ?", "Aux nouveaux arrivants au Canada et aux personnes qui préparent leur installation."),
+           ("Faut-il déjà avoir un compte bancaire ou un historique de crédit au Canada ?", "Non. La séance part du début."),
+           ("Puis-je poser des questions sur ma situation ?", "Les questions sur le fonctionnement des règles sont bienvenues. L'analyse d'une situation individuelle relève d'un professionnel accrédité."),
+           ("L'intervenant est-il conseiller financier ?", "Non. Il n'est pas accrédité en conseil financier. Il explique comment les mécanismes fonctionnent et ne recommande aucun produit."),
+           ("Combien de temps dure la séance ?", "Entre 60 et 75 minutes, dont un temps de questions."),
+           ("Quels sont la date et le tarif ?", "Ils seront annoncés à l'ouverture des inscriptions.")]
+    faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in faq)
+    return f"""<section class="hero eb-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow eb-in" style="--d:0ms">Masterclass en ligne · Nouveaux arrivants</span>
+      <h1 class="eb-in" style="--d:80ms">Comprendre l'argent au Canada : <em>du premier compte à la maison</em></h1>
+      <p class="lead eb-in" style="--d:160ms">En Europe ou ailleurs, on apprend souvent à gérer son argent autour de l'épargne de précaution et du livret. Au Canada, les règles sont différentes : le crédit ouvre des portes, les comptes enregistrés ont leur propre logique fiscale et la banque étudie votre dossier de près avant de vous prêter. Cette masterclass vous donne la carte du terrain.</p>
+      <div class="btn-row eb-in" style="--d:260ms">{btn}</div>
+      <ul class="eb-trust eb-in" style="--d:340ms"><li>{ico("check", 16)}60 à 75 minutes</li><li>{ico("check", 16)}En français</li><li>{ico("check", 16)}Aucun produit vendu ni recommandé</li></ul>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <p class="callout"><strong>Cadre de la masterclass.</strong> {notice}</p>
+    {section_head("Au programme", "Six modules, des bases à la maison", center=True)}
+    <ul class="eb-grid">{cards}</ul>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap legal">
+    <h2>L'intervenant</h2>
+    <p>Développeur, il vulgarise la mécanique financière au Canada. Il n'est pas accrédité en conseil financier : la séance explique les règles, elle ne vous dit pas où placer votre argent.</p>
+    <h2>Questions fréquentes</h2>
+    <div class="faq">{faqh}</div>
+  </div>
+</section>
+<section class="section dark eb-buy">
+  <div class="wrap eb-buy-in eb-rv">
+    <h2>Les inscriptions ouvrent bientôt</h2>
+    <p class="lead">Abonnez-vous à notre infolettre pour recevoir la date et le tarif.</p>
+    <div class="btn-row">{btn}</div>
+    <p class="fine disclaimer">{notice}</p>
+  </div>
+</section>"""
+
+
+BODY['masterclass'] = masterclass_page
+
+
 def guides_pdf(lang):
     """Paid PDF guides, one card each (the free resources stay on the Resources page)."""
     t, u = T[lang], URL[lang]
@@ -1333,6 +1392,11 @@ def structured_data(lang, page):
         graph.append({'@type': 'NewsArticle', 'headline': a['title'], 'description': a['description'], 'datePublished': a['date'],
                       'inLanguage': lang, 'image': f'{SITE}/assets/og-{lang}.jpg', 'mainEntityOfPage': SITE + u[page],
                       'author': {'@id': f'{SITE}/#lawyer'}, 'publisher': {'@id': f'{SITE}/#firm'}})
+    elif page == 'masterclass':
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Masterclass', 'item': SITE + u[page]},
+        ]})
     elif page == 'relecture':
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
