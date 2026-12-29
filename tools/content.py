@@ -504,12 +504,13 @@ T['fr']['descs']['relecture'] = ("Faites relire votre profil Entrée express ava
 T['en']['titles']['relecture'] = T['fr']['titles']['relecture']
 T['en']['descs']['relecture'] = T['fr']['descs']['relecture']
 
-# Masterclass page (/masterclass-argent-au-canada/, owner 2026-12-28), French only. Date and price not set yet: the button leads to the newsletter.
+# Masterclass page (/masterclass-argent-au-canada/, owner 2026-12-28), French only. The buttons lead to her systeme.io order page (50 $ until 15 January 2027, then 70 $).
 OFFER_PAGES.append('masterclass')
 FR_ONLY.append('masterclass')
 URL['fr']['masterclass'] = '/masterclass-argent-au-canada/'
 URL['en']['masterclass'] = '/en/'
-T['fr']['titles']['masterclass'] = "Masterclass : argent au Canada et achat d'une maison"
+MASTERCLASS_ORDER = 'https://a5c6-contact.systeme.io/commande-22ec70a7-9816d2e8-f91b19fe'
+T['fr']['titles']['masterclass'] = "L'argent au Canada : banque, crédit, maison"
 T['fr']['descs']['masterclass'] = ("Masterclass en ligne du 23 janvier 2027 pour les Canadiens et les nouveaux arrivants : compte bancaire, cote de crédit, épargne, retraite et achat d'une maison au Canada. "
                                    "Séance éducative.")
 T['en']['titles']['masterclass'] = T['fr']['titles']['masterclass']
