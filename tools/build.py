@@ -1177,6 +1177,7 @@ def masterclass_page(lang):
            ("Comment accéder à la séance ?", "Elle se tient en direct sur Teams. Le lien vous sera envoyé par courriel quelques jours avant la masterclass."),
            ("Combien de temps dure la séance ?", "Entre 60 et 75 minutes, dont un temps de questions."),
            ("Quel est le tarif ?", "50 $ CAD + taxes en prévente jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes."),
+           ("Puis-je annuler mon inscription ?", "Oui. Jusqu'au 16 janvier 2027 inclus, vous êtes remboursé intégralement. Ensuite, seuls les frais réellement engagés et la valeur des services déjà rendus sont retenus. Une fois la séance tenue, le prix n'est pas remboursé. Écrivez à contact@vpavocat.com."),
            ("Quand a lieu la séance ?", "Le samedi 23 janvier 2027 à 12 h, heure de Cochrane (Alberta), soit 13 h à Montréal et Toronto et 19 h à Paris."),
            ("Et si je ne peux pas être là en direct ?", "Un replay sera proposé en option payante. Nous en préparons encore la formule et vous communiquerons ses modalités et son tarif très bientôt.")]
     faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in faq)

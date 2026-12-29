@@ -8,7 +8,7 @@ def todo(text):
     return f'<mark class="legal-todo">{text}</mark>'
 
 
-UPDATED = {'fr': 'Dernière mise à jour : 12 décembre 2026', 'en': 'Last updated: December 12, 2026'}
+UPDATED = {'fr': 'Dernière mise à jour : 28 décembre 2026', 'en': 'Last updated: December 28, 2026'}
 DRAFT_NOTE = {
     'fr': "<strong>Projet :</strong> ce document doit être validé par Me Poughon. Les passages surlignés sont à confirmer.",
     'en': "<strong>Draft:</strong> this document must be approved by Me Poughon. Highlighted passages need confirmation.",
@@ -24,6 +24,7 @@ LEGAL = {
             ("2. Les produits", [
                 "<strong>Audit Éclair (49 $ CAD + taxes) :</strong> questionnaire de 3 minutes, analyse personnelle de vos réponses et bilan détaillé : vos points forts, vos points faibles et les programmes ciblés.",
                 "<strong>Guide Express : immigrer en Alberta en 2026 (19,99 $ CAD + taxes) :</strong> guide numérique en PDF téléchargeable.",
+                "<strong>Masterclass « L'argent au Canada » (50 $ CAD + taxes jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes) :</strong> séance en direct sur Teams le 23 janvier 2027 à 12 h (heure de l'Alberta). Information générale seulement. Le lien est envoyé par courriel quelques jours avant la séance.",
                 "Les audits constituent une pré-évaluation d'éligibilité indicative sur la base de vos déclarations. Ils ne remplacent pas une consultation stratégique approfondie sur pièces et ne garantissent aucune décision des autorités d'immigration. Le guide est fourni à titre d'information générale et ne constitue pas un avis juridique personnalisé.",
             ]),
             ("3. Prix et paiement", [
@@ -38,6 +39,8 @@ LEGAL = {
             ("5. Annulation et remboursement", [
                 "<strong>Audits :</strong> un audit n'est pas remboursable une fois le paiement effectué, sauf si votre bilan ne vous est jamais envoyé après réception de votre questionnaire complété. Si le cabinet prouve qu'il vous a adressé votre bilan, aucun remboursement n'est accordé.",
                 "<strong>Guide :</strong> le guide n'est pas remboursable une fois le paiement effectué.",
+                "<strong>Masterclass :</strong> annulation jusqu'au 16 janvier 2027 inclus : remboursement intégral. Après cette date, vous pouvez toujours résilier avant la fin de la séance (articles 2125 et 2129 du Code civil du Québec) : nous retenons seulement les frais réellement engagés et la valeur des services déjà rendus, et remboursons le reste. Une fois la séance tenue, le prix n'est pas remboursé, même en cas d'absence.",
+                "Si le cabinet annule ou reporte la masterclass, vous pouvez obtenir le remboursement intégral. Pour annuler, écrivez à contact@vpavocat.com ; le remboursement est fait dans les 15 jours, par le même moyen de paiement.",
                 "Vous reconnaissez ces conditions en cochant la case prévue avant le paiement. Si vous n'avez pas reçu votre bilan ou votre guide, écrivez à contact@vpavocat.com : nous vous le transmettons dans les meilleurs délais.",
                 "Ces conditions ne limitent pas les droits que la loi vous accorde et auxquels il n'est pas possible de renoncer, notamment en matière de protection du consommateur.",
                 "<strong>Clients résidant en France ou dans l'Union européenne :</strong> lorsque le droit de votre pays vous l'accorde, vous disposez d'un droit de rétractation de 14 jours à compter de votre achat, à exercer en écrivant à contact@vpavocat.com. Ce droit prend fin avant ce délai si vous demandez à recevoir le guide ou le bilan immédiatement et y renoncez expressément : pour le guide, dès que vous y avez accès ; pour un audit, dès que le bilan vous a été transmis.",
@@ -94,6 +97,7 @@ LEGAL = {
             ("2. The products", [
                 "<strong>Express Audit (CAD $49 + tax):</strong> a 3-minute questionnaire, a personal analysis of your answers and a detailed report: your strengths, your weaknesses and the programs to target.",
                 "<strong>Express guide: immigrating to Alberta in 2026 (CAD $19.99 + tax):</strong> a downloadable PDF guide, in French.",
+                "<strong>Masterclass “L'argent au Canada” (CAD $50 + tax until January 15, 2027 inclusive, then CAD $70 + tax):</strong> a live session in French on Teams on January 23, 2027 at 12 p.m. (Alberta time). General information only. The link is emailed a few days before the session.",
                 "The audits are an indicative pre-assessment of eligibility based on your own statements. They do not replace an in-depth strategy consultation based on documents and do not guarantee any decision by immigration authorities. The guide provides general information and is not personalized legal advice.",
             ]),
             ("3. Price and payment", [
@@ -108,6 +112,8 @@ LEGAL = {
             ("5. Cancellation and refunds", [
                 "<strong>Audits:</strong> an audit is non-refundable once paid, unless your report is never sent to you after we receive your completed questionnaire. If the firm can show that your report was sent to you, no refund is given.",
                 "<strong>Guide:</strong> the guide is non-refundable once paid.",
+                "<strong>Masterclass:</strong> cancel up to January 16, 2027 inclusive for a full refund. After that date you may still cancel before the session ends (articles 2125 and 2129 of the Civil Code of Québec): we keep only the costs actually incurred and the value of services already provided, and refund the rest. Once the session has been held, the price is not refunded, even if you did not attend.",
+                "If the firm cancels or postpones the masterclass, you may get a full refund. To cancel, write to contact@vpavocat.com; the refund is made within 15 days to the same means of payment.",
                 "You acknowledge these terms by ticking the box before payment. If you have not received your report or your guide, write to contact@vpavocat.com: we will send it as soon as we can.",
                 "These terms do not limit any rights the law grants you that cannot be waived, including under consumer protection law.",
                 "<strong>Clients living in France or the European Union:</strong> where the law of your country grants it, you have a 14-day right of withdrawal from your purchase, exercised by writing to contact@vpavocat.com. This right ends earlier if you ask to receive the guide or report immediately and expressly waive it: for the guide, once you have access to it; for an audit, once the report has been sent to you.",
