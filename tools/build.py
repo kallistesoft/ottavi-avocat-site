@@ -1308,14 +1308,14 @@ def masterclass_page(lang):
                ('doc', "Épargne et comptes enregistrés", "La logique des comptes enregistrés et l'épargne de précaution."),
                ('clock', "La retraite", "Les régimes publics, les régimes de l'employeur, l'épargne individuelle et ce qu'il faut vérifier dans un contrat de travail."),
                ('search', "Acheter une maison", "Mise de fonds, assurance prêt hypothécaire, frais de clôture et ce que la banque regarde avant de prêter."),
-               ('compass', "Synthèse et questions", "Un ordre de priorités pour réfléchir, puis vos questions générales, sans étude de dossier individuel.")]
+               ('compass', "Synthèse et questions", "Un ordre de priorités pour réfléchir, puis 15 minutes de questions-réponses pour éclaircir les notions présentées. Les situations personnelles n'y sont pas traitées.")]
     cards = ''.join(f'<li class="eb-rv" style="--d:{i % 3 * 90}ms">{ico(k, 30)}<div><h3>{i + 1}. {h}</h3><p>{p}</p></div></li>' for i, (k, h, p) in enumerate(modules))
     faq = [("À qui s'adresse la masterclass ?", "À toute personne au Canada qui veut comprendre comment l'argent fonctionne : Canadiens, résidents et nouveaux arrivants, ainsi qu'aux personnes qui préparent leur installation."),
            ("Faut-il déjà avoir un compte bancaire ou un historique de crédit au Canada ?", "Non. La séance part du début."),
-           ("Puis-je poser des questions sur ma situation ?", "Les questions sur le fonctionnement des règles sont bienvenues. L'analyse d'une situation individuelle relève d'un professionnel accrédité."),
+           ("Puis-je poser des questions ?", "Oui. La présentation est suivie de 15 minutes de questions-réponses : c'est le moment de revenir sur une notion restée floue. Les échanges restent théoriques. Nous ne répondons pas aux questions sur une situation personnelle, qui relève d'un professionnel accrédité."),
            ("L'intervenant est-il conseiller financier ?", "Non. Il n'est pas accrédité en conseil financier. Il explique comment les mécanismes fonctionnent et ne recommande aucun produit."),
            ("Comment accéder à la séance ?", "Elle se tient en direct sur Teams. Le lien vous sera envoyé par courriel quelques jours avant la masterclass."),
-           ("Combien de temps dure la séance ?", "Entre 60 et 75 minutes, dont un temps de questions."),
+           ("Combien de temps dure la séance ?", "Entre 60 et 75 minutes, dont 15 minutes de questions-réponses à la fin."),
            ("Quel est le tarif ?", "50 $ CAD + taxes en prévente jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes."),
            ("Puis-je annuler mon inscription ?", "Oui. Jusqu'au 16 janvier 2027 inclus, vous êtes remboursé intégralement. Ensuite, seuls les frais réellement engagés et la valeur des services déjà rendus sont retenus. Une fois la séance tenue, le prix n'est pas remboursé. Écrivez à contact@vpavocat.com."),
            ("Quand a lieu la séance ?", "Le samedi 23 janvier 2027 à 12 h, heure de Cochrane (Alberta), soit 13 h à Montréal et Toronto et 19 h à Paris."),
