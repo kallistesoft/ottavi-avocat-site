@@ -1396,7 +1396,14 @@ def coaching_page(lang):
     <p class="callout"><strong>À savoir.</strong> {notice}</p>
     {section_head("Au programme", "Ce que nous préparons ensemble", center=True)}
     <ul class="eb-grid">{cards}</ul>
-    <p class="callout" style="margin-top:28px"><strong>La masterclass.</strong> Pour aller plus loin, Jean-François anime la masterclass « Comprendre le système financier canadien » le 23 janvier 2027. Il s'agit d'information générale. <a href="{URL["fr"]["masterclass"]}">Voir la masterclass</a>.</p>
+  </div>
+</section>
+<section class="section dark" id="masterclass">
+  <div class="wrap" style="text-align:center">
+    <span class="eyebrow">Masterclass · 23 janvier 2027</span>
+    <h2>Comprendre le système financier canadien</h2>
+    <p class="lead" style="margin:16px auto 28px;text-align:center">Pour aller plus loin, avec Jean-François. Il s'agit d'information générale.</p>
+    <div class="btn-row" style="justify-content:center"><a class="btn btn-primary btn-lg" href="{URL["fr"]["masterclass"]}">Voir la masterclass</a></div>
   </div>
 </section>
 <section class="section tint">
