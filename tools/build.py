@@ -1366,7 +1366,7 @@ BODY['masterclass'] = masterclass_page
 def coaching_page(lang):
     """Coaching « S'installer au Canada » (French only). Settling-in help: no immigration advice, no personal financial advice."""
     btn = f'<a class="btn btn-primary btn-lg" href="{COACHING_BOOKING}" rel="noopener">Réserver mon coaching</a>'
-    notice = ("Aucun conseil en immigration n'est donné pendant ce coaching : pour ce volet, il faut réserver une Consultation Stratégique. "
+    notice = (f"Aucun conseil en immigration n'est donné pendant ce coaching : pour ce volet, il faut réserver une <a href='{CALENDLY}' rel='noopener'>Consultation Stratégique</a>. "
               "Le volet financier reste une information générale, sans conseil personnalisé.")
     topics = [('compass', "Choisir sa province", "Comparer les provinces selon votre métier, votre famille et votre budget."),
               ('clock', "Avant le départ", "Les documents et les démarches à préparer depuis votre pays."),
