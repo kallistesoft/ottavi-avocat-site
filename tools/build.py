@@ -332,14 +332,14 @@ def home_doors(lang):
   </div>
 </section>'''
     price_of = {o['key']: re.search(r'price-amount">(.*?)</span>', o['price']).group(1) for o in offers(lang)}
-    immigrer = door('immigrer', '', 'Avec Me Vanessa Poughon, avocate', 'Immigrer au Canada', 'Votre dossier d\'immigration, du premier diagnostic au mandat complet.', [
+    immigrer = door('immigrer', 'choose-section', 'Avec Me Vanessa Poughon, avocate', 'Immigrer au Canada', 'Votre dossier d\'immigration, du premier diagnostic au mandat complet.', [
         row('Vérifier mon dossier', u['auditWorker'], 'Audit Éclair', price_of['audit']),
         row('Choisir ma stratégie', CALENDLY, 'Consultation stratégique 1&nbsp;h', price_of['consult']),
         row('Confier mon dossier', u['contact'], 'Mandat complet', price_of['mandate'])])
-    installer = door('installation', 'tint', 'Avec Jean-François Poughon, coach en installation et culture financière canadienne', 'S\'installer au Canada', 'Jean-François n\'est ni avocat ni consultant réglementé en immigration, et n\'est pas accrédité en conseil financier. Information générale seulement.', [
+    installer = door('installation', 'choose-section', 'Avec Jean-François Poughon, coach en installation et culture financière canadienne', 'S\'installer au Canada', 'Jean-François n\'est ni avocat ni consultant réglementé en immigration, et n\'est pas accrédité en conseil financier. Information générale seulement.', [
         row('Préparer mon installation (1 h sur Teams)', u['coaching'], 'Coaching', '150 $'),
         row('Comprendre l\'argent au Canada (23 janvier 2027)', u['masterclass'], 'Masterclass', '50 $')])
-    free = door('gratuit', '', 'En libre accès', 'Commencer gratuitement', 'Pour avancer à votre rythme.', [
+    free = door('gratuit', 'choose-section', 'En libre accès', 'Commencer gratuitement', 'Pour avancer à votre rythme.', [
         row('Quel programme pour moi ?', u['quiz'], 'Faire le test', ''),
         row('Guides, modèle de CV et appli CanImmiKit', u['ressources'], 'Voir les ressources', '')])
     return immigrer + '\n\n' + installer + '\n\n' + free
