@@ -60,7 +60,7 @@ T = {
         auditDisclaimer="Cet audit constitue une pré-évaluation d'éligibilité indicative sur la base de vos déclarations et ne remplace pas une analyse approfondie de vos documents, réalisée dans le cadre d'un mandat.",
         auditImg="Brochure de l'Audit Éclair d'Ottavi Law Firm ouverte sur un bureau, avec ses quatre étapes",
         howTitle='Un processus simple et sécurisé',
-        tagline="Un accompagnement humain, à l'écoute et disponible à chaque étape.",
+        tagline="Un accompagnement à l'écoute et disponible à chaque étape.",
         bio=["Avocate franco-canadienne, forte de <strong class=hl>neuf années d'expérience</strong> en droit criminel et immigration en France, Me Vanessa Poughon a poursuivi son engagement juridique au Canada en obtenant son admission au <strong class=hl>Barreau du Québec</strong>.", "Aujourd'hui établie en Alberta après avoir vécu <strong class=hl>six ans au Québec</strong>, elle met son expérience au service des personnes et des familles souhaitant concrétiser <strong class=hl>leur projet d'immigration canadienne</strong>.", "À travers son cabinet Ottavi Law Firm, elle offre un accompagnement juridique <strong class=hl>stratégique, rigoureux et humain</strong> dans le droit de l'immigration canadienne.", "Ses domaines de prédilection sont les programmes d'immigration fédéraux et provinciaux, notamment <strong class=hl>l'Entrée express</strong> et <strong class=hl>la Mobilité francophone</strong>.", "L'accompagnement juridique dans votre projet d'immigration au Canada, d'un océan à l'autre."],
         phoneLabel='Téléphone', mailLabel='Courriel',
         consult='Consultation stratégique 1&nbsp;h', heroConsult='Consultation stratégique',
