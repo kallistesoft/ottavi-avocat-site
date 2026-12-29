@@ -1175,13 +1175,13 @@ def masterclass_page(lang):
            ("L'intervenant est-il conseiller financier ?", "Non. Il n'est pas accrédité en conseil financier. Il explique comment les mécanismes fonctionnent et ne recommande aucun produit."),
            ("Combien de temps dure la séance ?", "Entre 60 et 75 minutes, dont un temps de questions."),
            ("Quel est le tarif ?", "50 $ CAD + taxes en prévente jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes."),
-           ("Quand a lieu la séance ?", "Le samedi 23 janvier 2027. L'heure sera précisée à l'ouverture des inscriptions."),
+           ("Quand a lieu la séance ?", "Le samedi 23 janvier 2027 à 12 h, heure de Cochrane (Alberta), soit 13 h à Montréal et Toronto et 19 h à Paris."),
            ("Et si je ne peux pas être là en direct ?", "Un replay sera proposé en option payante. Nous en préparons encore la formule et vous communiquerons ses modalités et son tarif très bientôt.")]
     faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in faq)
     return f"""<section class="hero eb-hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <span class="eyebrow eb-in" style="--d:0ms">Masterclass en ligne · Samedi 23 janvier 2027</span>
+      <span class="eyebrow eb-in" style="--d:0ms">Masterclass en ligne · Samedi 23 janvier 2027 à 12 h (Cochrane)</span>
       <h1 class="eb-in" style="--d:80ms">Comprendre l'argent au Canada : <em>banque, crédit, épargne et achat d'une maison</em></h1>
       <p class="lead eb-in" style="--d:160ms">Que vous viviez ici depuis toujours ou que vous veniez d'arriver, les règles de l'argent sont rarement expliquées clairement. Au Canada, le crédit ouvre des portes, les comptes enregistrés ont leur propre logique fiscale et la banque étudie votre dossier de près avant de vous prêter. Cette masterclass vous donne la carte du terrain.</p>
       <p class="lead eb-in" style="--d:220ms"><strong>Prévente : 50 $ CAD + taxes</strong> jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes.</p>
@@ -1207,8 +1207,8 @@ def masterclass_page(lang):
 </section>
 <section class="section dark eb-buy">
   <div class="wrap eb-buy-in eb-rv">
-    <h2>Rendez-vous le samedi 23 janvier 2027</h2>
-    <p class="lead">Abonnez-vous à notre infolettre pour recevoir l'heure et le lien d'inscription. Prévente à 50 $ CAD + taxes jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes.</p>
+    <h2>Rendez-vous le samedi 23 janvier 2027 à 12 h</h2>
+    <p class="lead">Heure de Cochrane (Alberta). Abonnez-vous à notre infolettre pour recevoir le lien d'inscription. Prévente à 50 $ CAD + taxes jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes.</p>
     <p class="lead">Un empêchement ? Un replay payant sera proposé : nous vous en dirons plus très bientôt.</p>
     <div class="btn-row">{btn}</div>
     <p class="fine disclaimer">{notice}</p>
