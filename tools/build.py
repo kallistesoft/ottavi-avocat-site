@@ -1174,7 +1174,8 @@ def masterclass_page(lang):
            ("Puis-je poser des questions sur ma situation ?", "Les questions sur le fonctionnement des règles sont bienvenues. L'analyse d'une situation individuelle relève d'un professionnel accrédité."),
            ("L'intervenant est-il conseiller financier ?", "Non. Il n'est pas accrédité en conseil financier. Il explique comment les mécanismes fonctionnent et ne recommande aucun produit."),
            ("Combien de temps dure la séance ?", "Entre 60 et 75 minutes, dont un temps de questions."),
-           ("Quels sont la date et le tarif ?", "Ils seront annoncés à l'ouverture des inscriptions.")]
+           ("Quel est le tarif ?", "50 $ CAD + taxes en prévente jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes."),
+           ("Quand a lieu la séance ?", "La date sera annoncée à l'ouverture des inscriptions.")]
     faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in faq)
     return f"""<section class="hero eb-hero">
   <div class="wrap hero-grid">
@@ -1182,6 +1183,7 @@ def masterclass_page(lang):
       <span class="eyebrow eb-in" style="--d:0ms">Masterclass en ligne · Nouveaux arrivants</span>
       <h1 class="eb-in" style="--d:80ms">Comprendre l'argent au Canada : <em>du premier compte à la maison</em></h1>
       <p class="lead eb-in" style="--d:160ms">En Europe ou ailleurs, on apprend souvent à gérer son argent autour de l'épargne de précaution et du livret. Au Canada, les règles sont différentes : le crédit ouvre des portes, les comptes enregistrés ont leur propre logique fiscale et la banque étudie votre dossier de près avant de vous prêter. Cette masterclass vous donne la carte du terrain.</p>
+      <p class="lead eb-in" style="--d:220ms"><strong>Prévente : 50 $ CAD + taxes</strong> jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes.</p>
       <div class="btn-row eb-in" style="--d:260ms">{btn}</div>
       <ul class="eb-trust eb-in" style="--d:340ms"><li>{ico("check", 16)}60 à 75 minutes</li><li>{ico("check", 16)}En français</li><li>{ico("check", 16)}Aucun produit vendu ni recommandé</li></ul>
     </div>
@@ -1205,7 +1207,7 @@ def masterclass_page(lang):
 <section class="section dark eb-buy">
   <div class="wrap eb-buy-in eb-rv">
     <h2>Les inscriptions ouvrent bientôt</h2>
-    <p class="lead">Abonnez-vous à notre infolettre pour recevoir la date et le tarif.</p>
+    <p class="lead">Abonnez-vous à notre infolettre pour recevoir la date et le lien d'inscription. Prévente à 50 $ CAD + taxes jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes.</p>
     <div class="btn-row">{btn}</div>
     <p class="fine disclaimer">{notice}</p>
   </div>
