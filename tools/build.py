@@ -1181,7 +1181,7 @@ def masterclass_page(lang):
   <div class="wrap hero-grid">
     <div class="hero-text">
       <span class="eyebrow eb-in" style="--d:0ms">Masterclass en ligne · Pour toute personne au Canada</span>
-      <h1 class="eb-in" style="--d:80ms">Comprendre l'argent au Canada : <em>banque, crédit, épargne et maison</em></h1>
+      <h1 class="eb-in" style="--d:80ms">Comprendre l'argent au Canada : <em>banque, crédit, épargne et achat d'une maison</em></h1>
       <p class="lead eb-in" style="--d:160ms">Que vous viviez ici depuis toujours ou que vous veniez d'arriver, les règles de l'argent sont rarement expliquées clairement. Au Canada, le crédit ouvre des portes, les comptes enregistrés ont leur propre logique fiscale et la banque étudie votre dossier de près avant de vous prêter. Cette masterclass vous donne la carte du terrain.</p>
       <p class="lead eb-in" style="--d:220ms"><strong>Prévente : 50 $ CAD + taxes</strong> jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes.</p>
       <div class="btn-row eb-in" style="--d:260ms">{btn}</div>

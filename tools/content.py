@@ -509,7 +509,7 @@ OFFER_PAGES.append('masterclass')
 FR_ONLY.append('masterclass')
 URL['fr']['masterclass'] = '/masterclass-argent-au-canada/'
 URL['en']['masterclass'] = '/en/'
-T['fr']['titles']['masterclass'] = "Masterclass : comprendre l'argent au Canada"
+T['fr']['titles']['masterclass'] = "Masterclass : argent au Canada et achat d'une maison"
 T['fr']['descs']['masterclass'] = ("Masterclass en ligne pour les Canadiens et les nouveaux arrivants : compte bancaire, cote de crédit, CELI, REER, CELIAPP, retraite et achat d'une maison au Canada. "
                                    "Séance éducative.")
 T['en']['titles']['masterclass'] = T['fr']['titles']['masterclass']
