@@ -1169,7 +1169,7 @@ def masterclass_page(lang):
                ('search', "Acheter une maison", "Mise de fonds, assurance prêt hypothécaire, frais de clôture et ce que la banque regarde avant de prêter."),
                ('compass', "Synthèse et questions", "Un ordre de priorités pour réfléchir, puis vos questions générales, sans étude de dossier individuel.")]
     cards = ''.join(f'<li class="eb-rv" style="--d:{i % 3 * 90}ms">{ico(k, 30)}<div><h3>{i + 1}. {h}</h3><p>{p}</p></div></li>' for i, (k, h, p) in enumerate(modules))
-    faq = [("À qui s'adresse la masterclass ?", "Aux nouveaux arrivants au Canada et aux personnes qui préparent leur installation."),
+    faq = [("À qui s'adresse la masterclass ?", "À toute personne au Canada qui veut comprendre comment l'argent fonctionne : Canadiens, résidents et nouveaux arrivants, ainsi qu'aux personnes qui préparent leur installation."),
            ("Faut-il déjà avoir un compte bancaire ou un historique de crédit au Canada ?", "Non. La séance part du début."),
            ("Puis-je poser des questions sur ma situation ?", "Les questions sur le fonctionnement des règles sont bienvenues. L'analyse d'une situation individuelle relève d'un professionnel accrédité."),
            ("L'intervenant est-il conseiller financier ?", "Non. Il n'est pas accrédité en conseil financier. Il explique comment les mécanismes fonctionnent et ne recommande aucun produit."),
@@ -1180,9 +1180,9 @@ def masterclass_page(lang):
     return f"""<section class="hero eb-hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <span class="eyebrow eb-in" style="--d:0ms">Masterclass en ligne · Nouveaux arrivants</span>
+      <span class="eyebrow eb-in" style="--d:0ms">Masterclass en ligne · Pour toute personne au Canada</span>
       <h1 class="eb-in" style="--d:80ms">Comprendre l'argent au Canada : <em>banque, crédit, épargne et maison</em></h1>
-      <p class="lead eb-in" style="--d:160ms">En Europe ou ailleurs, on apprend souvent à gérer son argent autour de l'épargne de précaution et du livret. Au Canada, les règles sont différentes : le crédit ouvre des portes, les comptes enregistrés ont leur propre logique fiscale et la banque étudie votre dossier de près avant de vous prêter. Cette masterclass vous donne la carte du terrain.</p>
+      <p class="lead eb-in" style="--d:160ms">Que vous viviez ici depuis toujours ou que vous veniez d'arriver, les règles de l'argent sont rarement expliquées clairement. Au Canada, le crédit ouvre des portes, les comptes enregistrés ont leur propre logique fiscale et la banque étudie votre dossier de près avant de vous prêter. Cette masterclass vous donne la carte du terrain.</p>
       <p class="lead eb-in" style="--d:220ms"><strong>Prévente : 50 $ CAD + taxes</strong> jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes.</p>
       <div class="btn-row eb-in" style="--d:260ms">{btn}</div>
       <ul class="eb-trust eb-in" style="--d:340ms"><li>{ico("check", 16)}60 à 75 minutes</li><li>{ico("check", 16)}En français</li><li>{ico("check", 16)}Aucun produit vendu ni recommandé</li></ul>
