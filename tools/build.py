@@ -1383,7 +1383,7 @@ def coaching_page(lang):
   <div class="wrap hero-grid">
     <div class="hero-text">
       <span class="eyebrow eb-in" style="--d:0ms">Coaching individuel · 1 h sur Teams</span>
-      <h1 class="eb-in" style="--d:80ms">S'installer au Canada : <em>arrivez avec un plan</em></h1>
+      <h1 class="eb-in" style="--d:80ms">S'installer au Canada : <em>arrivez avec un plan précis</em></h1>
       <p class="lead eb-in" style="--d:160ms">Choix de la province, démarches, logement, emploi, école et budget : une heure pour mettre vos idées dans l'ordre et savoir par quoi commencer.</p>
       <p class="lead eb-in" style="--d:220ms"><strong>150 $ CAD</strong> l'heure.</p>
       <div class="btn-row eb-in" style="--d:260ms">{btn}</div>
