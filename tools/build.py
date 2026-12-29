@@ -450,7 +450,7 @@ def home(lang):
       </nav>''', page, count=1, flags=re.S)
     hero = page[:page.index('<section class="section choose-section">')]
     about = page[page.index('<section class="section dark">'):page.index('<section class="section">\n  <div class="wrap ebook-promo">')]
-    about = about.replace('<p>{}</p>'.format(t['bio'][0]), '<p>{}</p>\n      <p>Arrivée de France en 2019 avec son mari et leur enfant, Me Poughon connaît de l\'intérieur les difficultés liées à l\'immigration : la stratégie migratoire comme l\'installation dans un nouveau pays. Avec Jean-François, elle partage aujourd\'hui ce vécu et leurs astuces d\'installation.</p>'.format(t['bio'][0]))
+    about = about.replace('<p>{}</p>'.format(t['bio'][0]), '<p>{}</p>\n      <p>Arrivée de France en 2019 avec son mari et leur enfant, Me Poughon connaît de l\'intérieur les questions que pose un tel projet. Quelle stratégie migratoire adopter ? Elle y répond en tant qu\'avocate. Dans quelle province s\'installer, par quelles premières démarches commencer ? Avec Jean-François, elle partage leur vécu et leurs astuces d\'installation.</p>'.format(t['bio'][0]))
     news = page[page.index('<section id="newsletter"'):]
     return hero + home_doors(lang) + '\n\n' + about + news
 
