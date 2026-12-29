@@ -711,6 +711,10 @@ def story_section(lang):
         return f'''<section class="section tint" id="notre-histoire">
   <div class="wrap legal">
     <h2>Notre histoire : de la France au Canada, en famille</h2>
+    <figure style="max-width:460px;margin:0 auto 32px">
+      <img src="/assets/vanessa-jean-francois-poughon-ottavi-law-firm.jpg" alt="Me Vanessa Poughon, avocate en immigration canadienne, et Jean-François Poughon, Ottavi Law Firm" width="656" height="656" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px">
+      <figcaption style="text-align:center;margin-top:10px;font-size:.9rem">Me Vanessa Poughon, avocate, et Jean-François Poughon, responsable technologique.</figcaption>
+    </figure>
     <p>Nous sommes arrivés de France au Canada en 2019, avec notre enfant de 3 ans. Après six ans au Québec, nous nous sommes établis en Alberta, à Cochrane. S'installer au Canada en famille, repartir sur de nouvelles bases, comprendre un nouveau système bancaire : ce parcours, nous l'avons vécu.</p>
     <h2>Qui fait quoi</h2>
     <p><strong>Me Vanessa Poughon</strong>, avocate en immigration canadienne (Barreau du Québec) : le volet juridique et les dossiers d'immigration.</p>
@@ -721,6 +725,10 @@ def story_section(lang):
     return f'''<section class="section tint" id="our-story">
   <div class="wrap legal">
     <h2>Our story: from France to Canada, as a family</h2>
+    <figure style="max-width:460px;margin:0 auto 32px">
+      <img src="/assets/vanessa-jean-francois-poughon-ottavi-law-firm.jpg" alt="Vanessa Poughon, Canadian immigration lawyer, and Jean-François Poughon, Ottavi Law Firm" width="656" height="656" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px">
+      <figcaption style="text-align:center;margin-top:10px;font-size:.9rem">Vanessa Poughon, lawyer, and Jean-François Poughon, technology lead.</figcaption>
+    </figure>
     <p>We arrived in Canada from France in 2019, with our 3-year-old child. After six years in Quebec, we settled in Cochrane, Alberta. Moving to Canada as a family, starting over, learning a new banking system: we have been through it ourselves.</p>
     <h2>Who does what</h2>
     <p><strong>Vanessa Poughon</strong>, Canadian immigration lawyer (Barreau du Québec): all legal matters and immigration files.</p>
