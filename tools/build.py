@@ -789,11 +789,11 @@ def story_section(lang):
     <h2>Notre histoire : de la France au Canada, en famille</h2>
     <p>Nous sommes arrivés de France au Canada en 2019, avec notre enfant de 3 ans. Après six ans au Québec, nous nous sommes établis en Alberta, à Cochrane. S'installer au Canada en famille, repartir sur de nouvelles bases, comprendre un nouveau système bancaire : ce parcours, nous l'avons vécu.</p>
     <h2>À chacun sa compétence</h2>
-    <div style="border:1px solid var(--gold-soft);border-radius:16px;padding:22px;margin:0 0 20px">
+    <div class="role-card">
       <h3>Droit et immigration</h3>
       <p><strong>Me Vanessa Poughon</strong>, avocate en immigration canadienne (Barreau du Québec) : le volet juridique et les dossiers d'immigration.</p>
     </div>
-    <div style="border:1px solid var(--gold-soft);border-radius:16px;padding:22px;margin:0 0 20px">
+    <div class="role-card">
       <h3>Installation et culture financière</h3>
       <p style="display:flex;align-items:center;gap:16px;text-align:left">
         <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, coach en installation et culture financière canadienne, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
@@ -809,11 +809,11 @@ def story_section(lang):
     <h2>Our story: from France to Canada, as a family</h2>
     <p>We arrived in Canada from France in 2019, with our 3-year-old child. After six years in Quebec, we settled in Cochrane, Alberta. Moving to Canada as a family, starting over, learning a new banking system: we have been through it ourselves.</p>
     <h2>Two distinct roles</h2>
-    <div style="border:1px solid var(--gold-soft);border-radius:16px;padding:22px;margin:0 0 20px">
+    <div class="role-card">
       <h3>Law and immigration</h3>
       <p><strong>Vanessa Poughon</strong>, Canadian immigration lawyer (Barreau du Québec): all legal matters and immigration files.</p>
     </div>
-    <div style="border:1px solid var(--gold-soft);border-radius:16px;padding:22px;margin:0 0 20px">
+    <div class="role-card">
       <h3>Settlement and financial literacy</h3>
       <p style="display:flex;align-items:center;gap:16px;text-align:left">
         <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, settlement and Canadian financial literacy coach, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
