@@ -333,8 +333,8 @@ def home_doors(lang):
 </section>'''
     price_of = {o['key']: re.search(r'price-amount">(.*?)</span>', o['price']).group(1) for o in offers(lang)}
     immigrer = door('immigrer', 'choose-section', 'Avec Me Vanessa Poughon, avocate', 'Immigrer au Canada', 'Votre dossier d\'immigration, du premier diagnostic au mandat complet.', [
-        row('Vérifier mon dossier', u['auditWorker'], 'Audit Éclair', price_of['audit']),
-        row('Choisir ma stratégie', CALENDLY, 'Consultation stratégique 1&nbsp;h', price_of['consult']),
+        row('Vérifier mon admissibilité', u['auditWorker'], 'Audit Éclair', price_of['audit']),
+        row('Choisir ma stratégie d\'immigration', CALENDLY, 'Consultation stratégique 1&nbsp;h', price_of['consult']),
         row('Confier mon dossier', u['contact'], 'Mandat complet', price_of['mandate'])])
     installer = door('installation', 'choose-section', 'Avec Jean-François Poughon, coach en installation et culture financière canadienne', 'S\'installer au Canada', 'Jean-François n\'est ni avocat ni consultant réglementé en immigration, et n\'est pas accrédité en conseil financier. Information générale seulement.', [
         row('Préparer mon installation (1 h sur Teams)', u['coaching'], 'Coaching', '150 $'),
