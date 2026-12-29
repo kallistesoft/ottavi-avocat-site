@@ -718,6 +718,10 @@ def story_section(lang):
     <p>Nous sommes arrivés de France au Canada en 2019, avec notre enfant de 3 ans. Après six ans au Québec, nous nous sommes établis en Alberta, à Cochrane. S'installer au Canada en famille, repartir sur de nouvelles bases, comprendre un nouveau système bancaire : ce parcours, nous l'avons vécu.</p>
     <h2>Qui fait quoi</h2>
     <p><strong>Me Vanessa Poughon</strong>, avocate en immigration canadienne (Barreau du Québec) : le volet juridique et les dossiers d'immigration.</p>
+    <p style="display:flex;align-items:center;gap:16px">
+      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, responsable technologique, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
+      <a href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">Jean-François Poughon sur LinkedIn</a>
+    </p>
     <p><strong>Jean-François Poughon</strong>, responsable technologique, installation et culture financière : il gère la logistique de notre famille depuis notre arrivée au Canada. C'est lui qui anime le <a href="{URL["fr"]["coaching"]}">coaching « S'installer au Canada »</a> : choix de la province, démarches, logement, emploi et budget. Développeur, il gère aussi nos outils numériques et nos automatisations. Dans notre famille, il s'occupe des finances et des placements, une expérience personnelle qu'il partage sous forme d'information générale.</p>
     <p>Jean-François n'est ni avocat ni consultant réglementé en immigration, et n'est pas accrédité en conseil financier. Il ne donne aucun conseil juridique, en immigration ou en placement. Toute question d'immigration relève de la <a href="{CALENDLY}" rel="noopener">consultation avec Me Poughon</a>.</p>
   </div>
@@ -732,6 +736,10 @@ def story_section(lang):
     <p>We arrived in Canada from France in 2019, with our 3-year-old child. After six years in Quebec, we settled in Cochrane, Alberta. Moving to Canada as a family, starting over, learning a new banking system: we have been through it ourselves.</p>
     <h2>Who does what</h2>
     <p><strong>Vanessa Poughon</strong>, Canadian immigration lawyer (Barreau du Québec): all legal matters and immigration files.</p>
+    <p style="display:flex;align-items:center;gap:16px">
+      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, technology lead, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
+      <a href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">Jean-François Poughon on LinkedIn</a>
+    </p>
     <p><strong>Jean-François Poughon</strong>, technology, settlement and financial literacy lead: he has managed our family's logistics since we arrived in Canada. He runs the <a href="{URL["fr"]["coaching"]}">settlement coaching sessions</a> (in French): choosing a province, first steps, housing, work and budget. A developer, he also looks after our digital tools and automations. He handles our family's finances and investments, a personal experience he shares as general information.</p>
     <p>Jean-François is neither a lawyer nor a regulated immigration consultant, and holds no financial advice accreditation. He gives no legal, immigration or investment advice. All immigration questions belong to a <a href="{CALENDLY}" rel="noopener">consultation with Vanessa Poughon</a>.</p>
   </div>
@@ -1296,6 +1304,10 @@ def coaching_page(lang):
 <section class="section tint">
   <div class="wrap legal">
     <h2>Votre intervenant</h2>
+    <p style="display:flex;align-items:center;gap:16px">
+      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, responsable technologique, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
+      <a href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">Jean-François Poughon sur LinkedIn</a>
+    </p>
     <p><strong>Jean-François Poughon</strong> anime le coaching. Il gère la logistique de notre famille depuis notre arrivée au Canada en 2019. Il n'est ni avocat ni consultant réglementé en immigration. <a href="{URL["fr"]["cabinet"]}#notre-histoire">Découvrir notre histoire</a>.</p>
     <h2>Questions fréquentes</h2>
     <div class="faq">{faqh}</div>
