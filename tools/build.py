@@ -450,7 +450,7 @@ def home(lang):
       </nav>''', page, count=1, flags=re.S)
     hero = page[:page.index('<section class="section choose-section">')]
     about = page[page.index('<section class="section dark">'):page.index('<section class="section">\n  <div class="wrap ebook-promo">')]
-    about = about.replace('<p>{}</p>'.format(t['bio'][0]), '<p>{}</p>\n      <p>Arrivés de France en 2019 avec notre enfant, nous avons vécu l\'installation au Canada en famille.</p>'.format(t['bio'][0]))
+    about = about.replace('<p>{}</p>'.format(t['bio'][0]), '<p>{}</p>\n      <p>Arrivée de France en 2019 avec son mari et leur enfant, Me Poughon connaît ce grand départ pour l\'avoir vécu. Avec Jean-François, elle partage aujourd\'hui leur expérience de Français installés au Canada : des repères concrets et des astuces d\'installation, transmis avec simplicité et chaleur.</p>'.format(t['bio'][0]))
     news = page[page.index('<section id="newsletter"'):]
     return hero + home_doors(lang) + '\n\n' + about + news
 
