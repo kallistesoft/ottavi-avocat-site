@@ -1372,7 +1372,7 @@ def coaching_page(lang):
               ('clock', "Avant le départ", "Les documents et les démarches à préparer depuis votre pays."),
               ('check', "À l'arrivée", "Les premières démarches à faire une fois au Canada."),
               ('search', "Logement, emploi, école", "Où chercher, ce qui est demandé et dans quel ordre avancer."),
-              ('money', "Le plan financier", "Les grands postes à prévoir et le fonctionnement des règles, à titre d'information.")]
+              ('money', "Le plan financier", "Compte bancaire, cote de crédit, budget d'installation et épargne : comment tout cela fonctionne au Canada. Information générale, sans conseil personnalisé.")]
     cards = ''.join(f'<li class="eb-rv" style="--d:{i % 3 * 90}ms">{ico(k, 30)}<div><h3>{h}</h3><p>{p}</p></div></li>' for i, (k, h, p) in enumerate(topics))
     faq = [("Quel est le tarif ?", "150 $ CAD pour une heure. Pour les résidents du Canada, les taxes applicables sont facturées ensuite. Aucune taxe si vous résidez hors du Canada."),
            ("Quand ont lieu les séances ?", "Le samedi et le dimanche à 12 h, heure de Cochrane (Alberta)."),
@@ -1401,7 +1401,7 @@ def coaching_page(lang):
 <section class="section tint">
   <div class="wrap legal">
     <h2>Votre intervenant</h2>
-    <p style="display:flex;align-items:center;gap:16px">
+    <p style="display:flex;align-items:center;gap:16px;text-align:left">
       <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, coach en installation et culture financière canadienne, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
       <a href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">Jean-François Poughon sur LinkedIn</a>
     </p>
