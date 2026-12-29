@@ -1197,7 +1197,7 @@ def masterclass_page(lang):
 <section class="section tint">
   <div class="wrap legal">
     <h2>L'intervenant</h2>
-    <p>Développeur, il vulgarise la mécanique financière au Canada. Il n'est pas accrédité en conseil financier : la séance explique les règles, elle ne vous dit pas où placer votre argent.</p>
+    <p><strong>Jean-François Poughon</strong>, développeur, vulgarise la mécanique financière au Canada. Il n'est pas accrédité en conseil financier : la séance explique les règles, elle ne vous dit pas où placer votre argent.</p>
     <h2>Questions fréquentes</h2>
     <div class="faq">{faqh}</div>
   </div>
