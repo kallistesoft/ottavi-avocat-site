@@ -284,6 +284,29 @@ def resource_cards(lang, heading='h3'):
     </div>'''
 
 
+def home_coaching(lang):
+    """Coaching and masterclass given by Jean-François (owner, 2026-12-28). French pages only."""
+    if lang != 'fr':
+        return ''
+    u = URL[lang]
+    return f'''<section class="section tint" id="installation">
+  <div class="wrap">
+    {section_head("Nouveau", "S'installer au Canada : coaching et masterclass", "Deux services animés par Jean-François Poughon. Il n'est ni avocat ni consultant réglementé en immigration, et n'est pas accrédité en conseil financier.")}
+    <div class="choose">
+      <article class="choose-row">
+        <p class="choose-need">Coaching individuel avec Jean-François (1 h sur Teams) : province, démarches, logement, emploi et budget.</p>
+        <a class="btn btn-primary" href="{u["coaching"]}"><span class="btn-name">Coaching d'installation</span><span class="btn-price">150 $</span></a>
+      </article>
+      <article class="choose-row">
+        <p class="choose-need">Masterclass avec Jean-François, le 23 janvier 2027 : banque, crédit, épargne et achat d'une maison. 50 $ jusqu'au 15 janvier, puis 70 $.</p>
+        <a class="btn btn-primary" href="{u["masterclass"]}"><span class="btn-name">L'argent au Canada</span><span class="btn-price">50 $</span></a>
+      </article>
+    </div>
+    <p class="choose-note">Prix en $ CAD, taxes en sus s'il y a lieu. Information générale : aucun conseil juridique, en immigration ou financier personnalisé.</p>
+  </div>
+</section>'''
+
+
 def home(lang):
     t, u = T[lang], URL[lang]
     trust_icons = ['shield', 'globe']
@@ -327,6 +350,8 @@ def home(lang):
     <a class="link-arrow" href="{u["services"]}">{t["seeAll"]}{ico("arrow", 18)}</a>
   </div>
 </section>
+
+{home_coaching(lang)}
 
 <section class="section dark">
   <div class="wrap about">
