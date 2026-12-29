@@ -705,6 +705,31 @@ def ressources(lang):
 {final_cta(lang)}'''
 
 
+def story_section(lang):
+    """« Notre histoire » and who does what (owner, 2026-12-28). Jean-François gives no legal, immigration or investment advice."""
+    if lang == 'fr':
+        return f'''<section class="section tint" id="notre-histoire">
+  <div class="wrap legal">
+    <h2>Notre histoire : de la France au Canada, en famille</h2>
+    <p>Nous sommes arrivés de France au Canada en 2019, avec notre enfant de 3 ans. Après six ans au Québec, nous nous sommes établis en Alberta, à Cochrane. S'installer au Canada en famille, repartir sur de nouvelles bases, comprendre un nouveau système bancaire : ce parcours, nous l'avons vécu.</p>
+    <h2>Qui fait quoi</h2>
+    <p><strong>Me Vanessa Poughon</strong>, avocate en immigration canadienne (Barreau du Québec) : le volet juridique et les dossiers d'immigration.</p>
+    <p><strong>Jean-François Poughon</strong>, responsable technologique, installation et culture financière : il gère la logistique de notre famille depuis notre arrivée au Canada. C'est lui qui anime le <a href="{URL["fr"]["coaching"]}">coaching « S'installer au Canada »</a> : choix de la province, démarches, logement, emploi et budget. Développeur, il gère aussi nos outils numériques et nos automatisations. Dans notre famille, il s'occupe des finances et des placements, une expérience personnelle qu'il partage sous forme d'information générale.</p>
+    <p>Jean-François n'est ni avocat ni consultant réglementé en immigration, et n'est pas accrédité en conseil financier. Il ne donne aucun conseil juridique, en immigration ou en placement. Toute question d'immigration relève de la <a href="{CALENDLY}" rel="noopener">consultation avec Me Poughon</a>.</p>
+  </div>
+</section>'''
+    return f'''<section class="section tint" id="our-story">
+  <div class="wrap legal">
+    <h2>Our story: from France to Canada, as a family</h2>
+    <p>We arrived in Canada from France in 2019, with our 3-year-old child. After six years in Quebec, we settled in Cochrane, Alberta. Moving to Canada as a family, starting over, learning a new banking system: we have been through it ourselves.</p>
+    <h2>Who does what</h2>
+    <p><strong>Vanessa Poughon</strong>, Canadian immigration lawyer (Barreau du Québec): all legal matters and immigration files.</p>
+    <p><strong>Jean-François Poughon</strong>, technology, settlement and financial literacy lead: he has managed our family's logistics since we arrived in Canada. He runs the <a href="{URL["fr"]["coaching"]}">settlement coaching sessions</a> (in French): choosing a province, first steps, housing, work and budget. A developer, he also looks after our digital tools and automations. He handles our family's finances and investments, a personal experience he shares as general information.</p>
+    <p>Jean-François is neither a lawyer nor a regulated immigration consultant, and holds no financial advice accreditation. He gives no legal, immigration or investment advice. All immigration questions belong to a <a href="{CALENDLY}" rel="noopener">consultation with Vanessa Poughon</a>.</p>
+  </div>
+</section>'''
+
+
 def cabinet(lang):
     t = T[lang]
     bio = ''.join(f'<p>{b}</p>' for b in t['bio'][:-1])
@@ -730,6 +755,8 @@ def cabinet(lang):
     </div>
   </div>
 </section>
+
+{story_section(lang)}
 
 <section class="section tint">
   <div class="wrap">
@@ -1260,6 +1287,8 @@ def coaching_page(lang):
 </section>
 <section class="section tint">
   <div class="wrap legal">
+    <h2>Votre intervenant</h2>
+    <p><strong>Jean-François Poughon</strong> anime le coaching. Il gère la logistique de notre famille depuis notre arrivée au Canada en 2019. Il n'est ni avocat ni consultant réglementé en immigration. <a href="{URL["fr"]["cabinet"]}#notre-histoire">Découvrir notre histoire</a>.</p>
     <h2>Questions fréquentes</h2>
     <div class="faq">{faqh}</div>
     <div class="btn-row">{btn}</div>
