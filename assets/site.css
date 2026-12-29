@@ -874,7 +874,11 @@ body { line-height: 1.5; }
 .page-coaching .section .callout, .page-masterclass .section .callout { margin: 0 0 40px; }
 .page-coaching .eb-grid h3, .page-masterclass .eb-grid h3 { text-align: left; hyphens: manual; }
 
-/* « À chacun sa compétence » (firm page): one gold-edged card per person, left-aligned text. */
-.role-card { border: 1px solid var(--gold-soft); border-radius: 16px; padding: 22px; margin: 0 0 20px; }
-.role-card h3 { margin: 0 0 14px; }
-main .role-card p { text-align: left; hyphens: manual; }
+/* Firm page: the lawyer on white, the coach on black, three short cards for the complete support. */
+.tint-light { background: var(--surface); }
+.role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.role-card { border: 1px solid var(--gold-soft); border-radius: 16px; padding: 22px; background: var(--surface); }
+.role-card h3 { margin: 0 0 8px; }
+.role-card p { margin: 0 0 12px; }
+main .team p { text-align: left; hyphens: manual; }
+@media (max-width: 760px) { .team .lawyer-photo { max-width: 200px; } }
