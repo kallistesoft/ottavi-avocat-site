@@ -450,7 +450,7 @@ def home(lang):
       </nav>''', page, count=1, flags=re.S)
     hero = page[:page.index('<section class="section choose-section">')]
     about = page[page.index('<section class="section dark">'):page.index('<section class="section">\n  <div class="wrap ebook-promo">')]
-    about = about.replace('<p>{}</p>'.format(t['bio'][0]), '<p>{}</p>\n      <p>Arrivée de France en 2019 avec son mari et leur enfant, Me Poughon connaît de l\'intérieur les questions que pose un tel projet. Quelle stratégie migratoire adopter ? Elle y répond en tant qu\'avocate. Dans quelle province s\'installer, par quelles premières démarches commencer ? Avec Jean-François, elle partage leur vécu et leurs astuces d\'installation.</p>'.format(t['bio'][0]))
+    about = about.replace('<p>{}</p>'.format(t['bio'][0]), '<p>{}</p>\n      <p>Arrivée de France en 2020 avec son mari et leur enfant, Me Poughon connaît de l\'intérieur les questions que pose un tel projet. Quelle stratégie migratoire adopter ? Elle y répond en tant qu\'avocate. Dans quelle province s\'installer, par quelles premières démarches commencer ? Avec Jean-François, elle partage leur vécu et leurs astuces d\'installation.</p>'.format(t['bio'][0]))
     news = page[page.index('<section id="newsletter"'):]
     return hero + home_doors(lang) + '\n\n' + about + news
 
@@ -786,13 +786,13 @@ def story_section(lang):
     u = URL['fr']
     if lang == 'fr':
         ident, eyebrow, title = 'notre-histoire', 'Un projet familial', "Un accompagnement complet, de l'immigration à l'installation"
-        intro = "Ottavi Law Firm est un projet familial. Arrivés de France en 2019 avec leur enfant, Vanessa et Jean-François Poughon ont vécu ce que vous préparez : les démarches d'immigration, puis l'installation. Le cabinet réunit les deux."
+        intro = "Ottavi Law Firm est un projet familial. Arrivés de France en 2020 avec leur enfant, Vanessa et Jean-François Poughon ont vécu ce que vous préparez : les démarches d'immigration, puis l'installation. Le cabinet réunit les deux."
         steps = [('Immigrer', 'La stratégie et le dossier d\'immigration, avec Me Poughon.', URL[lang]['services'], 'Voir les services'),
                  ('S\'installer', 'Province, premières démarches, logement et emploi, en coaching avec Jean-François.', u['coaching'], 'Voir le coaching'),
                  ('Comprendre', 'Le système financier canadien, en masterclass d\'information générale avec Jean-François.', u['masterclass'], 'Voir la masterclass')]
     else:
         ident, eyebrow, title = 'our-story', 'A family project', 'Complete support, from immigration to settlement'
-        intro = "Ottavi Law Firm is a family project. Having arrived from France in 2019 with their child, Vanessa and Jean-François Poughon have been through what you are preparing: the immigration process, then settling in. The firm brings the two together."
+        intro = "Ottavi Law Firm is a family project. Having arrived from France in 2020 with their child, Vanessa and Jean-François Poughon have been through what you are preparing: the immigration process, then settling in. The firm brings the two together."
         steps = [('Immigrate', 'Immigration strategy and file, with Vanessa Poughon.', URL[lang]['services'], 'See services'),
                  ('Settle', 'Province, first steps, housing and work, in coaching with Jean-François (in French).', u['coaching'], 'See coaching'),
                  ('Understand', 'The Canadian financial system, in a general-information masterclass with Jean-François (in French).', u['masterclass'], 'See the masterclass')]
@@ -1413,7 +1413,7 @@ def coaching_page(lang):
       <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, coach en installation et culture financière canadienne, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
       <a href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">Jean-François Poughon sur LinkedIn</a>
     </p>
-    <p><strong>Jean-François Poughon</strong>, coach en installation et culture financière canadienne, anime le coaching. Il gère la logistique de notre famille depuis notre arrivée au Canada en 2019. Il n'est ni avocat ni consultant réglementé en immigration. <a href="{URL["fr"]["cabinet"]}#notre-histoire">Découvrir notre histoire</a>.</p>
+    <p><strong>Jean-François Poughon</strong>, coach en installation et culture financière canadienne, anime le coaching. Il gère la logistique de notre famille depuis notre arrivée au Canada en 2020. Il n'est ni avocat ni consultant réglementé en immigration. <a href="{URL["fr"]["cabinet"]}#notre-histoire">Découvrir notre histoire</a>.</p>
     <h2>Questions fréquentes</h2>
     <div class="faq">{faqh}</div>
     <div class="btn-row">{btn}</div>
