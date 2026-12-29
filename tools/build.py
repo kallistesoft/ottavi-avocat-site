@@ -336,7 +336,7 @@ def home_doors(lang):
         row('Vérifier mon dossier', u['auditWorker'], 'Audit Éclair', price_of['audit']),
         row('Choisir ma stratégie', CALENDLY, 'Consultation stratégique 1&nbsp;h', price_of['consult']),
         row('Confier mon dossier', u['contact'], 'Mandat complet', price_of['mandate'])])
-    installer = door('installation', 'tint', 'Avec Jean-François Poughon', 'S\'installer au Canada', 'Jean-François n\'est ni avocat ni consultant réglementé en immigration, et n\'est pas accrédité en conseil financier. Information générale seulement.', [
+    installer = door('installation', 'tint', 'Avec Jean-François Poughon, coach en installation', 'S\'installer au Canada', 'Jean-François n\'est ni avocat ni consultant réglementé en immigration, et n\'est pas accrédité en conseil financier. Information générale seulement.', [
         row('Préparer mon installation (1 h sur Teams)', u['coaching'], 'Coaching', '150 $'),
         row('Comprendre l\'argent au Canada (23 janvier 2027)', u['masterclass'], 'Masterclass', '50 $')])
     free = door('gratuit', '', 'En libre accès', 'Commencer gratuitement', 'Pour avancer à votre rythme.', [
@@ -791,10 +791,10 @@ def story_section(lang):
     <h2>Qui fait quoi</h2>
     <p><strong>Me Vanessa Poughon</strong>, avocate en immigration canadienne (Barreau du Québec) : le volet juridique et les dossiers d'immigration.</p>
     <p style="display:flex;align-items:center;gap:16px">
-      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, responsable technologique, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
+      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, coach en installation, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
       <a href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">Jean-François Poughon sur LinkedIn</a>
     </p>
-    <p><strong>Jean-François Poughon</strong>, responsable technologique, installation et culture financière : il gère la logistique de notre famille depuis notre arrivée au Canada. C'est lui qui anime le <a href="{URL["fr"]["coaching"]}">coaching « S'installer au Canada »</a> : choix de la province, démarches, logement, emploi et budget. Développeur, il gère aussi nos outils numériques et nos automatisations. Dans notre famille, il s'occupe des finances et des placements, une expérience personnelle qu'il partage sous forme d'information générale.</p>
+    <p><strong>Jean-François Poughon</strong>, coach en installation : il gère la logistique de notre famille depuis notre arrivée au Canada. C'est lui qui anime le <a href="{URL["fr"]["coaching"]}">coaching « S'installer au Canada »</a> : choix de la province, démarches, logement, emploi et budget. Développeur, il gère aussi nos outils numériques et nos automatisations. Passionné de finances et de placement, il s'occupe de ceux de notre famille, une expérience personnelle qu'il partage sous forme d'information générale.</p>
     <p>Jean-François n'est ni avocat ni consultant réglementé en immigration, et n'est pas accrédité en conseil financier. Il ne donne aucun conseil juridique, en immigration ou en placement. Toute question d'immigration relève de la <a href="{CALENDLY}" rel="noopener">consultation avec Me Poughon</a>.</p>
   </div>
 </section>'''
@@ -805,10 +805,10 @@ def story_section(lang):
     <h2>Who does what</h2>
     <p><strong>Vanessa Poughon</strong>, Canadian immigration lawyer (Barreau du Québec): all legal matters and immigration files.</p>
     <p style="display:flex;align-items:center;gap:16px">
-      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, technology lead, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
+      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, settlement coach, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
       <a href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">Jean-François Poughon on LinkedIn</a>
     </p>
-    <p><strong>Jean-François Poughon</strong>, technology, settlement and financial literacy lead: he has managed our family's logistics since we arrived in Canada. He runs the <a href="{URL["fr"]["coaching"]}">settlement coaching sessions</a> (in French): choosing a province, first steps, housing, work and budget. A developer, he also looks after our digital tools and automations. He handles our family's finances and investments, a personal experience he shares as general information.</p>
+    <p><strong>Jean-François Poughon</strong>, settlement coach: he has managed our family's logistics since we arrived in Canada. He runs the <a href="{URL["fr"]["coaching"]}">settlement coaching sessions</a> (in French): choosing a province, first steps, housing, work and budget. A developer, he also looks after our digital tools and automations. Keen on finance and investing, he handles our family's, a personal experience he shares as general information.</p>
     <p>Jean-François is neither a lawyer nor a regulated immigration consultant, and holds no financial advice accreditation. He gives no legal, immigration or investment advice. All immigration questions belong to a <a href="{CALENDLY}" rel="noopener">consultation with Vanessa Poughon</a>.</p>
   </div>
 </section>'''
@@ -1315,7 +1315,7 @@ def masterclass_page(lang):
 <section class="section tint">
   <div class="wrap legal">
     <h2>L'intervenant</h2>
-    <p><strong>Jean-François Poughon</strong>, développeur, vulgarise la mécanique financière au Canada. Il n'est pas accrédité en conseil financier : la séance explique les règles, elle ne vous dit pas où placer votre argent.</p>
+    <p><strong>Jean-François Poughon</strong>, coach en installation, vulgarise la mécanique financière au Canada. Il n'est pas accrédité en conseil financier : la séance explique les règles, elle ne vous dit pas où placer votre argent.</p>
     <h2>Questions fréquentes</h2>
     <div class="faq">{faqh}</div>
   </div>
@@ -1373,10 +1373,10 @@ def coaching_page(lang):
   <div class="wrap legal">
     <h2>Votre intervenant</h2>
     <p style="display:flex;align-items:center;gap:16px">
-      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, responsable technologique, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
+      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, coach en installation, Ottavi Law Firm" width="96" height="96" loading="lazy" style="border-radius:50%;flex:none">
       <a href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">Jean-François Poughon sur LinkedIn</a>
     </p>
-    <p><strong>Jean-François Poughon</strong> anime le coaching. Il gère la logistique de notre famille depuis notre arrivée au Canada en 2019. Il n'est ni avocat ni consultant réglementé en immigration. <a href="{URL["fr"]["cabinet"]}#notre-histoire">Découvrir notre histoire</a>.</p>
+    <p><strong>Jean-François Poughon</strong>, coach en installation, anime le coaching. Il gère la logistique de notre famille depuis notre arrivée au Canada en 2019. Il n'est ni avocat ni consultant réglementé en immigration. <a href="{URL["fr"]["cabinet"]}#notre-histoire">Découvrir notre histoire</a>.</p>
     <h2>Questions fréquentes</h2>
     <div class="faq">{faqh}</div>
     <div class="btn-row">{btn}</div>
