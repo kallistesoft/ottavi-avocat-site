@@ -510,7 +510,7 @@ FR_ONLY.append('masterclass')
 URL['fr']['masterclass'] = '/masterclass-argent-au-canada/'
 URL['en']['masterclass'] = '/en/'
 MASTERCLASS_ORDER = 'https://a5c6-contact.systeme.io/commande-22ec70a7-9816d2e8-4c2465f6'
-T['fr']['titles']['masterclass'] = "L'argent au Canada : banque, crédit, maison"
+T['fr']['titles']['masterclass'] = "Masterclass : comprendre le système financier canadien"
 T['fr']['descs']['masterclass'] = ("Masterclass en ligne du 23 janvier 2027 pour les Canadiens et les nouveaux arrivants : compte bancaire, cote de crédit, épargne, retraite et achat d'une maison au Canada. "
                                    "Séance éducative.")
 T['en']['titles']['masterclass'] = T['fr']['titles']['masterclass']
