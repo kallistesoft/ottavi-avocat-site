@@ -1314,8 +1314,8 @@ def masterclass_page(lang):
            ("Faut-il déjà avoir un compte bancaire ou un historique de crédit au Canada ?", "Non. La séance part du début."),
            ("Puis-je poser des questions ?", "Oui. La présentation est suivie de 15 minutes de questions-réponses : c'est le moment de revenir sur une notion restée floue. Les échanges restent théoriques. Nous ne répondons pas aux questions sur une situation personnelle, qui relève d'un professionnel accrédité."),
            ("L'intervenant est-il conseiller financier ?", "Non. Il n'est pas accrédité en conseil financier. Il explique comment les mécanismes fonctionnent et ne recommande aucun produit."),
-           ("Comment accéder à la séance ?", "Elle se tient en direct sur Teams. Le lien vous sera envoyé par courriel quelques jours avant la masterclass."),
-           ("Combien de temps dure la séance ?", "Entre 60 et 75 minutes, dont 15 minutes de questions-réponses à la fin."),
+           ("Comment accéder à la séance ?", "C'est une séance en groupe, en direct sur Teams : chacun se connecte de son côté. Le lien vous sera envoyé par courriel quelques jours avant la masterclass."),
+           ("Combien de temps dure la séance ?", "Entre 45 minutes et 1 heure, dont 15 minutes de questions-réponses à la fin."),
            ("Quel est le tarif ?", "50 $ CAD + taxes en prévente jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes."),
            ("Puis-je annuler mon inscription ?", "Oui. Jusqu'au 16 janvier 2027 inclus, vous êtes remboursé intégralement. Ensuite, seuls les frais réellement engagés et la valeur des services déjà rendus sont retenus. Une fois la séance tenue, le prix n'est pas remboursé. Écrivez à contact@vpavocat.com."),
            ("Quand a lieu la séance ?", "Le samedi 23 janvier 2027 à 12 h, heure de Cochrane (Alberta), soit 13 h à Montréal et Toronto et 19 h à Paris."),
@@ -1330,7 +1330,7 @@ def masterclass_page(lang):
       <p class="lead eb-in" style="--d:160ms">Que vous viviez ici depuis toujours ou que vous veniez d'arriver, les règles de l'argent sont rarement expliquées clairement. Au Canada, le crédit ouvre des portes, les comptes enregistrés ont leur propre logique fiscale et la banque étudie votre dossier de près avant de vous prêter. Cette masterclass vous donne la carte du terrain.</p>
       <p class="lead eb-in" style="--d:220ms"><strong>Prévente : 50 $ CAD + taxes</strong> jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes.</p>
       <div class="btn-row eb-in" style="--d:260ms">{btn}</div>
-      <ul class="eb-trust eb-in" style="--d:340ms"><li>{ico("check", 16)}60 à 75 minutes</li><li>{ico("check", 16)}En direct sur Teams, en français</li><li>{ico("check", 16)}Aucun produit vendu ni recommandé</li></ul>
+      <ul class="eb-trust eb-in" style="--d:340ms"><li>{ico("check", 16)}45 min à 1 h</li><li>{ico("check", 16)}En groupe, en direct sur Teams, en français</li><li>{ico("check", 16)}Aucun produit vendu ni recommandé</li></ul>
     </div>
   </div>
 </section>
@@ -1352,7 +1352,7 @@ def masterclass_page(lang):
 <section class="section dark eb-buy">
   <div class="wrap eb-buy-in eb-rv">
     <h2>Rendez-vous le samedi 23 janvier 2027 à 12 h</h2>
-    <p class="lead">Heure de Cochrane (Alberta), en direct sur Teams. Le lien vous sera envoyé par courriel quelques jours avant la masterclass. Prévente à 50 $ CAD + taxes jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes.</p>
+    <p class="lead">Heure de Cochrane (Alberta). Séance en groupe, en direct sur Teams : chacun se connecte de son côté. Le lien vous sera envoyé par courriel quelques jours avant la masterclass. Prévente à 50 $ CAD + taxes jusqu'au 15 janvier 2027 inclus, puis 70 $ CAD + taxes.</p>
     <p class="lead">Un empêchement ? Un replay payant sera proposé : nous vous en dirons plus très bientôt.</p>
     <div class="btn-row">{btn}</div>
     <p class="fine disclaimer">{notice}</p>
