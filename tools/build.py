@@ -81,6 +81,11 @@ def header(lang, page):
     nav = '\n'.join(
         f'        <a href="{u[k]}"' + (' aria-current="page"' if k == page else '') + f'>{t["nav"][k]}</a>'
         for k in nav_keys(lang)[1:])
+    if lang == 'fr':  # preview 2026-12-28: menu by need; Guides PDF sits under Ressources, Contact in the footer
+        items = [('services', 'Immigrer'), ('coaching', "S'installer"), ('ressources', 'Ressources'),
+                 ('actualites', t['nav']['actualites']), ('cabinet', t['nav']['cabinet'])]
+        nav = '\n'.join(f'        <a href="{u[k]}"' + (' aria-current="page"' if k == page else '') + f'>{label}</a>'
+                        for k, label in items)
 
     def lang_item(code):
         if code == lang:
@@ -307,6 +312,39 @@ def home_coaching(lang):
 </section>'''
 
 
+def home_doors(lang):
+    """French home page: three entrances (lawyer, settling in, free). Preview 2026-12-28."""
+    t, u = T[lang], URL[lang]
+    def row(need, href, title, price_txt):
+        external = '' if href.startswith(('/', '#')) else ' rel="noopener"'
+        tag = f'<span class="btn-price">{price_txt}</span>' if price_txt else ''
+        return f'''
+      <article class="choose-row">
+        <p class="choose-need">{need}</p>
+        <a class="btn btn-primary" href="{href}"{external}><span class="btn-name">{title}</span>{tag}</a>
+      </article>'''
+    def door(ident, tint, who, title, lead, rows):
+        return f'''<section class="section {tint}" id="{ident}">
+  <div class="wrap">
+    {section_head(who, title, lead)}
+    <div class="choose">{''.join(rows)}
+    </div>
+  </div>
+</section>'''
+    price_of = {o['key']: re.search(r'price-amount">(.*?)</span>', o['price']).group(1) for o in offers(lang)}
+    immigrer = door('immigrer', '', 'Avec Me Vanessa Poughon, avocate', 'Immigrer au Canada', 'Votre dossier d\'immigration, du premier diagnostic au mandat complet.', [
+        row('Vérifier mon dossier', u['auditWorker'], 'Audit Éclair', price_of['audit']),
+        row('Choisir ma stratégie', CALENDLY, 'Consultation stratégique 1&nbsp;h', price_of['consult']),
+        row('Confier mon dossier', u['contact'], 'Mandat complet', price_of['mandate'])])
+    installer = door('installation', 'tint', 'Avec Jean-François Poughon', 'S\'installer au Canada', 'Jean-François n\'est ni avocat ni consultant réglementé en immigration, et n\'est pas accrédité en conseil financier. Information générale seulement.', [
+        row('Préparer mon installation (1 h sur Teams)', u['coaching'], 'Coaching', '150 $'),
+        row('Comprendre l\'argent au Canada (23 janvier 2027)', u['masterclass'], 'Masterclass', '50 $')])
+    free = door('gratuit', '', 'En libre accès', 'Commencer gratuitement', 'Pour avancer à votre rythme.', [
+        row('Quel programme pour moi ?', u['quiz'], 'Faire le test', ''),
+        row('Guides, modèle de CV et appli CanImmiKit', u['ressources'], 'Voir les ressources', '')])
+    return immigrer + '\n\n' + installer + '\n\n' + free
+
+
 def home(lang):
     t, u = T[lang], URL[lang]
     trust_icons = ['shield', 'globe']
@@ -320,7 +358,7 @@ def home(lang):
         <p class="choose-need">{o["need"]}</p>
         <a class="btn btn-primary" href="{o["href"]}"{external}><span class="btn-name">{o["title"]}</span><span class="btn-price">{re.search(r'price-amount">(.*?)</span>', o["price"]).group(1)}</span></a>
       </article>'''
-    return f'''<section class="hero">
+    page = f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
       <span class="eyebrow">{t["eyebrow"]}</span>
@@ -402,6 +440,19 @@ def home(lang):
 </section>
 
 {final_cta(lang)}'''
+
+    if lang != 'fr':
+        return page
+    # French: one main button and the free test, then the three doors, the firm and the newsletter.
+    page = re.sub(r'<nav class="hero-pills".*?</nav>', lambda m: f'''<nav class="hero-pills" aria-label="{t["heroPrimary"]}">
+        <a class="pill pill-main" href="{CALENDLY}" rel="noopener">Consultation</a>
+        <a class="pill pill-tool" href="{u["quiz"]}">{t["pillTool"]}</a>
+      </nav>''', page, count=1, flags=re.S)
+    hero = page[:page.index('<section class="section choose-section">')]
+    about = page[page.index('<section class="section dark">'):page.index('<section class="section">\n  <div class="wrap ebook-promo">')]
+    about = about.replace('<p>{}</p>'.format(t['bio'][0]), '<p>{}</p>\n      <p>Arrivés de France en 2019 avec notre enfant, nous avons vécu l\'installation au Canada en famille.</p>'.format(t['bio'][0]))
+    news = page[page.index('<section id="newsletter"'):]
+    return hero + home_doors(lang) + '\n\n' + about + news
 
 
 def final_cta(lang):
