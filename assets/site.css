@@ -873,3 +873,8 @@ body { line-height: 1.5; }
 /* Masterclass page (2026-12-28). */
 .page-coaching .section .callout, .page-masterclass .section .callout { margin: 0 0 40px; }
 .page-coaching .eb-grid h3, .page-masterclass .eb-grid h3 { text-align: left; hyphens: manual; }
+
+/* « À chacun sa compétence » (firm page): one gold-edged card per person, left-aligned text. */
+.role-card { border: 1px solid var(--gold-soft); border-radius: 16px; padding: 22px; margin: 0 0 20px; }
+.role-card h3 { margin: 0 0 14px; }
+main .role-card p { text-align: left; hyphens: manual; }
