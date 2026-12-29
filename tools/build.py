@@ -1164,7 +1164,7 @@ def masterclass_page(lang):
               "Elle ne constitue ni un conseil financier personnalisé, ni une recommandation d'achat ou de vente de produits, ni un conseil fiscal, juridique ou d'immigration.")
     modules = [('money', "Poser ses bases bancaires", "Compte chèques, frais, virements Interac, cartes de débit et de crédit, et les pièges des premiers mois."),
                ('shield', "La cote de crédit", "Equifax et TransUnion, ce qui fait monter ou descendre la cote, et comment louer un logement ou obtenir un forfait sans historique canadien."),
-               ('doc', "Épargne et comptes enregistrés", "La logique du CELI, du REER, du CELIAPP et du REEE, et l'épargne de précaution."),
+               ('doc', "Épargne et comptes enregistrés", "La logique des comptes enregistrés et l'épargne de précaution."),
                ('clock', "La retraite", "Les régimes publics, les régimes de l'employeur, l'épargne individuelle et ce qu'il faut vérifier dans un contrat de travail."),
                ('search', "Acheter une maison", "Mise de fonds, assurance prêt hypothécaire, frais de clôture et ce que la banque regarde avant de prêter."),
                ('compass', "Synthèse et questions", "Un ordre de priorités pour réfléchir, puis vos questions générales, sans étude de dossier individuel.")]
