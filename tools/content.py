@@ -529,3 +529,14 @@ for _key, _title, _desc, _path in [('actualites', "Actualités de l'immigration 
     URL['en'][_key] = '/en/'
     T['fr']['titles'][_key] = T['en']['titles'][_key] = _title
     T['fr']['descs'][_key] = T['en']['descs'][_key] = _desc
+
+# Coaching « S'installer au Canada » (/coaching-installation-canada/, owner 2026-12-28), French only. No immigration advice.
+OFFER_PAGES.append('coaching')
+FR_ONLY.append('coaching')
+URL['fr']['coaching'] = '/coaching-installation-canada/'
+URL['en']['coaching'] = '/en/'
+COACHING_BOOKING = 'https://calendly.com/vanessa-poughon-avocat/coaching-s-installer-au-canada-1-h-150-taxes'
+T['fr']['titles']['coaching'] = "Coaching pour s'installer au Canada (1 h, 150 $)"
+T['fr']['descs']['coaching'] = ("Coaching d'une heure sur Teams pour préparer votre installation au Canada : choix de la province, démarches, logement, emploi, école et budget. 150 $ CAD + taxes.")
+T['en']['titles']['coaching'] = T['fr']['titles']['coaching']
+T['en']['descs']['coaching'] = T['fr']['descs']['coaching']

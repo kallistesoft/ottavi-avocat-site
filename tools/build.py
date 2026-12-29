@@ -17,7 +17,7 @@ import subprocess
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 import guides as G
 from actus import ARTICLES, body_html, date_fr
-from content import (PORTAL, CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, MASTERCLASS_ORDER, NEWSLETTER, OFFER_PAGES, PAGES,
+from content import (PORTAL, CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, COACHING_BOOKING, MASTERCLASS_ORDER, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 G.register(T, URL, OFFER_PAGES)
@@ -123,6 +123,7 @@ def footer(lang, page=''):
     book = (f'<a class="btn btn-primary" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>' if page in ('services', 'auditWorker')
             else f'<a class="btn btn-primary" href="{EBOOK_EMPLOI or u["contact"]}" rel="noopener">Obtenir le guide</a>' if page == 'ebookEmploi'
             else f'<a class="btn btn-primary" href="{MASTERCLASS_ORDER}" rel="noopener">Réserver ma place</a>' if page == 'masterclass'
+            else f'<a class="btn btn-primary" href="{COACHING_BOOKING}" rel="noopener">Réserver</a>' if page == 'coaching'
             else f'<a class="btn btn-primary" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>')
     # On the worker audit page the other button books a consultation instead of linking to the audit.
     second = (f'<a class="btn btn-ghost" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>' if page == 'auditWorker'
@@ -162,7 +163,7 @@ def footer(lang, page=''):
 
 def quiz_teaser(lang, page):
     """Discreet CanImmiKit box: slides in after a delay or half a page, once per visitor (assets/site.js). The free-tool box was retired (owner, 2026-12-20)."""
-    if page in ('quiz', 'auditWorker', 'ebookEmploi', 'canimmikit', 'relecture', 'masterclass') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
+    if page in ('quiz', 'auditWorker', 'ebookEmploi', 'canimmikit', 'relecture', 'masterclass', 'coaching') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
         return ''
     t = T[lang]
     html_ = f'''
@@ -1221,6 +1222,53 @@ def masterclass_page(lang):
 BODY['masterclass'] = masterclass_page
 
 
+def coaching_page(lang):
+    """Coaching « S'installer au Canada » (French only). Settling-in help: no immigration advice, no personal financial advice."""
+    btn = f'<a class="btn btn-primary btn-lg" href="{COACHING_BOOKING}" rel="noopener">Réserver mon coaching</a>'
+    notice = ("Aucun conseil en immigration n'est donné pendant ce coaching : pour ce volet, il faut réserver une Consultation Stratégique. "
+              "Le volet financier reste une information générale, sans conseil personnalisé.")
+    topics = [('compass', "Choisir sa province", "Comparer les provinces selon votre métier, votre famille et votre budget."),
+              ('clock', "Avant le départ", "Les documents et les démarches à préparer depuis votre pays."),
+              ('check', "À l'arrivée", "Les premières démarches à faire une fois au Canada."),
+              ('search', "Logement, emploi, école", "Où chercher, ce qui est demandé et dans quel ordre avancer."),
+              ('money', "Le plan financier", "Les grands postes à prévoir et le fonctionnement des règles, à titre d'information.")]
+    cards = ''.join(f'<li class="eb-rv" style="--d:{i % 3 * 90}ms">{ico(k, 30)}<div><h3>{h}</h3><p>{p}</p></div></li>' for i, (k, h, p) in enumerate(topics))
+    faq = [("Quel est le tarif ?", "150 $ CAD pour une heure. Pour les résidents du Canada, les taxes applicables sont facturées ensuite. Aucune taxe si vous résidez hors du Canada."),
+           ("Quand ont lieu les séances ?", "Le samedi et le dimanche à 12 h, heure de Cochrane (Alberta)."),
+           ("Comment se déroule la séance ?", "En français, sur Teams, pendant une heure."),
+           ("J'ai une question sur mon permis ou ma résidence permanente.", f'Elle relève de la <a href="{CALENDLY}" rel="noopener">Consultation Stratégique</a>, et non de ce coaching.')]
+    faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in faq)
+    return f"""<section class="hero eb-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow eb-in" style="--d:0ms">Coaching individuel · 1 h sur Teams</span>
+      <h1 class="eb-in" style="--d:80ms">S'installer au Canada : <em>arrivez avec un plan</em></h1>
+      <p class="lead eb-in" style="--d:160ms">Choix de la province, démarches, logement, emploi, école et budget : une heure pour mettre vos idées dans l'ordre et savoir par quoi commencer.</p>
+      <p class="lead eb-in" style="--d:220ms"><strong>150 $ CAD</strong> l'heure.</p>
+      <div class="btn-row eb-in" style="--d:260ms">{btn}</div>
+      <ul class="eb-trust eb-in" style="--d:340ms"><li>{ico("check", 16)}Samedi et dimanche à 12 h (Cochrane)</li><li>{ico("check", 16)}En français</li></ul>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <p class="callout"><strong>À savoir.</strong> {notice}</p>
+    {section_head("Au programme", "Ce que nous préparons ensemble", center=True)}
+    <ul class="eb-grid">{cards}</ul>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap legal">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">{faqh}</div>
+    <div class="btn-row">{btn}</div>
+  </div>
+</section>"""
+
+
+BODY['coaching'] = coaching_page
+
+
 def guides_pdf(lang):
     """Paid PDF guides, one card each (the free resources stay on the Resources page)."""
     t, u = T[lang], URL[lang]
@@ -1402,6 +1450,11 @@ def structured_data(lang, page):
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
             {'@type': 'ListItem', 'position': 2, 'name': 'Masterclass', 'item': SITE + u[page]},
+        ]})
+    elif page == 'coaching':
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Coaching installation', 'item': SITE + u[page]},
         ]})
     elif page == 'relecture':
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [

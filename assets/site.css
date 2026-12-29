@@ -871,5 +871,5 @@ body { line-height: 1.5; }
 .app-teaser .quiz-teaser-cta:hover { background: #E6CB93; color: #1F1A1C; }
 
 /* Masterclass page (2026-12-28). */
-.page-masterclass .section .callout { margin: 0 0 40px; }
-.page-masterclass .eb-grid h3 { text-align: left; hyphens: manual; }
+.page-coaching .section .callout, .page-masterclass .section .callout { margin: 0 0 40px; }
+.page-coaching .eb-grid h3, .page-masterclass .eb-grid h3 { text-align: left; hyphens: manual; }
