@@ -1424,6 +1424,38 @@ def coaching_page(lang):
 BODY['coaching'] = coaching_page
 
 
+def jeanfrancois_page(lang):
+    """Jean-François's profile (owner, 2026-12-30). He gives no legal or immigration advice and does no job placement."""
+    boxes = [('Son métier', ['Tech lead en développement mobile et en intelligence artificielle', 'À la tête de sa propre compagnie', 'Passionné de stratégie financière']),
+             ('Entrevues et recrutement', ['A fait passer des entrevues et fait du recrutement', 'Entrevues en français et en anglais', 'Coaching et mentorat', "Jury à l’ÉTS (École de technologie supérieure, Montréal)"]),
+             ('Des femmes en tech', ['Mentorat de femmes pour les aider à accéder aux métiers de la technologie', 'Programme FORTES, une initiative de la BDC et de la Banque Nationale']),
+             ('Son réseau', ['Un réseau étendu de recruteurs au Canada', 'Courtiers hypothécaires et milieu bancaire', 'Planificateurs financiers', 'Assurance et immobilier'])]
+    cards = ''.join(f'<article class="role-card"><h3>{h}</h3><ul class="checks">' + ''.join(f'<li>{ico("check", 16)}{x}</li>' for x in items) + '</ul></article>' for h, items in boxes)
+    return f"""{page_head("Coach carrière et installation", "Jean-François Poughon", "Tech lead, chef d’entreprise et mentor, bilingue français et anglais.")}
+<section class="section">
+  <div class="wrap lawyer">
+    <figure class="lawyer-photo round">
+      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, coach carrière et installation au Canada" width="480" height="480" fetchpriority="high">
+    </figure>
+    <div class="lawyer-text">
+      <h2>Au service de grandes institutions</h2>
+      <p>Sa propre entreprise compte parmi ses clients de grandes banques et assurances au Canada et aux États-Unis.</p>
+      <ul class="pills"><li>Desjardins</li><li>Intact</li><li>Morgan Stanley</li><li>Banque de développement du Canada</li></ul>
+      <p><a class="btn btn-primary" href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">Voir son profil LinkedIn</a></p>
+    </div>
+  </div>
+</section>
+<section class="section tint team">
+  <div class="wrap">
+    <div class="role-grid">{cards}</div>
+    <p class="fine">Jean-François Poughon n’est ni avocat ni consultant réglementé en immigration. Le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs. Les entreprises citées sont des clientes de son entreprise, sans lien avec le cabinet.</p>
+  </div>
+</section>"""
+
+
+BODY['jeanfrancois'] = jeanfrancois_page
+
+
 def guides_pdf(lang):
     """Paid PDF guides, one card each (the free resources stay on the Resources page)."""
     t, u = T[lang], URL[lang]
@@ -1627,6 +1659,10 @@ def structured_data(lang, page):
         ]})
         graph.append({'@type': 'Article', 'headline': plain(t['titles'][page]), 'description': t['descs'][page],
                       'inLanguage': lang, 'image': f'{SITE}/assets/og-{lang}.jpg', 'mainEntityOfPage': SITE + u[page], 'author': {'@id': f'{SITE}/#lawyer'}, 'publisher': {'@id': f'{SITE}/#firm'}})
+    elif page == 'jeanfrancois':
+        graph.append({'@type': 'Person', '@id': f'{SITE}{u[page]}#person', 'name': 'Jean-François Poughon', 'jobTitle': 'Coach carrière et installation',
+                      'image': f'{SITE}/assets/jean-francois-poughon.jpg', 'url': SITE + u[page], 'worksFor': {'@id': f'{SITE}/#firm'},
+                      'sameAs': ['https://www.linkedin.com/in/jean-francois-poughon-android-developper/']})
     else:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},

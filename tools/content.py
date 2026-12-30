@@ -540,3 +540,13 @@ T['fr']['titles']['coaching'] = "Coaching pour s'installer au Canada (1 h, 150 $
 T['fr']['descs']['coaching'] = ("Coaching d'une heure sur Teams pour préparer votre installation au Canada : choix de la province, démarches, logement, emploi, école et budget. 150 $ CAD + taxes.")
 T['en']['titles']['coaching'] = T['fr']['titles']['coaching']
 T['en']['descs']['coaching'] = T['fr']['descs']['coaching']
+
+# Fiche de Jean-François (/jean-francois-poughon/, owner 2026-12-30), French only. No immigration advice.
+OFFER_PAGES.append('jeanfrancois')
+FR_ONLY.append('jeanfrancois')
+URL['fr']['jeanfrancois'] = '/jean-francois-poughon/'
+URL['en']['jeanfrancois'] = '/en/'
+T['fr']['titles']['jeanfrancois'] = "Jean-François Poughon, coach carrière et installation"
+T['fr']['descs']['jeanfrancois'] = ("Coach carrière et installation au Canada : tech lead bilingue, expérience des entrevues et du recrutement, mentorat de femmes en tech et réseau professionnel.")
+T['en']['titles']['jeanfrancois'] = T['fr']['titles']['jeanfrancois']
+T['en']['descs']['jeanfrancois'] = T['fr']['descs']['jeanfrancois']
