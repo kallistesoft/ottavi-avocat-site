@@ -24,7 +24,7 @@ WORK = [
     ('La stratégie seule', '530 $', '349 €', "Vous ne savez pas par où commencer. 3 rencontres sur 3 mois, une par mois.",
      [DIAG, "1 h sur votre emploi : quel poste viser, dans quelle ville, avec quoi commencer", "1 h de point d'étape : où vous en êtes et quoi faire ensuite",
       "Un document écrit : vos étapes, dans l'ordre", "Paiement en une seule fois"]),
-    ('Tout le parcours', '2 130 $', '1 390 €', "Vous êtes prêt à chercher un emploi. 6 rencontres sur 6 mois, une par mois.",
+    ('Tout le parcours', '1 510 $', '990 €', "Vous êtes prêt à chercher un emploi. 6 rencontres sur 6 mois, une par mois.",
      [DIAG, "1 h : votre CV et votre lettre de motivation, refaits à la façon canadienne", "1 h : où trouver les offres et comment postuler",
       "1 h : votre profil LinkedIn, pour qu'un employeur vous repère", "1 h : entraînement aux questions d'un employeur canadien",
       "1 h pour préparer votre arrivée : ville, logement, premières démarches", "Un document écrit : vos étapes, dans l'ordre"]),
