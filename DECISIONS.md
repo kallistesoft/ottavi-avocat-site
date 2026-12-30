@@ -66,3 +66,10 @@ here with the default taken and keep working; ask only when it blocks.
 - 2026-12-20: CanImmiKit pop-up (small box, same mechanism as the free-tool teaser, owner's choice: all pages). Only one box at a time: the CanImmiKit one first, the free-tool one on a later visit. Not shown on /ressources/ (already holds the CanImmiKit section) nor on the pages that already hide the free-tool box. Default taken; swap the order in `assets/site.js` (`boxes`) if wanted.
 - 2026-12-20 (later): the free-tool pop-up (« Quel programme ? ») is removed at the owner's request; only the CanImmiKit box remains. The tool page itself is unchanged.
 - 2026-12-24 Working Holiday / Young Professionals questionnaire (new page `formIEC`, `form-def-iec.js`, 9 sections, French only, noindex, answers stay on the client's device like the 3 others). Default taken: no IRCC form names or numbers shown, no question on the account password (the form tells clients never to give it); « Offre d'emploi » section only for Young Professionals (offer number «A» + 7 digits, employer compliance fee asked as yes/no); funds (2 500 $ CA) and insurance asked as yes/no; police certificates by countries lived in. Stage co-op category left out (not asked for).
+
+## 2026-12-30 Programmes by project (owner's mockup)
+- New French pages `/travailler-au-canada/` and `/deja-au-canada/`; home organised by project. No page removed or renamed; English pages unchanged apart from the shared stylesheet version.
+- Menu: Travailler, Déjà au Canada, Services, Ressources, Actualités, Le cabinet (« S'installer » stays on the home).
+- Default taken: the home keeps the settling-in section (masterclass on sale), the lawyer's presentation and the newsletter; the Immigrer and Commencer gratuitement rows are replaced by the mockup sections.
+- Default taken: programme buttons open `/contact/` (no order page yet); « Consultation seule » opens Calendly.
+- To do: refund/termination clause for these programmes in the CGV (wording to approve); order pages.

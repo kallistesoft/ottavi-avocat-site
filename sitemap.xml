@@ -226,6 +226,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/guides/audit-ou-consultation/"/>
   </url>
   <url>
+    <loc>https://www.ottavilawfirm.com/travailler-au-canada/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/travailler-au-canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/travailler-au-canada/"/>
+  </url>
+  <url>
+    <loc>https://www.ottavilawfirm.com/deja-au-canada/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/deja-au-canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/deja-au-canada/"/>
+  </url>
+  <url>
     <loc>https://www.ottavilawfirm.com/quel-programme/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/quel-programme/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/which-program/"/>

@@ -883,3 +883,17 @@ body { line-height: 1.5; }
 .role-card p { margin: 0 0 12px; }
 main .team p { text-align: left; hyphens: manual; }
 @media (max-width: 760px) { .team .lawyer-photo { max-width: 200px; } }
+
+/* Programmes by project (home, /travailler-au-canada/, /deja-au-canada/) */
+.prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 20px; }
+.prog-two { max-width: 900px; }
+.prog-card { display: flex; flex-direction: column; gap: 16px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.prog-card .btn { margin-top: auto; }
+.prog-card p { color: var(--ink-2); }
+.prog-list li { display: flex; gap: 10px; }
+.prog-list li::before { content: ''; flex: 0 0 6px; height: 6px; margin-top: .6em; border-radius: 50%; background: var(--gold-fill); }
+.prog-kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 32px; }
+.prog-steps { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 40px; }
+.prog-cta { margin-top: 28px; }
+@media (max-width: 520px) { .prog-cta .btn, .page-head .btn-lg { width: 100%; padding-top: 12px; padding-bottom: 12px; } }
+.prog-card, .prog-card p, .prog-list span, .prog-steps li span { text-align: left; hyphens: manual; }
