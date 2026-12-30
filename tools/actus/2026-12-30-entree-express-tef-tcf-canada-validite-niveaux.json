@@ -1,0 +1,41 @@
+{
+ "slug": "entree-express-tef-tcf-canada-validite-niveaux",
+ "date": "2026-12-30",
+ "seoTitle": "TEF ou TCF Canada : validité et niveaux",
+ "title": "TEF Canada ou TCF Canada pour Entrée express : validité et niveaux exigés",
+ "description": "Entrée express : quels tests de français sont acceptés (TEF Canada, TCF Canada), combien de temps les résultats restent valides et quels niveaux NCLC, selon IRCC.",
+ "body": [
+  "Vous êtes francophone et vous préparez un profil Entrée express ? Même si le français est votre langue maternelle, il faut un résultat d'examen officiel. Voici ce que dit IRCC.",
+  {
+   "h": "Quels tests de français sont acceptés ?"
+  },
+  [
+   "le TEF Canada (Test d'évaluation de français) ;",
+   "le TCF Canada (Test de connaissance du français)."
+  ],
+  "L'examen doit être passé auprès d'un organisme approuvé par IRCC, et les frais sont à votre charge.",
+  {
+   "h": "Combien de temps le résultat est-il valable ?"
+  },
+  "Le résultat ne doit pas remonter à plus de 2 ans, à deux moments : quand vous remplissez votre profil, puis quand vous déposez votre demande de résidence permanente. Si vous restez dans le bassin sans être invité, il doit rester valide pendant toute cette période. Une demande avec un résultat expiré est refusée.",
+  {
+   "h": "Niveaux minimaux (NCLC)"
+  },
+  [
+   "Travailleurs qualifiés (fédéral) : NCLC 7 aux quatre compétences en première langue officielle, NCLC 5 en deuxième langue ;",
+   "Travailleurs de métiers spécialisés (fédéral) : NCLC 5 à l'oral (expression et compréhension), NCLC 4 à l'écrit ;",
+   "Expérience canadienne : NCLC 7 pour les groupes FEER 0 ou 1, NCLC 5 pour les groupes FEER 2 ou 3, aux quatre compétences."
+  ],
+  {
+   "h": "Un détail pour le TEF"
+  },
+  "Dans votre profil, saisissez uniquement les scores de la colonne « l'Équivalence ancien score », et non le « Score / 699 ».",
+  "Les exigences peuvent changer : vérifiez toujours la page officielle avant d'agir."
+ ],
+ "sources": [
+  [
+   "IRCC : Résultats d'examen linguistique (Entrée express)",
+   "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/documents/exigences-linguistiques.html"
+  ]
+ ]
+}
