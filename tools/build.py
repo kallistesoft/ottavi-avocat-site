@@ -328,13 +328,13 @@ def parcours(lang):
     if fr:
         carte.append(card('Préparer mon installation', 'Coaching 1&nbsp;h avec le coach', '150&nbsp;$', u['coaching']))
     carte.append(card('Confier mon dossier' if fr else 'Hand over my file', 'Mandat complet' if fr else 'Full mandate', price_of['mandate'], u['contact']))
-    def block(title, sub, cards):
-        return f'<div class="o3-block"><h3 class="o3-title">{title}</h3><p class="o3-sub">{sub}</p><div class="choose">{"".join(cards)}</div></div>'
+    def block(title, sub, cards, kind=''):
+        return f'<div class="o3-block {kind}"><h3 class="o3-title">{title}</h3><p class="o3-sub">{sub}</p><div class="choose">{"".join(cards)}</div></div>'
     plans = ''
     if fr:
         plans = block('Les formules', 'Tout un accompagnement : immigration, emploi, installation',
                       [card('Une personne seule<span class="o3-duree">Durée de l\'accompagnement : 6&nbsp;mois</span>', 'Formule Solo', '2&nbsp;880&nbsp;$', u['accompagnement']),
-                       card('Une famille<span class="o3-duree">Durée de l\'accompagnement : 9&nbsp;mois</span>', 'Formule Tribu', '5&nbsp;950&nbsp;$', u['accompagnement'])]) + '<p class="o3-or">ou</p>'
+                       card('Une famille<span class="o3-duree">Durée de l\'accompagnement : 9&nbsp;mois</span>', 'Formule Tribu', '5&nbsp;950&nbsp;$', u['accompagnement'])], 'o3-formules') + '<p class="o3-or">ou</p>'
     offers_html = plans + block('À la carte' if fr else 'One by one', 'Un seul service à la fois' if fr else 'One service at a time', carte)
     three = step('etape-3', 'tint', 'Étape 3' if fr else 'Step 3',
                  'Choisir mon accompagnement selon la taille de mon foyer' if fr else 'Choose your support based on your household size',

@@ -899,3 +899,18 @@ main .team p { text-align: left; hyphens: manual; }
 .o3-or { margin: 14px 0; }
 .btn-gold, .btn-gold:hover, .btn-gold:active { background: var(--gold-fill); border-color: var(--gold-fill); color: #000; box-shadow: none; }
 .o3-duree { display: block; margin-top: 6px; font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--gold-fill); }
+/* Étape 3 condensée (owner, 2026-12-31) */
+.o3-formules .choose { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.o3-formules .choose .choose-row { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 6px; }
+.o3-formules .choose .choose-row .btn { padding: 6px 12px; }
+.o3 .choose { gap: 8px; }
+.o3 .choose .choose-row { gap: 6px; padding: 10px 8px; border-radius: 12px; }
+.o3 .choose .choose-row .choose-need { font-size: 16px; margin: 0; }
+.o3 .choose .choose-row .btn { min-height: 40px; padding: 5px 18px; }
+.o3 .o3-duree { font-size: 12px; line-height: 1.35; margin-top: 4px; }
+.o3 .o3-title { font-size: 20px; }
+.o3 .o3-sub { font-size: 13px; }
+.o3 .o3-title + .o3-sub { margin: 0 0 8px; }
+.o3 .o3-or { margin: 6px 0; font-size: 18px; }
+#etape-3 { padding-top: 32px; padding-bottom: 32px; }
+#etape-3 .section-head { margin-bottom: 16px; }
