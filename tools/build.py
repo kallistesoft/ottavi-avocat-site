@@ -82,7 +82,7 @@ def header(lang, page):
         f'        <a href="{u[k]}"' + (' aria-current="page"' if k == page else '') + f'>{t["nav"][k]}</a>'
         for k in nav_keys(lang)[1:])
     if lang == 'fr':  # preview 2026-12-28: menu by need; Guides PDF sits under Ressources, Contact in the footer
-        items = [('services', 'Immigrer'), ('coaching', "S'installer"), ('ressources', 'Ressources'),
+        items = [('accompagnement', 'Formules'), ('services', 'Immigrer'), ('coaching', "S'installer"), ('ressources', 'Ressources'),
                  ('actualites', t['nav']['actualites']), ('cabinet', t['nav']['cabinet'])]
         nav = '\n'.join(f'        <a href="{u[k]}"' + (' aria-current="page"' if k == page else '') + f'>{label}</a>'
                         for k, label in items)
@@ -312,6 +312,22 @@ def home_coaching(lang):
 </section>'''
 
 
+def formules_band(lang):
+    """Solo and Tribu plans, offered across the site (owner, 2026-12-30). French only, like the plans page."""
+    if lang != 'fr':
+        return ''
+    return f'''<section class="section tint" id="formules">
+  <div class="wrap">
+    {section_head("Nouveau", "Nos formules Solo et Tribu", "Immigrer, trouver un emploi et vous installer au Canada, avec un suivi chaque semaine.")}
+    <div class="btn-row" style="justify-content:center"><a class="btn btn-primary btn-lg" href="{URL["fr"]["accompagnement"]}">Découvrir les formules</a></div>
+  </div>
+</section>'''
+
+
+# Pages that end with the plans; the home page shows them first.
+FORMULES_PAGES = ('services', 'auditWorker', 'coaching', 'masterclass', 'relecture', 'cabinet', 'ressources', 'actualites', 'contact', 'jeanfrancois', 'canimmikit', 'ebookEmploi')
+
+
 def home_doors(lang):
     """French home page: three entrances (lawyer, settling in, free). Preview 2026-12-28."""
     t, u = T[lang], URL[lang]
@@ -342,7 +358,7 @@ def home_doors(lang):
     free = door('gratuit', 'choose-section', 'En libre accès', 'Commencer gratuitement', 'Pour avancer à votre rythme.', [
         row('Quel programme pour moi ?', u['quiz'], 'Faire le test', ''),
         row('Guides, modèle de CV et appli CanImmiKit', u['ressources'], 'Voir les ressources', '')])
-    return immigrer + '\n\n' + installer + '\n\n' + free
+    return formules_band(lang) + '\n\n' + immigrer + '\n\n' + installer + '\n\n' + free
 
 
 def home(lang):
@@ -1492,6 +1508,7 @@ def accompagnement_page(lang):
     <p class="fine" style="margin-top:32px">Facturation en dollars canadiens, taxes en sus ; euros indicatifs. Dossier d’immigration (mandat à part), frais gouvernementaux et débours non compris. Aucun résultat garanti. Jean-François Poughon n’est ni avocat ni consultant en immigration ; le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs.</p>
     <p><strong>Gratuit : l’application CanImmiKit</strong> : TCF et TEF Canada avec NCLC estimé, examen de citoyenneté, valeurs québécoises, tirages Entrée express et alertes, délais d’IRCC, suivi de dossier, budget par province, salaire nécessaire, preuve de fonds, code CNP, guides et nouvelles d’IRCC. <a href="{URL["fr"]["canimmikit"]}">Télécharger CanImmiKit</a></p>
     <p>Vous hésitez ? <a href="{URL["fr"]["quiz"]}">Faites votre bilan gratuit</a></p>
+    <p>Votre coach : <a href="{URL["fr"]["jeanfrancois"]}">découvrir Jean-François Poughon</a></p>
   </div>
 </section>
 <section id="demande" class="rv-section">
@@ -1814,7 +1831,7 @@ def render(lang, page):
 <body class="page-{'form' if page in ('formRP', 'formHV', 'formIEC') else page.split(':')[0]}">
 {header(lang, page)}
 <main id="main">
-{BODY[page](lang)}
+{BODY[page](lang)}{formules_band(lang) if page in FORMULES_PAGES else ''}
 </main>
 {footer(lang, page)}
 </body>
