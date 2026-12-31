@@ -283,7 +283,7 @@ def home_coaching(lang):
     <div class="choose">
       <article class="choose-row">
         <p class="choose-need">Coaching individuel avec Jean-François (1 h sur Teams) : province, démarches, logement, emploi et budget.</p>
-        <a class="btn btn-primary" href="{u["coaching"]}"><span class="btn-name">Coaching d'installation</span><span class="btn-price">150 $</span></a>
+        <a class="btn btn-primary" href="{u["coaching"]}"><span class="btn-name">Coaching d'installation</span><span class="btn-price">100&nbsp;€ <small class="cad">(150&nbsp;$)</small></span></a>
       </article>
       <article class="choose-row">
         <p class="choose-need">Masterclass avec Jean-François, le 23 janvier 2027 : banque, crédit, épargne et achat d'une maison. 50 $ jusqu'au 15 janvier, puis 70 $.</p>
@@ -295,10 +295,23 @@ def home_coaching(lang):
 </section>'''
 
 
+# Indicative euro amounts, same rate as the plans (owner, 2026-12-31). Billing stays in Canadian dollars.
+EUROS = {'2880': '1&nbsp;890', '5950': '3&nbsp;900', '260': '170', '150': '100'}
+EUR_NOTE = '<p class="eur-note">Euros indicatifs ; facturation en dollars canadiens.</p>'
+
+
+def euro(price):
+    """« 260 $ » becomes euros first, Canadian dollars in small. English prices ($260) stay as they are."""
+    digits = re.sub(r'\D', '', price.replace('&nbsp;', ''))
+    if not price.endswith('$') or digits not in EUROS:
+        return price
+    return f'{EUROS[digits]}&nbsp;€ <small class="cad">({price})</small>'
+
+
 def offer_card(need, title, price, href):
     external = '' if href.startswith(('/', '#')) else ' rel="noopener"'
     return (f'<article class="choose-row"><p class="choose-need">{need}</p><a class="btn btn-primary" href="{href}"{external}>'
-            f'<span class="btn-name">{title}</span><span class="btn-price" style="white-space:nowrap">{price}</span></a></article>')
+            f'<span class="btn-name">{title}</span><span class="btn-price" style="white-space:nowrap">{euro(price)}</span></a></article>')
 
 
 def carte_cards(lang):
@@ -356,7 +369,7 @@ def parcours(lang):
     if fr:
         plans = block('Les formules', 'Tout un accompagnement : immigration, emploi, installation',
                       [card('Une personne seule<span class="o3-duree">Durée de l\'accompagnement : 6&nbsp;mois</span>', 'Formule Solo', '2&nbsp;880&nbsp;$', u['accompagnement']),
-                       card('Une famille<span class="o3-duree">Durée de l\'accompagnement : 9&nbsp;mois</span>', 'Formule Tribu', '5&nbsp;950&nbsp;$', u['accompagnement'])]) + jef_link() + '<p class="o3-or">ou</p>'
+                       card('Une famille<span class="o3-duree">Durée de l\'accompagnement : 9&nbsp;mois</span>', 'Formule Tribu', '5&nbsp;950&nbsp;$', u['accompagnement'])]) + jef_link() + EUR_NOTE + '<p class="o3-or">ou</p>'
     offers_html = plans + block('À la carte' if fr else 'One by one', 'Un seul service à la fois' if fr else 'One service at a time', carte)
     three = step('etape-3', 'tint', 'Étape 3' if fr else 'Step 3',
                  'Choisir mon accompagnement selon la taille de mon foyer' if fr else 'Choose your support based on your household size',
@@ -375,12 +388,13 @@ def formules_band(lang):
         return f'<a class="btn btn-primary btn-gold" href="{href}">{label}</a>'
     buttons = ''
     if fr:
-        buttons = gold(u['accompagnement'], 'Formule Solo, 2&nbsp;880&nbsp;$') + gold(u['accompagnement'], 'Formule Tribu, 5&nbsp;950&nbsp;$')
+        buttons = gold(u['accompagnement'], f'Formule Solo, {euro("2&nbsp;880&nbsp;$")}') + gold(u['accompagnement'], f'Formule Tribu, {euro("5&nbsp;950&nbsp;$")}')
     buttons += gold(u['accompagnement'] + '#a-la-carte' if fr else u['home'] + '#etape-3', 'Services à la carte' if fr else 'Our services')
     return f'''<section class="section tint" id="formules">
   <div class="wrap">
     {section_head("Votre accompagnement" if fr else "Our support", "Formule ou à la carte" if fr else "Services one by one",
                   "Commencez par le questionnaire gratuit, puis choisissez." if fr else "Start with the free quiz, then choose.")}
+    {EUR_NOTE if fr else ""}
     <div class="band-btns">{buttons}<a class="btn btn-outline" href="{u["quiz"]}">{"Commencer le questionnaire" if fr else "Start the quiz"}</a></div>
     {jef_link() if fr else ""}
   </div>
@@ -407,7 +421,6 @@ def home(lang):
     page = f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <span class="eyebrow">{t["eyebrow"]}</span>
       <h1>{t["heroTitle"]}</h1>
       <p class="lead">{t["tagline"]}</p>
       <nav class="hero-pills" aria-label="{t["heroPrimary"]}">
@@ -416,6 +429,7 @@ def home(lang):
     </div>
     <figure class="hero-photo">
       <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" fetchpriority="high">
+      <figcaption class="eyebrow photo-cap">{t["eyebrow"]}</figcaption>
     </figure>
   </div>
   <div class="wrap">
@@ -1317,7 +1331,7 @@ def coaching_page(lang):
       <h1 class="eb-in" style="--d:80ms">S'installer au Canada : <em>arrivez avec un plan précis</em></h1>
       {jef_mini()}
       <p class="lead eb-in" style="--d:160ms">Choix de la province, démarches, logement, emploi, école et budget : une heure pour mettre vos idées dans l'ordre et savoir par quoi commencer.</p>
-      <p class="lead eb-in" style="--d:220ms"><strong>150 $ CAD</strong> l'heure.</p>
+      <p class="lead eb-in" style="--d:220ms"><strong>100&nbsp;€</strong> l'heure <small class="cad">(150&nbsp;$ CAD, montant facturé)</small></p>
       <div class="btn-row eb-in" style="--d:260ms">{btn}</div>
       <ul class="eb-trust eb-in" style="--d:340ms"><li>{ico("check", 16)}Samedi et dimanche à 12 h (Cochrane)</li><li>{ico("check", 16)}En français</li></ul>
     </div>
@@ -1431,7 +1445,7 @@ def accompagnement_page(lang):
   <div class="wrap">
     {jef_link()}
     <div class="role-grid fo-grid">{solo}{family}</div>
-    <div class="o3 fo-carte" id="a-la-carte"><h2>Ou à la carte</h2><div class="choose">{"".join(carte_cards("fr"))}</div></div>
+    <div class="o3 fo-carte" id="a-la-carte"><h2>Ou à la carte</h2>{EUR_NOTE}<div class="choose">{"".join(carte_cards("fr"))}</div></div>
     <h2 style="margin:40px 0 16px">Questions fréquentes</h2>
     <div class="faq">{faqh}</div>
     <div class="fo-bas">

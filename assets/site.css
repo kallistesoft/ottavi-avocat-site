@@ -914,3 +914,8 @@ main .team p { text-align: left; hyphens: manual; }
 .jef-mini strong { font-size: 16px; }
 .jef-mini em { color: #B8934F; font-style: normal; text-decoration: underline; }
 .o3 .jef-link { margin: 28px 0; }
+.hero-photo .photo-cap { display: block; margin-top: 28px; text-align: center; }
+.cad { font-size: .7em; font-weight: 400; opacity: .8; }
+.eur-note { font-size: 12px; opacity: .7; text-align: center; margin: 8px 0; }
+.hero-photo:has(.photo-cap) { margin-bottom: 84px; }
+.hero-photo .photo-cap { position: absolute; top: 100%; left: 0; right: 0; margin: 36px 0 0; }
