@@ -253,15 +253,6 @@ def resource_cards(lang, heading='h3'):
     install_href = INSTALL_GUIDE or URL[lang]['contact']
     return f'''<div class="res-grid">
       <article class="res-card">
-        <div class="res-thumb guide quiz" aria-hidden="true"><span>{t["quizThumb"]}</span><small>{t["quizThumbSub"]}</small></div>
-        <div class="res-body">
-          <span class="free-badge">{t["freeBadge"]}</span>
-          <{heading}>{t["quizCard"]}</{heading}>
-          <ul class="checks">{li(t["quizPoints"], "checks")}</ul>
-          <a class="link-arrow" href="{URL[lang]["quiz"]}">{t["quizCta"]}{ico("arrow", 18)}</a>
-        </div>
-      </article>
-      <article class="res-card">
         <div class="res-thumb cv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="res-body">
           <span class="tag">{t["free"]}</span>
@@ -670,25 +661,6 @@ def ressources(lang):
       <h2>{t["cv"]}</h2>
       <a class="btn btn-primary" href="{CV_FREE}" rel="noopener">{t["cvCta"]}</a>
       <p class="fine">{t["resNote"]} <a href="{URL[lang]["privacy"]}">{t["resPrivacy"]}</a></p>
-    </div>
-  </div>
-</section>
-
-<section id="quel-programme" class="section tool-section">
-  <div class="wrap res-info tool-info">
-    <div class="tool-mock" aria-hidden="true">
-      <div class="tool-bar"><i></i><i></i><i></i><span>{t["toolMockBar"]}</span></div>
-      <div class="tool-progress"><b></b></div>
-      <p class="tool-q">{t["toolMockQ"]}</p>
-      <ul class="tool-opts"><li>{t["toolMockO1"]}</li><li>{t["toolMockO2"]}</li><li>{t["toolMockO3"]}</li></ul>
-      <div class="tool-result">{t["toolMockRes"]}</div>
-    </div>
-    <div class="tool-text">
-      <span class="tool-kind">{t["toolKind"]}</span>
-      <span class="free-badge">{t["freeBadge"]}</span>
-      <h2>{t["quizCard"]}</h2>
-      <ul class="checks">{li(t["quizPoints"], "checks")}</ul>
-      <a class="btn btn-primary btn-lg tool-cta" href="{URL[lang]["quiz"]}"><span class="tool-cta-label">{t["quizCta"]}{ico("arrow", 20)}</span><small>{t["toolCtaSub"]}</small></a>
     </div>
   </div>
 </section>
