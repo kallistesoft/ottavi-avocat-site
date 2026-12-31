@@ -298,15 +298,23 @@
     box.appendChild(el('h2', { id: 'qp-res-title', tabindex: '-1', text: U.resultsTitle }));
     box.appendChild(el('p', { className: 'qp-lead', text: U.resultsLead }));
     if (sent) box.appendChild(el('p', { className: 'qp-send-status is-ok', text: U.sendOk }));
+    // Once the answers are sent, the visitor goes back to the plans and à la carte page (owner, 2026-12-31).
+    var back = null;
+    if (sent && root.dataset.formules) {
+      box.appendChild(el('p', { className: 'qp-lead', text: U.backNote }));
+      box.appendChild(el('div', { className: 'btn-row' }, [
+        el('a', { className: 'btn btn-primary btn-gold btn-lg', href: root.dataset.formules, text: U.backCta })]));
+      back = setTimeout(function () { location.assign(root.dataset.formules); }, 8000);
+    }
     // No pathways and no booking button: Me Poughon sends the meeting link herself (owner, 2026-12-31).
     // Sending failed: the visitor can still send the answers from their own email app.
     if (!sent) box.appendChild(el('div', { className: 'btn-row' }, [
       el('a', { className: 'btn btn-outline qp-mail-lawyer', href: mailHref(root.dataset.email || '', mailBody(p, res, true)), text: U.mailToLawyer })]));
 
     var edit = el('button', { type: 'button', className: 'btn btn-outline', text: U.edit });
-    edit.addEventListener('click', function () { stepIndex = visibleSteps().length - 1; renderStep(true); });
+    edit.addEventListener('click', function () { clearTimeout(back); stepIndex = visibleSteps().length - 1; renderStep(true); });
     var restart = el('button', { type: 'button', className: 'btn btn-outline', text: U.restart });
-    restart.addEventListener('click', function () { answers = {}; stepIndex = 0; renderStart(); root.scrollIntoView({ block: 'start' }); root.querySelector('h2').focus(); });
+    restart.addEventListener('click', function () { clearTimeout(back); answers = {}; stepIndex = 0; renderStart(); root.scrollIntoView({ block: 'start' }); root.querySelector('h2').focus(); });
     box.appendChild(el('div', { className: 'btn-row qp-actions' }, [edit, restart]));
 
     root.appendChild(box);
