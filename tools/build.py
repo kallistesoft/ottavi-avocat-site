@@ -928,7 +928,7 @@ def quiz(lang):
 
 <section class="qp-section">
   <div class="wrap qp-wrap">
-    <div id="qp" data-lang="{lang}" data-email="{EMAIL}" data-api="/api/resultats.php">
+    <div id="qp" data-lang="{lang}" data-email="{EMAIL}" data-api="/api/resultats.php" data-formules="{"/accompagnement-emploi/" if lang == "fr" else "/en/#etape-3"}">
       <noscript><p class="qp-noscript">{t["quizNoscript"]} <a href="{CALENDLY}" rel="noopener">Calendly</a></p></noscript>
     </div>
   </div>
