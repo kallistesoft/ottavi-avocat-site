@@ -1426,11 +1426,14 @@ def accompagnement_page(lang):
     <div class="o3 fo-carte" id="a-la-carte"><h2>Ou à la carte</h2><div class="choose">{"".join(carte_cards("fr"))}</div></div>
     <h2 style="margin:40px 0 16px">Questions fréquentes</h2>
     <div class="faq">{faqh}</div>
-    <p style="margin-top:24px">Le détail complet de chaque formule vous est remis avant tout engagement.</p>
-    <p class="fine" style="margin-top:32px">Facturation en dollars canadiens, taxes en sus ; euros indicatifs. Dossier d’immigration (mandat à part), frais gouvernementaux et débours non compris. Aucun résultat garanti. Jean-François Poughon n’est ni avocat ni consultant en immigration ; le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs.</p>
-    <p><strong>Gratuit : l’application CanImmiKit</strong> : TCF et TEF Canada avec NCLC estimé, examen de citoyenneté, valeurs québécoises, tirages Entrée express et alertes, délais d’IRCC, suivi de dossier, budget par province, salaire nécessaire, preuve de fonds, code CNP, guides et nouvelles d’IRCC. <a href="{URL["fr"]["canimmikit"]}">Télécharger CanImmiKit</a></p>
-    <p>Vous hésitez ? <a href="{URL["fr"]["quiz"]}">Faites votre bilan gratuit</a></p>
-    <p>Votre coach : <a href="{URL["fr"]["jeanfrancois"]}">découvrir Jean-François Poughon</a></p>
+    <div class="fo-bas">
+      <p>Le détail complet de chaque formule vous est remis avant tout engagement.</p>
+      <p class="fo-legal">Dollars canadiens, taxes en sus ; euros indicatifs. Non compris : dossier d’immigration (mandat à part), frais gouvernementaux et débours. Aucun résultat garanti. Jean-François Poughon n’est ni avocat ni consultant en immigration ; le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs.</p>
+      <div class="fo-kit"><p><strong>Gratuit : l’application CanImmiKit</strong></p>
+        <p>TCF et TEF Canada (NCLC estimé), citoyenneté, valeurs québécoises, tirages et alertes Entrée express, délais d’IRCC, suivi de dossier, budget par province, salaire nécessaire, preuve de fonds, code CNP, guides et nouvelles d’IRCC.</p>
+        <p><a href="{URL["fr"]["canimmikit"]}">Télécharger CanImmiKit</a></p></div>
+      <p>Vous hésitez ? <a href="{URL["fr"]["quiz"]}">Faites votre bilan gratuit</a></p>
+    </div>
   </div>
 </section>
 <section id="demande" class="rv-section">
