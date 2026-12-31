@@ -1375,7 +1375,7 @@ def accompagnement_page(lang):
         return (f'<article class="role-card"><span class="tag">Durée de l’accompagnement : {months} mois</span><h3>{name}</h3><p class="fo-who">{who}</p>'
                 f'<p class="fo-total"><strong>{total} h en individuel</strong><br>et un suivi chaque semaine</p>{body}{note}'
                 f'<p class="fo-price"><strong>{price} €</strong> <span class="fine">({cad} $)</span><br>Deux paiements de {half} €</p>'
-                f'<p class="fo-cta"><a class="btn btn-primary" href="#demande" data-formule="{name.lower()}">Cette formule m’intéresse</a></p></article>')
+                f'<p class="fo-cta"><a class="btn btn-primary btn-gold" href="#demande" data-formule="{name.lower()}">Cette formule m’intéresse</a></p></article>')
     tools = ('Vos outils inclus', ['Masterclass sur le système financier canadien', 'Modèles et supports pour votre recherche d’emploi'])
     solo = plan('Solo', 'Pour une personne seule qui veut trouver du travail et s’installer au Canada', 6, 8, [
         ('Immigration, avec l’avocate', ['1 h de stratégie migratoire et compte rendu écrit', '1 h de suivi']),
