@@ -7,11 +7,11 @@ return json_decode(<<<'QPDATA'
   "fr": {
    "startTitle": "Avant de commencer",
    "startPoints": [
-    "8 étapes courtes, environ 3 minutes.",
+    "9 étapes courtes, environ 4 minutes.",
     "Vous pouvez revenir en arrière à tout moment.",
-    "Vous obtenez tout de suite une courte liste de programmes à explorer, avec un lien vers la page officielle."
+    "À la fin, votre prénom et votre courriel : vos pistes s'affichent et arrivent aussi par courriel."
    ],
-   "privacy": "Vos réponses restent dans votre navigateur. Si vous demandez vos résultats par courriel, votre prénom, votre courriel et vos pistes servent uniquement à vous envoyer ce courriel, avec une copie à Me Poughon ; ils ne sont pas conservés sur notre site.",
+   "privacy": "Vos réponses restent dans votre navigateur jusqu'à la dernière étape. Votre prénom, votre courriel, vos réponses et vos pistes servent uniquement à vous envoyer ce courriel, avec une copie à Me Poughon ; ils ne sont pas conservés sur notre site.",
    "mailTitle": "Garder ou partager vos résultats",
    "mailToLawyer": "Envoyer mes résultats à Me Poughon",
    "mailToSelf": "M'envoyer le résumé",
@@ -34,7 +34,7 @@ return json_decode(<<<'QPDATA'
    "choose": "Choisissez…",
    "resultsTitle": "Vos pistes à explorer",
    "resultsLead": "D'après vos réponses, voici les programmes à explorer en priorité.",
-   "gapNote": "Cette liste est un premier repérage, sans analyse de votre dossier : elle ne dit pas si vous êtes admissible, quelles sont vos chances ni par où commencer. C'est le rôle de l'Audit Éclair.",
+   "gapNote": "Cette liste est un premier repérage, sans analyse de votre dossier : elle ne dit pas si vous êtes admissible, quelles sont vos chances ni par où commencer. C'est le rôle d'une consultation.",
    "why": "Pourquoi cette piste",
    "conditions": "Conditions générales",
    "official": "Voir la page officielle",
@@ -46,25 +46,22 @@ return json_decode(<<<'QPDATA'
    "lawyer": "Me Vanessa Poughon, avocate, membre du Barreau du Québec (n° 381467-0). Non membre du Barreau de l'Alberta.",
    "nextTitle": "Pour aller plus loin",
    "nextLead": "Pour savoir quelle piste est réaliste pour vous, ce qui vous manque et par où commencer :",
-   "auditTitle": "Audit Éclair Travailleur",
-   "auditText": "Un bilan écrit de votre profil, préparé par Me Poughon à partir de vos réponses à un questionnaire. 49 $ CAD + taxes, crédité sur une consultation.",
-   "auditCta": "Découvrir l'Audit Éclair",
-   "consultTitle": "Consultation stratégique",
-   "consultText": "Un rendez-vous à distance avec Me Poughon pour examiner votre situation et définir une stratégie.",
-   "consultCta": "Réserver une consultation",
+   "consultTitle": "Rencontre gratuite de 15 minutes",
+   "consultText": "Un premier point sur votre situation, pour vous orienter vers la formule ou le service qui vous convient. Sans conseil juridique.",
+   "consultCta": "Réserver mes 15 minutes",
    "restart": "Recommencer",
    "edit": "Modifier mes réponses",
    "print": "Imprimer / enregistrer en PDF",
    "announceResults": "Vos pistes à explorer sont affichées.",
-   "sendTitle": "Recevoir vos résultats par courriel",
-   "sendLead": "Indiquez votre prénom et votre courriel : vous recevez tout de suite vos pistes et les liens officiels.",
+   "sendTitle": "Dernière étape : vos résultats",
+   "sendLead": "Indiquez votre prénom et votre courriel : vos pistes s'affichent et vous les recevez aussi par courriel, avec le lien pour réserver votre rencontre gratuite de 15 minutes.",
    "sendName": "Prénom",
    "sendEmail": "Courriel",
-   "sendConsentResults": "Je souhaite recevoir mes résultats par courriel.",
+   "sendConsentResults": "Je souhaite recevoir mes résultats et le lien de rendez-vous par courriel.",
    "sendConsentMarketing": "J'accepte aussi de recevoir des courriels d'information d'Ottavi Law Firm sur l'immigration au Canada. Je peux me désabonner à tout moment.",
    "sendConsentMarketingNote": "Si vous cochez cette case, votre prénom et votre courriel sont ajoutés à la liste d'envoi d'Ottavi Law Firm (systeme.io, France).",
    "sendOptional": "(facultatif)",
-   "sendButton": "Recevoir mes résultats",
+   "sendButton": "Voir mes résultats",
    "sending": "Envoi en cours…",
    "sendOk": "C'est envoyé : vérifiez votre boîte de réception (et les indésirables).",
    "sendErrName": "Indiquez votre prénom (lettres, espaces, tiret ou apostrophe, 60 caractères au plus).",
@@ -77,6 +74,7 @@ return json_decode(<<<'QPDATA'
    "emailSubject": "Vos résultats – Quel programme d'immigration pour vous ?",
    "emailHello": "Bonjour {name},",
    "emailIntro": "Voici les résultats que vous avez demandés sur l'outil « Quel programme d'immigration pour vous ? » d'Ottavi Law Firm.",
+   "callReminder": "Pensez à réserver votre rencontre gratuite de 15 minutes, du lundi au jeudi :",
    "emailAnswers": "Vos réponses",
    "emailFooter": "Vous recevez ce courriel parce que vous l'avez demandé sur ottavilawfirm.com. Vos réponses ne sont pas conservées sur notre site.",
    "emailSignature": "Ottavi Law Firm"
@@ -84,11 +82,11 @@ return json_decode(<<<'QPDATA'
   "en": {
    "startTitle": "Before you start",
    "startPoints": [
-    "8 short steps, about 3 minutes.",
+    "9 short steps, about 4 minutes.",
     "You can go back at any time.",
-    "You get a short list of programs to explore right away, with a link to the official page."
+    "At the end, your first name and email: your pathways are shown and also emailed to you."
    ],
-   "privacy": "Your answers stay in your browser. If you ask for your results by email, your first name, your email address and your pathways are used only to send you that email, with a copy to Vanessa Poughon; they are not kept on our website.",
+   "privacy": "Your answers stay in your browser until the last step. Your first name, your email address, your answers and your pathways are used only to send you that email, with a copy to Vanessa Poughon; they are not kept on our website.",
    "mailTitle": "Keep or share your results",
    "mailToLawyer": "Send my results to Vanessa Poughon",
    "mailToSelf": "Email me the summary",
@@ -111,7 +109,7 @@ return json_decode(<<<'QPDATA'
    "choose": "Choose…",
    "resultsTitle": "Your pathways to explore",
    "resultsLead": "Based on your answers, here are the programs to explore first.",
-   "gapNote": "This list is a first screening, without any review of your file: it does not tell you whether you are eligible, what your chances are or where to start. That is what the Express Audit is for.",
+   "gapNote": "This list is a first screening, without any review of your file: it does not tell you whether you are eligible, what your chances are or where to start. That is what a consultation is for.",
    "why": "Why this pathway",
    "conditions": "General requirements",
    "official": "See the official page",
@@ -123,26 +121,22 @@ return json_decode(<<<'QPDATA'
    "lawyer": "Vanessa Poughon, lawyer, member of the Barreau du Québec (no. 381467-0). Not a member of the Law Society of Alberta.",
    "nextTitle": "Going further",
    "nextLead": "To find out which pathway is realistic for you, what you are missing and where to start:",
-   "auditTitle": "Worker Express Audit",
-   "auditText": "A written review of your profile, prepared by Vanessa Poughon from your answers to a questionnaire. CAD $49 + taxes, credited toward a consultation.",
-   "auditCta": "Discover the Express Audit",
-   "consultTitle": "Strategy consultation",
-   "consultText": "A remote appointment with Vanessa Poughon to review your situation and set a strategy.",
-   "consultCta": "Book a consultation",
+   "consultTitle": "Free 15-minute call",
+   "consultText": "A first look at your situation, to point you to what suits you. No legal advice.",
+   "consultCta": "Book my 15 minutes",
    "restart": "Start over",
    "edit": "Edit my answers",
    "print": "Print / save as PDF",
    "announceResults": "Your pathways to explore are shown.",
-   "sendTitle": "Get your results by email",
-   "sendLead": "Enter your first name and email address: you receive your pathways and the official links right away.",
+   "sendTitle": "Last step: your results",
+   "sendLead": "Enter your first name and email: your pathways are shown and also emailed to you, with the link to book your free 15-minute call.",
    "sendName": "First name",
    "sendEmail": "Email",
-   "sendConsentResults": "I would like to receive my results by email.",
+   "sendConsentResults": "I want to receive my results and the booking link by email.",
    "sendConsentMarketing": "I also agree to receive information emails from Ottavi Law Firm about immigration to Canada. I can unsubscribe at any time.",
    "sendConsentMarketingNote": "If you check this box, your first name and email address are added to Ottavi Law Firm's mailing list (systeme.io, France).",
    "sendOptional": "(optional)",
-   "sendButton": "Get my results",
-   "sending": "Sending…",
+   "sendButton": "See my results",
    "sendOk": "Sent: check your inbox (and your spam folder).",
    "sendErrName": "Enter your first name (letters, spaces, hyphen or apostrophe, 60 characters at most).",
    "sendErrEmail": "Enter a valid email address.",
@@ -154,6 +148,7 @@ return json_decode(<<<'QPDATA'
    "emailSubject": "Your results – Which immigration program could fit you?",
    "emailHello": "Hello {name},",
    "emailIntro": "Here are the results you asked for on the Ottavi Law Firm tool « Which immigration program could fit you? ».",
+   "callReminder": "Remember to book your free 15-minute call, Monday to Thursday:",
    "emailAnswers": "Your answers",
    "emailFooter": "You are receiving this email because you asked for it on ottavilawfirm.com. Your answers are not kept on our website.",
    "emailSignature": "Ottavi Law Firm"
@@ -696,6 +691,601 @@ return json_decode(<<<'QPDATA'
    ]
   },
   {
+   "id": "ageExact",
+   "type": "select",
+   "short": {
+    "fr": "Âge exact",
+    "en": "Exact age"
+   },
+   "options": [
+    {
+     "v": "17",
+     "fr": "17 ans ou moins",
+     "en": "17 or younger"
+    },
+    {
+     "v": "18",
+     "fr": "18 ans",
+     "en": "18"
+    },
+    {
+     "v": "19",
+     "fr": "19 ans",
+     "en": "19"
+    },
+    {
+     "v": "20",
+     "fr": "20 ans",
+     "en": "20"
+    },
+    {
+     "v": "21",
+     "fr": "21 ans",
+     "en": "21"
+    },
+    {
+     "v": "22",
+     "fr": "22 ans",
+     "en": "22"
+    },
+    {
+     "v": "23",
+     "fr": "23 ans",
+     "en": "23"
+    },
+    {
+     "v": "24",
+     "fr": "24 ans",
+     "en": "24"
+    },
+    {
+     "v": "25",
+     "fr": "25 ans",
+     "en": "25"
+    },
+    {
+     "v": "26",
+     "fr": "26 ans",
+     "en": "26"
+    },
+    {
+     "v": "27",
+     "fr": "27 ans",
+     "en": "27"
+    },
+    {
+     "v": "28",
+     "fr": "28 ans",
+     "en": "28"
+    },
+    {
+     "v": "29",
+     "fr": "29 ans",
+     "en": "29"
+    },
+    {
+     "v": "30",
+     "fr": "30 ans",
+     "en": "30"
+    },
+    {
+     "v": "31",
+     "fr": "31 ans",
+     "en": "31"
+    },
+    {
+     "v": "32",
+     "fr": "32 ans",
+     "en": "32"
+    },
+    {
+     "v": "33",
+     "fr": "33 ans",
+     "en": "33"
+    },
+    {
+     "v": "34",
+     "fr": "34 ans",
+     "en": "34"
+    },
+    {
+     "v": "35",
+     "fr": "35 ans",
+     "en": "35"
+    },
+    {
+     "v": "36",
+     "fr": "36 ans",
+     "en": "36"
+    },
+    {
+     "v": "37",
+     "fr": "37 ans",
+     "en": "37"
+    },
+    {
+     "v": "38",
+     "fr": "38 ans",
+     "en": "38"
+    },
+    {
+     "v": "39",
+     "fr": "39 ans",
+     "en": "39"
+    },
+    {
+     "v": "40",
+     "fr": "40 ans",
+     "en": "40"
+    },
+    {
+     "v": "41",
+     "fr": "41 ans",
+     "en": "41"
+    },
+    {
+     "v": "42",
+     "fr": "42 ans",
+     "en": "42"
+    },
+    {
+     "v": "43",
+     "fr": "43 ans",
+     "en": "43"
+    },
+    {
+     "v": "44",
+     "fr": "44 ans",
+     "en": "44"
+    },
+    {
+     "v": "45",
+     "fr": "45 ans",
+     "en": "45"
+    },
+    {
+     "v": "46",
+     "fr": "46 ans",
+     "en": "46"
+    },
+    {
+     "v": "47",
+     "fr": "47 ans ou plus",
+     "en": "47 or older"
+    }
+   ]
+  },
+  {
+   "id": "frNclc",
+   "type": "select",
+   "short": {
+    "fr": "NCLC français",
+    "en": "French NCLC"
+   },
+   "options": [
+    {
+     "v": "0",
+     "fr": "Moins de 4",
+     "en": "Below 4"
+    },
+    {
+     "v": "4",
+     "fr": "4",
+     "en": "4"
+    },
+    {
+     "v": "5",
+     "fr": "5",
+     "en": "5"
+    },
+    {
+     "v": "6",
+     "fr": "6",
+     "en": "6"
+    },
+    {
+     "v": "7",
+     "fr": "7",
+     "en": "7"
+    },
+    {
+     "v": "8",
+     "fr": "8",
+     "en": "8"
+    },
+    {
+     "v": "9",
+     "fr": "9",
+     "en": "9"
+    },
+    {
+     "v": "10",
+     "fr": "10 ou plus",
+     "en": "10 or higher"
+    }
+   ]
+  },
+  {
+   "id": "enClb",
+   "type": "select",
+   "short": {
+    "fr": "CLB anglais",
+    "en": "English CLB"
+   },
+   "options": [
+    {
+     "v": "0",
+     "fr": "Moins de 4",
+     "en": "Below 4"
+    },
+    {
+     "v": "4",
+     "fr": "4",
+     "en": "4"
+    },
+    {
+     "v": "5",
+     "fr": "5",
+     "en": "5"
+    },
+    {
+     "v": "6",
+     "fr": "6",
+     "en": "6"
+    },
+    {
+     "v": "7",
+     "fr": "7",
+     "en": "7"
+    },
+    {
+     "v": "8",
+     "fr": "8",
+     "en": "8"
+    },
+    {
+     "v": "9",
+     "fr": "9",
+     "en": "9"
+    },
+    {
+     "v": "10",
+     "fr": "10 ou plus",
+     "en": "10 or higher"
+    }
+   ]
+  },
+  {
+   "id": "expCan",
+   "type": "select",
+   "short": {
+    "fr": "Travail au Canada",
+    "en": "Work in Canada"
+   },
+   "options": [
+    {
+     "v": "0",
+     "fr": "Moins d'un an",
+     "en": "Less than 1 year"
+    },
+    {
+     "v": "1",
+     "fr": "1 an",
+     "en": "1 year"
+    },
+    {
+     "v": "2",
+     "fr": "2 ans",
+     "en": "2 years"
+    },
+    {
+     "v": "3",
+     "fr": "3 ans",
+     "en": "3 years"
+    },
+    {
+     "v": "4",
+     "fr": "4 ans",
+     "en": "4 years"
+    },
+    {
+     "v": "5",
+     "fr": "5 ans ou plus",
+     "en": "5 years or more"
+    }
+   ]
+  },
+  {
+   "id": "expFor",
+   "type": "select",
+   "short": {
+    "fr": "Travail hors Canada",
+    "en": "Work abroad"
+   },
+   "options": [
+    {
+     "v": "0",
+     "fr": "Moins d'un an",
+     "en": "Less than 1 year"
+    },
+    {
+     "v": "1",
+     "fr": "1 an",
+     "en": "1 year"
+    },
+    {
+     "v": "2",
+     "fr": "2 ans",
+     "en": "2 years"
+    },
+    {
+     "v": "3",
+     "fr": "3 ans",
+     "en": "3 years"
+    },
+    {
+     "v": "4",
+     "fr": "4 ans",
+     "en": "4 years"
+    },
+    {
+     "v": "5",
+     "fr": "5 ans",
+     "en": "5 years"
+    },
+    {
+     "v": "6",
+     "fr": "6 ans ou plus",
+     "en": "6 years or more"
+    }
+   ]
+  },
+  {
+   "id": "twoDegrees",
+   "type": "radio",
+   "short": {
+    "fr": "Deux diplômes",
+    "en": "Two credentials"
+   },
+   "options": [
+    {
+     "v": "yes",
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
+    }
+   ]
+  },
+  {
+   "id": "studyCan",
+   "type": "radio",
+   "short": {
+    "fr": "Diplôme canadien",
+    "en": "Canadian credential"
+   },
+   "options": [
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
+    },
+    {
+     "v": "1",
+     "fr": "Oui, programme d’un an",
+     "en": "Yes, 1 year"
+    },
+    {
+     "v": "2",
+     "fr": "Oui, programme de 2 ans",
+     "en": "Yes, 2 years"
+    },
+    {
+     "v": "3+",
+     "fr": "Oui, programme de 3 ans ou plus",
+     "en": "Yes, 3 years or more"
+    }
+   ]
+  },
+  {
+   "id": "tradeCert",
+   "type": "radio",
+   "short": {
+    "fr": "Certificat de compétence",
+    "en": "Trade certificate"
+   },
+   "options": [
+    {
+     "v": "yes",
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
+    }
+   ]
+  },
+  {
+   "id": "pnp",
+   "type": "radio",
+   "short": {
+    "fr": "Désignation provinciale",
+    "en": "Provincial nomination"
+   },
+   "options": [
+    {
+     "v": "yes",
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
+    }
+   ]
+  },
+  {
+   "id": "spouseComing",
+   "type": "radio",
+   "short": {
+    "fr": "Conjoint accompagnant",
+    "en": "Accompanying spouse"
+   },
+   "options": [
+    {
+     "v": "yes",
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
+    }
+   ]
+  },
+  {
+   "id": "spouseEdu",
+   "type": "select",
+   "short": {
+    "fr": "Diplôme du conjoint",
+    "en": "Spouse's credential"
+   },
+   "options": [
+    {
+     "v": "secondary",
+     "fr": "Secondaire ou moins",
+     "en": "High school or less"
+    },
+    {
+     "v": "trade",
+     "fr": "Formation professionnelle",
+     "en": "Vocational training"
+    },
+    {
+     "v": "college",
+     "fr": "1 à 2 ans après le secondaire",
+     "en": "1 to 2 years post-secondary"
+    },
+    {
+     "v": "bachelor",
+     "fr": "3 ans et plus",
+     "en": "3 years or more"
+    },
+    {
+     "v": "master",
+     "fr": "Master ou maîtrise",
+     "en": "Master's"
+    },
+    {
+     "v": "phd",
+     "fr": "Doctorat",
+     "en": "PhD"
+    }
+   ]
+  },
+  {
+   "id": "spouseLang",
+   "type": "select",
+   "short": {
+    "fr": "Langue du conjoint",
+    "en": "Spouse's language"
+   },
+   "options": [
+    {
+     "v": "0",
+     "fr": "Moins de 4 ou aucun",
+     "en": "Below 4 or none"
+    },
+    {
+     "v": "4",
+     "fr": "4",
+     "en": "4"
+    },
+    {
+     "v": "5",
+     "fr": "5 ou 6",
+     "en": "5 or 6"
+    },
+    {
+     "v": "7",
+     "fr": "7 ou 8",
+     "en": "7 or 8"
+    },
+    {
+     "v": "9",
+     "fr": "9 ou plus",
+     "en": "9 or higher"
+    }
+   ]
+  },
+  {
+   "id": "spouseExp",
+   "type": "select",
+   "short": {
+    "fr": "Travail du conjoint au Canada",
+    "en": "Spouse's Canadian work"
+   },
+   "options": [
+    {
+     "v": "0",
+     "fr": "Moins d'un an",
+     "en": "Less than 1 year"
+    },
+    {
+     "v": "1",
+     "fr": "1 an",
+     "en": "1 year"
+    },
+    {
+     "v": "2",
+     "fr": "2 ans",
+     "en": "2 years"
+    },
+    {
+     "v": "3",
+     "fr": "3 ans",
+     "en": "3 years"
+    },
+    {
+     "v": "4",
+     "fr": "4 ans",
+     "en": "4 years"
+    },
+    {
+     "v": "5",
+     "fr": "5 ans ou plus",
+     "en": "5 years or more"
+    }
+   ]
+  },
+  {
+   "id": "spouseStudy",
+   "type": "radio",
+   "short": {
+    "fr": "Études du conjoint au Canada",
+    "en": "Spouse's Canadian study"
+   },
+   "options": [
+    {
+     "v": "yes",
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
+    }
+   ]
+  },
+  {
    "id": "sponsor",
    "type": "checkbox",
    "short": {
@@ -1005,11 +1595,7 @@ return json_decode(<<<'QPDATA'
  "maxResults": 5,
  "site": "https://www.ottavilawfirm.com",
  "email": "contact@vpavocat.com",
- "calendly": "https://calendly.com/vanessa-poughon-avocat/consultation-immigration-canadienne-60-mn",
- "audit": {
-  "fr": "https://www.ottavilawfirm.com/audit-eclair-travailleur/",
-  "en": "https://www.ottavilawfirm.com/en/express-audit-worker/"
- }
+ "calendly": "https://calendly.com/vanessa-poughon-avocat/appel-decouverte-15-mn-gratuit"
 }
 QPDATA
 , true);

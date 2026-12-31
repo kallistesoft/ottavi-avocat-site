@@ -229,6 +229,8 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
     $t[] = '';
     $t[] = $U['emailIntro'];
     $t[] = '';
+    $t[] = $U['callReminder'] . ' ' . $data['calendly'];
+    $t[] = '';
     $t[] = strtoupper($U['resultsTitle']);
     $t[] = '';
     $p = [];
@@ -254,7 +256,7 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         $p[] = $h;
     }
 
-    // The gap with the Express Audit, said plainly.
+    // What this list is not, said plainly.
     $t[] = $U['gapNote'];
     $t[] = '';
     $gapHtml = '<p style="margin:0 0 22px;padding:12px 16px;border-left:3px solid #D9B979;background:#F4ECDD;font-size:14.5px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['gapNote']) . '</p>';
@@ -271,12 +273,9 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         $answersHtml .= '</table>';
         $t[] = '';
     }
-
-    $audit = $data['audit'][$lang];
     $cal = $data['calendly'];
     $t[] = strtoupper($U['nextTitle']);
     $t[] = $U['nextLead'];
-    $t[] = '- ' . $U['auditTitle'] . $sep . $U['auditText'] . ' ' . $audit;
     $t[] = '- ' . $U['consultTitle'] . $sep . $U['consultText'] . ' ' . $cal;
     $t[] = '';
     $t[] = $U['disclaimer'];
@@ -301,6 +300,8 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         . '<tr><td style="padding:28px 28px 8px">'
         . '<p style="margin:0 0 12px;font-size:16px;line-height:1.55">' . qp_h($hello) . '</p>'
         . '<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:' . $ink2 . '">' . qp_h($U['emailIntro']) . '</p>'
+        . '<p style="margin:0 0 12px;font-size:15px;line-height:1.55;font-weight:bold;color:' . $ink . '">' . qp_h($U['callReminder']) . '</p>'
+        . '<p style="margin:0 0 24px;text-align:center"><a href="' . qp_h($data['calendly']) . '" style="display:inline-block;padding:13px 24px;border-radius:999px;background:#9B3F78;color:#FFFFFF;font-weight:bold;text-decoration:none">' . qp_h($U['consultCta']) . '</a></p>'
         . '<h2 style="margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #D9B979;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:24px;color:' . $ink . '">' . qp_h($U['resultsTitle']) . '</h2>'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . implode('', $p) . '</table>'
         . $gapHtml . $answersHtml
@@ -308,9 +309,6 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         . '<p style="margin:0 0 8px">' . qp_h($U['disclaimer']) . '</p><p style="margin:0">' . qp_h($U['lawyer']) . '</p></div>'
         . '<h2 style="margin:8px 0 8px;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:21px;color:' . $ink . '">' . qp_h($U['nextTitle']) . '</h2>'
         . '<p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['nextLead']) . '</p>'
-        . '<p style="margin:0 0 4px;font-size:15px;font-weight:bold;color:' . $ink . '">' . qp_h($U['auditTitle']) . '</p>'
-        . '<p style="margin:0 0 6px;font-size:14.5px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['auditText']) . '</p>'
-        . '<p style="margin:0 0 16px;font-size:14.5px"><a href="' . qp_h($audit) . '" style="color:' . $gold . ';text-decoration:underline">' . qp_h($U['auditCta']) . ' &rarr;</a></p>'
         . '<p style="margin:0 0 4px;font-size:15px;font-weight:bold;color:' . $ink . '">' . qp_h($U['consultTitle']) . '</p>'
         . '<p style="margin:0 0 6px;font-size:14.5px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['consultText']) . '</p>'
         . '<p style="margin:0 0 24px;font-size:14.5px"><a href="' . qp_h($cal) . '" style="color:' . $gold . ';text-decoration:underline">' . qp_h($U['consultCta']) . ' &rarr;</a></p>'
@@ -502,6 +500,14 @@ function qp_main(): void
         . 'Accepte les courriels d\'information (infolettre) : <strong>' . $yes . '</strong><br>'
         . 'Inscription systeme.io : <strong>' . qp_h($sioLabel) . '</strong></p>'
         . '<p style="margin:8px 0 0;font-size:13px;color:#6E6569">Ces renseignements ne sont pas conservés sur le site. Copie du courriel envoyé ci-dessous.</p></div>';
+    // Her copy only: the estimated 67-point grid and CRS score.
+    require_once __DIR__ . '/points.php';
+    $points = qp_points($answers);
+    if ($points) {
+        $top .= implode("\n", $points) . "\n\n";
+        $topHtml .= '<div style="max-width:640px;margin:12px auto 0;padding:16px 20px;background:#FFFFFF;border:2px solid #9B3F78;border-radius:10px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1F1A1C">'
+            . implode('<br>', array_map('qp_h', $points)) . '</div>';
+    }
     // Her copy also lists the visitor's answers.
     [, $text, $html] = qp_build_email($data, $lang, $name, $pistes, $answers, true);
     $copyHtml = preg_replace('/(<body[^>]*>)/', '$1<div style="padding:24px 12px 0">' . str_replace(['\\', '$'], ['\\\\', '\\$'], $topHtml) . '</div>', $html, 1);
