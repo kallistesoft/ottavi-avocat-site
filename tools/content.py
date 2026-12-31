@@ -10,6 +10,8 @@ SITE = 'https://www.ottavilawfirm.com'
 PHONE = '+1 579-372-8150'
 PHONE_TEL = '+15793728150'
 CALENDLY = 'https://calendly.com/vanessa-poughon-avocat/consultation-immigration-canadienne-60-mn'
+# Free 15-minute first call (owner, 2026-12-30).
+DISCOVERY = 'https://calendly.com/vanessa-poughon-avocat/appel-decouverte-15-mn-gratuit'
 CALENDLY_FLASH = 'https://calendly.com/vanessa-poughon-avocat/consultation-flash-20mn-150-taxes'
 AUDIT = 'https://a5c6-contact.systeme.io/commande-22ec70a7'
 # Gift voucher order page (Canada, valid 3 months): same path for everyone, from the audit page.

@@ -46,9 +46,9 @@ return json_decode(<<<'QPDATA'
    "lawyer": "Me Vanessa Poughon, avocate, membre du Barreau du Québec (n° 381467-0). Non membre du Barreau de l'Alberta.",
    "nextTitle": "Pour aller plus loin",
    "nextLead": "Pour savoir quelle piste est réaliste pour vous, ce qui vous manque et par où commencer :",
-   "consultTitle": "Consultation stratégique",
-   "consultText": "Un rendez-vous à distance avec Me Poughon pour examiner votre situation et définir une stratégie.",
-   "consultCta": "Réserver une consultation",
+   "consultTitle": "Rencontre gratuite de 15 minutes",
+   "consultText": "Un premier point sur votre situation, pour vous orienter vers la formule ou le service qui vous convient. Sans conseil juridique.",
+   "consultCta": "Réserver mes 15 minutes",
    "restart": "Recommencer",
    "edit": "Modifier mes réponses",
    "print": "Imprimer / enregistrer en PDF",
@@ -120,9 +120,9 @@ return json_decode(<<<'QPDATA'
    "lawyer": "Vanessa Poughon, lawyer, member of the Barreau du Québec (no. 381467-0). Not a member of the Law Society of Alberta.",
    "nextTitle": "Going further",
    "nextLead": "To find out which pathway is realistic for you, what you are missing and where to start:",
-   "consultTitle": "Strategy consultation",
-   "consultText": "A remote appointment with Vanessa Poughon to review your situation and set a strategy.",
-   "consultCta": "Book a consultation",
+   "consultTitle": "Free 15-minute call",
+   "consultText": "A first look at your situation, to point you to what suits you. No legal advice.",
+   "consultCta": "Book my 15 minutes",
    "restart": "Start over",
    "edit": "Edit my answers",
    "print": "Print / save as PDF",
@@ -999,7 +999,7 @@ return json_decode(<<<'QPDATA'
  "maxResults": 5,
  "site": "https://www.ottavilawfirm.com",
  "email": "contact@vpavocat.com",
- "calendly": "https://calendly.com/vanessa-poughon-avocat/consultation-immigration-canadienne-60-mn"
+ "calendly": "https://calendly.com/vanessa-poughon-avocat/appel-decouverte-15-mn-gratuit"
 }
 QPDATA
 , true);

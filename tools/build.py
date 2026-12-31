@@ -17,7 +17,7 @@ import subprocess
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 import guides as G
 from actus import ARTICLES, body_html, date_fr
-from content import (PORTAL, CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, COACHING_BOOKING, MASTERCLASS_ORDER, NEWSLETTER, OFFER_PAGES, PAGES,
+from content import (PORTAL, CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, DISCOVERY, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, COACHING_BOOKING, MASTERCLASS_ORDER, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 G.register(T, URL, OFFER_PAGES)
@@ -113,7 +113,7 @@ def header(lang, page):
       </nav>
       <div class="header-actions">
         <div class="lang" role="group" aria-label="{t["langLabel"]}">{lang_item("fr")}<span class="sep" aria-hidden="true"></span>{lang_item("en")}</div>
-        <a class="btn btn-primary btn-sm" href="{CALENDLY}" rel="noopener">{t["cta"]}</a>
+        <a class="btn btn-primary btn-sm" href="{u["quiz"]}">{"Commencer" if lang == "fr" else "Start"}</a>
       </div>
     </div>
   </div>
@@ -127,8 +127,12 @@ def footer(lang, page=''):
     book = (f'<a class="btn btn-primary" href="{EBOOK_EMPLOI or u["contact"]}" rel="noopener">Obtenir le guide</a>' if page == 'ebookEmploi'
             else f'<a class="btn btn-primary" href="{MASTERCLASS_ORDER}" rel="noopener">Réserver ma place</a>' if page == 'masterclass'
             else f'<a class="btn btn-primary" href="{COACHING_BOOKING}" rel="noopener">Réserver</a>' if page == 'coaching'
-            else f'<a class="btn btn-primary" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>')
-    second = f'<a class="btn btn-ghost" href="{u["quiz"]}">{t["mobileAudit"]}</a>'
+            else f'<a class="btn btn-primary" href="{u["quiz"]}">{t["mobileAudit"]}</a>')
+    second = (f'<a class="btn btn-ghost" href="{u["quiz"]}">{t["mobileAudit"]}</a>' if page in ('ebookEmploi', 'masterclass', 'coaching')
+              else f'<a class="btn btn-ghost" href="{DISCOVERY}" rel="noopener">{"Rencontre 15 min" if lang == "fr" else "15-min call"}</a>')
+    if page == 'auditWorker':  # hidden page for people who still have the link: it keeps selling the audit
+        book = f'<a class="btn btn-primary" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>'
+        second = f'<a class="btn btn-ghost" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>'
     links = '\n'.join(f'        <a href="{u[k]}">{t["nav"][k]}</a>' for k in nav_keys(lang))
     return f'''<footer class="site-footer">
   <div class="wrap">
@@ -305,52 +309,75 @@ def home_coaching(lang):
 </section>'''
 
 
-def formules_band(lang):
-    """Solo and Tribu plans, offered across the site (owner, 2026-12-30). French only, like the plans page."""
-    if lang != 'fr':
-        return ''
-    return f'''<section class="section tint" id="formules">
-  <div class="wrap">
-    {section_head("Nouveau", "Nos formules Solo et Tribu", "Immigrer, trouver un emploi et vous installer au Canada, avec un suivi chaque semaine.")}
-    <div class="btn-row" style="justify-content:center"><a class="btn btn-primary btn-lg" href="{URL["fr"]["accompagnement"]}">Découvrir les formules</a></div>
-  </div>
-</section>'''
-
-
-# Pages that end with the plans; the home page shows them first.
-FORMULES_PAGES = ('services', 'auditWorker', 'coaching', 'masterclass', 'relecture', 'cabinet', 'ressources', 'actualites', 'contact', 'jeanfrancois', 'canimmikit', 'ebookEmploi')
-
-
-def home_doors(lang):
-    """French home page: three entrances (lawyer, settling in, free). Preview 2026-12-28."""
-    t, u = T[lang], URL[lang]
-    def row(need, href, title, price_txt):
+def parcours(lang):
+    """The path the whole site leads with (owner, 2026-12-30): quiz, free 15-minute call, then a plan or à la carte."""
+    t, u, fr = T[lang], URL[lang], lang == 'fr'
+    price_of = {o['key']: re.search(r'price-amount">(.*?)</span>', o['price']).group(1) for o in offers(lang)}
+    def row(need, href, title, price_txt=''):
         external = '' if href.startswith(('/', '#')) else ' rel="noopener"'
-        tag = f'<span class="btn-price">{price_txt}</span>' if price_txt else ''
+        tag = f'<span class="btn-price" style="white-space:nowrap">{price_txt}</span>' if price_txt else ''
         return f'''
       <article class="choose-row">
         <p class="choose-need">{need}</p>
         <a class="btn btn-primary" href="{href}"{external}><span class="btn-name">{title}</span>{tag}</a>
       </article>'''
-    def door(ident, tint, who, title, lead, rows):
+    def step(ident, tint, eyebrow, title, lead, inner):
         return f'''<section class="section {tint}" id="{ident}">
   <div class="wrap">
-    {section_head(who, title, lead)}
-    <div class="choose">{''.join(rows)}
-    </div>
+    {section_head(eyebrow, title, lead)}
+    {inner}
   </div>
 </section>'''
-    price_of = {o['key']: re.search(r'price-amount">(.*?)</span>', o['price']).group(1) for o in offers(lang)}
-    immigrer = door('immigrer', 'choose-section', 'Avec Me Vanessa Poughon, avocate', 'Immigrer au Canada', 'Votre dossier d\'immigration, du premier diagnostic au mandat complet.', [
-        row('Voir quels programmes me correspondent', u['quiz'], 'Questionnaire', 'Gratuit'),
-        row('Choisir ma stratégie d\'immigration', CALENDLY, 'Consultation stratégique 1&nbsp;h', price_of['consult']),
-        row('Confier mon dossier', u['contact'], 'Mandat complet', price_of['mandate'])])
-    installer = door('installation', 'choose-section', 'Avec Jean-François Poughon, coach en installation et culture financière canadienne', 'S\'installer au Canada', 'Jean-François n\'est ni avocat ni consultant réglementé en immigration, et n\'est pas accrédité en conseil financier. Information générale seulement.', [
-        row('Préparer mon installation (1 h sur Teams)', u['coaching'], 'Coaching', '150 $'),
-        row('Comprendre le système financier canadien (23 janvier 2027)', u['masterclass'], 'Masterclass', '50 $')])
-    free = door('gratuit', 'choose-section', 'En libre accès', 'Commencer gratuitement', 'Pour avancer à votre rythme.', [
-        row('Guides, modèle de CV et appli CanImmiKit', u['ressources'], 'Voir les ressources', '')])
-    return formules_band(lang) + '\n\n' + immigrer + '\n\n' + installer + '\n\n' + free
+    def button(href, label):
+        external = '' if href.startswith('/') else ' rel="noopener"'
+        return f'<div class="btn-row" style="justify-content:center"><a class="btn btn-primary btn-lg" href="{href}"{external}>{label}</a></div>'
+    def rows(items):
+        return f'<div class="choose">{"".join(items)}\n    </div>'
+    one = step('etape-1', 'choose-section', 'Étape 1' if fr else 'Step 1',
+               'Faites le questionnaire' if fr else 'Take the quiz',
+               'Gratuit : voyez quels programmes pourraient correspondre à votre profil.' if fr else 'Free: see which programs could fit your profile.',
+               button(u['quiz'], 'Commencer le questionnaire' if fr else 'Start the quiz'))
+    two = step('etape-2', 'tint', 'Étape 2' if fr else 'Step 2',
+               'Rencontre gratuite de 15 minutes' if fr else 'Free 15-minute call',
+               'Un premier point sur votre situation, pour vous orienter vers ce qui vous convient. Sans conseil juridique.' if fr else 'A first look at your situation, to point you to what suits you. No legal advice.',
+               button(DISCOVERY, 'Réserver mes 15 minutes' if fr else 'Book my 15 minutes'))
+    carte = [row('Choisir ma stratégie d\'immigration' if fr else 'Choose my immigration strategy', CALENDLY,
+                 'Consultation 1&nbsp;h avec Me Poughon' if fr else '1-hour consultation', price_of['consult']),
+             row('Poser une question précise' if fr else 'Ask a specific question', CALENDLY_FLASH,
+                 'Consultation Flash 20&nbsp;min' if fr else 'Flash consultation, 20 min', price_of['flash'])]
+    if fr:
+        carte.append(row('Préparer mon installation', u['coaching'], 'Coaching 1&nbsp;h avec le coach', '150 $'))
+    carte.append(row('Confier mon dossier' if fr else 'Hand over my file', u['contact'], 'Mandat complet' if fr else 'Full mandate', price_of['mandate']))
+    plans = ''
+    if fr:
+        plans = ('<h3 class="mini-title" style="margin:0 0 14px">Les formules : immigration, emploi et installation</h3>'
+                 + rows([row('Pour une personne seule qui veut trouver du travail et s\'installer au Canada', u['accompagnement'], 'Formule Solo, 6 mois', '2&nbsp;880&nbsp;$'),
+                         row('Pour une famille qui veut travailler et s\'installer au Canada', u['accompagnement'], 'Formule Tribu, 9 mois', '5&nbsp;950&nbsp;$')])
+                 + '<h3 class="mini-title" style="margin:28px 0 14px">À la carte</h3>')
+    three = step('etape-3', 'tint', 'Étape 3' if fr else 'Step 3',
+                 'Choisissez : formule ou à la carte' if fr else 'Choose what you need',
+                 '', plans + rows(carte) + f'<p class="choose-note">{t["feesShort"]}</p>' + (
+                     f'<p class="fine">Le coach, Jean-François Poughon, n\'est ni avocat ni consultant réglementé en immigration.</p>'
+                     f'<p><a class="link-arrow" href="{u["masterclass"]}">Masterclass{ico("arrow", 18)}</a></p>'
+                     f'<p><a class="link-arrow" href="{u["relecture"]}">Relecture Entrée express{ico("arrow", 18)}</a></p>'
+                     f'<p><a class="link-arrow" href="{u["ressources"]}">Ressources gratuites{ico("arrow", 18)}</a></p>' if fr else ''))
+    return one + '\n\n' + two + '\n\n' + three
+
+
+def formules_band(lang):
+    """The same three steps, in short, at the end of the other pages."""
+    fr = lang == 'fr'
+    return f'''<section class="section tint" id="formules">
+  <div class="wrap">
+    {section_head("Votre parcours" if fr else "Your path", "En trois étapes" if fr else "In three steps",
+                  "Le questionnaire, puis une rencontre gratuite de 15 minutes, puis une formule ou à la carte." if fr else "The quiz, then a free 15-minute call, then the service you need.")}
+    <div class="btn-row" style="justify-content:center"><a class="btn btn-primary btn-lg" href="{URL[lang]["quiz"]}">{"Commencer le questionnaire" if fr else "Start the quiz"}</a></div>
+  </div>
+</section>'''
+
+
+# Pages that end with the plans; the home page shows them first.
+FORMULES_PAGES = ('coaching', 'masterclass', 'relecture', 'cabinet', 'ressources', 'actualites', 'contact', 'jeanfrancois', 'canimmikit', 'ebookEmploi')
 
 
 def home(lang):
@@ -373,8 +400,8 @@ def home(lang):
       <h1>{t["heroTitle"]}</h1>
       <p class="lead">{t["tagline"]}</p>
       <nav class="hero-pills" aria-label="{t["heroPrimary"]}">
-        <a class="pill pill-main" href="{u["services"]}#consultations">{t["pillConsult"]}</a>
-        <a class="pill pill-tool" href="{URL[lang]["quiz"]}">{t["pillTool"]}</a>
+        <a class="pill pill-main" href="{u["quiz"]}">{"1. Questionnaire" if lang == "fr" else "1. Quiz"}</a>
+        <a class="pill pill-tool" href="{DISCOVERY}" rel="noopener">{"2. Rencontre 15 min" if lang == "fr" else "2. 15-min call"}</a>
       </nav>
     </div>
     <figure class="hero-photo">
@@ -386,15 +413,7 @@ def home(lang):
   </div>
 </section>
 
-<section class="section choose-section">
-  <div class="wrap">
-    {section_head(t["chooseEyebrow"], t["chooseTitle"], t["chooseLead"])}
-    <div class="choose">{rows}
-    </div>
-    <p class="choose-note">{t["feesShort"]}</p>
-    <a class="link-arrow" href="{u["services"]}">{t["seeAll"]}{ico("arrow", 18)}</a>
-  </div>
-</section>
+{parcours(lang)}
 
 {home_coaching(lang)}
 
@@ -450,16 +469,12 @@ def home(lang):
 
     if lang != 'fr':
         return page
-    # French: one main button and the free test, then the three doors, the firm and the newsletter.
-    page = re.sub(r'<nav class="hero-pills".*?</nav>', lambda m: f'''<nav class="hero-pills" aria-label="{t["heroPrimary"]}">
-        <a class="pill pill-main" href="{CALENDLY}" rel="noopener">Consultation</a>
-        <a class="pill pill-tool" href="{u["quiz"]}">{t["pillTool"]}</a>
-      </nav>''', page, count=1, flags=re.S)
-    hero = page[:page.index('<section class="section choose-section">')]
+    # French: the three steps, the firm and the newsletter.
+    hero = page[:page.index('<section class="section choose-section" id="etape-1">')]
     about = page[page.index('<section class="section dark">'):page.index('<section class="section">\n  <div class="wrap ebook-promo">')]
     about = about.replace('<p>{}</p>'.format(t['bio'][0]), '<p>{}</p>\n      <p>Arrivée de France en 2020 avec son mari et leur enfant, Me Poughon connaît de l\'intérieur les questions que pose un tel projet. Quelle stratégie migratoire adopter ? Elle y répond en tant qu\'avocate. Dans quelle province s\'installer, par quelles premières démarches commencer ? Avec Jean-François, elle partage leur vécu et leurs astuces d\'installation.</p>'.format(t['bio'][0]))
     news = page[page.index('<section id="newsletter"'):]
-    return hero + home_doors(lang) + '\n\n' + about + news
+    return hero + parcours(lang) + '\n\n' + about + news
 
 
 def final_cta(lang):
@@ -471,7 +486,7 @@ def final_cta(lang):
       <p>{t["finalLead"]}</p>
     </div>
     <div class="btn-row">
-      <a class="btn btn-light btn-lg" href="{u["services"]}#consultations">{t["heroPrimary"]}</a>
+      <a class="btn btn-light btn-lg" href="{u["quiz"]}">{"Commencer le questionnaire" if lang == "fr" else "Start the quiz"}</a>
       <a class="btn btn-ghost-light btn-lg" href="mailto:{EMAIL}">{t["mailMe"]}</a>
     </div>
   </div>
@@ -537,6 +552,8 @@ def services(lang):
   <div class="wrap chips">{chip_html}</div>
 </nav>
 
+{parcours(lang)}
+
 {consult}
 
 {flash}
@@ -568,6 +585,99 @@ def gift_btn(t, small=False):
             '<g class="gift-glints" fill="#F2DDA8"><circle class="g1" cx="-0.6" cy="10" r=".9"/><circle class="g2" cx="23.2" cy="3.6" r=".8"/><circle class="g3" cx="22.5" cy="-1.5" r=".7"/><circle class="g4" cx="1" cy="-1" r=".7"/></g></svg>')
     note = '' if small else f'<p class="gift-note">{t["giftNote"]}</p>'
     return f'<a class="btn btn-gift btn-lg" href="{GIFT}" rel="noopener">{gift}<span>{t["giftCta"]}</span></a>{note}'
+
+
+def audit_worker(lang):
+    """Dedicated worker audit sales page. Bands alternate light / dark; the buy button appears three times."""
+    t, u = T[lang], URL[lang]
+    me = 'Me ' if lang == 'fr' else ''
+    buy = f'<a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>' + gift_btn(t, small=True)
+    audience = ''.join(f'<li>{ico(kind, 28)}<span><strong>{lead}</strong> {rest}</span></li>' for kind, lead, rest in t['awFor'])
+    report = ''.join(f'<li>{ico("check", 18)}<span><strong>{lead}&nbsp;:</strong> {rest}</span></li>' if lang == 'fr'
+                     else f'<li>{ico("check", 18)}<span><strong>{lead}:</strong> {rest}</span></li>' for lead, rest in t['awGet'])
+    steps = ''.join(f'<li><span class="n">{i}</span><span>{s}</span></li>' for i, s in enumerate(t['auditSteps'], 1))
+    why = ''.join(f'<li>{ico(kind, 28)}<span><strong>{lead}</strong> {rest}</span></li>' for kind, lead, rest in t['auditWhy'])
+    areas = ''.join(f'<li>{a}</li>' for a in t['areas'])
+    faq = ''.join(f'<details><summary>{q}</summary><div class="faq-a">{a}</div></details>' for q, a in t['faq'])
+    return f'''<section class="hero aw-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">{t["audit"]}</span>
+      <h1>{t["auditHook"]}</h1>
+      <p class="lead">{t["auditBlurb"]}</p>
+      {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
+      <div class="btn-row">{buy}</div>
+    </div>
+    <img class="audit-photo" src="/assets/audit-brochure.jpg" alt="{t["auditImg"]}" width="1000" height="746" fetchpriority="high">
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="offer-main">
+      {section_head(t["awGetEyebrow"], t["awGetTitle"], t["awGetLead"])}
+      <ul class="checks aw-report">{report}</ul>
+      <p class="fine disclaimer">{t["auditDisclaimer"]}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {section_head(t["awHowEyebrow"], t["howTitle"])}
+    <ol class="steps steps-grid aw-steps">{steps}</ol>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="wrap offer-grid">
+    <div class="offer-main">
+      {section_head(t["awWhyEyebrow"], t["auditWhyTitle"])}
+      <ul class="why">{why}</ul>
+    </div>
+    <div class="offer-main">
+      <h3>{t["awAfterTitle"]}</h3>
+      <p class="callout">{t["auditBonus"]}</p>
+      <p>{t["awAfter"]}</p>
+      <a class="link-arrow" href="{u["services"]}#consultations">{t["consult"]}{ico("arrow", 18)}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap lawyer">
+    <figure class="lawyer-photo round">
+      <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" loading="lazy">
+    </figure>
+    <div class="lawyer-text">
+      <span class="eyebrow">{t["shortBioTitle"]}</span>
+      <h2>{me}Vanessa Poughon</h2>
+      <p>{t["shortBio"]}</p>
+      <p class="fine">{t["bar"]}<br>{t["notAlberta"]}</p>
+      <a class="link-arrow" href="{u["cabinet"]}">{t["shortBioCta"]}{ico("arrow", 18)}</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section tint">
+  <div class="wrap faq-wrap">
+    {section_head(t["faqEyebrow"], t["faqTitle"])}
+    <div class="faq">{faq}</div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap final-inner">
+    <div>
+      <h2>{t["awFinalTitle"]}</h2>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-light btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>
+      {gift_btn(t, small=True)}
+      <a class="btn btn-ghost-light btn-lg" href="{u["services"]}#consultations">{t["heroPrimary"]}</a>
+    </div>
+  </div>
+</section>'''
 
 
 def ressources(lang):
@@ -824,19 +934,18 @@ def quiz(lang):
     browser from programmes.js (questions, program texts and rules). The answers stay in the browser; the only request is
     to api/resultats.php, when the visitor asks for the results by email (page CSP: connect-src 'self')."""
     t, u = T[lang], URL[lang]
-    audit = posixpath.relpath(u['auditWorker'], u['quiz']) + '/'
     return f'''{page_head(t["quizEyebrow"], t["quizTitle"], t["quizLead"], badge=t["freeBadge"])}
 
 <section class="qp-section">
   <div class="wrap qp-wrap">
-    <div id="qp" data-lang="{lang}" data-calendly="{CALENDLY}" data-audit="{audit}" data-email="{EMAIL}" data-api="/api/resultats.php">
+    <div id="qp" data-lang="{lang}" data-calendly="{DISCOVERY}" data-email="{EMAIL}" data-api="/api/resultats.php">
       <noscript><p class="qp-noscript">{t["quizNoscript"]} <a href="{CALENDLY}" rel="noopener">Calendly</a></p></noscript>
     </div>
   </div>
 </section>'''
 
 
-BODY = {'quiz': quiz, 'home': home, 'services': services, 'ressources': ressources, 'cabinet': cabinet, 'contact': contact, 'form': form, 'formRP': lambda lang: form(lang, 'formRP'), 'formHV': lambda lang: form(lang, 'formHV'), 'formIEC': lambda lang: form(lang, 'formIEC'), 'outil': outil}
+BODY = {'quiz': quiz, 'auditWorker': audit_worker, 'home': home, 'services': services, 'ressources': ressources, 'cabinet': cabinet, 'contact': contact, 'form': form, 'formRP': lambda lang: form(lang, 'formRP'), 'formHV': lambda lang: form(lang, 'formHV'), 'formIEC': lambda lang: form(lang, 'formIEC'), 'outil': outil}
 
 # Scripts and styles of the hidden pages, after site.css/site.js.
 PAGE_ASSETS = {
@@ -1612,7 +1721,7 @@ def old_audit_redirect(lang):
     """The owner's old worker audit link (/services/#audit, shared in ManyChat, emails, Instagram) now leads to the
     dedicated page. A fragment never reaches the server, so this runs in the browser, first thing in <head>; only on
     a fresh load (not on in-page hash changes, reloads or back/forward), keeping the query string (UTM)."""
-    here, target = URL[lang]['services'], URL[lang]['quiz']
+    here, target = URL[lang]['services'], URL[lang]['auditWorker']
     rel = posixpath.relpath(target, here) + '/'
     return ("<script>(function(){var n=window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];"
             f"if(location.hash==='#audit'&&!(n&&n.type!=='navigate'))location.replace('{rel}'+location.search)}})()</script>\n")
@@ -1620,11 +1729,6 @@ def old_audit_redirect(lang):
 
 def render(lang, page):
     t = T[lang]
-    if page == 'auditWorker':  # the audit is withdrawn (owner, 2026-12-30): its old links lead to the free quiz
-        rel = posixpath.relpath(URL[lang]['quiz'], URL[lang][page]) + '/'
-        return (f'<!doctype html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n'
-                f'<meta http-equiv="refresh" content="0; url={rel}">\n<link rel="canonical" href="{SITE}{URL[lang]["quiz"]}">\n'
-                f'<title>Ottavi Law Firm</title>\n</head>\n<body>\n<p><a href="{rel}">{t["pillTool"]}</a></p>\n</body>\n</html>\n')
     hidden = page in HIDDEN_PAGES
     extra = assets = ''
     if hidden or page in TOOL_PAGES:
@@ -1649,7 +1753,7 @@ def render(lang, page):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{t["descs"][page]}">
-{'' if hidden else '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">' + chr(10)}<link rel="canonical" href="{SITE}{URL[lang][page]}">
+{'' if hidden else '<meta name="robots" content="' + ('noindex, nofollow' if page == 'auditWorker' else 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1') + '">' + chr(10)}<link rel="canonical" href="{SITE}{URL[lang][page]}">
 <meta name="theme-color" content="#FAF7F2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ottavi Law Firm">
@@ -1673,7 +1777,7 @@ def render(lang, page):
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v={asset_version("assets/fonts/fonts.css")}">
 <link rel="stylesheet" href="/assets/site.css?v={asset_version("assets/site.css")}">
 <script src="/assets/site.js?v={asset_version("assets/site.js")}" defer></script>{assets}
-{'' if hidden else structured_data(lang, page)}
+{'' if hidden or page == 'auditWorker' else structured_data(lang, page)}
 </head>
 <body class="page-{'form' if page in ('formRP', 'formHV', 'formIEC') else page.split(':')[0]}">
 {header(lang, page)}
@@ -1754,7 +1858,7 @@ def api_data():
     data = json.loads(raw)
     data['site'] = SITE
     data['email'] = EMAIL
-    data['calendly'] = CALENDLY
+    data['calendly'] = DISCOVERY
     body = json.dumps(data, ensure_ascii=False, indent=1)
     assert '\nQPDATA' not in body
     with open(path, 'w') as f:
