@@ -475,6 +475,18 @@ function qp_main(): void
     [$subject, $text, $html] = qp_build_email($data, $lang, $name, $pistes, $answers, false);
     if (!qp_send_mail($email, $subject, $text, $html, QP_LAWYER)) qp_fail('send', 502);
 
+    // The visitor's email is gone: answer the browser now, so the rest (newsletter, her copy) does not make them wait.
+    ignore_user_abort(true);
+    $finish = function_exists('fastcgi_finish_request') ? 'fastcgi_finish_request'
+        : (function_exists('litespeed_finish_request') ? 'litespeed_finish_request' : null);
+    if ($finish) {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        header('X-Content-Type-Options: nosniff');
+        echo json_encode(['ok' => true]);
+        $finish();
+    }
+
     // Newsletter sign-up only with the separate, unticked-by-default consent; its failure never blocks the results.
     $sio = $marketing ? qp_systeme_subscribe($cfg, $email, $name, $lang) : 'not_asked';
     $sioLabel = ['ok' => 'OK', 'failed' => 'échec (à ajouter à la main)', 'disabled' => 'désactivée (à ajouter à la main)', 'not_asked' => 'non demandée'][$sio];
@@ -506,7 +518,7 @@ function qp_main(): void
     $copyHtml = preg_replace('/(<body[^>]*>)/', '$1<div style="padding:24px 12px 0">' . str_replace(['\\', '$'], ['\\\\', '\\$'], $topHtml) . '</div>', $html, 1);
     qp_send_mail(QP_LAWYER, '[Outil] ' . $subject . ' – ' . $name, $top . $text, (string) $copyHtml, $email);
 
-    qp_reply(['ok' => true]);
+    if (!$finish) qp_reply(['ok' => true]);
 }
 
 try {

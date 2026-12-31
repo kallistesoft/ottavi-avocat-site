@@ -221,16 +221,12 @@
             { v: 'pr', fr: 'Obtenir la résidence permanente', en: 'Get permanent residence' },
             { v: 'family', fr: 'Rejoindre un membre de ma famille', en: 'Join a family member' },
             { v: 'business', fr: 'Créer ou reprendre une entreprise', en: 'Start or buy a business' }] },
-        { id: 'province', type: 'radio', show: notPR,
-          short: { fr: 'Province souhaitée', en: 'Preferred province' }, label: { fr: 'Où aimeriez-vous vivre au Canada ?', en: 'Where would you like to live in Canada?' },
+        { id: 'provinceName', type: 'select', show: notPR,
+          short: { fr: 'Province', en: 'Province' }, label: { fr: 'Où aimeriez-vous vivre au Canada ?', en: 'Where would you like to live in Canada?' },
           options: [
             { v: 'any', fr: 'Pas de préférence', en: 'No preference' },
-            { v: 'qc', fr: 'Au Québec', en: 'In Québec' },
-            { v: 'out', fr: 'Hors du Québec', en: 'Outside Québec' }] },
-        { id: 'provinceName', type: 'select', show: function (p) { return notPR(p) && p.province === 'out'; },
-          short: { fr: 'Province', en: 'Province' }, label: { fr: 'Quelle province ou quel territoire ?', en: 'Which province or territory?' },
-          options: [
-            { v: 'undecided', fr: 'Pas encore décidé', en: 'Not decided yet' },
+            { v: 'qc', fr: 'Québec', en: 'Quebec' },
+            { v: 'undecided', fr: 'Hors du Québec, pas encore décidé', en: 'Outside Quebec, not decided yet' },
             { v: 'ab', fr: 'Alberta', en: 'Alberta' }, { v: 'bc', fr: 'Colombie-Britannique', en: 'British Columbia' },
             { v: 'pe', fr: 'Île-du-Prince-Édouard', en: 'Prince Edward Island' }, { v: 'mb', fr: 'Manitoba', en: 'Manitoba' },
             { v: 'nb', fr: 'Nouveau-Brunswick', en: 'New Brunswick' }, { v: 'ns', fr: 'Nouvelle-Écosse', en: 'Nova Scotia' },
@@ -242,11 +238,8 @@
     {
       id: 'age', title: { fr: 'Votre âge', en: 'Your age' }, show: notPR,
       questions: [
-        { id: 'age', type: 'radio', short: { fr: 'Âge', en: 'Age' }, label: { fr: 'Quelle est votre tranche d’âge ?', en: 'What is your age range?' },
-          options: [
-            { v: 'u18', fr: 'Moins de 18 ans', en: 'Under 18' }, { v: '18-29', fr: '18 à 29 ans', en: '18 to 29' },
-            { v: '30-35', fr: '30 à 35 ans', en: '30 to 35' }, { v: '36-44', fr: '36 à 44 ans', en: '36 to 44' },
-            { v: '45+', fr: '45 ans et plus', en: '45 or older' }] }
+        { id: 'ageExact', type: 'select', short: { fr: "Âge", en: "Age" }, label: { fr: "Quel est votre âge ?", en: "How old are you?" },
+          options: [{ v: "17", fr: "17 ans ou moins", en: "17 or younger" }, { v: "18", fr: "18 ans", en: "18" }, { v: "19", fr: "19 ans", en: "19" }, { v: "20", fr: "20 ans", en: "20" }, { v: "21", fr: "21 ans", en: "21" }, { v: "22", fr: "22 ans", en: "22" }, { v: "23", fr: "23 ans", en: "23" }, { v: "24", fr: "24 ans", en: "24" }, { v: "25", fr: "25 ans", en: "25" }, { v: "26", fr: "26 ans", en: "26" }, { v: "27", fr: "27 ans", en: "27" }, { v: "28", fr: "28 ans", en: "28" }, { v: "29", fr: "29 ans", en: "29" }, { v: "30", fr: "30 ans", en: "30" }, { v: "31", fr: "31 ans", en: "31" }, { v: "32", fr: "32 ans", en: "32" }, { v: "33", fr: "33 ans", en: "33" }, { v: "34", fr: "34 ans", en: "34" }, { v: "35", fr: "35 ans", en: "35" }, { v: "36", fr: "36 ans", en: "36" }, { v: "37", fr: "37 ans", en: "37" }, { v: "38", fr: "38 ans", en: "38" }, { v: "39", fr: "39 ans", en: "39" }, { v: "40", fr: "40 ans", en: "40" }, { v: "41", fr: "41 ans", en: "41" }, { v: "42", fr: "42 ans", en: "42" }, { v: "43", fr: "43 ans", en: "43" }, { v: "44", fr: "44 ans", en: "44" }, { v: "45", fr: "45 ans", en: "45" }, { v: "46", fr: "46 ans", en: "46" }, { v: "47", fr: "47 ans ou plus", en: "47 or older" }] }
       ]
     },
     {
@@ -265,15 +258,10 @@
     {
       id: 'experience', title: { fr: 'Votre expérience de travail', en: 'Your work experience' }, show: notPR,
       questions: [
-        { id: 'exp', type: 'radio', short: { fr: 'Expérience', en: 'Experience' }, label: { fr: "Combien d'années d'expérience de travail rémunéré à temps plein avez-vous (au cours des 10 dernières années) ?", en: 'How many years of full-time paid work experience do you have (in the last 10 years)?' },
-          options: [
-            { v: 'none', fr: 'Aucune', en: 'None' }, { v: 'lt1', fr: "Moins d'un an", en: 'Less than 1 year' },
-            { v: '1-2', fr: '1 à 2 ans', en: '1 to 2 years' }, { v: '3+', fr: '3 ans et plus', en: '3 years or more' }] },
-        { id: 'expWhere', type: 'radio', show: function (p) { return p.exp && p.exp !== 'none'; },
-          short: { fr: "Lieu de l'expérience", en: 'Where' }, label: { fr: 'Où avez-vous acquis cette expérience ?', en: 'Where did you gain this experience?' },
-          options: [
-            { v: 'canada', fr: 'Au Canada', en: 'In Canada' }, { v: 'abroad', fr: "À l'extérieur du Canada", en: 'Outside Canada' },
-            { v: 'both', fr: 'Les deux', en: 'Both' }] },
+        { id: 'expCan', type: 'select', short: { fr: "Travail au Canada", en: "Work in Canada" }, label: { fr: "Combien d'années de travail rémunéré à temps plein au Canada (10 dernières années) ?", en: "How many years of full-time work in Canada (last 10 years)?" },
+          options: [{ v: "none", fr: "Aucune", en: "None" }, { v: "0", fr: "Moins d'un an", en: "Less than 1 year" }, { v: "1", fr: "1 an", en: "1 year" }, { v: "2", fr: "2 ans", en: "2 years" }, { v: "3", fr: "3 ans", en: "3 years" }, { v: "4", fr: "4 ans", en: "4 years" }, { v: "5", fr: "5 ans ou plus", en: "5 years or more" }] },
+        { id: 'expFor', type: 'select', short: { fr: "Travail hors Canada", en: "Work abroad" }, label: { fr: "Combien d'années de travail rémunéré à temps plein hors du Canada (10 dernières années) ?", en: "How many years of full-time work outside Canada (last 10 years)?" },
+          options: [{ v: "none", fr: "Aucune", en: "None" }, { v: "0", fr: "Moins d'un an", en: "Less than 1 year" }, { v: "1", fr: "1 an", en: "1 year" }, { v: "2", fr: "2 ans", en: "2 years" }, { v: "3", fr: "3 ans", en: "3 years" }, { v: "4", fr: "4 ans", en: "4 years" }, { v: "5", fr: "5 ans", en: "5 years" }, { v: "6", fr: "6 ans ou plus", en: "6 years or more" }] },
         { id: 'expType', type: 'radio', show: function (p) { return p.exp && p.exp !== 'none'; },
           short: { fr: "Type d'emploi", en: 'Job type' }, label: { fr: 'Quel type d’emploi ?', en: 'What type of job?' },
           hint: { fr: "Au Canada, les emplois sont classés par catégorie TEER (Classification nationale des professions). TEER 0 à 3 : gestion, professions qui demandent un diplôme universitaire ou collégial, ou une formation d'apprenti.", en: 'In Canada, jobs are grouped by TEER category (National Occupational Classification). TEER 0 to 3: management, jobs that usually need a university or college degree, or apprenticeship training.' },
@@ -314,12 +302,6 @@
       id: 'points', title: { fr: 'Quelques précisions', en: 'A few more details' },
       show: function (p) { return notPR(p) && p.age !== 'u18'; },
       questions: [
-        { id: 'ageExact', type: 'select', short: { fr: "Âge exact", en: "Exact age" }, label: { fr: "Quel est votre âge exact ?", en: "What is your exact age?" },
-          options: [{ v: "17", fr: "17 ans ou moins", en: "17 or younger" }, { v: "18", fr: "18 ans", en: "18" }, { v: "19", fr: "19 ans", en: "19" }, { v: "20", fr: "20 ans", en: "20" }, { v: "21", fr: "21 ans", en: "21" }, { v: "22", fr: "22 ans", en: "22" }, { v: "23", fr: "23 ans", en: "23" }, { v: "24", fr: "24 ans", en: "24" }, { v: "25", fr: "25 ans", en: "25" }, { v: "26", fr: "26 ans", en: "26" }, { v: "27", fr: "27 ans", en: "27" }, { v: "28", fr: "28 ans", en: "28" }, { v: "29", fr: "29 ans", en: "29" }, { v: "30", fr: "30 ans", en: "30" }, { v: "31", fr: "31 ans", en: "31" }, { v: "32", fr: "32 ans", en: "32" }, { v: "33", fr: "33 ans", en: "33" }, { v: "34", fr: "34 ans", en: "34" }, { v: "35", fr: "35 ans", en: "35" }, { v: "36", fr: "36 ans", en: "36" }, { v: "37", fr: "37 ans", en: "37" }, { v: "38", fr: "38 ans", en: "38" }, { v: "39", fr: "39 ans", en: "39" }, { v: "40", fr: "40 ans", en: "40" }, { v: "41", fr: "41 ans", en: "41" }, { v: "42", fr: "42 ans", en: "42" }, { v: "43", fr: "43 ans", en: "43" }, { v: "44", fr: "44 ans", en: "44" }, { v: "45", fr: "45 ans", en: "45" }, { v: "46", fr: "46 ans", en: "46" }, { v: "47", fr: "47 ans ou plus", en: "47 or older" }] },
-        { id: 'expCan', type: 'select', show: function (p) { return p.exp && p.exp !== 'none' && p.expWhere !== 'abroad'; }, short: { fr: "Travail au Canada", en: "Work in Canada" }, label: { fr: "Combien d'années de travail à temps plein au Canada ?", en: "How many years of full-time work in Canada?" },
-          options: [{ v: "0", fr: "Moins d'un an", en: "Less than 1 year" }, { v: "1", fr: "1 an", en: "1 year" }, { v: "2", fr: "2 ans", en: "2 years" }, { v: "3", fr: "3 ans", en: "3 years" }, { v: "4", fr: "4 ans", en: "4 years" }, { v: "5", fr: "5 ans ou plus", en: "5 years or more" }] },
-        { id: 'expFor', type: 'select', show: function (p) { return p.exp && p.exp !== 'none' && p.expWhere !== 'canada'; }, short: { fr: "Travail hors Canada", en: "Work abroad" }, label: { fr: "Combien d'années de travail à temps plein hors du Canada ?", en: "How many years of full-time work outside Canada?" },
-          options: [{ v: "0", fr: "Moins d'un an", en: "Less than 1 year" }, { v: "1", fr: "1 an", en: "1 year" }, { v: "2", fr: "2 ans", en: "2 years" }, { v: "3", fr: "3 ans", en: "3 years" }, { v: "4", fr: "4 ans", en: "4 years" }, { v: "5", fr: "5 ans", en: "5 years" }, { v: "6", fr: "6 ans ou plus", en: "6 years or more" }] },
         { id: 'twoDegrees', type: 'radio', show: function (p) { return p.edu === 'bachelor'; }, short: { fr: "Deux diplômes", en: "Two credentials" }, label: { fr: "Avez-vous au moins deux diplômes après le secondaire, dont un de 3 ans ou plus ?", en: "Do you have two or more post-secondary credentials, one of them 3 years or more?" },
           options: [{ v: "yes", fr: "Oui", en: "Yes" }, { v: "no", fr: "Non", en: "No" }] },
         { id: 'studyCan', type: 'radio', short: { fr: "Diplôme canadien", en: "Canadian credential" }, label: { fr: "Avez-vous un diplôme obtenu au Canada après le secondaire ?", en: "Do you have a Canadian post-secondary credential?" },
