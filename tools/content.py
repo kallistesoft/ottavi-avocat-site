@@ -425,31 +425,31 @@ TOOL_PAGES = ['quiz']
 URL['fr']['quiz'] = '/quel-programme/'
 URL['en']['quiz'] = '/en/which-program/'
 T['fr']['titles']['quiz'] = "Quel programme d'immigration pour vous ?"
-T['fr']['descs']['quiz'] = ("Outil gratuit : quelques questions pour voir quels programmes d'immigration explorer "
-                            "(Entrée express, Mobilité francophone, PVT…). Vos réponses restent dans votre navigateur.")
+T['fr']['descs']['quiz'] = ("Questionnaire gratuit d'immigration au Canada (Entrée express, Mobilité francophone, PVT…), "
+                            "suivi d'une rencontre gratuite de 15 minutes.")
 T['en']['titles']['quiz'] = 'Which immigration program could fit you?'
-T['en']['descs']['quiz'] = ('Free tool: a few questions to see which Canadian immigration programs to explore '
-                            '(Express Entry, Francophone Mobility, working holiday…). Answers stay in your browser.')
+T['en']['descs']['quiz'] = ('Free Canadian immigration quiz (Express Entry, Francophone Mobility, working holiday…), '
+                            'followed by a free 15-minute call.')
 T['fr'].update(
     quizEyebrow='Outil gratuit', quizCrumb='Quel programme ?',
     quizTitle="Quel programme d'immigration pour vous&nbsp;?",
-    quizLead="Répondez à quelques questions courtes : vous obtenez tout de suite une liste de programmes canadiens à explorer, selon votre situation.",
+    quizLead="Répondez à quelques questions courtes. Nous verrons ensemble les parcours possibles lors d\'une rencontre gratuite de 15 minutes.",
     quizNoscript="Cet outil a besoin de JavaScript. Activez-le dans votre navigateur, ou réservez une consultation.",
     quizCard="Quel programme d'immigration pour vous&nbsp;?", quizThumb='Quel programme ?', quizThumbSub='Outil gratuit',
-    quizPoints=["Quelques questions courtes, environ 3 minutes", "Des pistes à explorer, affichées tout de suite", "Vos réponses restent dans votre navigateur : rien n'est envoyé automatiquement"],
+    quizPoints=["Quelques questions courtes, environ 4 minutes", "Puis une rencontre gratuite de 15 minutes", "Nous y verrons ensemble les parcours possibles"],
     quizCta="Commencer l'outil",
-    toolKind='Outil interactif', toolCtaSub='Gratuit · environ 3 minutes', toolMockBar='Quel programme ?', toolMockQ='Quel est votre projet ?', toolMockO1='Travailler au Canada', toolMockO2='Étudier au Canada', toolMockO3="S'installer en famille", toolMockRes='3 pistes à explorer',
+    toolKind='Outil interactif', toolCtaSub='Gratuit · environ 4 minutes', toolMockBar='Quel programme ?', toolMockQ='Quel est votre projet ?', toolMockO1='Travailler au Canada', toolMockO2='Étudier au Canada', toolMockO3="S'installer en famille", toolMockRes='Rencontre de 15 minutes',
     freeBadge='100&nbsp;% gratuit',  # big badge on the tool page, its cards and the teaser (owner: « le gratuit doit être en gros »)
 )
 T['en'].update(
     quizEyebrow='Free tool', quizCrumb='Which program?',
     quizTitle='Which immigration program could fit you?',
-    quizLead='Answer a few short questions and get an immediate list of Canadian programs to explore, based on your situation.',
+    quizLead='Answer a few short questions. We will go over your possible pathways together during a free 15-minute call.',
     quizNoscript='This tool needs JavaScript. Turn it on in your browser, or book a consultation.',
     quizCard='Which immigration program could fit you?', quizThumb='Which program?', quizThumbSub='Free tool',
-    quizPoints=['A few short questions, about 3 minutes', 'Pathways to explore, shown right away', 'Your answers stay in your browser: nothing is sent automatically'],
+    quizPoints=['A few short questions, about 4 minutes', 'Then a free 15-minute call', 'We go over your possible pathways together'],
     quizCta='Start the tool',
-    toolKind='Interactive tool', toolCtaSub='Free · about 3 minutes', toolMockBar='Which program?', toolMockQ='What is your project?', toolMockO1='Work in Canada', toolMockO2='Study in Canada', toolMockO3='Settle with family', toolMockRes='3 pathways to explore',
+    toolKind='Interactive tool', toolCtaSub='Free · about 4 minutes', toolMockBar='Which program?', toolMockQ='What is your project?', toolMockO1='Work in Canada', toolMockO2='Study in Canada', toolMockO3='Settle with family', toolMockRes='15-minute call',
     freeBadge='100% free',
 )
 
@@ -458,14 +458,14 @@ T['fr'].update(
     appTeaserLabel='Appli gratuite', appTeaserBadge='Appli gratuite', appTeaserTitle="CanImmiKit : l'appli de votre projet d'immigration",
     appTeaserText="Tirages Entrée express, délais d'IRCC, TCF et TEF, examen de citoyenneté.", appTeaserCta="Découvrir l'appli",
     teaserLabel='Outil gratuit', teaserTitle="Quel programme d'immigration pour vous&nbsp;?",
-    teaserText='Quelques questions, des pistes à explorer tout de suite.', teaserCta='Faire le test', teaserClose='Fermer',
+    teaserText='Quelques questions, puis une rencontre gratuite de 15 minutes.', teaserCta='Faire le test', teaserClose='Fermer',
     heroQuiz='Quel programme pour vous ? Faites le test gratuit',
 )
 T['en'].update(
     appTeaserLabel='Free app', appTeaserBadge='Free app', appTeaserTitle='CanImmiKit: the app for your immigration project',
     appTeaserText='Express Entry draws, IRCC processing times, TCF and TEF practice, citizenship test.', appTeaserCta='Discover the app',
     teaserLabel='Free tool', teaserTitle='Which immigration program could fit you?',
-    teaserText='A few questions, pathways to explore right away.', teaserCta='Take the test', teaserClose='Close',
+    teaserText='A few questions, then a free 15-minute call.', teaserCta='Take the test', teaserClose='Close',
     heroQuiz='Which program could fit you? Take the free test',
 )
 

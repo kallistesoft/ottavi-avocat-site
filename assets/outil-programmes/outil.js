@@ -262,9 +262,7 @@
       parts.push(U.mailAnswers);
       parts = parts.concat(lines.slice(0, n));
       if (n < lines.length) parts.push('- …');
-      parts.push('', U.mailPistes);
-      res.pistes.forEach(function (x, i) { parts.push((i + 1) + '. ' + tr(x.prog.name)); });
-      parts.push('', U.mailEnd);
+
       return parts.join('\n');
     }
     var n = lines.length, body = build(n);
@@ -299,66 +297,19 @@
     var box = el('section', { className: 'qp-results', 'aria-labelledby': 'qp-res-title' });
     box.appendChild(el('h2', { id: 'qp-res-title', tabindex: '-1', text: U.resultsTitle }));
     box.appendChild(el('p', { className: 'qp-lead', text: U.resultsLead }));
-    box.appendChild(el('p', { className: 'qp-privacy', text: U.privacy }));
     if (sent) box.appendChild(el('p', { className: 'qp-send-status is-ok', text: U.sendOk }));
-    // The free 15-minute call, offered as soon as the quiz is done (owner, 2026-12-31).
+    // The pathways are not shown: they are discussed during the free 15-minute call (owner, 2026-12-31).
     box.appendChild(el('div', { className: 'btn-row qp-call' }, [
-      el('a', { className: 'btn btn-primary btn-lg', href: root.dataset.calendly, rel: 'noopener', text: U.consultCta })]));
-
-    var ol = el('ol', { className: 'qp-pistes' });
-    res.pistes.forEach(function (x, i) {
-      var prog = x.prog;
-      var isGeneral = prog.link === D.links.general;
-      var li = el('li', { className: 'qp-piste' }, [
-        el('h3', {}, [el('span', { className: 'qp-num', 'aria-hidden': 'true', text: String(i + 1) }), el('span', { text: tr(prog.name) })]),
-        el('p', { className: 'qp-desc', text: tr(prog.summary) }),
-        el('a', { className: 'link-arrow qp-link', href: tr(prog.link), rel: 'noopener', text: isGeneral ? U.generalLink : U.official })
-      ]);
-      ol.appendChild(li);
-    });
-    box.appendChild(ol);
-    box.appendChild(el('p', { className: 'qp-gap', text: U.gapNote }));
-    box.appendChild(el('p', { className: 'qp-fallback', text: U.fallback }));
-
-    var recap = el('details', { className: 'qp-recap' }, [el('summary', { text: U.summaryTitle })]);
-    var dl = el('dl');
-    answerLines(p).forEach(function (l) { dl.appendChild(el('dt', { text: l[0] })); dl.appendChild(el('dd', { text: l[1] })); });
-    recap.appendChild(dl);
-    box.appendChild(recap);
-
-    box.appendChild(el('div', { className: 'qp-disclaimer' }, [el('p', { text: U.disclaimer }), el('p', { text: U.lawyer })]));
-
-
-    // Or keep or share by mailto: the visitor's own email app opens with the summary, they send it themselves.
-    var email = root.dataset.email || '';
-    box.appendChild(el('div', { className: 'qp-mail' }, [
-      el('h3', { text: U.mailTitle }),
-      el('p', { className: 'qp-mail-or', text: U.mailOr }),
-      el('p', { className: 'qp-fine', text: U.mailHelp }),
-      el('div', { className: 'btn-row' }, [
-        el('a', { className: 'btn btn-outline qp-mail-lawyer', href: mailHref(email, mailBody(p, res, true)), text: U.mailToLawyer }),
-        el('a', { className: 'btn btn-outline qp-mail-self', href: mailHref('', mailBody(p, res, false)), text: U.mailToSelf })
-      ]),
-      el('p', { className: 'qp-fine qp-mail-note', text: U.mailNote })
-    ]));
-
-    box.appendChild(el('div', { className: 'qp-next-steps' }, [
-      el('h3', { text: U.nextTitle }),
-      el('p', { text: U.nextLead }),
-      el('div', { className: 'qp-offers' }, [
-        el('div', { className: 'qp-offer' }, [
-          el('h4', { text: U.consultTitle }), el('p', { text: U.consultText }),
-          el('a', { className: 'btn btn-primary', href: root.dataset.calendly, rel: 'noopener', text: U.consultCta })])
-      ])
-    ]));
+      el('a', { className: 'btn btn-primary btn-gold btn-lg', href: root.dataset.calendly, rel: 'noopener', text: U.consultCta })]));
+    // Sending failed: the visitor can still send the answers from their own email app.
+    if (!sent) box.appendChild(el('div', { className: 'btn-row' }, [
+      el('a', { className: 'btn btn-outline qp-mail-lawyer', href: mailHref(root.dataset.email || '', mailBody(p, res, true)), text: U.mailToLawyer })]));
 
     var edit = el('button', { type: 'button', className: 'btn btn-outline', text: U.edit });
     edit.addEventListener('click', function () { stepIndex = visibleSteps().length - 1; renderStep(true); });
     var restart = el('button', { type: 'button', className: 'btn btn-outline', text: U.restart });
     restart.addEventListener('click', function () { answers = {}; stepIndex = 0; renderStart(); root.scrollIntoView({ block: 'start' }); root.querySelector('h2').focus(); });
-    var print = el('button', { type: 'button', className: 'btn btn-outline', text: U.print });
-    print.addEventListener('click', function () { recap.open = true; window.print(); });
-    box.appendChild(el('div', { className: 'btn-row qp-actions' }, [edit, restart, print]));
+    box.appendChild(el('div', { className: 'btn-row qp-actions' }, [edit, restart]));
 
     root.appendChild(box);
     root.appendChild(live);
