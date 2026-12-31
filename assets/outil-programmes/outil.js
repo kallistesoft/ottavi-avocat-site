@@ -284,6 +284,9 @@
     box.appendChild(el('h2', { id: 'qp-res-title', tabindex: '-1', text: U.resultsTitle }));
     box.appendChild(el('p', { className: 'qp-lead', text: U.resultsLead }));
     box.appendChild(el('p', { className: 'qp-privacy', text: U.privacy }));
+    // The free 15-minute call, offered as soon as the quiz is done (owner, 2026-12-31).
+    box.appendChild(el('div', { className: 'btn-row qp-call' }, [
+      el('a', { className: 'btn btn-primary btn-lg', href: root.dataset.calendly, rel: 'noopener', text: U.consultCta })]));
 
     var ol = el('ol', { className: 'qp-pistes' });
     res.pistes.forEach(function (x, i) {
