@@ -413,7 +413,6 @@ def home(lang):
       <nav class="hero-pills" aria-label="{t["heroPrimary"]}">
         <a class="pill pill-main" href="{u["quiz"]}">{"Commencer le questionnaire" if lang == "fr" else "Start the quiz"}</a>
       </nav>
-      {jef_mini() if lang == "fr" else ""}
     </div>
     <figure class="hero-photo">
       <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" fetchpriority="high">
