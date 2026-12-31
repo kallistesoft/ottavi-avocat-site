@@ -1483,9 +1483,9 @@ def accompagnement_page(lang):
         ('Coaching intégration au Canada : 4 h', ['2 simulations d’entrevue, dont une en anglais', 'Plan de recherche d’emploi écrit, avec des entreprises ciblées', 'Négociation du salaire et période d’essai',
             'Suivi par courriel chaque semaine (24 semaines) : vos questions, jusqu’à 15 min de réponse du coach', '3 révisions de CV ou de lettre']),
         life, ('Vos outils inclus', tools)], '1 890', '2 880', '945')
-    family = plan('Tribu', 'En couple, avec ou sans enfants', 9, 17, [
-        ('Immigration, avec l’avocate', ['2 h de stratégie migratoire et compte rendu écrit', '3 h de suivi']),
-        ('Coaching intégration au Canada : 10 h', ['Dont 1 h de coaching avec l’avocate', 'Dont 2 h de simulation d’entrevue, en partie en anglais', 'Un plan de recherche d’emploi écrit chacun',
+    family = plan('Tribu', 'En couple, avec ou sans enfants', 9, 13, [
+        ('Immigration, avec l’avocate', ['2 h de stratégie migratoire et compte rendu écrit', '3 suivis en visio avec l’avocate']),
+        ('Coaching intégration au Canada : 9 h', ['Dont 2 h de simulation d’entrevue, en partie en anglais', 'Un plan de recherche d’emploi écrit chacun',
             'Négociation du salaire et période d’essai', 'Suivi par courriel chaque semaine (36 semaines) : vos questions, jusqu’à 15 min de réponse du coach', '6 révisions de CV ou de lettre']),
         life, ('Vos outils inclus', tools + ['Liste d’arrivée en famille : école, garde, santé'])], '3 900', '5 950', '1 950', 'Heures, suivis et révisions partagés par le couple.')
     return f"""{page_head("Notre force : disponibles, en individuel", "Immigrer et travailler au Canada", "Une avocate pour votre stratégie d’immigration, un coach pour votre emploi et votre installation.")}
