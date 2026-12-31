@@ -127,3 +127,5 @@
   a.qp-link::after { content: ' (' attr(href) ')'; font-weight: 400; font-size: 9pt; color: #444; }
 }
 .qp-call { margin: 16px 0; justify-content: center; }
+
+.qp-send-status + .qp-lead { margin-top: 20px; }
