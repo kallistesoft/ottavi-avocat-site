@@ -254,7 +254,7 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         $p[] = $h;
     }
 
-    // The gap with the Express Audit, said plainly.
+    // What this list is not, said plainly.
     $t[] = $U['gapNote'];
     $t[] = '';
     $gapHtml = '<p style="margin:0 0 22px;padding:12px 16px;border-left:3px solid #D9B979;background:#F4ECDD;font-size:14.5px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['gapNote']) . '</p>';
@@ -271,12 +271,9 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         $answersHtml .= '</table>';
         $t[] = '';
     }
-
-    $audit = $data['audit'][$lang];
     $cal = $data['calendly'];
     $t[] = strtoupper($U['nextTitle']);
     $t[] = $U['nextLead'];
-    $t[] = '- ' . $U['auditTitle'] . $sep . $U['auditText'] . ' ' . $audit;
     $t[] = '- ' . $U['consultTitle'] . $sep . $U['consultText'] . ' ' . $cal;
     $t[] = '';
     $t[] = $U['disclaimer'];
@@ -308,9 +305,6 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         . '<p style="margin:0 0 8px">' . qp_h($U['disclaimer']) . '</p><p style="margin:0">' . qp_h($U['lawyer']) . '</p></div>'
         . '<h2 style="margin:8px 0 8px;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:21px;color:' . $ink . '">' . qp_h($U['nextTitle']) . '</h2>'
         . '<p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['nextLead']) . '</p>'
-        . '<p style="margin:0 0 4px;font-size:15px;font-weight:bold;color:' . $ink . '">' . qp_h($U['auditTitle']) . '</p>'
-        . '<p style="margin:0 0 6px;font-size:14.5px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['auditText']) . '</p>'
-        . '<p style="margin:0 0 16px;font-size:14.5px"><a href="' . qp_h($audit) . '" style="color:' . $gold . ';text-decoration:underline">' . qp_h($U['auditCta']) . ' &rarr;</a></p>'
         . '<p style="margin:0 0 4px;font-size:15px;font-weight:bold;color:' . $ink . '">' . qp_h($U['consultTitle']) . '</p>'
         . '<p style="margin:0 0 6px;font-size:14.5px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['consultText']) . '</p>'
         . '<p style="margin:0 0 24px;font-size:14.5px"><a href="' . qp_h($cal) . '" style="color:' . $gold . ';text-decoration:underline">' . qp_h($U['consultCta']) . ' &rarr;</a></p>'

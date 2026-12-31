@@ -328,9 +328,6 @@
       el('p', { text: U.nextLead }),
       el('div', { className: 'qp-offers' }, [
         el('div', { className: 'qp-offer' }, [
-          el('h4', { text: U.auditTitle }), el('p', { text: U.auditText }),
-          el('a', { className: 'link-arrow', href: root.dataset.audit, text: U.auditCta })]),
-        el('div', { className: 'qp-offer' }, [
           el('h4', { text: U.consultTitle }), el('p', { text: U.consultText }),
           el('a', { className: 'btn btn-primary', href: root.dataset.calendly, rel: 'noopener', text: U.consultCta })])
       ])

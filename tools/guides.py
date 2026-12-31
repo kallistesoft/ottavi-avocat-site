@@ -417,13 +417,13 @@ GUIDES = [
     dict(
         key='guide6', slug={'fr': 'audit-ou-consultation', 'en': 'audit-or-consultation'},
         fr=dict(
-            title="Audit ou consultation : lequel choisir ?",
-            desc="Audit Éclair ou consultation en immigration : à quoi sert chacun, ce qu'ils couvrent et lequel choisir selon votre situation.",
+            title="Consultation Flash ou stratégique : laquelle choisir ?",
+            desc="Consultation Flash ou consultation stratégique en immigration : à quoi sert chacune et laquelle choisir selon votre situation.",
             lead="Vous hésitez ? Voici les repères.",
             body=None, table=True),
         en=dict(
-            title='Audit or consultation: which one to choose?',
-            desc='Express Audit or consultation: what each one is for, what it covers, and which to choose depending on your situation.',
+            title='Flash or strategy consultation: which one to choose?',
+            desc='Flash or strategy consultation: what each one is for and which to choose depending on your situation.',
             lead='Not sure? Here is how to decide.',
             body=None, table=True),
     ),

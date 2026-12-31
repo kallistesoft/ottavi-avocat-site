@@ -34,7 +34,7 @@ return json_decode(<<<'QPDATA'
    "choose": "Choisissez…",
    "resultsTitle": "Vos pistes à explorer",
    "resultsLead": "D'après vos réponses, voici les programmes à explorer en priorité.",
-   "gapNote": "Cette liste est un premier repérage, sans analyse de votre dossier : elle ne dit pas si vous êtes admissible, quelles sont vos chances ni par où commencer. C'est le rôle de l'Audit Éclair.",
+   "gapNote": "Cette liste est un premier repérage, sans analyse de votre dossier : elle ne dit pas si vous êtes admissible, quelles sont vos chances ni par où commencer. C'est le rôle d'une consultation.",
    "why": "Pourquoi cette piste",
    "conditions": "Conditions générales",
    "official": "Voir la page officielle",
@@ -46,9 +46,6 @@ return json_decode(<<<'QPDATA'
    "lawyer": "Me Vanessa Poughon, avocate, membre du Barreau du Québec (n° 381467-0). Non membre du Barreau de l'Alberta.",
    "nextTitle": "Pour aller plus loin",
    "nextLead": "Pour savoir quelle piste est réaliste pour vous, ce qui vous manque et par où commencer :",
-   "auditTitle": "Audit Éclair Travailleur",
-   "auditText": "Un bilan écrit de votre profil, préparé par Me Poughon à partir de vos réponses à un questionnaire. 49 $ CAD + taxes, crédité sur une consultation.",
-   "auditCta": "Découvrir l'Audit Éclair",
    "consultTitle": "Consultation stratégique",
    "consultText": "Un rendez-vous à distance avec Me Poughon pour examiner votre situation et définir une stratégie.",
    "consultCta": "Réserver une consultation",
@@ -111,7 +108,7 @@ return json_decode(<<<'QPDATA'
    "choose": "Choose…",
    "resultsTitle": "Your pathways to explore",
    "resultsLead": "Based on your answers, here are the programs to explore first.",
-   "gapNote": "This list is a first screening, without any review of your file: it does not tell you whether you are eligible, what your chances are or where to start. That is what the Express Audit is for.",
+   "gapNote": "This list is a first screening, without any review of your file: it does not tell you whether you are eligible, what your chances are or where to start. That is what a consultation is for.",
    "why": "Why this pathway",
    "conditions": "General requirements",
    "official": "See the official page",
@@ -123,9 +120,6 @@ return json_decode(<<<'QPDATA'
    "lawyer": "Vanessa Poughon, lawyer, member of the Barreau du Québec (no. 381467-0). Not a member of the Law Society of Alberta.",
    "nextTitle": "Going further",
    "nextLead": "To find out which pathway is realistic for you, what you are missing and where to start:",
-   "auditTitle": "Worker Express Audit",
-   "auditText": "A written review of your profile, prepared by Vanessa Poughon from your answers to a questionnaire. CAD $49 + taxes, credited toward a consultation.",
-   "auditCta": "Discover the Express Audit",
    "consultTitle": "Strategy consultation",
    "consultText": "A remote appointment with Vanessa Poughon to review your situation and set a strategy.",
    "consultCta": "Book a consultation",
@@ -1005,11 +999,7 @@ return json_decode(<<<'QPDATA'
  "maxResults": 5,
  "site": "https://www.ottavilawfirm.com",
  "email": "contact@vpavocat.com",
- "calendly": "https://calendly.com/vanessa-poughon-avocat/consultation-immigration-canadienne-60-mn",
- "audit": {
-  "fr": "https://www.ottavilawfirm.com/audit-eclair-travailleur/",
-  "en": "https://www.ottavilawfirm.com/en/express-audit-worker/"
- }
+ "calendly": "https://calendly.com/vanessa-poughon-avocat/consultation-immigration-canadienne-60-mn"
 }
 QPDATA
 , true);

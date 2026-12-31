@@ -124,15 +124,11 @@ def footer(lang, page=''):
     if page in FORM_PAGES:
         return ''  # questionnaires: no footer and no phone bar (owner)
     t, u = T[lang], URL[lang]
-    # On the services and worker audit pages the phone bar sells the audit; elsewhere it books a consultation.
-    book = (f'<a class="btn btn-primary" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>' if page in ('services', 'auditWorker')
-            else f'<a class="btn btn-primary" href="{EBOOK_EMPLOI or u["contact"]}" rel="noopener">Obtenir le guide</a>' if page == 'ebookEmploi'
+    book = (f'<a class="btn btn-primary" href="{EBOOK_EMPLOI or u["contact"]}" rel="noopener">Obtenir le guide</a>' if page == 'ebookEmploi'
             else f'<a class="btn btn-primary" href="{MASTERCLASS_ORDER}" rel="noopener">Réserver ma place</a>' if page == 'masterclass'
             else f'<a class="btn btn-primary" href="{COACHING_BOOKING}" rel="noopener">Réserver</a>' if page == 'coaching'
             else f'<a class="btn btn-primary" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>')
-    # On the worker audit page the other button books a consultation instead of linking to the audit.
-    second = (f'<a class="btn btn-ghost" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>' if page == 'auditWorker'
-              else f'<a class="btn btn-ghost" href="{"#audit" if page == "services" else u["auditWorker"]}">{t["mobileAudit"]}</a>')
+    second = f'<a class="btn btn-ghost" href="{u["quiz"]}">{t["mobileAudit"]}</a>'
     links = '\n'.join(f'        <a href="{u[k]}">{t["nav"][k]}</a>' for k in nav_keys(lang))
     return f'''<footer class="site-footer">
   <div class="wrap">
@@ -235,9 +231,6 @@ def offers(lang):
     """The ways to work with her, from the lightest to the most complete."""
     t, u = T[lang], URL[lang]
     return [
-        dict(key='audit', need=t['needs']['audit'], title=t['audit'], blurb=t['auditBlurb'],
-             price=price(t['auditPrice'], t['auditUnit'], t['auditEuro']),
-             href=u['auditWorker'], cta=t['auditCardCta'], featured=True),
         dict(key='flash', need=t['needs']['flash'], title=t['flash'], blurb=t['flashBlurb'],
              price=price(t['flashPrice'], t['taxes']), href=CALENDLY_FLASH, cta=t['consultCta']),
         dict(key='consult', need=t['needs']['consult'], title=t['consult'], blurb=t['consultBlurb'],
@@ -349,14 +342,13 @@ def home_doors(lang):
 </section>'''
     price_of = {o['key']: re.search(r'price-amount">(.*?)</span>', o['price']).group(1) for o in offers(lang)}
     immigrer = door('immigrer', 'choose-section', 'Avec Me Vanessa Poughon, avocate', 'Immigrer au Canada', 'Votre dossier d\'immigration, du premier diagnostic au mandat complet.', [
-        row('Vérifier mon admissibilité', u['auditWorker'], 'Audit Éclair', price_of['audit']),
+        row('Voir quels programmes me correspondent', u['quiz'], 'Questionnaire', 'Gratuit'),
         row('Choisir ma stratégie d\'immigration', CALENDLY, 'Consultation stratégique 1&nbsp;h', price_of['consult']),
         row('Confier mon dossier', u['contact'], 'Mandat complet', price_of['mandate'])])
     installer = door('installation', 'choose-section', 'Avec Jean-François Poughon, coach en installation et culture financière canadienne', 'S\'installer au Canada', 'Jean-François n\'est ni avocat ni consultant réglementé en immigration, et n\'est pas accrédité en conseil financier. Information générale seulement.', [
         row('Préparer mon installation (1 h sur Teams)', u['coaching'], 'Coaching', '150 $'),
         row('Comprendre le système financier canadien (23 janvier 2027)', u['masterclass'], 'Masterclass', '50 $')])
     free = door('gratuit', 'choose-section', 'En libre accès', 'Commencer gratuitement', 'Pour avancer à votre rythme.', [
-        row('Quel programme pour moi ?', u['quiz'], 'Faire le test', ''),
         row('Guides, modèle de CV et appli CanImmiKit', u['ressources'], 'Voir les ressources', '')])
     return formules_band(lang) + '\n\n' + immigrer + '\n\n' + installer + '\n\n' + free
 
@@ -382,7 +374,6 @@ def home(lang):
       <p class="lead">{t["tagline"]}</p>
       <nav class="hero-pills" aria-label="{t["heroPrimary"]}">
         <a class="pill pill-main" href="{u["services"]}#consultations">{t["pillConsult"]}</a>
-        <a class="pill pill-audit" href="{u["auditWorker"]}">{t["pillAudit"]}</a>
         <a class="pill pill-tool" href="{URL[lang]["quiz"]}">{t["pillTool"]}</a>
       </nav>
     </div>
@@ -505,10 +496,8 @@ def services(lang):
     def numbered(items):
         return ''.join(f'<li><span class="n">{i}</span><span>{s}</span></li>' for i, s in enumerate(items, 1))
 
-    steps = numbered(t['auditSteps'])
-    chips = [('audit', t['audit']), ('consultations', t['consult']), ('flash', t['flash']),
+    chips = [('consultations', t['consult']), ('flash', t['flash']),
              ('mandat', t['mandate']), ('alberta', 'Guides PDF' if lang == 'fr' else 'PDF guides')]
-    faq = ''.join(f'<details><summary>{q}</summary><div class="faq-a">{a}</div></details>' for q, a in t['faq'])
     chip_html = ''.join(f'<a href="#{a}">{label}</a>' for a, label in chips)
 
     def offer_block(anchor, title, body, price_html, btn_href, btn_label, extra='', side_extra='', tint=False, dark=False, after_btn=''):
@@ -529,33 +518,6 @@ def services(lang):
   </div>
 </section>'''
 
-    why = ''.join(f'<li>{ico(kind, 28)}<span><strong>{lead}</strong> {rest}</span></li>' for kind, lead, rest in t['auditWhy'])
-    audit = f'''<section id="audit" class="section offer audit">
-  <div class="wrap">
-    <div class="audit-intro">
-      <div class="offer-main">
-        <span class="eyebrow">{t["audit"]}</span>
-        <h2>{t["auditWhyH2"]}</h2>
-        <ul class="why">{why}</ul>
-      </div>
-      <img class="audit-photo" src="/assets/audit-brochure.jpg" alt="{t["auditImg"]}" width="1000" height="746">
-    </div>
-    <div class="offer-grid">
-      <div class="offer-main">
-        <h3 class="mini-title">{t["howTitle"]}</h3>
-        <ol class="steps steps-grid">{steps}</ol>
-        <p class="fine disclaimer">{t["auditDisclaimer"]}</p>
-      </div>
-      <aside class="price-card audit-card">
-        {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
-        <p class="callout">{t["auditBonus"]}</p>
-        <a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>
-        {gift_btn(t)}
-        <a class="link-arrow" href="{u["auditWorker"]}">{t["awMore"]}{ico("arrow", 18)}</a>
-      </aside>
-    </div>
-  </div>
-</section>'''
     consult = offer_block('consultations', t['consult'], f'<p class="lead">{t["consultBlurb"]}</p>',
                           price(t['consultPrice'], t['taxes']), CALENDLY, t['consultCta'], dark=True)
     flash = offer_block('flash', t['flash'], f'<p class="lead">{t["flashBlurb"]}</p>',
@@ -574,25 +536,6 @@ def services(lang):
 <nav class="chips-bar" aria-label="{t["jump"]}">
   <div class="wrap chips">{chip_html}</div>
 </nav>
-
-{audit}
-
-<section id="faq" class="section tint">
-  <div class="wrap faq-wrap">
-    {section_head(t["faqEyebrow"], t["faqTitle"])}
-    <div class="faq">{faq}</div>
-  </div>
-</section>
-
-<section class="section audit-again">
-  <div class="wrap">
-    <div class="btn-row audit-again-btns">
-      <a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>
-      {gift_btn(t, small=True)}
-    </div>
-    {short_bio(lang)}
-  </div>
-</section>
 
 {consult}
 
@@ -625,99 +568,6 @@ def gift_btn(t, small=False):
             '<g class="gift-glints" fill="#F2DDA8"><circle class="g1" cx="-0.6" cy="10" r=".9"/><circle class="g2" cx="23.2" cy="3.6" r=".8"/><circle class="g3" cx="22.5" cy="-1.5" r=".7"/><circle class="g4" cx="1" cy="-1" r=".7"/></g></svg>')
     note = '' if small else f'<p class="gift-note">{t["giftNote"]}</p>'
     return f'<a class="btn btn-gift btn-lg" href="{GIFT}" rel="noopener">{gift}<span>{t["giftCta"]}</span></a>{note}'
-
-
-def audit_worker(lang):
-    """Dedicated worker audit sales page. Bands alternate light / dark; the buy button appears three times."""
-    t, u = T[lang], URL[lang]
-    me = 'Me ' if lang == 'fr' else ''
-    buy = f'<a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>' + gift_btn(t, small=True)
-    audience = ''.join(f'<li>{ico(kind, 28)}<span><strong>{lead}</strong> {rest}</span></li>' for kind, lead, rest in t['awFor'])
-    report = ''.join(f'<li>{ico("check", 18)}<span><strong>{lead}&nbsp;:</strong> {rest}</span></li>' if lang == 'fr'
-                     else f'<li>{ico("check", 18)}<span><strong>{lead}:</strong> {rest}</span></li>' for lead, rest in t['awGet'])
-    steps = ''.join(f'<li><span class="n">{i}</span><span>{s}</span></li>' for i, s in enumerate(t['auditSteps'], 1))
-    why = ''.join(f'<li>{ico(kind, 28)}<span><strong>{lead}</strong> {rest}</span></li>' for kind, lead, rest in t['auditWhy'])
-    areas = ''.join(f'<li>{a}</li>' for a in t['areas'])
-    faq = ''.join(f'<details><summary>{q}</summary><div class="faq-a">{a}</div></details>' for q, a in t['faq'])
-    return f'''<section class="hero aw-hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <span class="eyebrow">{t["audit"]}</span>
-      <h1>{t["auditHook"]}</h1>
-      <p class="lead">{t["auditBlurb"]}</p>
-      {price(t['auditPrice'], t['auditUnit'], t['auditEuro'])}
-      <div class="btn-row">{buy}</div>
-    </div>
-    <img class="audit-photo" src="/assets/audit-brochure.jpg" alt="{t["auditImg"]}" width="1000" height="746" fetchpriority="high">
-  </div>
-</section>
-
-<section class="section tint">
-  <div class="wrap">
-    <div class="offer-main">
-      {section_head(t["awGetEyebrow"], t["awGetTitle"], t["awGetLead"])}
-      <ul class="checks aw-report">{report}</ul>
-      <p class="fine disclaimer">{t["auditDisclaimer"]}</p>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    {section_head(t["awHowEyebrow"], t["howTitle"])}
-    <ol class="steps steps-grid aw-steps">{steps}</ol>
-  </div>
-</section>
-
-<section class="section dark">
-  <div class="wrap offer-grid">
-    <div class="offer-main">
-      {section_head(t["awWhyEyebrow"], t["auditWhyTitle"])}
-      <ul class="why">{why}</ul>
-    </div>
-    <div class="offer-main">
-      <h3>{t["awAfterTitle"]}</h3>
-      <p class="callout">{t["auditBonus"]}</p>
-      <p>{t["awAfter"]}</p>
-      <a class="link-arrow" href="{u["services"]}#consultations">{t["consult"]}{ico("arrow", 18)}</a>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap lawyer">
-    <figure class="lawyer-photo round">
-      <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" loading="lazy">
-    </figure>
-    <div class="lawyer-text">
-      <span class="eyebrow">{t["shortBioTitle"]}</span>
-      <h2>{me}Vanessa Poughon</h2>
-      <p>{t["shortBio"]}</p>
-      <p class="fine">{t["bar"]}<br>{t["notAlberta"]}</p>
-      <a class="link-arrow" href="{u["cabinet"]}">{t["shortBioCta"]}{ico("arrow", 18)}</a>
-    </div>
-  </div>
-</section>
-
-<section id="faq" class="section tint">
-  <div class="wrap faq-wrap">
-    {section_head(t["faqEyebrow"], t["faqTitle"])}
-    <div class="faq">{faq}</div>
-  </div>
-</section>
-
-<section class="final-cta">
-  <div class="wrap final-inner">
-    <div>
-      <h2>{t["awFinalTitle"]}</h2>
-    </div>
-    <div class="btn-row">
-      <a class="btn btn-light btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>
-      {gift_btn(t, small=True)}
-      <a class="btn btn-ghost-light btn-lg" href="{u["services"]}#consultations">{t["heroPrimary"]}</a>
-    </div>
-  </div>
-</section>'''
 
 
 def ressources(lang):
@@ -928,8 +778,8 @@ def contact(lang):
         <a class="book-item" href="{CALENDLY_FLASH}" rel="noopener">
           <span><strong>{t["flash"]}</strong>{price(t["flashPrice"], t["taxes"])}</span>{ico("arrow", 20)}
         </a>
-        <a class="book-item" href="{u["auditWorker"]}">
-          <span><strong>{t["audit"]}</strong>{price(t["auditPrice"], t["auditUnit"])}</span>{ico("arrow", 20)}
+        <a class="book-item" href="{u["quiz"]}">
+          <span><strong>{t["pillTool"]}</strong></span>{ico("arrow", 20)}
         </a>
       </div>
     </div>
@@ -986,7 +836,7 @@ def quiz(lang):
 </section>'''
 
 
-BODY = {'quiz': quiz, 'home': home, 'services': services, 'auditWorker': audit_worker, 'ressources': ressources, 'cabinet': cabinet, 'contact': contact, 'form': form, 'formRP': lambda lang: form(lang, 'formRP'), 'formHV': lambda lang: form(lang, 'formHV'), 'formIEC': lambda lang: form(lang, 'formIEC'), 'outil': outil}
+BODY = {'quiz': quiz, 'home': home, 'services': services, 'ressources': ressources, 'cabinet': cabinet, 'contact': contact, 'form': form, 'formRP': lambda lang: form(lang, 'formRP'), 'formHV': lambda lang: form(lang, 'formHV'), 'formIEC': lambda lang: form(lang, 'formIEC'), 'outil': outil}
 
 # Scripts and styles of the hidden pages, after site.css/site.js.
 PAGE_ASSETS = {
@@ -1036,24 +886,20 @@ BODY.update({page: legal_page(page) for page in LEGAL_PAGES})
 
 
 GUIDE_TXT = {
-    'fr': dict(auditMore="En savoir plus sur l'audit", eyebrow='Guide', cta='Pour savoir ce qui correspond à votre profil, l\'Audit Éclair vous donne un bilan écrit de vos options.',
+    'fr': dict(auditMore='Faire le questionnaire gratuit', eyebrow='Guide', cta='Pour voir quels programmes pourraient correspondre à votre profil, faites notre questionnaire gratuit.',
                more='Autres guides', sources='Sources', note="Information générale, ne constitue pas un avis juridique. Les règles d'IRCC changent : vérifiez toujours la page officielle avant d'agir.",
-               cards=[dict(icon='doc', name='Audit Éclair', tag='En ligne · bilan écrit', price='auditPrice', who="Vous démarrez et voulez savoir quelles voies correspondent à votre profil.",
-                           items=["Un questionnaire en ligne", "Un bilan écrit rédigé par Me Poughon", "Montant crédité sur une consultation stratégique"]),
-                      dict(icon='timer', name='Consultation Flash', tag='20 minutes', price='flashPrice', who="Vous avez une ou deux questions précises.",
+               cards=[dict(icon='timer', name='Consultation Flash', tag='20 minutes', price='flashPrice', who="Vous avez une ou deux questions précises.",
                            items=["Un échange de 20 minutes avec Me Poughon", "Des réponses ciblées, sans détour", "Montant crédité sur un mandat"]),
                       dict(icon='compass', name='Consultation stratégique', tag='1 heure · pour décider', price='consultPrice', best=True, who="Vous voulez choisir la bonne stratégie pour votre projet.",
                            items=["Bilan approfondi de votre situation", "Les voies réalistes, et celles à écarter", "Risques et points de vigilance", "Présentation de l'accompagnement possible", "Montant crédité sur un mandat"])],
-               after="L'audit est une pré-évaluation indicative, fondée sur vos déclarations : il ne remplace pas une analyse approfondie de vos documents, réalisée dans le cadre d'un mandat. Aucune intelligence artificielle n'est utilisée : le bilan de l'audit et les consultations sont réalisés par Me Poughon."),
-    'en': dict(auditMore='Learn more about the audit', eyebrow='Guide', cta='To find out what fits your profile, the Express Audit gives you a written review of your options.',
+               after="Une consultation ne remplace pas une analyse approfondie de vos documents, réalisée dans le cadre d'un mandat. Aucune intelligence artificielle n'est utilisée : les consultations sont réalisées par Me Poughon."),
+    'en': dict(auditMore='Take the free quiz', eyebrow='Guide', cta='To see which programs could fit your profile, take our free quiz.',
                more='More guides', sources='Sources', note="General information, not legal advice. IRCC rules change: always check the official page before acting.",
-               cards=[dict(icon='doc', name='Express Audit', tag='Online · written review', price='auditPrice', who="You are starting out and want to know which routes fit your profile.",
-                           items=["An online questionnaire", "A written review by Me Poughon", "Fee credited toward a strategy consultation"]),
-                      dict(icon='timer', name='Flash consultation', tag='20 minutes', price='flashPrice', who="You have one or two specific questions.",
+               cards=[dict(icon='timer', name='Flash consultation', tag='20 minutes', price='flashPrice', who="You have one or two specific questions.",
                            items=["A 20-minute conversation with Me Poughon", "Focused answers, straight to the point", "Fee credited toward a mandate"]),
                       dict(icon='compass', name='Strategy consultation', tag='1 hour · to decide', price='consultPrice', best=True, who="You want to choose the right strategy for your project.",
                            items=["In-depth review of your situation", "The realistic routes, and those to rule out", "Risks and points to watch", "Presentation of the support available", "Fee credited toward a mandate"])],
-               after="The audit is an indicative pre-assessment based on what you tell us: it does not replace an in-depth review of your documents, carried out under a mandate. No artificial intelligence is used: the audit review and the consultations are done by Me Poughon."),
+               after="A consultation does not replace an in-depth review of your documents, carried out under a mandate. No artificial intelligence is used: the consultations are done by Me Poughon."),
 }
 
 
@@ -1073,7 +919,7 @@ def guide_page(key):
       <p class="cmp-who">{c['who']}</p>
       <ul class="cmp-list">{li([i for i in c['items'] if not i.startswith(('Montant crédité', 'Fee credited'))], 'checks')}</ul>
       {''.join(f'<p class="cmp-credit">{ico("money", 22)}<span>{i}</span></p>' for i in c['items'] if i.startswith(('Montant crédité', 'Fee credited')))}
-      <a class="btn btn-primary btn-lg cmp-btn" href="{(AUDIT, CALENDLY_FLASH, CALENDLY)[i]}" rel="noopener">{t['auditCta'] if i == 0 else t['consultCta']}</a>
+      <a class="btn btn-primary btn-lg cmp-btn" href="{(CALENDLY_FLASH, CALENDLY)[i]}" rel="noopener">{t['consultCta']}</a>
     </li>''' for i, c in enumerate(x['cards']))
             content = f'''<ul class="cmp">{cards}</ul>
     <p class="cmp-after">{x['after']}</p>'''
@@ -1084,9 +930,9 @@ def guide_page(key):
             content += f'<h2>{x["sources"]}</h2><ul class="guide-sources">{sources}</ul>'
             cta_text = x['cta']
         others = ''.join(f'<li><a href="{u[o["key"]]}">{o[lang]["title"]}</a></li>' for o in G.GUIDES if o['key'] != key)
-        buttons = f'<a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a><a class="btn btn-ghost btn-lg" href="{CALENDLY}" rel="noopener">{t["consultCta"]}</a>'
+        buttons = f'<a class="btn btn-primary btn-lg" href="{u["quiz"]}">{x["auditMore"] if not d.get("table") else ""}</a><a class="btn btn-ghost btn-lg" href="{CALENDLY}" rel="noopener">{t["consultCta"]}</a>'
         if d.get('table'):
-            buttons = f'<a class="btn btn-ghost btn-lg" href="{u["auditWorker"]}">{x["auditMore"]}</a>'
+            buttons = f'<a class="btn btn-ghost btn-lg" href="{u["quiz"]}">{x["auditMore"]}</a>'
         return f'''{page_head(x["eyebrow"], d["title"], d["lead"])}
 <section class="section">
   <div class="wrap legal guide-body{' guide-wide' if d.get('table') else ''}">
@@ -1120,7 +966,7 @@ def ebook_emploi(lang):
     probs = ''.join(f'<li class="eb-rv" style="--d:{i * 90}ms">{ico(k, 30)}<div><h3>{h}</h3><p>{p}</p></div></li>' for i, (k, h, p) in enumerate(problems))
     stp = ''.join(f'<li class="eb-rv" style="--d:{i * 70}ms"><span class="eb-n">{i}</span><div><h3>{h}</h3></div></li>' for i, (h, p) in enumerate(steps, 1))
     faq = [("Garantissez-vous un emploi ?", "Non. Personne ne peut le garantir. Le guide vous aide à préparer et à mener votre recherche."),
-           ("Le guide remplace-t-il un avis juridique ?", f'Non. C\'est une information générale. Pour faire le point sur votre situation d\'immigration, l\'<a href="{AUDIT}" rel="noopener">Audit Éclair</a> est un service distinct.'),
+           ("Le guide remplace-t-il un avis juridique ?", f'Non. C\'est une information générale. Pour faire le point sur votre situation d\'immigration, faites notre <a href="{u["quiz"]}">questionnaire gratuit</a>.'),
            ("Comment recevrai-je le guide ?", "C'est un fichier PDF. Le lien de téléchargement s'affiche après le paiement, et il vous est aussi envoyé par courriel."),
            ("Puis-je être remboursé ?", "Le guide est un produit numérique : il est livré tout de suite et n'est pas remboursable une fois téléchargé. Une question avant d'acheter ? <a href=\"" + u['contact'] + "\">Écrivez-nous</a>."),
            ("Le prix est-il en dollars canadiens ?", "Oui, 29 $ CAD jusqu'au 31 décembre 2026, puis 39 $ CAD à partir du 1er janvier 2027. Les taxes applicables peuvent s'ajouter.")]
@@ -1190,7 +1036,7 @@ def canimmikit_page(lang):
            ("L'appli est-elle en français ?", "Oui. Elle est bilingue, en français et en anglais."),
            ("Peut-on corriger ses réponses au TCF et au TEF ?", "Oui. L'appli corrige vos textes et vos réponses orales (NCLC estimé, erreurs expliquées, conseils). 3 corrections sont offertes. Prépa Plus, un abonnement optionnel, permet jusqu'à 10 corrections par jour, à l'écrit et à l'oral, sans publicité."),
            ("L'appli est-elle officielle ?", "Non. CanImmiKit est une application indépendante de KallisteSoft. Elle n'est ni affiliée à Immigration, Réfugiés et Citoyenneté Canada (IRCC), ni au gouvernement du Canada ou du Québec, ni approuvée par eux."),
-           ("L'appli remplace-t-elle un avis juridique ?", f'Non. C\'est de l\'information générale, et les estimations ne sont pas des garanties. Vérifiez toujours les sources officielles (canada.ca, quebec.ca). Pour faire le point sur votre situation, l\'<a href="{AUDIT}" rel="noopener">Audit Éclair</a> est un service distinct.')]
+           ("L'appli remplace-t-elle un avis juridique ?", f'Non. C\'est de l\'information générale, et les estimations ne sont pas des garanties. Vérifiez toujours les sources officielles (canada.ca, quebec.ca). Pour faire le point sur votre situation, faites notre <a href="{u["quiz"]}">questionnaire gratuit</a>.')]
     faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in faq)
     return f'''<section class="hero eb-hero">
   <div class="wrap hero-grid">
@@ -1631,7 +1477,7 @@ def news_page(a):
     {body_html(a["body"])}
     <h2>Sources</h2>
     <ul class="guide-sources">{sources}</ul>
-    <div class="btn-row"><a class="btn btn-primary btn-lg" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a><a class="btn btn-ghost btn-lg" href="{u["actualites"]}">Toutes les actualités</a></div>
+    <div class="btn-row"><a class="btn btn-primary btn-lg" href="{u["quiz"]}">Faire le questionnaire gratuit</a><a class="btn btn-ghost btn-lg" href="{u["actualites"]}">Toutes les actualités</a></div>
     <p class="fine disclaimer">Information générale à la date de publication, ne constitue pas un avis juridique. Les règles changent : vérifiez la source officielle avant d'agir.</p>
   </div>
 </section>'''
@@ -1753,15 +1599,11 @@ def structured_data(lang, page):
             {'@type': 'ListItem', 'position': 2, 'name': plain(t['nav'].get(page) or t['legalNav'].get(page) or t['titles'][page]), 'item': SITE + u[page]},
         ]})
     if page == 'services':
-        priced = [('audit', 'auditPrice', u['auditWorker']),
-                  ('consult', 'consultPrice', u['services'] + '#consultations'), ('flash', 'flashPrice', u['services'] + '#flash')]
+        priced = [('consult', 'consultPrice', u['services'] + '#consultations'), ('flash', 'flashPrice', u['services'] + '#flash')]
         firm['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': plain(t['servicesTitle']), 'itemListElement': [
             {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': plain(t[name]), 'provider': {'@id': f'{SITE}/#firm'}},
              'price': amount(t[cost]), 'priceCurrency': 'CAD', 'url': SITE + target}
             for name, cost, target in priced]}
-    if page in ('services', 'auditWorker'):
-        graph.append({'@type': 'FAQPage', 'mainEntity': [
-            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ' '.join(plain(a).split())}} for q, a in t['faq']]})
     data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'<script type="application/ld+json">{data}</script>'
 
@@ -1770,7 +1612,7 @@ def old_audit_redirect(lang):
     """The owner's old worker audit link (/services/#audit, shared in ManyChat, emails, Instagram) now leads to the
     dedicated page. A fragment never reaches the server, so this runs in the browser, first thing in <head>; only on
     a fresh load (not on in-page hash changes, reloads or back/forward), keeping the query string (UTM)."""
-    here, target = URL[lang]['services'], URL[lang]['auditWorker']
+    here, target = URL[lang]['services'], URL[lang]['quiz']
     rel = posixpath.relpath(target, here) + '/'
     return ("<script>(function(){var n=window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];"
             f"if(location.hash==='#audit'&&!(n&&n.type!=='navigate'))location.replace('{rel}'+location.search)}})()</script>\n")
@@ -1778,6 +1620,11 @@ def old_audit_redirect(lang):
 
 def render(lang, page):
     t = T[lang]
+    if page == 'auditWorker':  # the audit is withdrawn (owner, 2026-12-30): its old links lead to the free quiz
+        rel = posixpath.relpath(URL[lang]['quiz'], URL[lang][page]) + '/'
+        return (f'<!doctype html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n'
+                f'<meta http-equiv="refresh" content="0; url={rel}">\n<link rel="canonical" href="{SITE}{URL[lang]["quiz"]}">\n'
+                f'<title>Ottavi Law Firm</title>\n</head>\n<body>\n<p><a href="{rel}">{t["pillTool"]}</a></p>\n</body>\n</html>\n')
     hidden = page in HIDDEN_PAGES
     extra = assets = ''
     if hidden or page in TOOL_PAGES:
@@ -1858,6 +1705,8 @@ def sitemap():
     entries = ''
     for lang in ('fr', 'en'):
         for page in PAGES + OFFER_PAGES + TOOL_PAGES + LEGAL_PAGES:
+            if page == 'auditWorker':
+                continue
             if lang != 'fr' and page in FR_ONLY:
                 continue
             links = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{code}" href="{SITE}{URL[code][page]}"/>' for code in (('fr',) if page in FR_ONLY else ('fr', 'en')))
@@ -1906,7 +1755,6 @@ def api_data():
     data['site'] = SITE
     data['email'] = EMAIL
     data['calendly'] = CALENDLY
-    data['audit'] = {code: SITE + URL[code]['auditWorker'] for code in ('fr', 'en')}
     body = json.dumps(data, ensure_ascii=False, indent=1)
     assert '\nQPDATA' not in body
     with open(path, 'w') as f:
