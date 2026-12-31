@@ -22,6 +22,7 @@
   var MSG = {
     name: 'Indiquez votre prénom (lettres seulement).',
     phone: 'Vérifiez votre numéro de téléphone.',
+    plan: 'Cochez la formule qui vous intéresse.',
     email: 'Vérifiez votre adresse courriel.',
     consent: 'Cochez la case pour que nous puissions vous répondre.',
     too_fast: 'Un instant, puis réessayez.',
@@ -46,6 +47,7 @@
     mark('rv-name', badName); mark('rv-email', badEmail);
     if (badName) { show(MSG.name); form.elements.name.focus(); return; }
     if (badEmail) { show(MSG.email); form.elements.email.focus(); return; }
+    if (!form.elements.plan.value) { show(MSG.plan); return; }
     if (!consent) { show(MSG.consent); return; }
     if (!token) { show(MSG.any); return; }
     btn.disabled = true;
