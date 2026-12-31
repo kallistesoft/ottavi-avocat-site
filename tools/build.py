@@ -1451,6 +1451,11 @@ def jeanfrancois_page(lang):
 <section class="section tint team">
   <div class="wrap">
     <div class="role-grid">{cards}</div>
+    <article class="role-card" style="margin-top:16px"><h3>Stratégie financière : au programme de sa masterclass</h3>
+    <p>« Comprendre le système financier canadien », en direct sur Teams, en français, le samedi 23 janvier 2027.</p>
+    <ul class="pills"><li>Bases bancaires</li><li>Cote de crédit</li><li>Épargne et comptes enregistrés</li><li>Retraite</li><li>Achat d’une maison</li><li>Synthèse et questions</li></ul>
+    <p>Séance éducative : ni conseil financier personnalisé ni recommandation de produits.</p>
+    <p><a class="btn btn-primary" href="/masterclass-argent-au-canada/">Voir la masterclass</a></p></article>
     <p class="fine" style="margin-top:48px">Jean-François Poughon n’est ni avocat ni consultant réglementé en immigration. Le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs. Les entreprises citées sont des clientes de son entreprise, sans lien avec le cabinet.</p>
   </div>
 </section>"""
