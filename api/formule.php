@@ -23,7 +23,7 @@ const RV_TOKENS_PER_IP = 60;    // per hour
 const RV_SENDS_GLOBAL = 30;     // per hour, all visitors together
 const RV_WINDOW = 3600;
 
-const RV_PLANS = ['tremplin' => 'Tremplin (seul, 6 mois)', 'tribu' => 'Tribu (couple ou famille, 9 mois)'];
+const RV_PLANS = ['solo' => 'Solo (seul, 6 mois)', 'tribu' => 'Tribu (couple ou famille, 9 mois)'];
 
 function rv_test_mode(): bool
 {
