@@ -1464,6 +1464,43 @@ def jeanfrancois_page(lang):
 BODY['jeanfrancois'] = jeanfrancois_page
 
 
+def accompagnement_page(lang):
+    """Tremplin and Tribu plans (owner, 2026-12-30). The coach gives no legal or immigration advice and does no job placement."""
+    def ul(items): return '<ul class="checks">' + ''.join(f'<li>{ico("check", 16)}<span>{x}</span></li>' for x in items) + '</ul>'
+    tools = ['Masterclass « Comprendre le système financier canadien »', 'Guide des 5 premières démarches', 'Feuille de route Entrée express, si ce programme vous concerne',
+             'Modèles : CV canadien, lettre de motivation, messages aux recruteurs', 'Questions d’entrevue en français et en anglais', 'Tableau de suivi des candidatures et sites d’emploi']
+    def plan(name, who, months, total, blocks, price, cad, half, shared=''):
+        body = ''.join(f'<h4>{h}</h4>{ul(items)}' for h, items in blocks)
+        note = f'<p class="fine">{shared}</p>' if shared else ''
+        return (f'<article class="role-card"><span class="tag">Durée : {months} mois</span><h3>{name}</h3><p>{who}</p>'
+                f'<p><strong>{total} h en individuel</strong> et un suivi chaque semaine</p>{body}{note}'
+                f'<p><strong style="font-size:1.8rem">{price} €</strong> <span class="fine">({cad} $)</span><br>Deux paiements de {half} €</p>'
+                f'<p><a class="btn btn-primary" href="{URL["fr"]["quiz"]}">Faire mon bilan gratuit</a></p></article>')
+    life = ('Vie pratique', ['2 h avec le coach', 'Contacts utiles : logement, banque, assurances, impôts'])
+    solo = plan('Tremplin', 'Seul, vers un emploi', 6, 8, [
+        ('Immigration, avec l’avocate', ['1 h de stratégie migratoire et compte rendu écrit', '1 h de suivi']),
+        ('Coaching intégration au Canada : 4 h', ['2 simulations d’entrevue, dont une en anglais', 'Plan de recherche d’emploi écrit, avec des entreprises ciblées', 'Négociation du salaire et période d’essai',
+            'Suivi par courriel chaque semaine (24 semaines) : vos questions, jusqu’à 15 min de réponse du coach', '3 révisions de CV ou de lettre']),
+        life, ('Vos outils inclus', tools)], '1 890', '2 880', '945')
+    family = plan('Tribu', 'En couple, avec ou sans enfants', 9, 17, [
+        ('Immigration, avec l’avocate', ['2 h de stratégie migratoire et compte rendu écrit', '3 h de suivi']),
+        ('Coaching intégration au Canada : 10 h', ['Dont 1 h de coaching avec l’avocate', 'Dont 2 h de simulation d’entrevue, en partie en anglais', 'Un plan de recherche d’emploi écrit chacun',
+            'Négociation du salaire et période d’essai', 'Suivi par courriel chaque semaine (36 semaines) : vos questions, jusqu’à 15 min de réponse du coach', '6 révisions de CV ou de lettre']),
+        life, ('Vos outils inclus', tools + ['Liste d’arrivée en famille : école, garde, santé'])], '3 900', '5 950', '1 950', 'Heures, suivis et révisions partagés par le couple.')
+    return f"""{page_head("Notre force : disponibles, en individuel", "Immigrer et travailler au Canada", "Une avocate pour votre stratégie d’immigration, un coach pour votre emploi et votre installation.")}
+<section class="section">
+  <div class="wrap">
+    <div class="role-grid">{solo}{family}</div>
+    <p class="fine" style="margin-top:32px">Facturation en dollars canadiens, taxes en sus ; euros indicatifs. Dossier d’immigration (mandat à part), frais gouvernementaux et débours non compris. Aucun résultat garanti. Jean-François Poughon n’est ni avocat ni consultant en immigration ; le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs.</p>
+    <p><strong>Gratuit : l’application CanImmiKit</strong> : TCF et TEF Canada avec NCLC estimé, examen de citoyenneté, valeurs québécoises, tirages Entrée express et alertes, délais d’IRCC, suivi de dossier, budget par province, salaire nécessaire, preuve de fonds, code CNP, guides et nouvelles d’IRCC. <a href="{URL["fr"]["canimmikit"]}">Télécharger CanImmiKit</a></p>
+    <p><a href="{URL["fr"]["contact"]}">Nous contacter</a></p>
+  </div>
+</section>"""
+
+
+BODY['accompagnement'] = accompagnement_page
+
+
 def guides_pdf(lang):
     """Paid PDF guides, one card each (the free resources stay on the Resources page)."""
     t, u = T[lang], URL[lang]
@@ -1674,7 +1711,7 @@ def structured_data(lang, page):
     else:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['nav']['home'], 'item': SITE + u['home']},
-            {'@type': 'ListItem', 'position': 2, 'name': plain(t['nav'].get(page) or t['legalNav'][page]), 'item': SITE + u[page]},
+            {'@type': 'ListItem', 'position': 2, 'name': plain(t['nav'].get(page) or t['legalNav'].get(page) or t['titles'][page]), 'item': SITE + u[page]},
         ]})
     if page == 'services':
         priced = [('audit', 'auditPrice', u['auditWorker']),
