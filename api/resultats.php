@@ -500,6 +500,14 @@ function qp_main(): void
         . 'Accepte les courriels d\'information (infolettre) : <strong>' . $yes . '</strong><br>'
         . 'Inscription systeme.io : <strong>' . qp_h($sioLabel) . '</strong></p>'
         . '<p style="margin:8px 0 0;font-size:13px;color:#6E6569">Ces renseignements ne sont pas conservés sur le site. Copie du courriel envoyé ci-dessous.</p></div>';
+    // Her copy only: the estimated 67-point grid and CRS score.
+    require_once __DIR__ . '/points.php';
+    $points = qp_points($answers);
+    if ($points) {
+        $top .= implode("\n", $points) . "\n\n";
+        $topHtml .= '<div style="max-width:640px;margin:12px auto 0;padding:16px 20px;background:#FFFFFF;border:2px solid #9B3F78;border-radius:10px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1F1A1C">'
+            . implode('<br>', array_map('qp_h', $points)) . '</div>';
+    }
     // Her copy also lists the visitor's answers.
     [, $text, $html] = qp_build_email($data, $lang, $name, $pistes, $answers, true);
     $copyHtml = preg_replace('/(<body[^>]*>)/', '$1<div style="padding:24px 12px 0">' . str_replace(['\\', '$'], ['\\\\', '\\$'], $topHtml) . '</div>', $html, 1);

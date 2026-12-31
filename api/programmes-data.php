@@ -7,11 +7,11 @@ return json_decode(<<<'QPDATA'
   "fr": {
    "startTitle": "Avant de commencer",
    "startPoints": [
-    "8 étapes courtes, environ 3 minutes.",
+    "9 étapes courtes, environ 4 minutes.",
     "Vous pouvez revenir en arrière à tout moment.",
     "À la fin, votre prénom et votre courriel : vos pistes s'affichent et arrivent aussi par courriel."
    ],
-   "privacy": "Vos réponses restent dans votre navigateur jusqu'à la dernière étape. Votre prénom, votre courriel et vos pistes servent uniquement à vous envoyer ce courriel, avec une copie à Me Poughon ; ils ne sont pas conservés sur notre site.",
+   "privacy": "Vos réponses restent dans votre navigateur jusqu'à la dernière étape. Votre prénom, votre courriel, vos réponses et vos pistes servent uniquement à vous envoyer ce courriel, avec une copie à Me Poughon ; ils ne sont pas conservés sur notre site.",
    "mailTitle": "Garder ou partager vos résultats",
    "mailToLawyer": "Envoyer mes résultats à Me Poughon",
    "mailToSelf": "M'envoyer le résumé",
@@ -82,11 +82,11 @@ return json_decode(<<<'QPDATA'
   "en": {
    "startTitle": "Before you start",
    "startPoints": [
-    "8 short steps, about 3 minutes.",
+    "9 short steps, about 4 minutes.",
     "You can go back at any time.",
     "At the end, your first name and email: your pathways are shown and also emailed to you."
    ],
-   "privacy": "Your answers stay in your browser until the last step. Your first name, your email address and your pathways are used only to send you that email, with a copy to Vanessa Poughon; they are not kept on our website.",
+   "privacy": "Your answers stay in your browser until the last step. Your first name, your email address, your answers and your pathways are used only to send you that email, with a copy to Vanessa Poughon; they are not kept on our website.",
    "mailTitle": "Keep or share your results",
    "mailToLawyer": "Send my results to Vanessa Poughon",
    "mailToSelf": "Email me the summary",
@@ -687,6 +687,601 @@ return json_decode(<<<'QPDATA'
      "v": "none",
      "fr": "Aucun de ces liens",
      "en": "None of these"
+    }
+   ]
+  },
+  {
+   "id": "ageExact",
+   "type": "select",
+   "short": {
+    "fr": "Âge exact",
+    "en": "Exact age"
+   },
+   "options": [
+    {
+     "v": "17",
+     "fr": "17 ans ou moins",
+     "en": "17 or younger"
+    },
+    {
+     "v": "18",
+     "fr": "18 ans",
+     "en": "18"
+    },
+    {
+     "v": "19",
+     "fr": "19 ans",
+     "en": "19"
+    },
+    {
+     "v": "20",
+     "fr": "20 ans",
+     "en": "20"
+    },
+    {
+     "v": "21",
+     "fr": "21 ans",
+     "en": "21"
+    },
+    {
+     "v": "22",
+     "fr": "22 ans",
+     "en": "22"
+    },
+    {
+     "v": "23",
+     "fr": "23 ans",
+     "en": "23"
+    },
+    {
+     "v": "24",
+     "fr": "24 ans",
+     "en": "24"
+    },
+    {
+     "v": "25",
+     "fr": "25 ans",
+     "en": "25"
+    },
+    {
+     "v": "26",
+     "fr": "26 ans",
+     "en": "26"
+    },
+    {
+     "v": "27",
+     "fr": "27 ans",
+     "en": "27"
+    },
+    {
+     "v": "28",
+     "fr": "28 ans",
+     "en": "28"
+    },
+    {
+     "v": "29",
+     "fr": "29 ans",
+     "en": "29"
+    },
+    {
+     "v": "30",
+     "fr": "30 ans",
+     "en": "30"
+    },
+    {
+     "v": "31",
+     "fr": "31 ans",
+     "en": "31"
+    },
+    {
+     "v": "32",
+     "fr": "32 ans",
+     "en": "32"
+    },
+    {
+     "v": "33",
+     "fr": "33 ans",
+     "en": "33"
+    },
+    {
+     "v": "34",
+     "fr": "34 ans",
+     "en": "34"
+    },
+    {
+     "v": "35",
+     "fr": "35 ans",
+     "en": "35"
+    },
+    {
+     "v": "36",
+     "fr": "36 ans",
+     "en": "36"
+    },
+    {
+     "v": "37",
+     "fr": "37 ans",
+     "en": "37"
+    },
+    {
+     "v": "38",
+     "fr": "38 ans",
+     "en": "38"
+    },
+    {
+     "v": "39",
+     "fr": "39 ans",
+     "en": "39"
+    },
+    {
+     "v": "40",
+     "fr": "40 ans",
+     "en": "40"
+    },
+    {
+     "v": "41",
+     "fr": "41 ans",
+     "en": "41"
+    },
+    {
+     "v": "42",
+     "fr": "42 ans",
+     "en": "42"
+    },
+    {
+     "v": "43",
+     "fr": "43 ans",
+     "en": "43"
+    },
+    {
+     "v": "44",
+     "fr": "44 ans",
+     "en": "44"
+    },
+    {
+     "v": "45",
+     "fr": "45 ans",
+     "en": "45"
+    },
+    {
+     "v": "46",
+     "fr": "46 ans",
+     "en": "46"
+    },
+    {
+     "v": "47",
+     "fr": "47 ans ou plus",
+     "en": "47 or older"
+    }
+   ]
+  },
+  {
+   "id": "frNclc",
+   "type": "select",
+   "short": {
+    "fr": "NCLC français",
+    "en": "French NCLC"
+   },
+   "options": [
+    {
+     "v": "0",
+     "fr": "Moins de 4",
+     "en": "Below 4"
+    },
+    {
+     "v": "4",
+     "fr": "4",
+     "en": "4"
+    },
+    {
+     "v": "5",
+     "fr": "5",
+     "en": "5"
+    },
+    {
+     "v": "6",
+     "fr": "6",
+     "en": "6"
+    },
+    {
+     "v": "7",
+     "fr": "7",
+     "en": "7"
+    },
+    {
+     "v": "8",
+     "fr": "8",
+     "en": "8"
+    },
+    {
+     "v": "9",
+     "fr": "9",
+     "en": "9"
+    },
+    {
+     "v": "10",
+     "fr": "10 ou plus",
+     "en": "10 or higher"
+    }
+   ]
+  },
+  {
+   "id": "enClb",
+   "type": "select",
+   "short": {
+    "fr": "CLB anglais",
+    "en": "English CLB"
+   },
+   "options": [
+    {
+     "v": "0",
+     "fr": "Moins de 4",
+     "en": "Below 4"
+    },
+    {
+     "v": "4",
+     "fr": "4",
+     "en": "4"
+    },
+    {
+     "v": "5",
+     "fr": "5",
+     "en": "5"
+    },
+    {
+     "v": "6",
+     "fr": "6",
+     "en": "6"
+    },
+    {
+     "v": "7",
+     "fr": "7",
+     "en": "7"
+    },
+    {
+     "v": "8",
+     "fr": "8",
+     "en": "8"
+    },
+    {
+     "v": "9",
+     "fr": "9",
+     "en": "9"
+    },
+    {
+     "v": "10",
+     "fr": "10 ou plus",
+     "en": "10 or higher"
+    }
+   ]
+  },
+  {
+   "id": "expCan",
+   "type": "select",
+   "short": {
+    "fr": "Travail au Canada",
+    "en": "Work in Canada"
+   },
+   "options": [
+    {
+     "v": "0",
+     "fr": "Moins d'un an",
+     "en": "Less than 1 year"
+    },
+    {
+     "v": "1",
+     "fr": "1 an",
+     "en": "1 year"
+    },
+    {
+     "v": "2",
+     "fr": "2 ans",
+     "en": "2 years"
+    },
+    {
+     "v": "3",
+     "fr": "3 ans",
+     "en": "3 years"
+    },
+    {
+     "v": "4",
+     "fr": "4 ans",
+     "en": "4 years"
+    },
+    {
+     "v": "5",
+     "fr": "5 ans ou plus",
+     "en": "5 years or more"
+    }
+   ]
+  },
+  {
+   "id": "expFor",
+   "type": "select",
+   "short": {
+    "fr": "Travail hors Canada",
+    "en": "Work abroad"
+   },
+   "options": [
+    {
+     "v": "0",
+     "fr": "Moins d'un an",
+     "en": "Less than 1 year"
+    },
+    {
+     "v": "1",
+     "fr": "1 an",
+     "en": "1 year"
+    },
+    {
+     "v": "2",
+     "fr": "2 ans",
+     "en": "2 years"
+    },
+    {
+     "v": "3",
+     "fr": "3 ans",
+     "en": "3 years"
+    },
+    {
+     "v": "4",
+     "fr": "4 ans",
+     "en": "4 years"
+    },
+    {
+     "v": "5",
+     "fr": "5 ans",
+     "en": "5 years"
+    },
+    {
+     "v": "6",
+     "fr": "6 ans ou plus",
+     "en": "6 years or more"
+    }
+   ]
+  },
+  {
+   "id": "twoDegrees",
+   "type": "radio",
+   "short": {
+    "fr": "Deux diplômes",
+    "en": "Two credentials"
+   },
+   "options": [
+    {
+     "v": "yes",
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
+    }
+   ]
+  },
+  {
+   "id": "studyCan",
+   "type": "radio",
+   "short": {
+    "fr": "Diplôme canadien",
+    "en": "Canadian credential"
+   },
+   "options": [
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
+    },
+    {
+     "v": "1",
+     "fr": "Oui, programme d’un an",
+     "en": "Yes, 1 year"
+    },
+    {
+     "v": "2",
+     "fr": "Oui, programme de 2 ans",
+     "en": "Yes, 2 years"
+    },
+    {
+     "v": "3+",
+     "fr": "Oui, programme de 3 ans ou plus",
+     "en": "Yes, 3 years or more"
+    }
+   ]
+  },
+  {
+   "id": "tradeCert",
+   "type": "radio",
+   "short": {
+    "fr": "Certificat de compétence",
+    "en": "Trade certificate"
+   },
+   "options": [
+    {
+     "v": "yes",
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
+    }
+   ]
+  },
+  {
+   "id": "pnp",
+   "type": "radio",
+   "short": {
+    "fr": "Désignation provinciale",
+    "en": "Provincial nomination"
+   },
+   "options": [
+    {
+     "v": "yes",
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
+    }
+   ]
+  },
+  {
+   "id": "spouseComing",
+   "type": "radio",
+   "short": {
+    "fr": "Conjoint accompagnant",
+    "en": "Accompanying spouse"
+   },
+   "options": [
+    {
+     "v": "yes",
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
+    }
+   ]
+  },
+  {
+   "id": "spouseEdu",
+   "type": "select",
+   "short": {
+    "fr": "Diplôme du conjoint",
+    "en": "Spouse's credential"
+   },
+   "options": [
+    {
+     "v": "secondary",
+     "fr": "Secondaire ou moins",
+     "en": "High school or less"
+    },
+    {
+     "v": "trade",
+     "fr": "Formation professionnelle",
+     "en": "Vocational training"
+    },
+    {
+     "v": "college",
+     "fr": "1 à 2 ans après le secondaire",
+     "en": "1 to 2 years post-secondary"
+    },
+    {
+     "v": "bachelor",
+     "fr": "3 ans et plus",
+     "en": "3 years or more"
+    },
+    {
+     "v": "master",
+     "fr": "Master ou maîtrise",
+     "en": "Master's"
+    },
+    {
+     "v": "phd",
+     "fr": "Doctorat",
+     "en": "PhD"
+    }
+   ]
+  },
+  {
+   "id": "spouseLang",
+   "type": "select",
+   "short": {
+    "fr": "Langue du conjoint",
+    "en": "Spouse's language"
+   },
+   "options": [
+    {
+     "v": "0",
+     "fr": "Moins de 4 ou aucun",
+     "en": "Below 4 or none"
+    },
+    {
+     "v": "4",
+     "fr": "4",
+     "en": "4"
+    },
+    {
+     "v": "5",
+     "fr": "5 ou 6",
+     "en": "5 or 6"
+    },
+    {
+     "v": "7",
+     "fr": "7 ou 8",
+     "en": "7 or 8"
+    },
+    {
+     "v": "9",
+     "fr": "9 ou plus",
+     "en": "9 or higher"
+    }
+   ]
+  },
+  {
+   "id": "spouseExp",
+   "type": "select",
+   "short": {
+    "fr": "Travail du conjoint au Canada",
+    "en": "Spouse's Canadian work"
+   },
+   "options": [
+    {
+     "v": "0",
+     "fr": "Moins d'un an",
+     "en": "Less than 1 year"
+    },
+    {
+     "v": "1",
+     "fr": "1 an",
+     "en": "1 year"
+    },
+    {
+     "v": "2",
+     "fr": "2 ans",
+     "en": "2 years"
+    },
+    {
+     "v": "3",
+     "fr": "3 ans",
+     "en": "3 years"
+    },
+    {
+     "v": "4",
+     "fr": "4 ans",
+     "en": "4 years"
+    },
+    {
+     "v": "5",
+     "fr": "5 ans ou plus",
+     "en": "5 years or more"
+    }
+   ]
+  },
+  {
+   "id": "spouseStudy",
+   "type": "radio",
+   "short": {
+    "fr": "Études du conjoint au Canada",
+    "en": "Spouse's Canadian study"
+   },
+   "options": [
+    {
+     "v": "yes",
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
     }
    ]
   },
