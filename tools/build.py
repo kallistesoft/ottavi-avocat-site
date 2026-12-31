@@ -1476,11 +1476,11 @@ def accompagnement_page(lang):
                 f'<p><strong style="font-size:1.8rem">{price} €</strong> <span class="fine">({cad} $)</span><br>Deux paiements de {half} €</p>'
                 f'<p><a class="btn btn-primary" href="#demande" data-formule="{name.lower()}">Cette formule m’intéresse</a></p></article>')
     tools = ('Vos outils inclus', ['Masterclass sur le système financier canadien', 'Modèles et supports pour votre recherche d’emploi'])
-    solo = plan('Solo', 'Seul, vers un emploi', 6, 8, [
+    solo = plan('Solo', 'Pour une personne seule qui veut trouver du travail et s’installer au Canada', 6, 8, [
         ('Immigration, avec l’avocate', ['1 h de stratégie migratoire et compte rendu écrit', '1 h de suivi']),
         ('Coaching intégration au Canada : 4 h', ['Plan de recherche d’emploi', 'Simulations d’entrevue, en français et en anglais', 'Suivi par courriel chaque semaine', '3 révisions de CV ou de lettre']),
         ('Vie pratique : 2 h', ['Explication du système canadien', 'Contacts utiles']), tools], '1 890', '2 880', '945')
-    family = plan('Tribu', 'En couple, avec ou sans enfants', 9, 14, [
+    family = plan('Tribu', 'Pour une famille qui veut travailler et s’installer au Canada', 9, 14, [
         ('Immigration, avec l’avocate', ['2 h de stratégie migratoire et compte rendu écrit', '3 suivis en visio']),
         ('Coaching intégration au Canada : 9 h', ['Un plan de recherche d’emploi chacun', 'Simulations d’entrevue, en français et en anglais', 'Suivi par courriel chaque semaine', '6 révisions de CV ou de lettre']),
         ('Vie pratique : 3 h', ['Explication du système canadien', 'Famille : école, garderie, allocations familiales, santé, activités des enfants', 'Contacts utiles']), tools], '3 900', '5 950', '1 950', 'Heures, suivis et révisions partagés par le couple.')
