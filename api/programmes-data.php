@@ -310,11 +310,11 @@ return json_decode(<<<'QPDATA'
    ]
   },
   {
-   "id": "province",
-   "type": "radio",
+   "id": "provinceName",
+   "type": "select",
    "short": {
-    "fr": "Province souhaitée",
-    "en": "Preferred province"
+    "fr": "Province",
+    "en": "Province"
    },
    "options": [
     {
@@ -324,28 +324,13 @@ return json_decode(<<<'QPDATA'
     },
     {
      "v": "qc",
-     "fr": "Au Québec",
-     "en": "In Québec"
+     "fr": "Québec",
+     "en": "Quebec"
     },
     {
-     "v": "out",
-     "fr": "Hors du Québec",
-     "en": "Outside Québec"
-    }
-   ]
-  },
-  {
-   "id": "provinceName",
-   "type": "select",
-   "short": {
-    "fr": "Province",
-    "en": "Province"
-   },
-   "options": [
-    {
      "v": "undecided",
-     "fr": "Pas encore décidé",
-     "en": "Not decided yet"
+     "fr": "Hors du Québec, pas encore décidé",
+     "en": "Outside Quebec, not decided yet"
     },
     {
      "v": "ab",
@@ -400,296 +385,11 @@ return json_decode(<<<'QPDATA'
    ]
   },
   {
-   "id": "age",
-   "type": "radio",
-   "short": {
-    "fr": "Âge",
-    "en": "Age"
-   },
-   "options": [
-    {
-     "v": "u18",
-     "fr": "Moins de 18 ans",
-     "en": "Under 18"
-    },
-    {
-     "v": "18-29",
-     "fr": "18 à 29 ans",
-     "en": "18 to 29"
-    },
-    {
-     "v": "30-35",
-     "fr": "30 à 35 ans",
-     "en": "30 to 35"
-    },
-    {
-     "v": "36-44",
-     "fr": "36 à 44 ans",
-     "en": "36 to 44"
-    },
-    {
-     "v": "45+",
-     "fr": "45 ans et plus",
-     "en": "45 or older"
-    }
-   ]
-  },
-  {
-   "id": "edu",
-   "type": "radio",
-   "short": {
-    "fr": "Diplôme",
-    "en": "Diploma"
-   },
-   "options": [
-    {
-     "v": "secondary",
-     "fr": "Secondaire (lycée) ou moins",
-     "en": "High school or less"
-    },
-    {
-     "v": "trade",
-     "fr": "Formation professionnelle ou de métier (CAP, BEP, DEP…)",
-     "en": "Vocational or trade training"
-    },
-    {
-     "v": "college",
-     "fr": "Diplôme d'études supérieures de 1 à 2 ans (BTS, DUT, DEC…)",
-     "en": "Post-secondary diploma of 1 to 2 years (college)"
-    },
-    {
-     "v": "bachelor",
-     "fr": "Licence ou baccalauréat (3 ans et plus)",
-     "en": "Bachelor's degree (3 years or more)"
-    },
-    {
-     "v": "master",
-     "fr": "Master ou maîtrise",
-     "en": "Master's degree"
-    },
-    {
-     "v": "phd",
-     "fr": "Doctorat",
-     "en": "Doctorate (PhD)"
-    }
-   ]
-  },
-  {
-   "id": "exp",
-   "type": "radio",
-   "short": {
-    "fr": "Expérience",
-    "en": "Experience"
-   },
-   "options": [
-    {
-     "v": "none",
-     "fr": "Aucune",
-     "en": "None"
-    },
-    {
-     "v": "lt1",
-     "fr": "Moins d'un an",
-     "en": "Less than 1 year"
-    },
-    {
-     "v": "1-2",
-     "fr": "1 à 2 ans",
-     "en": "1 to 2 years"
-    },
-    {
-     "v": "3+",
-     "fr": "3 ans et plus",
-     "en": "3 years or more"
-    }
-   ]
-  },
-  {
-   "id": "expWhere",
-   "type": "radio",
-   "short": {
-    "fr": "Lieu de l'expérience",
-    "en": "Where"
-   },
-   "options": [
-    {
-     "v": "canada",
-     "fr": "Au Canada",
-     "en": "In Canada"
-    },
-    {
-     "v": "abroad",
-     "fr": "À l'extérieur du Canada",
-     "en": "Outside Canada"
-    },
-    {
-     "v": "both",
-     "fr": "Les deux",
-     "en": "Both"
-    }
-   ]
-  },
-  {
-   "id": "expType",
-   "type": "radio",
-   "short": {
-    "fr": "Type d'emploi",
-    "en": "Job type"
-   },
-   "options": [
-    {
-     "v": "skilled",
-     "fr": "Emploi qualifié (TEER 0 à 3) : cadre, professionnel, technicien…",
-     "en": "Skilled job (TEER 0 to 3): manager, professional, technician…"
-    },
-    {
-     "v": "trade",
-     "fr": "Métier spécialisé : électricien, soudeur, mécanicien, cuisinier…",
-     "en": "Skilled trade: electrician, welder, mechanic, cook…"
-    },
-    {
-     "v": "other",
-     "fr": "Emploi peu spécialisé (TEER 4 ou 5)",
-     "en": "Lower-skilled job (TEER 4 or 5)"
-    },
-    {
-     "v": "unsure",
-     "fr": "Je ne sais pas",
-     "en": "I don't know"
-    }
-   ]
-  },
-  {
-   "id": "fr",
-   "type": "levels",
-   "short": {
-    "fr": "Français",
-    "en": "French"
-   },
-   "options": [
-    {
-     "v": 4,
-     "fr": "Langue maternelle",
-     "en": "Native language"
-    },
-    {
-     "v": 3,
-     "fr": "Avancé",
-     "en": "Advanced"
-    },
-    {
-     "v": 1,
-     "fr": "Débutant",
-     "en": "Beginner"
-    }
-   ]
-  },
-  {
-   "id": "en",
-   "type": "levels",
-   "short": {
-    "fr": "Anglais",
-    "en": "English"
-   },
-   "options": [
-    {
-     "v": 4,
-     "fr": "Langue maternelle",
-     "en": "Native language"
-    },
-    {
-     "v": 3,
-     "fr": "Avancé",
-     "en": "Advanced"
-    },
-    {
-     "v": 1,
-     "fr": "Débutant",
-     "en": "Beginner"
-    }
-   ]
-  },
-  {
-   "id": "tests",
-   "type": "radio",
-   "short": {
-    "fr": "Test de langue",
-    "en": "Language test"
-   },
-   "options": [
-    {
-     "v": "yes",
-     "fr": "Oui",
-     "en": "Yes"
-    },
-    {
-     "v": "no",
-     "fr": "Non, pas encore",
-     "en": "No, not yet"
-    }
-   ]
-  },
-  {
-   "id": "offer",
-   "type": "radio",
-   "short": {
-    "fr": "Offre d'emploi",
-    "en": "Job offer"
-   },
-   "options": [
-    {
-     "v": "yes",
-     "fr": "Oui",
-     "en": "Yes"
-    },
-    {
-     "v": "no",
-     "fr": "Non",
-     "en": "No"
-    }
-   ]
-  },
-  {
-   "id": "ties",
-   "type": "checkbox",
-   "short": {
-    "fr": "Famille au Canada",
-    "en": "Family in Canada"
-   },
-   "options": [
-    {
-     "v": "spouse",
-     "fr": "Mon époux, épouse ou conjoint(e)",
-     "en": "My spouse or partner"
-    },
-    {
-     "v": "parent",
-     "fr": "Mon père ou ma mère",
-     "en": "My father or mother"
-    },
-    {
-     "v": "child",
-     "fr": "Mon enfant (18 ans ou plus)",
-     "en": "My child (18 or older)"
-    },
-    {
-     "v": "sibling",
-     "fr": "Mon frère ou ma sœur",
-     "en": "My brother or sister"
-    },
-    {
-     "v": "none",
-     "fr": "Aucun de ces liens",
-     "en": "None of these"
-    }
-   ]
-  },
-  {
    "id": "ageExact",
    "type": "select",
    "short": {
-    "fr": "Âge exact",
-    "en": "Exact age"
+    "fr": "Âge",
+    "en": "Age"
    },
    "options": [
     {
@@ -850,6 +550,46 @@ return json_decode(<<<'QPDATA'
    ]
   },
   {
+   "id": "edu",
+   "type": "radio",
+   "short": {
+    "fr": "Diplôme",
+    "en": "Diploma"
+   },
+   "options": [
+    {
+     "v": "secondary",
+     "fr": "Secondaire (lycée) ou moins",
+     "en": "High school or less"
+    },
+    {
+     "v": "trade",
+     "fr": "Formation professionnelle ou de métier (CAP, BEP, DEP…)",
+     "en": "Vocational or trade training"
+    },
+    {
+     "v": "college",
+     "fr": "Diplôme d'études supérieures de 1 à 2 ans (BTS, DUT, DEC…)",
+     "en": "Post-secondary diploma of 1 to 2 years (college)"
+    },
+    {
+     "v": "bachelor",
+     "fr": "Licence ou baccalauréat (3 ans et plus)",
+     "en": "Bachelor's degree (3 years or more)"
+    },
+    {
+     "v": "master",
+     "fr": "Master ou maîtrise",
+     "en": "Master's degree"
+    },
+    {
+     "v": "phd",
+     "fr": "Doctorat",
+     "en": "Doctorate (PhD)"
+    }
+   ]
+  },
+  {
    "id": "expCan",
    "type": "select",
    "short": {
@@ -857,6 +597,11 @@ return json_decode(<<<'QPDATA'
     "en": "Work in Canada"
    },
    "options": [
+    {
+     "v": "none",
+     "fr": "Aucune",
+     "en": "None"
+    },
     {
      "v": "0",
      "fr": "Moins d'un an",
@@ -898,6 +643,11 @@ return json_decode(<<<'QPDATA'
    },
    "options": [
     {
+     "v": "none",
+     "fr": "Aucune",
+     "en": "None"
+    },
+    {
      "v": "0",
      "fr": "Moins d'un an",
      "en": "Less than 1 year"
@@ -931,6 +681,161 @@ return json_decode(<<<'QPDATA'
      "v": "6",
      "fr": "6 ans ou plus",
      "en": "6 years or more"
+    }
+   ]
+  },
+  {
+   "id": "expType",
+   "type": "radio",
+   "short": {
+    "fr": "Type d'emploi",
+    "en": "Job type"
+   },
+   "options": [
+    {
+     "v": "skilled",
+     "fr": "Emploi qualifié (TEER 0 à 3) : cadre, professionnel, technicien…",
+     "en": "Skilled job (TEER 0 to 3): manager, professional, technician…"
+    },
+    {
+     "v": "trade",
+     "fr": "Métier spécialisé : électricien, soudeur, mécanicien, cuisinier…",
+     "en": "Skilled trade: electrician, welder, mechanic, cook…"
+    },
+    {
+     "v": "other",
+     "fr": "Emploi peu spécialisé (TEER 4 ou 5)",
+     "en": "Lower-skilled job (TEER 4 or 5)"
+    },
+    {
+     "v": "unsure",
+     "fr": "Je ne sais pas",
+     "en": "I don't know"
+    }
+   ]
+  },
+  {
+   "id": "fr",
+   "type": "levels",
+   "short": {
+    "fr": "Français",
+    "en": "French"
+   },
+   "options": [
+    {
+     "v": 4,
+     "fr": "Langue maternelle",
+     "en": "Native language"
+    },
+    {
+     "v": 3,
+     "fr": "Avancé",
+     "en": "Advanced"
+    },
+    {
+     "v": 1,
+     "fr": "Débutant",
+     "en": "Beginner"
+    }
+   ]
+  },
+  {
+   "id": "en",
+   "type": "levels",
+   "short": {
+    "fr": "Anglais",
+    "en": "English"
+   },
+   "options": [
+    {
+     "v": 4,
+     "fr": "Langue maternelle",
+     "en": "Native language"
+    },
+    {
+     "v": 3,
+     "fr": "Avancé",
+     "en": "Advanced"
+    },
+    {
+     "v": 1,
+     "fr": "Débutant",
+     "en": "Beginner"
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "type": "radio",
+   "short": {
+    "fr": "Test de langue",
+    "en": "Language test"
+   },
+   "options": [
+    {
+     "v": "yes",
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "v": "no",
+     "fr": "Non, pas encore",
+     "en": "No, not yet"
+    }
+   ]
+  },
+  {
+   "id": "offer",
+   "type": "radio",
+   "short": {
+    "fr": "Offre d'emploi",
+    "en": "Job offer"
+   },
+   "options": [
+    {
+     "v": "yes",
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "v": "no",
+     "fr": "Non",
+     "en": "No"
+    }
+   ]
+  },
+  {
+   "id": "ties",
+   "type": "checkbox",
+   "short": {
+    "fr": "Famille au Canada",
+    "en": "Family in Canada"
+   },
+   "options": [
+    {
+     "v": "spouse",
+     "fr": "Mon époux, épouse ou conjoint(e)",
+     "en": "My spouse or partner"
+    },
+    {
+     "v": "parent",
+     "fr": "Mon père ou ma mère",
+     "en": "My father or mother"
+    },
+    {
+     "v": "child",
+     "fr": "Mon enfant (18 ans ou plus)",
+     "en": "My child (18 or older)"
+    },
+    {
+     "v": "sibling",
+     "fr": "Mon frère ou ma sœur",
+     "en": "My brother or sister"
+    },
+    {
+     "v": "none",
+     "fr": "Aucun de ces liens",
+     "en": "None of these"
     }
    ]
   },

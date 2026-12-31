@@ -38,12 +38,23 @@
   /* The cleaned profile: answers of visible steps and questions only, read in order (a later question's visibility
      depends on earlier answers, e.g. « statut » only when « au Canada »). */
   function shown(item, p) { return !item.show || item.show(p); }
+  // Each thing is asked once (owner, 2026-12-31): the ranges used by the rules come from the exact answers.
+  var DERIVED = ['age', 'exp', 'expWhere', 'province'];
+  function derive(p) {
+    if (p.ageExact) { var a = +p.ageExact; p.age = a < 18 ? 'u18' : a <= 29 ? '18-29' : a <= 35 ? '30-35' : a <= 44 ? '36-44' : '45+'; }
+    if (p.expCan && p.expFor) {
+      var can = p.expCan !== 'none', abroad = p.expFor !== 'none', years = (+p.expCan || 0) + (+p.expFor || 0);
+      p.exp = !can && !abroad ? 'none' : years === 0 ? 'lt1' : years <= 2 ? '1-2' : '3+';
+      if (can || abroad) p.expWhere = can && abroad ? 'both' : can ? 'canada' : 'abroad';
+    }
+    if (p.provinceName) p.province = p.provinceName === 'qc' || p.provinceName === 'any' ? p.provinceName : 'out';
+  }
   function profile() {
     var p = {};
     D.steps.forEach(function (s) {
       if (!shown(s, p)) return;
       s.questions.forEach(function (q) {
-        if (shown(q, p) && answers[q.id] !== undefined) p[q.id] = answers[q.id];
+        if (shown(q, p) && answers[q.id] !== undefined) { p[q.id] = answers[q.id]; derive(p); }
       });
     });
     return p;
@@ -344,7 +355,7 @@
   function payload(p, res) {
     return {
       lang: lang,
-      answers: p,
+      answers: Object.keys(p).reduce(function (o, k) { if (DERIVED.indexOf(k) === -1) o[k] = p[k]; return o; }, {}),
       pistes: res.pistes.map(function (x) { return x.prog.id; })
     };
   }
