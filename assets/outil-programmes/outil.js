@@ -300,7 +300,7 @@
     if (sent) box.appendChild(el('p', { className: 'qp-send-status is-ok', text: U.sendOk }));
     // The pathways are not shown: they are discussed during the free 15-minute call (owner, 2026-12-31).
     box.appendChild(el('div', { className: 'btn-row qp-call' }, [
-      el('a', { className: 'btn btn-primary btn-lg', href: root.dataset.calendly, rel: 'noopener', text: U.consultCta })]));
+      el('a', { className: 'btn btn-primary btn-gold btn-lg', href: root.dataset.calendly, rel: 'noopener', text: U.consultCta })]));
     // Sending failed: the visitor can still send the answers from their own email app.
     if (!sent) box.appendChild(el('div', { className: 'btn-row' }, [
       el('a', { className: 'btn btn-outline qp-mail-lawyer', href: mailHref(root.dataset.email || '', mailBody(p, res, true)), text: U.mailToLawyer })]));
