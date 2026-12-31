@@ -30,6 +30,7 @@ for _key, (_url, _title, _desc) in P.PAGES.items():
     T['fr']['titles'][_key] = T['en']['titles'][_key] = _title
     T['fr']['descs'][_key] = T['en']['descs'][_key] = _desc
 T['fr']['nav'].update(travailler='Travailler', dejaAuCanada='Déjà au Canada')
+T['fr']['nav'].update({_key: _name for _name, (_key, _) in P.DETAIL_PAGES.items()})
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -1439,6 +1440,8 @@ def coaching_page(lang):
 BODY['coaching'] = coaching_page
 BODY['travailler'] = P.travailler
 BODY['dejaAuCanada'] = P.deja_au_canada
+for _name, (_key, _url) in P.DETAIL_PAGES.items():
+    BODY[_key] = P.detail_page(_name)
 
 
 def jeanfrancois_page(lang):

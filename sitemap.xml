@@ -241,6 +241,26 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/deja-au-canada/"/>
   </url>
   <url>
+    <loc>https://www.ottavilawfirm.com/boussole/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/boussole/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/boussole/"/>
+  </url>
+  <url>
+    <loc>https://www.ottavilawfirm.com/tremplin/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/tremplin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/tremplin/"/>
+  </url>
+  <url>
+    <loc>https://www.ottavilawfirm.com/tribu/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/tribu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/tribu/"/>
+  </url>
+  <url>
+    <loc>https://www.ottavilawfirm.com/rester-au-canada/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/rester-au-canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ottavilawfirm.com/rester-au-canada/"/>
+  </url>
+  <url>
     <loc>https://www.ottavilawfirm.com/quel-programme/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ottavilawfirm.com/quel-programme/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ottavilawfirm.com/en/which-program/"/>

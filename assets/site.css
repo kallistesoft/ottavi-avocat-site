@@ -897,3 +897,5 @@ main .team p { text-align: left; hyphens: manual; }
 .prog-cta { margin-top: 28px; }
 @media (max-width: 520px) { .prog-cta .btn, .page-head .btn-lg { width: 100%; padding-top: 12px; padding-bottom: 12px; } }
 .prog-card, .prog-card p, .prog-list span, .prog-steps li span { text-align: left; hyphens: manual; }
+.prog-text p, .prog-text li span { text-align: justify; hyphens: auto; }
+.prog-card .price + p, .prog-card li a { color: inherit; }
