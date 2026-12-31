@@ -206,7 +206,7 @@
         return;
       }
       var all = visibleSteps();
-      if (stepIndex < all.length - 1) { stepIndex++; renderStep(true); } else renderResults();
+      if (stepIndex < all.length - 1) { stepIndex++; renderStep(true); } else renderGate();
     });
     root.appendChild(form);
     root.appendChild(live);
@@ -276,7 +276,23 @@
     return 'mailto:' + (to || '') + '?subject=' + encodeURIComponent(U.mailSubject) + '&body=' + encodeURIComponent(body);
   }
 
-  function renderResults() {
+  /* Last step (owner, 2026-12-31): first name and email, then the results are shown and emailed with the booking link.
+     If the email cannot be sent, the results are shown all the same. */
+  function renderGate() {
+    var p = profile();
+    var res = compute(p);
+    clear();
+    var box = el('section', { className: 'qp-results' });
+    var form = sendForm(p, res, renderResults);
+    box.appendChild(form);
+    box.appendChild(el('p', { className: 'qp-privacy', text: U.privacy }));
+    root.appendChild(box);
+    var title = form.querySelector('h3');
+    title.setAttribute('tabindex', '-1');
+    title.focus();
+  }
+
+  function renderResults(sent) {
     var p = profile();
     var res = compute(p);
     clear();
@@ -284,6 +300,7 @@
     box.appendChild(el('h2', { id: 'qp-res-title', tabindex: '-1', text: U.resultsTitle }));
     box.appendChild(el('p', { className: 'qp-lead', text: U.resultsLead }));
     box.appendChild(el('p', { className: 'qp-privacy', text: U.privacy }));
+    if (sent) box.appendChild(el('p', { className: 'qp-send-status is-ok', text: U.sendOk }));
     // The free 15-minute call, offered as soon as the quiz is done (owner, 2026-12-31).
     box.appendChild(el('div', { className: 'btn-row qp-call' }, [
       el('a', { className: 'btn btn-primary btn-lg', href: root.dataset.calendly, rel: 'noopener', text: U.consultCta })]));
@@ -311,7 +328,6 @@
 
     box.appendChild(el('div', { className: 'qp-disclaimer' }, [el('p', { text: U.disclaimer }), el('p', { text: U.lawyer })]));
 
-    box.appendChild(sendForm(p, res));
 
     // Or keep or share by mailto: the visitor's own email app opens with the summary, they send it themselves.
     var email = root.dataset.email || '';
@@ -380,7 +396,7 @@
   var EMAIL_RE = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>".]{2,}$/;
   function cleanName(v) { return v.trim().replace(/\s+/g, ' '); }
 
-  function sendForm(p, res) {
+  function sendForm(p, res, done) {
     function field(id, label, type, auto) {
       var input = el('input', { id: id, name: id, type: type, autocomplete: auto, maxlength: type === 'email' ? '254' : '60',
         'aria-describedby': id + '-err', spellcheck: 'false', 'aria-required': 'true' });
@@ -437,7 +453,7 @@
       if (button.disabled) return;
       var first = validate();
       if (first) { show('', ''); first.focus(); return; }
-      if (!api || !window.fetch) return show('is-err', U.sendErr);
+      if (!api || !window.fetch) return done(false);
       if (!token) { getToken(); return show('is-err', U.sendErrFast); }
       button.disabled = true; button.textContent = U.sending; show('', '');
       var body = payload(p, res);
@@ -445,19 +461,15 @@
       body.name = cleanName(fName.input.value); body.email = fEmail.input.value.trim();
       body.consent_results = c1.input.checked; body.consent_marketing = c2.input.checked;
       post(body).then(function (r) {
-        if (r && r.ok) {
-          show('is-ok', U.sendOk);
-          button.textContent = U.sendButton;
-          [fName.input, fEmail.input, c1.input, c2.input].forEach(function (i) { i.disabled = true; });
-          return;
-        }
+        if (r && r.ok) return done(true);
         var code = r && r.error;
         if (code === 'expired' || code === 'token') { token = null; getToken(); }
         if (code === 'name') setErr(fName.input, U.sendErrName);
         if (code === 'email') setErr(fEmail.input, U.sendErrEmail);
+        if (!ERR[code] && code !== 'expired' && code !== 'token' || code === 'rate') return done(false);
         show('is-err', ERR[code] || U.sendErr);
         reset();
-      }).catch(function () { show('is-err', U.sendErr); reset(); });
+      }).catch(function () { done(false); });
     });
     return form;
   }

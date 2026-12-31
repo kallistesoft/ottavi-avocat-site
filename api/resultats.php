@@ -229,6 +229,8 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
     $t[] = '';
     $t[] = $U['emailIntro'];
     $t[] = '';
+    $t[] = $U['callReminder'] . ' ' . $data['calendly'];
+    $t[] = '';
     $t[] = strtoupper($U['resultsTitle']);
     $t[] = '';
     $p = [];
@@ -298,6 +300,7 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         . '<tr><td style="padding:28px 28px 8px">'
         . '<p style="margin:0 0 12px;font-size:16px;line-height:1.55">' . qp_h($hello) . '</p>'
         . '<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:' . $ink2 . '">' . qp_h($U['emailIntro']) . '</p>'
+        . '<p style="margin:0 0 12px;font-size:15px;line-height:1.55;font-weight:bold;color:' . $ink . '">' . qp_h($U['callReminder']) . '</p>'
         . '<p style="margin:0 0 24px;text-align:center"><a href="' . qp_h($data['calendly']) . '" style="display:inline-block;padding:13px 24px;border-radius:999px;background:#9B3F78;color:#FFFFFF;font-weight:bold;text-decoration:none">' . qp_h($U['consultCta']) . '</a></p>'
         . '<h2 style="margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #D9B979;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:24px;color:' . $ink . '">' . qp_h($U['resultsTitle']) . '</h2>'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . implode('', $p) . '</table>'
