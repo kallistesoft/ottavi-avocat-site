@@ -229,9 +229,10 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
     $t[] = '';
     $t[] = $U['emailIntro'];
     $t[] = '';
-    $t[] = $U['callReminder'] . ' ' . $data['calendly'];
-    $t[] = '';
+    // The meeting link goes only in her copy: she sends it herself when the profile fits (owner, 2026-12-31).
     if ($withAnswers) {
+        $t[] = 'Si le profil vous semble bon, répondez à ce courriel avec ce lien : ' . $data['calendly'];
+        $t[] = '';
         $t[] = 'PISTES À EXPLORER';
         $t[] = '';
     }
@@ -277,14 +278,6 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         $answersHtml .= '</table>';
         $t[] = '';
     }
-    $cal = $data['calendly'];
-    // Le courriel de la personne a déjà le bouton de rendez-vous en haut : ce bloc ne va que dans la copie.
-    if ($withAnswers) {
-        $t[] = strtoupper($U['nextTitle']);
-        $t[] = $U['nextLead'];
-        $t[] = '- ' . $U['consultTitle'] . $sep . $U['consultText'] . ' ' . $cal;
-        $t[] = '';
-    }
     $t[] = $U['lawyer'];
     $t[] = '';
     $t[] = $U['emailSignature'];
@@ -306,18 +299,12 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         . '<tr><td style="padding:28px 28px 8px">'
         . '<p style="margin:0 0 12px;font-size:16px;line-height:1.55">' . qp_h($hello) . '</p>'
         . '<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:' . $ink2 . '">' . qp_h($U['emailIntro']) . '</p>'
-        . '<p style="margin:0 0 12px;font-size:15px;line-height:1.55;font-weight:bold;color:' . $ink . '">' . qp_h($U['callReminder']) . '</p>'
-        . '<p style="margin:0 0 24px;text-align:center"><a href="' . qp_h($data['calendly']) . '" style="display:inline-block;padding:13px 24px;border-radius:999px;background:#9B3F78;color:#FFFFFF;font-weight:bold;text-decoration:none">' . qp_h($U['consultCta']) . '</a></p>'
+        . ($withAnswers ? '<p style="margin:0 0 24px;font-size:15px;line-height:1.55;font-weight:bold;color:' . $ink . '">Si le profil vous semble bon, répondez à ce courriel avec ce lien :<br><a href="' . qp_h($data['calendly']) . '" style="color:' . $gold . '">' . qp_h($data['calendly']) . '</a></p>' : '')
         . ($withAnswers ? '<h2 style="margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #D9B979;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:24px;color:' . $ink . '">Pistes à explorer</h2>'
             . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . implode('', $p) . '</table>'
             . $gapHtml . $answersHtml : '')
         . '<div style="margin:0 0 22px;padding:16px 18px;border-radius:10px;background:#F3EEE6;font-size:13.5px;line-height:1.55;color:' . $ink2 . '">'
         . '<p style="margin:0">' . qp_h($U['lawyer']) . '</p></div>'
-        . ($withAnswers ? '<h2 style="margin:8px 0 8px;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:21px;color:' . $ink . '">' . qp_h($U['nextTitle']) . '</h2>'
-        . '<p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['nextLead']) . '</p>'
-        . '<p style="margin:0 0 4px;font-size:15px;font-weight:bold;color:' . $ink . '">' . qp_h($U['consultTitle']) . '</p>'
-        . '<p style="margin:0 0 6px;font-size:14.5px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['consultText']) . '</p>'
-        . '<p style="margin:0 0 24px;font-size:14.5px"><a href="' . qp_h($cal) . '" style="color:' . $gold . ';text-decoration:underline">' . qp_h($U['consultCta']) . ' &rarr;</a></p>' : '')
         . '</td></tr>'
         . '<tr><td style="padding:16px 28px 22px;border-top:1px solid #E6DED3;font-size:12.5px;line-height:1.55;color:#6E6569">'
         . '<p style="margin:0 0 6px"><a href="' . QP_SITE . '/" style="color:#6E6569">ottavilawfirm.com</a></p>'
