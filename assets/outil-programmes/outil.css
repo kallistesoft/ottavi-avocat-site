@@ -28,7 +28,7 @@
 .qp-q { margin: 0 0 26px; padding: 0; border: 0; min-width: 0; }
 .qp-label { display: block; padding: 0; margin-bottom: 10px; font-weight: 600; font-size: 16px; line-height: 1.45; color: var(--ink); }
 .qp-opts { display: grid; gap: 8px; }
-.qp-levels .qp-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.qp-levels .qp-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .qp-opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; line-height: 1.4; transition: border-color .15s, background-color .15s; }
 .qp-opt:hover { border-color: var(--gold); }
 .qp-opt input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--gold); cursor: pointer; }
@@ -99,7 +99,7 @@
 @media (max-width: 600px) {
   .qp-fields { grid-template-columns: 1fr; }
   .qp-send-btn { width: 100%; }
-  .qp-levels .qp-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qp-levels .qp-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .qp-offers { grid-template-columns: 1fr; }
   .qp-results, .qp-card { padding: 20px 16px; }
   .qp-piste { padding: 16px 14px; }

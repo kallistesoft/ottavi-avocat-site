@@ -351,7 +351,7 @@ def parcours(lang):
                        card('Une famille, 9&nbsp;mois', 'Formule Tribu', '5&nbsp;950&nbsp;$', u['accompagnement'])]) + '<p class="o3-or">ou</p>'
     offers_html = plans + block('À la carte' if fr else 'One by one', 'Un seul service à la fois' if fr else 'One service at a time', carte)
     three = step('etape-3', 'tint', 'Étape 3' if fr else 'Step 3',
-                 'Formule ou à la carte' if fr else 'Choose what you need',
+                 'Choisir mon accompagnement selon la taille de mon foyer' if fr else 'Choose your support based on your household size',
                  '', f'<div class="o3">{offers_html}</div><p class="choose-note">{t["feesShort"]}</p>' + (
                      f'<p class="fine">Le coach, Jean-François Poughon, n\'est ni avocat ni consultant réglementé en immigration.</p>'
                      f'<p><a class="link-arrow" href="{u["masterclass"]}">Masterclass{ico("arrow", 18)}</a></p>'
@@ -1450,10 +1450,23 @@ def accompagnement_page(lang):
         ('Immigration, avec l’avocate', ['2 h de stratégie migratoire et compte rendu écrit', '3 suivis en visio']),
         ('Coaching intégration au Canada avec le coach : 9 h', ['Un plan de recherche d’emploi chacun', 'Simulations d’entrevue, en français et en anglais', 'Suivi par courriel chaque semaine', '6 révisions de CV ou de lettre']),
         ('Vie pratique : 3 h', ['Explication du système canadien', 'Famille : école, garderie, allocations familiales, santé, activités des enfants', 'Contacts utiles']), tools], '3 900', '5 950', '1 950', 'Heures, suivis et révisions partagés par le couple.')
+    qa = [
+        ('Quelle formule choisir ?', 'Solo est pour une personne seule. Tribu est pour un couple ou une famille.'),
+        ('À quel moment commencer ?', 'Quand vous êtes prêt à chercher un emploi dès maintenant.'),
+        ('Le dossier d’immigration est-il compris ?', 'Non. La formule comprend la stratégie migratoire et son compte rendu écrit. Monter le dossier d’immigration fait l’objet d’un mandat à part.'),
+        ('Me garantissez-vous un emploi ou la résidence permanente ?', 'Non, aucun résultat n’est garanti. Le coaching vous prépare : il n’y a ni placement ni démarche auprès des employeurs.'),
+        ('Qui m’accompagne ?', 'Me Poughon pour l’immigration, et le coach, Jean-François Poughon, pour l’emploi et l’installation. Le coach n’est ni avocat ni consultant en immigration.'),
+        ('Comment se passe le suivi ?', 'Des heures en individuel et un suivi par courriel chaque semaine.'),
+        ('Comment se fait le paiement ?', 'En deux paiements. La facturation est en dollars canadiens, taxes en sus ; les montants en euros sont indicatifs.'),
+        ('Les frais gouvernementaux sont-ils compris ?', 'Non. Les frais gouvernementaux et les débours sont en plus.'),
+    ]
+    faqh = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{r}</p></div></details>' for q, r in qa)
     return f"""{page_head("Notre force : disponibles, en individuel", "Immigrer et travailler au Canada", "Une avocate pour votre stratégie d’immigration, un coach pour votre emploi et votre installation.")}
 <section class="section">
   <div class="wrap">
     <div class="role-grid fo-grid">{solo}{family}</div>
+    <h2 style="margin:40px 0 16px">Questions fréquentes</h2>
+    <div class="faq">{faqh}</div>
     <p style="margin-top:24px">Le détail complet de chaque formule vous est remis avant tout engagement.</p>
     <p class="fine" style="margin-top:32px">Facturation en dollars canadiens, taxes en sus ; euros indicatifs. Dossier d’immigration (mandat à part), frais gouvernementaux et débours non compris. Aucun résultat garanti. Jean-François Poughon n’est ni avocat ni consultant en immigration ; le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs.</p>
     <p><strong>Gratuit : l’application CanImmiKit</strong> : TCF et TEF Canada avec NCLC estimé, examen de citoyenneté, valeurs québécoises, tirages Entrée express et alertes, délais d’IRCC, suivi de dossier, budget par province, salaire nécessaire, preuve de fonds, code CNP, guides et nouvelles d’IRCC. <a href="{URL["fr"]["canimmikit"]}">Télécharger CanImmiKit</a></p>

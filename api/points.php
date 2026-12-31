@@ -18,8 +18,10 @@ function qp_points(array $a): array
     $skilled = in_array($v('expType'), ['skilled', 'trade', 'unsure'], true);
     $can = $skilled ? (int) $v('expCan', '0') : 0;
     $for = $skilled ? (int) $v('expFor', '0') : 0;
-    $fr = (int) $v('frNclc', '0');
-    $en = (int) $v('enClb', '0');
+    // Niveau déclaré → NCLC supposé : langue maternelle 10, avancé 7 (prudent), débutant sous 4.
+    $nclc = ['4' => 10, '3' => 7, '1' => 0];
+    $fr = $nclc[$v('fr')] ?? 0;
+    $en = $nclc[$v('en')] ?? 0;
     $study = $v('studyCan', 'no');
     $ties = $a['ties'] ?? [];
 
@@ -93,9 +95,10 @@ function qp_points(array $a): array
     if ($adapt < 10) $lines[] = 'À demander : grand-parent, oncle, tante, neveu ou nièce au Canada ? (adaptabilité +5)';
     if (!$skilled) $lines[] = 'Attention : emploi TEER 4 ou 5, expérience non comptée.';
     if ($v('expType') === 'unsure') $lines[] = 'À vérifier : la catégorie TEER de l\'emploi (expérience comptée comme qualifiée).';
+    $lines[] = 'Langues estimées : langue maternelle = NCLC 10, avancé = NCLC 7, débutant = moins de 4. À confirmer par un test.';
     if ($v('offer') === 'yes') $lines[] = 'Offre d\'emploi : à vérifier. Grille : jusqu\'à 10 points d\'emploi réservé, non comptés. SCG : 50, 70 ou 100 si profession à salaire élevé (au lieu des points d\'expérience canadienne).';
     if ($can >= 1) $lines[] = 'SCG : ajouter 20, 40 ou 70 si l\'expérience canadienne est dans une profession à salaire élevé.';
-    if ($v('tests') === 'no') $lines[] = 'Aucun test de langue pour l\'instant : niveaux estimés par la personne.';
+    if ($v('tests') === 'no') $lines[] = 'Aucun test de langue pour l\'instant.';
     if (in_array($edu, ['trade', 'college'], true)) $lines[] = 'Diplôme à confirmer par l\'évaluation des diplômes (les points peuvent changer).';
     return $lines;
 }
