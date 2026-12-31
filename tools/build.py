@@ -295,6 +295,30 @@ def home_coaching(lang):
 </section>'''
 
 
+def offer_card(need, title, price, href):
+    external = '' if href.startswith(('/', '#')) else ' rel="noopener"'
+    return (f'<article class="choose-row"><p class="choose-need">{need}</p><a class="btn btn-primary" href="{href}"{external}>'
+            f'<span class="btn-name">{title}</span><span class="btn-price" style="white-space:nowrap">{price}</span></a></article>')
+
+
+def carte_cards(lang):
+    """The à la carte services, shown wherever the plans are offered."""
+    t, u, fr = T[lang], URL[lang], lang == 'fr'
+    price_of = {o['key']: re.search(r'price-amount">(.*?)</span>', o['price']).group(1) for o in offers(lang)}
+    carte = [offer_card('Choisir ma stratégie d\'immigration' if fr else 'Choose my immigration strategy',
+                        'Consultation 1&nbsp;h avec Me Poughon' if fr else '1-hour consultation', price_of['consult'], CALENDLY),
+             offer_card('Poser une question précise' if fr else 'Ask a specific question',
+                        'Consultation Flash 20&nbsp;min' if fr else 'Flash consultation, 20 min', price_of['flash'], CALENDLY_FLASH)]
+    if fr:
+        carte.append(offer_card('Préparer mon installation', 'Coaching 1&nbsp;h avec le coach', '150&nbsp;$', u['coaching']))
+    carte.append(offer_card('Confier mon dossier' if fr else 'Hand over my file', 'Mandat complet' if fr else 'Full mandate', price_of['mandate'], u['contact']))
+    return carte
+
+
+def jef_link(label='Qui est le coach ? Découvrir Jean-François'):
+    return f'<p class="jef-link"><a class="btn btn-outline btn-sm" href="{URL["fr"]["jeanfrancois"]}">{label}</a></p>'
+
+
 def parcours(lang):
     """The path the whole site leads with (owner, 2026-12-30): quiz, free 15-minute call, then a plan or à la carte."""
     t, u, fr = T[lang], URL[lang], lang == 'fr'
@@ -317,24 +341,15 @@ def parcours(lang):
                'Rencontre gratuite de 15 minutes' if fr else 'Free 15-minute call',
                'Une fois le questionnaire rempli, vous recevez le lien pour la réserver. Un premier point sur votre situation, sans conseil juridique.' if fr else 'Once you have done the quiz, you get the link to book it. A first look at your situation, no legal advice.',
                '')
-    def card(need, title, price, href):
-        external = '' if href.startswith('/') else ' rel="noopener"'
-        return (f'<article class="choose-row"><p class="choose-need">{need}</p><a class="btn btn-primary" href="{href}"{external}>'
-                f'<span class="btn-name">{title}</span><span class="btn-price" style="white-space:nowrap">{price}</span></a></article>')
-    carte = [card('Choisir ma stratégie d\'immigration' if fr else 'Choose my immigration strategy',
-                  'Consultation 1&nbsp;h avec Me Poughon' if fr else '1-hour consultation', price_of['consult'], CALENDLY),
-             card('Poser une question précise' if fr else 'Ask a specific question',
-                  'Consultation Flash 20&nbsp;min' if fr else 'Flash consultation, 20 min', price_of['flash'], CALENDLY_FLASH)]
-    if fr:
-        carte.append(card('Préparer mon installation', 'Coaching 1&nbsp;h avec le coach', '150&nbsp;$', u['coaching']))
-    carte.append(card('Confier mon dossier' if fr else 'Hand over my file', 'Mandat complet' if fr else 'Full mandate', price_of['mandate'], u['contact']))
+    carte = carte_cards(lang)
+    card = offer_card
     def block(title, sub, cards):
         return f'<div class="o3-block"><h3 class="o3-title">{title}</h3><p class="o3-sub">{sub}</p><div class="choose">{"".join(cards)}</div></div>'
     plans = ''
     if fr:
         plans = block('Les formules', 'Tout un accompagnement : immigration, emploi, installation',
                       [card('Une personne seule<span class="o3-duree">Durée de l\'accompagnement : 6&nbsp;mois</span>', 'Formule Solo', '2&nbsp;880&nbsp;$', u['accompagnement']),
-                       card('Une famille<span class="o3-duree">Durée de l\'accompagnement : 9&nbsp;mois</span>', 'Formule Tribu', '5&nbsp;950&nbsp;$', u['accompagnement'])]) + '<p class="o3-or">ou</p>'
+                       card('Une famille<span class="o3-duree">Durée de l\'accompagnement : 9&nbsp;mois</span>', 'Formule Tribu', '5&nbsp;950&nbsp;$', u['accompagnement'])]) + jef_link() + '<p class="o3-or">ou</p>'
     offers_html = plans + block('À la carte' if fr else 'One by one', 'Un seul service à la fois' if fr else 'One service at a time', carte)
     three = step('etape-3', 'tint', 'Étape 3' if fr else 'Step 3',
                  'Choisir mon accompagnement selon la taille de mon foyer' if fr else 'Choose your support based on your household size',
@@ -347,13 +362,20 @@ def parcours(lang):
 
 
 def formules_band(lang):
-    """The same three steps, in short, at the end of the other pages."""
-    fr = lang == 'fr'
+    """End of the other pages: the plans always offered together with à la carte (owner, 2026-12-31)."""
+    fr, u = lang == 'fr', URL[lang]
+    def gold(href, label):
+        return f'<a class="btn btn-primary btn-gold" href="{href}">{label}</a>'
+    buttons = ''
+    if fr:
+        buttons = gold(u['accompagnement'], 'Formule Solo, 2&nbsp;880&nbsp;$') + gold(u['accompagnement'], 'Formule Tribu, 5&nbsp;950&nbsp;$')
+    buttons += gold(u['accompagnement'] + '#a-la-carte' if fr else u['home'] + '#etape-3', 'Services à la carte' if fr else 'Our services')
     return f'''<section class="section tint" id="formules">
   <div class="wrap">
-    {section_head("Votre parcours" if fr else "Your path", "En trois étapes" if fr else "In three steps",
-                  "Le questionnaire, puis une rencontre gratuite de 15 minutes, puis une formule ou à la carte." if fr else "The quiz, then a free 15-minute call, then the service you need.")}
-    <div class="btn-row" style="justify-content:center"><a class="btn btn-primary btn-gold" href="{URL[lang]["quiz"]}">{"Commencer le questionnaire" if fr else "Start the quiz"}</a></div>
+    {section_head("Votre accompagnement" if fr else "Our support", "Formule ou à la carte" if fr else "Services one by one",
+                  "Commencez par le questionnaire gratuit, puis choisissez." if fr else "Start with the free quiz, then choose.")}
+    <div class="band-btns">{buttons}<a class="btn btn-outline" href="{u["quiz"]}">{"Commencer le questionnaire" if fr else "Start the quiz"}</a></div>
+    {jef_link() if fr else ""}
   </div>
 </section>'''
 
@@ -1390,7 +1412,7 @@ def accompagnement_page(lang):
         ('À quel moment commencer ?', 'Quand vous êtes prêt à chercher un emploi dès maintenant.'),
         ('Le dossier d’immigration est-il compris ?', 'Non. La formule comprend la stratégie migratoire et son compte rendu écrit. Monter le dossier d’immigration fait l’objet d’un mandat à part.'),
         ('Me garantissez-vous un emploi ou la résidence permanente ?', 'Non, aucun résultat n’est garanti. Le coaching vous prépare : il n’y a ni placement ni démarche auprès des employeurs.'),
-        ('Qui m’accompagne ?', 'Me Poughon pour l’immigration, et le coach, Jean-François Poughon, pour l’emploi et l’installation. Le coach n’est ni avocat ni consultant en immigration.'),
+        ('Qui m’accompagne ?', 'Me Poughon pour l’immigration, et le coach, Jean-François Poughon, pour l’emploi et l’installation. Le coach n’est ni avocat ni consultant en immigration. <a href="' + URL['fr']['jeanfrancois'] + '">Découvrir Jean-François</a>.'),
         ('Comment se passe le suivi ?', 'Des heures en individuel et un suivi par courriel chaque semaine.'),
         ('Comment se fait le paiement ?', 'En deux paiements. La facturation est en dollars canadiens, taxes en sus ; les montants en euros sont indicatifs.'),
         ('Les frais gouvernementaux sont-ils compris ?', 'Non. Les frais gouvernementaux et les débours sont en plus.'),
@@ -1399,7 +1421,9 @@ def accompagnement_page(lang):
     return f"""{page_head("Notre force : disponibles, en individuel", "Immigrer et travailler au Canada", "Une avocate pour votre stratégie d’immigration, un coach pour votre emploi et votre installation.")}
 <section class="section">
   <div class="wrap">
+    {jef_link()}
     <div class="role-grid fo-grid">{solo}{family}</div>
+    <div class="o3 fo-carte" id="a-la-carte"><h2>Ou à la carte</h2><div class="choose">{"".join(carte_cards("fr"))}</div></div>
     <h2 style="margin:40px 0 16px">Questions fréquentes</h2>
     <div class="faq">{faqh}</div>
     <p style="margin-top:24px">Le détail complet de chaque formule vous est remis avant tout engagement.</p>
@@ -1725,7 +1749,7 @@ def render(lang, page):
 <body class="page-{'form' if page in ('formRP', 'formHV', 'formIEC') else page.split(':')[0]}">
 {header(lang, page)}
 <main id="main">
-{BODY[page](lang)}{formules_band(lang) if page in FORMULES_PAGES else ''}
+{BODY[page](lang)}{formules_band(lang) if page in FORMULES_PAGES or page.startswith('actu:') or page in {g['key'] for g in G.GUIDES} else ''}
 </main>
 {footer(lang, page)}
 </body>
