@@ -913,3 +913,4 @@ main .team p { text-align: left; hyphens: manual; }
 .jef-mini span span, .jef-mini strong, .jef-mini em { display: block; line-height: 1.35; font-size: 14px; }
 .jef-mini strong { font-size: 16px; }
 .jef-mini em { color: #B8934F; font-style: normal; text-decoration: underline; }
+.o3 .jef-link { margin: 28px 0; }
