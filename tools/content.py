@@ -550,3 +550,13 @@ T['fr']['titles']['jeanfrancois'] = "Jean-François Poughon, coach carrière et 
 T['fr']['descs']['jeanfrancois'] = ("Coach carrière et installation au Canada : tech lead bilingue, préparation aux entrevues, mentorat pour la recherche d’emploi et réseau professionnel.")
 T['en']['titles']['jeanfrancois'] = T['fr']['titles']['jeanfrancois']
 T['en']['descs']['jeanfrancois'] = T['fr']['descs']['jeanfrancois']
+
+# Formules d'accompagnement Tremplin et Tribu (/accompagnement-emploi/, owner 2026-12-30), French only.
+OFFER_PAGES.append('accompagnement')
+FR_ONLY.append('accompagnement')
+URL['fr']['accompagnement'] = '/accompagnement-emploi/'
+URL['en']['accompagnement'] = '/en/'
+T['fr']['titles']['accompagnement'] = "Immigrer et travailler au Canada : accompagnement"
+T['fr']['descs']['accompagnement'] = ("Formules Tremplin (seul) et Tribu (couple et famille) : stratégie d'immigration avec Me Poughon, coaching emploi et suivi chaque semaine.")
+T['en']['titles']['accompagnement'] = T['fr']['titles']['accompagnement']
+T['en']['descs']['accompagnement'] = T['fr']['descs']['accompagnement']
