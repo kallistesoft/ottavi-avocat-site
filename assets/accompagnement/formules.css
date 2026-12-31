@@ -1,0 +1,14 @@
+/* Solo and Tribu cards of /accompagnement-emploi/: big names, generous spacing (owner, 2026-12-30). */
+.fo-grid { gap: 40px; }
+.fo-grid .role-card { padding: clamp(28px, 5vw, 48px) clamp(22px, 4vw, 40px); }
+.fo-grid .role-card h3 { font-size: clamp(52px, 9vw, 72px); line-height: 1.05; text-align: center; color: var(--ink); margin: 18px 0 14px; }
+.fo-grid .role-card .tag { align-self: center; font-size: 14px; }
+.fo-grid .fo-who, .fo-grid .fo-total { text-align: center; }
+.fo-grid .fo-who { font-size: 18px; line-height: 1.55; margin: 0 0 20px; }
+.fo-grid .fo-total { font-size: 18px; margin: 0; }
+.fo-grid h4 { font-size: 20px; line-height: 1.35; margin: 36px 0 16px; padding-top: 28px; border-top: 1px solid var(--line); }
+.fo-grid .checks li { margin-bottom: 14px; line-height: 1.6; }
+.fo-grid .checks li span { text-align: left; }
+.fo-grid .fo-price { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); text-align: center; line-height: 1.7; }
+.fo-grid .fo-price strong { font-size: 40px; }
+.fo-grid .fo-cta { text-align: center; margin-top: 24px; }
