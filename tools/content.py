@@ -547,6 +547,6 @@ FR_ONLY.append('jeanfrancois')
 URL['fr']['jeanfrancois'] = '/jean-francois-poughon/'
 URL['en']['jeanfrancois'] = '/en/'
 T['fr']['titles']['jeanfrancois'] = "Jean-François Poughon, coach carrière et installation"
-T['fr']['descs']['jeanfrancois'] = ("Coach carrière et installation au Canada : tech lead bilingue, expérience des entrevues et du recrutement, mentorat de femmes en tech et réseau professionnel.")
+T['fr']['descs']['jeanfrancois'] = ("Coach carrière et installation au Canada : tech lead bilingue, préparation aux entrevues, mentorat pour la recherche d’emploi et réseau professionnel.")
 T['en']['titles']['jeanfrancois'] = T['fr']['titles']['jeanfrancois']
 T['en']['descs']['jeanfrancois'] = T['fr']['descs']['jeanfrancois']
