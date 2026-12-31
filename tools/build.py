@@ -296,7 +296,8 @@ def home_coaching(lang):
 
 
 # Indicative euro amounts, same rate as the plans (owner, 2026-12-31). Billing stays in Canadian dollars.
-EUROS = {'2880': '1&nbsp;890', '5950': '3&nbsp;900', '260': '170', '150': '100'}
+EUROS = {'2880': '1&nbsp;890', '5950': '3&nbsp;900', '260': '170', '150': '100', '19': '13', '29': '19', '39': '26',
+         '49': '32', '50': '33', '70': '46', '1000': '660', '1350': '890', '2300': '1&nbsp;510', '3750': '2&nbsp;460'}
 EUR_NOTE = '<p class="eur-note">Euros indicatifs ; facturation en dollars canadiens.</p>'
 
 
@@ -306,6 +307,24 @@ def euro(price):
     if not price.endswith('$') or digits not in EUROS:
         return price
     return f'{EUROS[digits]}&nbsp;€ <small class="cad">({price})</small>'
+
+
+_SP = r'(?:&nbsp;|&#160;|[ \u00a0\u202f])'
+_PRICE = re.compile(rf'(?<![\d,.])(?:(?P<fr>\d{{1,3}}(?:{_SP}?\d{{3}})*){_SP}?\$|\$(?P<en>\d{{1,3}}(?:,\d{{3}})*)(?![\d.,]\d))(?P<cad>{_SP}CAD)?')
+
+
+def euros_first(html, lang):
+    """Every price of ours shows euros first and Canadian dollars in small (owner, 2026-12-31).
+    Only text is rewritten: not attributes, scripts, form options or what is already converted."""
+    def swap(m):
+        key = re.sub(r'\D', '', re.sub(_SP, '', m.group('fr') or m.group('en')))
+        if key not in EUROS:
+            return m.group(0)
+        eur = EUROS[key] if lang == 'fr' else EUROS[key].replace('&nbsp;', ',')
+        return (f'{eur}&nbsp;€' if lang == 'fr' else f'€{eur}') + f' <small class="cad">({m.group(0)})</small>'
+    keep = r'(<script.*?</script>|<option.*?</option>|<small class="cad">.*?</small>|<[^>]+>)'
+    parts = re.split(keep, html, flags=re.S)
+    return ''.join(p if i % 2 else _PRICE.sub(swap, p) for i, p in enumerate(parts))
 
 
 def offer_card(need, title, price, href):
@@ -1418,7 +1437,7 @@ def accompagnement_page(lang):
         note = f'<p class="fine">{shared}</p>' if shared else ''
         return (f'<article class="role-card"><span class="tag">Durée de l’accompagnement : {months} mois</span><h3>{name}</h3><p class="fo-who">{who}</p>'
                 f'<p class="fo-total"><strong>{total} h en individuel</strong><br>et un suivi chaque semaine</p>{body}{note}'
-                f'<p class="fo-price"><strong>{price} €</strong> <span class="fine">({cad} $)</span><br>Deux paiements de {half} €</p>'
+                f'<p class="fo-price"><strong>{price} €</strong> <small class="cad">({cad} $)</small><br>Deux paiements de {half} €</p>'
                 f'<p class="fo-cta"><a class="btn btn-primary btn-gold" href="#demande" data-formule="{name.lower()}">Cette formule m’intéresse</a></p></article>')
     tools = ('Vos outils inclus', ['Masterclass sur le système financier canadien', 'Modèles et supports pour votre recherche d’emploi'])
     solo = plan('Solo', 'Pour une personne seule qui veut trouver du travail et s’installer au Canada', 6, 8, [
@@ -1719,6 +1738,18 @@ def old_audit_redirect(lang):
             f"if(location.hash==='#audit'&&!(n&&n.type!=='navigate'))location.replace('{rel}'+location.search)}})()</script>\n")
 
 
+def priced_body(lang, page):
+    """Page content plus the plans band. Legal terms and news keep their dollar amounts (billing, government fees)."""
+    body = BODY[page](lang)
+    band = formules_band(lang) if page in FORMULES_PAGES or page.startswith('actu:') or page in {g['key'] for g in G.GUIDES} else ''
+    if page not in LEGAL_PAGES and not page.startswith('actu'):
+        priced = euros_first(body, lang)
+        if priced != body and 'eur-note' not in priced:
+            priced += EUR_NOTE if lang == 'fr' else '<p class="eur-note">Euro amounts are indicative; billing is in Canadian dollars.</p>'
+        body = priced
+    return body + band
+
+
 def render(lang, page):
     t = T[lang]
     hidden = page in HIDDEN_PAGES
@@ -1774,7 +1805,7 @@ def render(lang, page):
 <body class="page-{'form' if page in ('formRP', 'formHV', 'formIEC') else page.split(':')[0]}">
 {header(lang, page)}
 <main id="main">
-{BODY[page](lang)}{formules_band(lang) if page in FORMULES_PAGES or page.startswith('actu:') or page in {g['key'] for g in G.GUIDES} else ''}
+{priced_body(lang, page)}
 </main>
 {footer(lang, page)}
 </body>

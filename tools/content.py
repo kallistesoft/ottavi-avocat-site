@@ -538,8 +538,8 @@ FR_ONLY.append('coaching')
 URL['fr']['coaching'] = '/coaching-installation-canada/'
 URL['en']['coaching'] = '/en/'
 COACHING_BOOKING = 'https://calendly.com/vanessa-poughon-avocat/coaching-s-installer-au-canada-1-h-150-taxes'
-T['fr']['titles']['coaching'] = "Coaching pour s'installer au Canada (1 h, 150 $)"
-T['fr']['descs']['coaching'] = ("Coaching d'une heure sur Teams pour préparer votre installation au Canada : choix de la province, démarches, logement, emploi, école et budget. 150 $ CAD + taxes.")
+T['fr']['titles']['coaching'] = "Coaching pour s'installer au Canada (1 h, 100 €)"
+T['fr']['descs']['coaching'] = ("Coaching d'une heure sur Teams pour préparer votre installation au Canada : choix de la province, démarches, logement, emploi, école et budget. 100 € (150 $ CAD) + taxes.")
 T['en']['titles']['coaching'] = T['fr']['titles']['coaching']
 T['en']['descs']['coaching'] = T['fr']['descs']['coaching']
 
