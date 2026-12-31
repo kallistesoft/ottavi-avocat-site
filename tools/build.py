@@ -322,7 +322,7 @@ def parcours(lang):
 </section>'''
     def button(href, label):
         external = '' if href.startswith('/') else ' rel="noopener"'
-        return f'<div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="{href}"{external}>{label}</a></div>'
+        return f'<div class="btn-row" style="justify-content:center"><a class="btn btn-primary btn-gold" href="{href}"{external}>{label}</a></div>'
     one = step('etape-1', 'choose-section', 'Étape 1' if fr else 'Step 1',
                'Faites le questionnaire' if fr else 'Take the quiz',
                'Gratuit : voyez quels programmes pourraient correspondre à votre profil.' if fr else 'Free: see which programs could fit your profile.',
@@ -331,29 +331,25 @@ def parcours(lang):
                'Rencontre gratuite de 15 minutes' if fr else 'Free 15-minute call',
                'Une fois le questionnaire rempli, vous recevez le lien pour la réserver. Un premier point sur votre situation, sans conseil juridique.' if fr else 'Once you have done the quiz, you get the link to book it. A first look at your situation, no legal advice.',
                '')
-    def line(name, price, href, action):
+    def card(need, title, price, href):
         external = '' if href.startswith('/') else ' rel="noopener"'
-        return (f'<li><span class="o3-name">{name}</span><span class="o3-price">{price}</span>'
-                f'<a class="btn btn-primary btn-sm" href="{href}"{external}>{action}</a></li>')
-    book, ask = ('Réserver', 'Me contacter') if fr else ('Book', 'Contact me')
-    carte = [line('Consultation 1&nbsp;h avec Me Poughon' if fr else '1-hour consultation', price_of['consult'], CALENDLY, book),
-             line('Consultation Flash 20&nbsp;min' if fr else 'Flash consultation, 20 min', price_of['flash'], CALENDLY_FLASH, book)]
+        return (f'<article class="choose-row"><p class="choose-need">{need}</p><a class="btn btn-primary" href="{href}"{external}>'
+                f'<span class="btn-name">{title}</span><span class="btn-price" style="white-space:nowrap">{price}</span></a></article>')
+    carte = [card('Choisir ma stratégie d\'immigration' if fr else 'Choose my immigration strategy',
+                  'Consultation 1&nbsp;h avec Me Poughon' if fr else '1-hour consultation', price_of['consult'], CALENDLY),
+             card('Poser une question précise' if fr else 'Ask a specific question',
+                  'Consultation Flash 20&nbsp;min' if fr else 'Flash consultation, 20 min', price_of['flash'], CALENDLY_FLASH)]
     if fr:
-        carte.append(line('Coaching 1&nbsp;h avec le coach', '150&nbsp;$', u['coaching'], book))
-    carte.append(line('Mandat complet' if fr else 'Full mandate', price_of['mandate'], u['contact'], ask))
-    def plan(name, who, length, price):
-        return (f'<article class="o3-plan"><h4>{name}</h4><p class="o3-who">{who}</p><p class="o3-len">{length}</p>'
-                f'<p class="o3-amount">{price}</p><a class="btn btn-primary btn-sm" href="{u["accompagnement"]}">Voir</a></article>')
+        carte.append(card('Préparer mon installation', 'Coaching 1&nbsp;h avec le coach', '150&nbsp;$', u['coaching']))
+    carte.append(card('Confier mon dossier' if fr else 'Hand over my file', 'Mandat complet' if fr else 'Full mandate', price_of['mandate'], u['contact']))
+    def block(title, sub, cards):
+        return f'<div class="o3-block"><h3 class="o3-title">{title}</h3><p class="o3-sub">{sub}</p><div class="choose">{"".join(cards)}</div></div>'
     plans = ''
     if fr:
-        plans = ('<div class="o3-block o3-formules"><h3 class="o3-title">Les formules</h3><p class="o3-sub">Tout un accompagnement : immigration, emploi, installation</p>'
-                 '<div class="o3-plans">'
-                 + plan('Solo', 'Une personne seule', '6&nbsp;mois', '2&nbsp;880&nbsp;$')
-                 + plan('Tribu', 'Une famille', '9&nbsp;mois', '5&nbsp;950&nbsp;$')
-                 + '</div></div><p class="o3-or">ou</p>')
-    offers_html = (plans + '<div class="o3-block"><h3 class="o3-title">À la carte</h3><p class="o3-sub">'
-                   + ('Un seul service à la fois' if fr else 'One service at a time')
-                   + f'</p><ul class="o3-list">{"".join(carte)}</ul></div>')
+        plans = block('Les formules', 'Tout un accompagnement : immigration, emploi, installation',
+                      [card('Une personne seule, 6&nbsp;mois', 'Formule Solo', '2&nbsp;880&nbsp;$', u['accompagnement']),
+                       card('Une famille, 9&nbsp;mois', 'Formule Tribu', '5&nbsp;950&nbsp;$', u['accompagnement'])]) + '<p class="o3-or">ou</p>'
+    offers_html = plans + block('À la carte' if fr else 'One by one', 'Un seul service à la fois' if fr else 'One service at a time', carte)
     three = step('etape-3', 'tint', 'Étape 3' if fr else 'Step 3',
                  'Formule ou à la carte' if fr else 'Choose what you need',
                  '', f'<div class="o3">{offers_html}</div><p class="choose-note">{t["feesShort"]}</p>' + (
@@ -371,7 +367,7 @@ def formules_band(lang):
   <div class="wrap">
     {section_head("Votre parcours" if fr else "Your path", "En trois étapes" if fr else "In three steps",
                   "Le questionnaire, puis une rencontre gratuite de 15 minutes, puis une formule ou à la carte." if fr else "The quiz, then a free 15-minute call, then the service you need.")}
-    <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="{URL[lang]["quiz"]}">{"Commencer le questionnaire" if fr else "Start the quiz"}</a></div>
+    <div class="btn-row" style="justify-content:center"><a class="btn btn-primary btn-gold" href="{URL[lang]["quiz"]}">{"Commencer le questionnaire" if fr else "Start the quiz"}</a></div>
   </div>
 </section>'''
 
