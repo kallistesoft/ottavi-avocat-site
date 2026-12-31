@@ -1483,7 +1483,7 @@ def accompagnement_page(lang):
     family = plan('Tribu', 'En couple, avec ou sans enfants', 9, 14, [
         ('Immigration, avec l’avocate', ['2 h de stratégie migratoire et compte rendu écrit', '3 suivis en visio']),
         ('Coaching intégration au Canada : 9 h', ['Un plan de recherche d’emploi chacun', 'Simulations d’entrevue, en français et en anglais', 'Suivi par courriel chaque semaine', '6 révisions de CV ou de lettre']),
-        ('Vie pratique : 3 h', ['Explication du système canadien', 'Repères pour la famille', 'Contacts utiles']), tools], '3 900', '5 950', '1 950', 'Heures, suivis et révisions partagés par le couple.')
+        ('Vie pratique : 3 h', ['Explication du système canadien', 'Famille : école, garderie, allocations familiales, santé, activités des enfants', 'Contacts utiles']), tools], '3 900', '5 950', '1 950', 'Heures, suivis et révisions partagés par le couple.')
     return f"""{page_head("Notre force : disponibles, en individuel", "Immigrer et travailler au Canada", "Une avocate pour votre stratégie d’immigration, un coach pour votre emploi et votre installation.")}
 <section class="section">
   <div class="wrap">
