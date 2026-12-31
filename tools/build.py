@@ -1438,9 +1438,12 @@ def jeanfrancois_page(lang):
       <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, coach carrière et installation au Canada" width="480" height="480" fetchpriority="high">
     </figure>
     <div class="lawyer-text">
-      <h2>Au service de grandes institutions</h2>
+      <h2>Au service de grandes entreprises, et maintenant du vôtre</h2>
       <p>Sa propre entreprise compte parmi ses clients de grandes banques et assurances au Canada et aux États-Unis.</p>
       <ul class="pills"><li>Desjardins</li><li>Intact</li><li>Morgan Stanley</li><li>Banque de développement du Canada</li></ul>
+      <h2>Et pour vous, les particuliers</h2>
+      <p>Vous arrivez au Canada ou vous voulez y faire avancer votre carrière ? Il peut :</p>
+      <ul class="pills"><li>Vous préparer aux entrevues, en français ou en anglais</li><li>Vous accompagner en coaching</li><li>Mentorat pour la recherche d’emploi</li><li>Vous orienter dans votre installation : banque, hypothèque, assurance, immobilier</li></ul>
       <p><a class="btn btn-primary" href="https://www.linkedin.com/in/jean-francois-poughon-android-developper/" rel="noopener" target="_blank">Voir son profil LinkedIn</a></p>
     </div>
   </div>
@@ -1448,7 +1451,7 @@ def jeanfrancois_page(lang):
 <section class="section tint team">
   <div class="wrap">
     <div class="role-grid">{cards}</div>
-    <p class="fine">Jean-François Poughon n’est ni avocat ni consultant réglementé en immigration. Le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs. Les entreprises citées sont des clientes de son entreprise, sans lien avec le cabinet.</p>
+    <p class="fine" style="margin-top:48px">Jean-François Poughon n’est ni avocat ni consultant réglementé en immigration. Le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs. Les entreprises citées sont des clientes de son entreprise, sans lien avec le cabinet.</p>
   </div>
 </section>"""
 
