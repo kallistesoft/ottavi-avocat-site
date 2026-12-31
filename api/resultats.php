@@ -278,10 +278,13 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         $t[] = '';
     }
     $cal = $data['calendly'];
-    $t[] = strtoupper($U['nextTitle']);
-    $t[] = $U['nextLead'];
-    $t[] = '- ' . $U['consultTitle'] . $sep . $U['consultText'] . ' ' . $cal;
-    $t[] = '';
+    // Le courriel de la personne a déjà le bouton de rendez-vous en haut : ce bloc ne va que dans la copie.
+    if ($withAnswers) {
+        $t[] = strtoupper($U['nextTitle']);
+        $t[] = $U['nextLead'];
+        $t[] = '- ' . $U['consultTitle'] . $sep . $U['consultText'] . ' ' . $cal;
+        $t[] = '';
+    }
     $t[] = $U['lawyer'];
     $t[] = '';
     $t[] = $U['emailSignature'];
@@ -310,11 +313,11 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
             . $gapHtml . $answersHtml : '')
         . '<div style="margin:0 0 22px;padding:16px 18px;border-radius:10px;background:#F3EEE6;font-size:13.5px;line-height:1.55;color:' . $ink2 . '">'
         . '<p style="margin:0">' . qp_h($U['lawyer']) . '</p></div>'
-        . '<h2 style="margin:8px 0 8px;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:21px;color:' . $ink . '">' . qp_h($U['nextTitle']) . '</h2>'
+        . ($withAnswers ? '<h2 style="margin:8px 0 8px;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:21px;color:' . $ink . '">' . qp_h($U['nextTitle']) . '</h2>'
         . '<p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['nextLead']) . '</p>'
         . '<p style="margin:0 0 4px;font-size:15px;font-weight:bold;color:' . $ink . '">' . qp_h($U['consultTitle']) . '</p>'
         . '<p style="margin:0 0 6px;font-size:14.5px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['consultText']) . '</p>'
-        . '<p style="margin:0 0 24px;font-size:14.5px"><a href="' . qp_h($cal) . '" style="color:' . $gold . ';text-decoration:underline">' . qp_h($U['consultCta']) . ' &rarr;</a></p>'
+        . '<p style="margin:0 0 24px;font-size:14.5px"><a href="' . qp_h($cal) . '" style="color:' . $gold . ';text-decoration:underline">' . qp_h($U['consultCta']) . ' &rarr;</a></p>' : '')
         . '</td></tr>'
         . '<tr><td style="padding:16px 28px 22px;border-top:1px solid #E6DED3;font-size:12.5px;line-height:1.55;color:#6E6569">'
         . '<p style="margin:0 0 6px"><a href="' . QP_SITE . '/" style="color:#6E6569">ottavilawfirm.com</a></p>'

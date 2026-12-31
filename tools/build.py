@@ -347,8 +347,8 @@ def parcours(lang):
     plans = ''
     if fr:
         plans = block('Les formules', 'Tout un accompagnement : immigration, emploi, installation',
-                      [card('Une personne seule, 6&nbsp;mois', 'Formule Solo', '2&nbsp;880&nbsp;$', u['accompagnement']),
-                       card('Une famille, 9&nbsp;mois', 'Formule Tribu', '5&nbsp;950&nbsp;$', u['accompagnement'])]) + '<p class="o3-or">ou</p>'
+                      [card('Une personne seule<span class="o3-duree">Durée de l\'accompagnement : 6&nbsp;mois</span>', 'Formule Solo', '2&nbsp;880&nbsp;$', u['accompagnement']),
+                       card('Une famille<span class="o3-duree">Durée de l\'accompagnement : 9&nbsp;mois</span>', 'Formule Tribu', '5&nbsp;950&nbsp;$', u['accompagnement'])]) + '<p class="o3-or">ou</p>'
     offers_html = plans + block('À la carte' if fr else 'One by one', 'Un seul service à la fois' if fr else 'One service at a time', carte)
     three = step('etape-3', 'tint', 'Étape 3' if fr else 'Step 3',
                  'Choisir mon accompagnement selon la taille de mon foyer' if fr else 'Choose your support based on your household size',
@@ -1437,7 +1437,7 @@ def accompagnement_page(lang):
     def plan(name, who, months, total, blocks, price, cad, half, shared=''):
         body = ''.join(f'<h4>{h}</h4>{ul(items)}' for h, items in blocks)
         note = f'<p class="fine">{shared}</p>' if shared else ''
-        return (f'<article class="role-card"><span class="tag">Durée : {months} mois</span><h3>{name}</h3><p class="fo-who">{who}</p>'
+        return (f'<article class="role-card"><span class="tag">Durée de l’accompagnement : {months} mois</span><h3>{name}</h3><p class="fo-who">{who}</p>'
                 f'<p class="fo-total"><strong>{total} h en individuel</strong><br>et un suivi chaque semaine</p>{body}{note}'
                 f'<p class="fo-price"><strong>{price} €</strong> <span class="fine">({cad} $)</span><br>Deux paiements de {half} €</p>'
                 f'<p class="fo-cta"><a class="btn btn-primary" href="#demande" data-formule="{name.lower()}">Cette formule m’intéresse</a></p></article>')
