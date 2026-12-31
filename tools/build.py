@@ -323,7 +323,7 @@ def jef_mini():
     """Short introduction of Jean-François near the top of a page (owner, 2026-12-31)."""
     return (f'<a class="jef-mini" href="{URL["fr"]["jeanfrancois"]}">'
             '<img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon" width="64" height="64">'
-            '<span><strong>Jean-François Poughon</strong><span>Coach carrière et installation</span><em>Qui est-il ? Découvrir son parcours</em></span></a>')
+            '<span><strong>Jean-François Poughon</strong><span>Coach carrière, installation et intégration canadienne</span><em>Qui est-il ? Découvrir son parcours</em></span></a>')
 
 
 def parcours(lang):
@@ -751,7 +751,7 @@ def coach_section(lang):
     """Jean-François, on the dark background (owner, 2026-12-28). He gives no legal, immigration or investment advice."""
     u = URL['fr']
     if lang == 'fr':
-        eyebrow, role = 'Installation et culture financière', 'Coach en installation et culture financière canadienne'
+        eyebrow, role = 'Installation et culture financière', 'Coach carrière, installation et intégration canadienne'
         text = "Depuis l'arrivée au Canada, il gère la logistique de la famille, ses finances et ses placements. Développeur, il s'occupe aussi des outils numériques du cabinet. Il partage son expérience, comme un mentor, sous forme d'information générale."
         note = "Jean-François n'est ni avocat ni consultant réglementé en immigration, et n'est pas accrédité en conseil financier. Il ne donne aucun conseil juridique, en immigration ou en placement."
         cta, linkedin = 'Réserver un coaching', 'Jean-François Poughon sur LinkedIn'
@@ -1364,11 +1364,11 @@ def jeanfrancois_page(lang):
              ('Des femmes en tech', ['Mentorat de femmes pour les aider à accéder aux métiers de la technologie', 'Programme FORTES, une initiative de la BDC et de la Banque Nationale']),
              ('Son réseau', ['Un réseau étendu de recruteurs au Canada', 'Courtiers hypothécaires et milieu bancaire', 'Planificateurs financiers', 'Assurance et immobilier'])]
     cards = ''.join(f'<article class="role-card"><h3>{h}</h3><ul class="checks">' + ''.join(f'<li>{ico("check", 16)}{x}</li>' for x in items) + '</ul></article>' for h, items in boxes)
-    return f"""{page_head("Coach carrière et installation", "Jean-François Poughon", "Tech lead, chef d’entreprise et mentor, bilingue français et anglais.")}
+    return f"""{page_head("Coach carrière, installation et intégration canadienne", "Jean-François Poughon", "Tech lead, chef d’entreprise et mentor, bilingue français et anglais.")}
 <section class="section">
   <div class="wrap lawyer">
     <figure class="lawyer-photo round">
-      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, coach carrière et installation au Canada" width="480" height="480" fetchpriority="high">
+      <img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon, coach carrière, installation et intégration canadienne" width="480" height="480" fetchpriority="high">
     </figure>
     <div class="lawyer-text">
       <h2>Au service de grandes entreprises, et maintenant du vôtre</h2>
@@ -1678,7 +1678,7 @@ def structured_data(lang, page):
         graph.append({'@type': 'Article', 'headline': plain(t['titles'][page]), 'description': t['descs'][page],
                       'inLanguage': lang, 'image': f'{SITE}/assets/og-{lang}.jpg', 'mainEntityOfPage': SITE + u[page], 'author': {'@id': f'{SITE}/#lawyer'}, 'publisher': {'@id': f'{SITE}/#firm'}})
     elif page == 'jeanfrancois':
-        graph.append({'@type': 'Person', '@id': f'{SITE}{u[page]}#person', 'name': 'Jean-François Poughon', 'jobTitle': 'Coach carrière et installation',
+        graph.append({'@type': 'Person', '@id': f'{SITE}{u[page]}#person', 'name': 'Jean-François Poughon', 'jobTitle': 'Coach carrière, installation et intégration canadienne',
                       'image': f'{SITE}/assets/jean-francois-poughon.jpg', 'url': SITE + u[page], 'worksFor': {'@id': f'{SITE}/#firm'},
                       'sameAs': ['https://www.linkedin.com/in/jean-francois-poughon-android-developper/']})
     else:

@@ -548,8 +548,8 @@ OFFER_PAGES.append('jeanfrancois')
 FR_ONLY.append('jeanfrancois')
 URL['fr']['jeanfrancois'] = '/jean-francois-poughon/'
 URL['en']['jeanfrancois'] = '/en/'
-T['fr']['titles']['jeanfrancois'] = "Jean-François Poughon, coach carrière et installation"
-T['fr']['descs']['jeanfrancois'] = ("Coach carrière et installation au Canada : tech lead bilingue, préparation aux entrevues, mentorat pour la recherche d’emploi et réseau professionnel.")
+T['fr']['titles']['jeanfrancois'] = "Jean-François Poughon, coach carrière, installation et intégration canadienne"
+T['fr']['descs']['jeanfrancois'] = ("Coach carrière, installation et intégration canadienne : tech lead bilingue, préparation aux entrevues, mentorat pour la recherche d’emploi et réseau professionnel.")
 T['en']['titles']['jeanfrancois'] = T['fr']['titles']['jeanfrancois']
 T['en']['descs']['jeanfrancois'] = T['fr']['descs']['jeanfrancois']
 
