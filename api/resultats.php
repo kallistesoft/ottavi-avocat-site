@@ -229,6 +229,19 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
     $t[] = '';
     $t[] = $U['emailIntro'];
     $t[] = '';
+    // Links to the plans and à la carte services (owner, 2026-12-31). English has no plans page.
+    $offers = $lang === 'fr'
+        ? [['Voir les formules Solo et Tribu', QP_SITE . '/accompagnement-emploi/'], ['Voir les services à la carte', QP_SITE . '/accompagnement-emploi/#a-la-carte']]
+        : [['See our services', QP_SITE . '/en/#etape-3']];
+    $offersTitle = $lang === 'fr' ? 'Découvrez nos accompagnements' : 'Discover our support';
+    $t[] = rtrim($offersTitle . $sep);
+    $offersHtml = '<p style="margin:0 0 10px;font-size:15px;font-weight:bold;color:' . $ink . '">' . qp_h($offersTitle) . '</p><p style="margin:0 0 14px">';
+    foreach ($offers as $o) {
+        $t[] = $o[0] . $sep . $o[1];
+        $offersHtml .= '<a href="' . qp_h($o[1]) . '" style="display:inline-block;margin:0 8px 10px 0;padding:12px 20px;border-radius:999px;background:#D9B979;color:#1F1A1C;font-weight:bold;font-size:14.5px;text-decoration:none">' . qp_h($o[0]) . '</a>';
+    }
+    $offersHtml .= '</p>';
+    $t[] = '';
     // The meeting link goes only in her copy: she sends it herself when the profile fits (owner, 2026-12-31).
     if ($withAnswers) {
         $t[] = 'Si le profil vous semble bon, répondez à ce courriel avec ce lien : ' . $data['calendly'];
@@ -269,6 +282,7 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         . '<p style="margin:0 0 12px;font-size:16px;line-height:1.55">' . qp_h($hello) . '</p>'
         . '<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:' . $ink2 . '">' . qp_h($U['emailIntro']) . '</p>'
         . ($withAnswers ? '<p style="margin:0 0 24px;font-size:15px;line-height:1.55;font-weight:bold;color:' . $ink . '">Si le profil vous semble bon, répondez à ce courriel avec ce lien :<br><a href="' . qp_h($data['calendly']) . '" style="color:' . $gold . '">' . qp_h($data['calendly']) . '</a></p>' : '')
+        . $offersHtml
         . $answersHtml
         . '<div style="margin:0 0 22px;padding:16px 18px;border-radius:10px;background:#F3EEE6;font-size:13.5px;line-height:1.55;color:' . $ink2 . '">'
         . '<p style="margin:0">' . qp_h($U['lawyer']) . '</p></div>'
