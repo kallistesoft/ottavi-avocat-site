@@ -319,6 +319,13 @@ def jef_link(label='Qui est le coach ? Découvrir Jean-François'):
     return f'<p class="jef-link"><a class="btn btn-outline btn-sm" href="{URL["fr"]["jeanfrancois"]}">{label}</a></p>'
 
 
+def jef_mini():
+    """Short introduction of Jean-François near the top of a page (owner, 2026-12-31)."""
+    return (f'<a class="jef-mini" href="{URL["fr"]["jeanfrancois"]}">'
+            '<img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon" width="64" height="64">'
+            '<span><strong>Jean-François Poughon</strong><span>Coach carrière et installation</span><em>Qui est-il ? Découvrir son parcours</em></span></a>')
+
+
 def parcours(lang):
     """The path the whole site leads with (owner, 2026-12-30): quiz, free 15-minute call, then a plan or à la carte."""
     t, u, fr = T[lang], URL[lang], lang == 'fr'
@@ -406,6 +413,7 @@ def home(lang):
       <nav class="hero-pills" aria-label="{t["heroPrimary"]}">
         <a class="pill pill-main" href="{u["quiz"]}">{"Commencer le questionnaire" if lang == "fr" else "Start the quiz"}</a>
       </nav>
+      {jef_mini() if lang == "fr" else ""}
     </div>
     <figure class="hero-photo">
       <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" fetchpriority="high">
@@ -1308,6 +1316,7 @@ def coaching_page(lang):
     <div class="hero-text">
       <span class="eyebrow eb-in" style="--d:0ms">Coaching individuel · 1 h sur Teams</span>
       <h1 class="eb-in" style="--d:80ms">S'installer au Canada : <em>arrivez avec un plan précis</em></h1>
+      {jef_mini()}
       <p class="lead eb-in" style="--d:160ms">Choix de la province, démarches, logement, emploi, école et budget : une heure pour mettre vos idées dans l'ordre et savoir par quoi commencer.</p>
       <p class="lead eb-in" style="--d:220ms"><strong>150 $ CAD</strong> l'heure.</p>
       <div class="btn-row eb-in" style="--d:260ms">{btn}</div>
@@ -1426,11 +1435,14 @@ def accompagnement_page(lang):
     <div class="o3 fo-carte" id="a-la-carte"><h2>Ou à la carte</h2><div class="choose">{"".join(carte_cards("fr"))}</div></div>
     <h2 style="margin:40px 0 16px">Questions fréquentes</h2>
     <div class="faq">{faqh}</div>
-    <p style="margin-top:24px">Le détail complet de chaque formule vous est remis avant tout engagement.</p>
-    <p class="fine" style="margin-top:32px">Facturation en dollars canadiens, taxes en sus ; euros indicatifs. Dossier d’immigration (mandat à part), frais gouvernementaux et débours non compris. Aucun résultat garanti. Jean-François Poughon n’est ni avocat ni consultant en immigration ; le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs.</p>
-    <p><strong>Gratuit : l’application CanImmiKit</strong> : TCF et TEF Canada avec NCLC estimé, examen de citoyenneté, valeurs québécoises, tirages Entrée express et alertes, délais d’IRCC, suivi de dossier, budget par province, salaire nécessaire, preuve de fonds, code CNP, guides et nouvelles d’IRCC. <a href="{URL["fr"]["canimmikit"]}">Télécharger CanImmiKit</a></p>
-    <p>Vous hésitez ? <a href="{URL["fr"]["quiz"]}">Faites votre bilan gratuit</a></p>
-    <p>Votre coach : <a href="{URL["fr"]["jeanfrancois"]}">découvrir Jean-François Poughon</a></p>
+    <div class="fo-bas">
+      <p>Le détail complet de chaque formule vous est remis avant tout engagement.</p>
+      <p class="fo-legal">Dollars canadiens, taxes en sus ; euros indicatifs. Non compris : dossier d’immigration (mandat à part), frais gouvernementaux et débours. Aucun résultat garanti. Jean-François Poughon n’est ni avocat ni consultant en immigration ; le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs.</p>
+      <div class="fo-kit"><p><strong>Gratuit : l’application CanImmiKit</strong></p>
+        <p>TCF et TEF Canada (NCLC estimé), citoyenneté, valeurs québécoises, tirages et alertes Entrée express, délais d’IRCC, suivi de dossier, budget par province, salaire nécessaire, preuve de fonds, code CNP, guides et nouvelles d’IRCC.</p>
+        <p><a href="{URL["fr"]["canimmikit"]}">Télécharger CanImmiKit</a></p></div>
+      <p>Vous hésitez ? <a href="{URL["fr"]["quiz"]}">Faites votre bilan gratuit</a></p>
+    </div>
   </div>
 </section>
 <section id="demande" class="rv-section">

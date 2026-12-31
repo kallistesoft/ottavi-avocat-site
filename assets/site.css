@@ -904,3 +904,12 @@ main .team p { text-align: left; hyphens: manual; }
 .fo-carte { margin-top: 28px; }
 .fo-carte h2 { text-align: center; margin-bottom: 12px; }
 .fo-carte .choose-row { background: #1A1517; }
+.fo-bas { margin-top: 16px; font-size: 14px; line-height: 1.45; }
+.fo-bas p { margin: 0 0 6px; text-align: left; }
+.fo-bas .fo-legal { font-size: 12px; opacity: .75; }
+.fo-bas .fo-kit { margin: 28px 0; padding: 14px 16px; border: 1px solid #D8B878; border-radius: 14px; }
+.jef-mini { display: flex; align-items: center; gap: 12px; margin: 16px 0; padding: 10px 14px; border: 1px solid #D8B878; border-radius: 16px; max-width: 420px; color: inherit; text-decoration: none; text-align: left; }
+.jef-mini img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
+.jef-mini span span, .jef-mini strong, .jef-mini em { display: block; line-height: 1.35; font-size: 14px; }
+.jef-mini strong { font-size: 16px; }
+.jef-mini em { color: #B8934F; font-style: normal; text-decoration: underline; }
