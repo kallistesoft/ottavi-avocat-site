@@ -995,6 +995,7 @@ QUIZ_CSP = FORM_CSP.replace("connect-src 'none'", "connect-src 'self'")
 # Review page: same as the free tool (requests to the site itself: api/relecture.php), plus the page's own inline styles.
 RELECTURE_CSP = QUIZ_CSP.replace("style-src 'self'", "style-src 'self' 'unsafe-inline'")
 RELECTURE_ASSETS = ['assets/relecture/relecture.css', 'assets/relecture/relecture.js']
+FORMULE_ASSETS = ['assets/relecture/relecture.css', 'assets/accompagnement/demande.js']
 
 
 def legal_page(page):
@@ -1467,7 +1468,7 @@ BODY['jeanfrancois'] = jeanfrancois_page
 def accompagnement_page(lang):
     """Tremplin and Tribu plans (owner, 2026-12-30). The coach gives no legal or immigration advice and does no job placement."""
     def ul(items): return '<ul class="checks">' + ''.join(f'<li>{ico("check", 16)}<span>{x}</span></li>' for x in items) + '</ul>'
-    tools = ['Masterclass « Comprendre le système financier canadien »', 'Guide des 5 premières démarches', 'Feuille de route Entrée express, si ce programme vous concerne',
+    tools = ['Masterclass « Comprendre le système financier canadien »',  'Feuille de route Entrée express, si ce programme vous concerne',
              'Modèles : CV canadien, lettre de motivation, messages aux recruteurs', 'Questions d’entrevue en français et en anglais', 'Tableau de suivi des candidatures et sites d’emploi']
     def plan(name, who, months, total, blocks, price, cad, half, shared=''):
         body = ''.join(f'<h4>{h}</h4>{ul(items)}' for h, items in blocks)
@@ -1475,8 +1476,8 @@ def accompagnement_page(lang):
         return (f'<article class="role-card"><span class="tag">Durée : {months} mois</span><h3>{name}</h3><p>{who}</p>'
                 f'<p><strong>{total} h en individuel</strong> et un suivi chaque semaine</p>{body}{note}'
                 f'<p><strong style="font-size:1.8rem">{price} €</strong> <span class="fine">({cad} $)</span><br>Deux paiements de {half} €</p>'
-                f'<p><a class="btn btn-primary" href="{URL["fr"]["quiz"]}">Faire mon bilan gratuit</a></p></article>')
-    life = ('Vie pratique', ['2 h avec le coach', 'Contacts utiles : logement, banque, assurances, impôts'])
+                f'<p><a class="btn btn-primary" href="#demande" data-formule="{name.lower()}">Cette formule m’intéresse</a></p></article>')
+    life = ('Vie pratique', ['2 h avec le coach', 'Vos repères à l’arrivée : permis de conduire, recherche de logement','Nous vous orientons et vous conseillons','Contacts utiles : courtiers immobiliers, hypothécaires et en assurance, recruteurs'])
     solo = plan('Tremplin', 'Seul, vers un emploi', 6, 8, [
         ('Immigration, avec l’avocate', ['1 h de stratégie migratoire et compte rendu écrit', '1 h de suivi']),
         ('Coaching intégration au Canada : 4 h', ['2 simulations d’entrevue, dont une en anglais', 'Plan de recherche d’emploi écrit, avec des entreprises ciblées', 'Négociation du salaire et période d’essai',
@@ -1493,7 +1494,31 @@ def accompagnement_page(lang):
     <div class="role-grid">{solo}{family}</div>
     <p class="fine" style="margin-top:32px">Facturation en dollars canadiens, taxes en sus ; euros indicatifs. Dossier d’immigration (mandat à part), frais gouvernementaux et débours non compris. Aucun résultat garanti. Jean-François Poughon n’est ni avocat ni consultant en immigration ; le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs.</p>
     <p><strong>Gratuit : l’application CanImmiKit</strong> : TCF et TEF Canada avec NCLC estimé, examen de citoyenneté, valeurs québécoises, tirages Entrée express et alertes, délais d’IRCC, suivi de dossier, budget par province, salaire nécessaire, preuve de fonds, code CNP, guides et nouvelles d’IRCC. <a href="{URL["fr"]["canimmikit"]}">Télécharger CanImmiKit</a></p>
-    <p><a href="{URL["fr"]["contact"]}">Nous contacter</a></p>
+    <p>Vous hésitez ? <a href="{URL["fr"]["quiz"]}">Faites votre bilan gratuit</a></p>
+  </div>
+</section>
+<section id="demande" class="rv-section">
+  <div class="wrap rv-wrap">
+    <div class="rv-card">
+      <h2>Cette formule m’intéresse</h2>
+      <p class="rv-lead" id="rv-lead">Laissez-nous vos coordonnées, nous vous recontactons.</p>
+      <div class="rv-ok" id="rv-done" tabindex="-1" hidden role="status"><h3>Demande bien reçue.</h3><p>Nous vous recontactons rapidement. Un courriel de confirmation vient de vous être envoyé.</p></div>
+      <form id="rv-form" data-api="/api/formule.php" novalidate>
+        <div class="rv-grid">
+          <div class="rv-field"><label for="rv-name">Prénom</label><input id="rv-name" name="name" type="text" autocomplete="given-name" maxlength="60" required></div>
+          <div class="rv-field"><label for="rv-email">Courriel</label><input id="rv-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+          <div class="rv-field"><label for="rv-phone">Téléphone (facultatif)</label><input id="rv-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></div>
+          <div class="rv-field"><label for="rv-plan">Formule</label><select id="rv-plan" name="plan"><option value="nsp">Pas encore décidé</option><option value="tremplin">Tremplin</option><option value="tribu">Tribu</option></select></div>
+          <div class="rv-field wide"><label for="rv-msg">Un mot sur votre projet (facultatif)</label><textarea id="rv-msg" name="message" maxlength="600"></textarea></div>
+          <div class="rv-hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <label class="rv-consent"><input type="checkbox" name="consent"><span>J’accepte qu’Ottavi Law Firm utilise ces renseignements pour me recontacter au sujet de ses formules.</span></label>
+        <p class="rv-err" id="rv-err" role="alert" hidden></p>
+        <div class="btn-row rv-actions"><button class="btn btn-primary btn-lg" id="rv-send" type="submit">Envoyer ma demande</button></div>
+        <p class="rv-fine">Ces renseignements ne sont pas conservés sur le site : ils nous sont envoyés par courriel. Vous préférez écrire ? <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      </form>
+      <noscript><p class="rv-fine">Ce formulaire a besoin de JavaScript. Écrivez-nous à <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></noscript>
+    </div>
   </div>
 </section>"""
 
@@ -1748,10 +1773,10 @@ def render(lang, page):
                  + '<meta name="referrer" content="no-referrer">\n')
         assets = ''.join(f'\n<link rel="stylesheet" href="/{a}?v={asset_version(a)}">' if a.endswith('.css')
                          else f'\n<script src="/{a}?v={asset_version(a)}" defer></script>' for a in PAGE_ASSETS[page])
-    elif page == 'relecture':
+    elif page in ('relecture', 'accompagnement'):
         extra = (f'<meta http-equiv="Content-Security-Policy" content="{RELECTURE_CSP}">\n<meta name="referrer" content="no-referrer">\n')
         assets = ''.join(f'\n<link rel="stylesheet" href="/{a}?v={asset_version(a)}">' if a.endswith('.css')
-                         else f'\n<script src="/{a}?v={asset_version(a)}" defer></script>' for a in RELECTURE_ASSETS)
+                         else f'\n<script src="/{a}?v={asset_version(a)}" defer></script>' for a in (RELECTURE_ASSETS if page == 'relecture' else FORMULE_ASSETS))
     title = t['titles'][page] if page == 'home' else f'{t["titles"][page]} — Ottavi Law Firm'
     alts = '' if page in HIDDEN_PAGES else '\n'.join(f'<link rel="alternate" hreflang="{code}" href="{SITE}{URL[code][page]}">' for code in (('fr',) if page in FR_ONLY else ('fr', 'en')))
     other = 'en' if lang == 'fr' else 'fr'
