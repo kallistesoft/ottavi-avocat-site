@@ -129,7 +129,7 @@ def footer(lang, page=''):
             else f'<a class="btn btn-primary" href="{COACHING_BOOKING}" rel="noopener">Réserver</a>' if page == 'coaching'
             else f'<a class="btn btn-primary" href="{u["quiz"]}">{t["mobileAudit"]}</a>')
     second = (f'<a class="btn btn-ghost" href="{u["quiz"]}">{t["mobileAudit"]}</a>' if page in ('ebookEmploi', 'masterclass', 'coaching')
-              else f'<a class="btn btn-ghost" href="{DISCOVERY}" rel="noopener">{"Rencontre 15 min" if lang == "fr" else "15-min call"}</a>')
+              else f'<a class="btn btn-ghost" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>')
     if page == 'auditWorker':  # hidden page for people who still have the link: it keeps selling the audit
         book = f'<a class="btn btn-primary" href="{AUDIT}" rel="noopener">{t["auditCta"]}</a>'
         second = f'<a class="btn btn-ghost" href="{CALENDLY}" rel="noopener">{t["mobileBook"]}</a>'
@@ -339,8 +339,8 @@ def parcours(lang):
                button(u['quiz'], 'Commencer le questionnaire' if fr else 'Start the quiz'))
     two = step('etape-2', 'tint', 'Étape 2' if fr else 'Step 2',
                'Rencontre gratuite de 15 minutes' if fr else 'Free 15-minute call',
-               'Un premier point sur votre situation, pour vous orienter vers ce qui vous convient. Sans conseil juridique.' if fr else 'A first look at your situation, to point you to what suits you. No legal advice.',
-               button(DISCOVERY, 'Réserver mes 15 minutes' if fr else 'Book my 15 minutes'))
+               'Une fois le questionnaire rempli, vous recevez le lien pour la réserver. Un premier point sur votre situation, sans conseil juridique.' if fr else 'Once you have done the quiz, you get the link to book it. A first look at your situation, no legal advice.',
+               '')
     carte = [row('Choisir ma stratégie d\'immigration' if fr else 'Choose my immigration strategy', CALENDLY,
                  'Consultation 1&nbsp;h avec Me Poughon' if fr else '1-hour consultation', price_of['consult']),
              row('Poser une question précise' if fr else 'Ask a specific question', CALENDLY_FLASH,
@@ -400,8 +400,7 @@ def home(lang):
       <h1>{t["heroTitle"]}</h1>
       <p class="lead">{t["tagline"]}</p>
       <nav class="hero-pills" aria-label="{t["heroPrimary"]}">
-        <a class="pill pill-main" href="{u["quiz"]}">{"1. Questionnaire" if lang == "fr" else "1. Quiz"}</a>
-        <a class="pill pill-tool" href="{DISCOVERY}" rel="noopener">{"2. Rencontre 15 min" if lang == "fr" else "2. 15-min call"}</a>
+        <a class="pill pill-main" href="{u["quiz"]}">{"Commencer le questionnaire" if lang == "fr" else "Start the quiz"}</a>
       </nav>
     </div>
     <figure class="hero-photo">
