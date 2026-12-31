@@ -68,9 +68,13 @@ BRAND = ('<span class="brand-rule" aria-hidden="true"></span>'
 FORM_PAGES = ('form', 'formRP', 'formHV', 'formIEC')
 
 
+# Paid PDF guides are no longer offered (owner, 2026-12-31): their pages stay for old links, unlinked and unindexed.
+UNLISTED = ('guidesPdf', 'ebookEmploi')
+
+
 def nav_keys(lang):
     """Menu entries: the French site also has an "Emploi" tab (the job-search guide page, French only)."""
-    keys = list(PAGES)
+    keys = [k for k in PAGES if k not in UNLISTED]
     if lang == 'fr':
         keys.insert(keys.index('ressources') + 1, 'actualites')
     return keys
@@ -249,24 +253,6 @@ def resource_cards(lang, heading='h3'):
     install_href = INSTALL_GUIDE or URL[lang]['contact']
     return f'''<div class="res-grid">
       <article class="res-card">
-        <div class="res-thumb guide quiz" aria-hidden="true"><span>{t["quizThumb"]}</span><small>{t["quizThumbSub"]}</small></div>
-        <div class="res-body">
-          <span class="free-badge">{t["freeBadge"]}</span>
-          <{heading}>{t["quizCard"]}</{heading}>
-          <ul class="checks">{li(t["quizPoints"], "checks")}</ul>
-          <a class="link-arrow" href="{URL[lang]["quiz"]}">{t["quizCta"]}{ico("arrow", 18)}</a>
-        </div>
-      </article>
-      <article class="res-card">
-        <div class="res-thumb guide" aria-hidden="true"><span>Immigrer au Canada</span><small>Édition 2026-2027</small></div>
-        <div class="res-body">
-          <span class="tag">{t["guidePrice"]}</span>
-          <{heading}>{t["guide"]}</{heading}>
-          <ul class="checks">{li(t["guidePoints"], "checks")}</ul>
-          <a class="link-arrow" href="{GUIDE_IMMIGRER}" rel="noopener">{t["guideCta"]}{ico("arrow", 18)}</a>
-        </div>
-      </article>
-      <article class="res-card">
         <div class="res-thumb cv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="res-body">
           <span class="tag">{t["free"]}</span>
@@ -424,23 +410,6 @@ def home(lang):
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap ebook-promo">
-    <img class="ebook-cover" src="/assets/ebook-alberta.jpg" alt="{t["ebookCover"]}" width="600" height="848" loading="lazy">
-    <div>
-      <span class="eyebrow">{t["ebookEyebrow"]} · {t["ebookSub"]}</span>
-      <h2>{t["ebook"]}</h2>
-      <p class="lead">{t["ebookBlurb"]}</p>
-      {price(t["ebookPrice"], "CAD")}
-      <div class="btn-row">
-        <a class="btn btn-primary" href="{EBOOK}" rel="noopener">{t["ebookCta"]}</a>
-        <a class="btn btn-text" href="{u["guidesPdf"]}#alberta">{t["ebookMore"]}{ico("arrow", 18)}</a>
-      </div>
-      <p class="fine">{t["notAlberta"]}</p>
-    </div>
-  </div>
-</section>
-
 <section class="section tint">
   <div class="wrap">
     {section_head(t["resEyebrow"], t["resTitle"], t["resLead"])}
@@ -466,7 +435,7 @@ def home(lang):
         return page
     # French: the three steps, the firm and the newsletter.
     hero = page[:page.index('<section class="section choose-section" id="etape-1">')]
-    about = page[page.index('<section class="section dark">'):page.index('<section class="section">\n  <div class="wrap ebook-promo">')]
+    about = page[page.index('<section class="section dark">'):page.index('<section class="section tint">', page.index('<section class="section dark">'))]
     about = about.replace('<p>{}</p>'.format(t['bio'][0]), '<p>{}</p>\n      <p>Arrivée de France en 2020 avec son mari et leur enfant, Me Poughon connaît de l\'intérieur les questions que pose un tel projet. Quelle stratégie migratoire adopter ? Elle y répond en tant qu\'avocate. Dans quelle province s\'installer, par quelles premières démarches commencer ? Avec Jean-François, elle partage leur vécu et leurs astuces d\'installation.</p>'.format(t['bio'][0]))
     news = page[page.index('<section id="newsletter"'):]
     return hero + parcours(lang) + '\n\n' + about + news
@@ -507,7 +476,7 @@ def services(lang):
         return ''.join(f'<li><span class="n">{i}</span><span>{s}</span></li>' for i, s in enumerate(items, 1))
 
     chips = [('consultations', t['consult']), ('flash', t['flash']),
-             ('mandat', t['mandate']), ('alberta', 'Guides PDF' if lang == 'fr' else 'PDF guides')]
+             ('mandat', t['mandate'])]
     chip_html = ''.join(f'<a href="#{a}">{label}</a>' for a, label in chips)
 
     def offer_block(anchor, title, body, price_html, btn_href, btn_label, extra='', side_extra='', tint=False, dark=False, after_btn=''):
@@ -558,14 +527,6 @@ def services(lang):
 {relecture_block}
 
 <section class="section fees"><div class="wrap"><p class="fine">{t["feesShort"]} <a href="{URL[lang]["cgv"]}">{t["feesLink"]}</a></p></div></section>
-
-<section id="alberta" class="section tint">
-  <div class="wrap">
-    <h2>{"Guides PDF" if lang == "fr" else "PDF guides"}</h2>
-    <p class="lead">{t["servicesGuides"]}</p>
-    <a class="btn btn-primary" href="{u["guidesPdf"]}">{t["servicesGuidesCta"]}</a>
-  </div>
-</section>
 
 {final_cta(lang)}'''
 
@@ -704,25 +665,6 @@ def ressources(lang):
   </div>
 </section>
 
-<section id="quel-programme" class="section tool-section">
-  <div class="wrap res-info tool-info">
-    <div class="tool-mock" aria-hidden="true">
-      <div class="tool-bar"><i></i><i></i><i></i><span>{t["toolMockBar"]}</span></div>
-      <div class="tool-progress"><b></b></div>
-      <p class="tool-q">{t["toolMockQ"]}</p>
-      <ul class="tool-opts"><li>{t["toolMockO1"]}</li><li>{t["toolMockO2"]}</li><li>{t["toolMockO3"]}</li></ul>
-      <div class="tool-result">{t["toolMockRes"]}</div>
-    </div>
-    <div class="tool-text">
-      <span class="tool-kind">{t["toolKind"]}</span>
-      <span class="free-badge">{t["freeBadge"]}</span>
-      <h2>{t["quizCard"]}</h2>
-      <ul class="checks">{li(t["quizPoints"], "checks")}</ul>
-      <a class="btn btn-primary btn-lg tool-cta" href="{URL[lang]["quiz"]}"><span class="tool-cta-label">{t["quizCta"]}{ico("arrow", 20)}</span><small>{t["toolCtaSub"]}</small></a>
-    </div>
-  </div>
-</section>
-
 <section id="appli" class="section tint">
   <div class="wrap res-info">
     <div class="res-thumb guide install lg" aria-hidden="true"><span>CanImmiKit</span><small>{t["appThumb"]}</small></div>
@@ -739,13 +681,6 @@ def ressources(lang):
   <div class="wrap legal guide-body">
     <h2>{GUIDE_TXT[lang]["more"] if False else ("Guides pratiques" if lang == "fr" else "Practical guides")}</h2>
     <ul class="guide-sources">{''.join(f'<li><a href="{URL[lang][g["key"]]}">{g[lang]["title"]}</a></li>' for g in G.GUIDES)}</ul>
-  </div>
-</section>
-
-<section class="section tint">
-  <div class="wrap">
-    <p class="lead">{t["resToGuides"]}</p>
-    <a class="btn btn-primary" href="{URL[lang]["guidesPdf"]}">{t["resToGuidesCta"]}</a>
   </div>
 </section>
 
@@ -1761,7 +1696,7 @@ def render(lang, page):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{t["descs"][page]}">
-{'' if hidden else '<meta name="robots" content="' + ('noindex, nofollow' if page == 'auditWorker' else 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1') + '">' + chr(10)}<link rel="canonical" href="{SITE}{URL[lang][page]}">
+{'' if hidden else '<meta name="robots" content="' + ('noindex, nofollow' if page == 'auditWorker' or page in UNLISTED else 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1') + '">' + chr(10)}<link rel="canonical" href="{SITE}{URL[lang][page]}">
 <meta name="theme-color" content="#FAF7F2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ottavi Law Firm">
@@ -1817,7 +1752,7 @@ def sitemap():
     entries = ''
     for lang in ('fr', 'en'):
         for page in PAGES + OFFER_PAGES + TOOL_PAGES + LEGAL_PAGES:
-            if page == 'auditWorker':
+            if page == 'auditWorker' or page in UNLISTED:
                 continue
             if lang != 'fr' and page in FR_ONLY:
                 continue

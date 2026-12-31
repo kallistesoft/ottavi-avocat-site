@@ -191,7 +191,7 @@ T['fr'].update(
     finalLead="Réservez un rendez-vous avec Me Poughon ou écrivez-nous : nous vous répondons rapidement.",
     servicesLead="De la première vérification à la prise en charge complète : choisissez le niveau d'accompagnement dont vous avez besoin.",
     guidesPdfTitle='Guides PDF pour préparer votre projet', guidesPdfLead='Des guides pratiques écrits par une avocate en immigration. Paiement sécurisé, PDF téléchargé juste après l’achat.',
-    guidesPdfFree='Vous cherchez du gratuit ? Retrouvez le modèle de CV, l’outil « Quel programme » et les guides pratiques dans les',
+    guidesPdfFree='Vous cherchez du gratuit ? Retrouvez le modèle de CV et les guides pratiques dans les',
     guidesPdfFreeLink='ressources gratuites', guidesPdfFreeEnd='.',
     jobBlurb="Un guide pratique pour préparer votre recherche d’emploi au Canada depuis l’Europe : autorisation de travail, code CNP, CV et LinkedIn canadiens, entrevue.",
     jobPrice='29 $ CAD jusqu’au 31 décembre 2026, puis 39 $ CAD', jobCta='Découvrir le guide',
@@ -424,15 +424,15 @@ T['en'].update(
 TOOL_PAGES = ['quiz']
 URL['fr']['quiz'] = '/quel-programme/'
 URL['en']['quiz'] = '/en/which-program/'
-T['fr']['titles']['quiz'] = "Quel programme d'immigration pour vous ?"
+T['fr']['titles']['quiz'] = "Questionnaire gratuit d'immigration au Canada"
 T['fr']['descs']['quiz'] = ("Questionnaire gratuit d'immigration au Canada (Entrée express, Mobilité francophone, PVT…), "
                             "suivi d'une rencontre gratuite de 15 minutes.")
-T['en']['titles']['quiz'] = 'Which immigration program could fit you?'
+T['en']['titles']['quiz'] = 'Free Canadian immigration quiz'
 T['en']['descs']['quiz'] = ('Free Canadian immigration quiz (Express Entry, Francophone Mobility, working holiday…), '
                             'followed by a free 15-minute call.')
 T['fr'].update(
-    quizEyebrow='Outil gratuit', quizCrumb='Quel programme ?',
-    quizTitle="Quel programme d'immigration pour vous&nbsp;?",
+    quizEyebrow='Questionnaire gratuit', quizCrumb='Questionnaire',
+    quizTitle="Votre questionnaire d'immigration",
     quizLead="Répondez à quelques questions courtes. Nous verrons ensemble les parcours possibles lors d\'une rencontre gratuite de 15 minutes.",
     quizNoscript="Cet outil a besoin de JavaScript. Activez-le dans votre navigateur, ou réservez une consultation.",
     quizCard="Quel programme d'immigration pour vous&nbsp;?", quizThumb='Quel programme ?', quizThumbSub='Outil gratuit',
@@ -442,8 +442,8 @@ T['fr'].update(
     freeBadge='100&nbsp;% gratuit',  # big badge on the tool page, its cards and the teaser (owner: « le gratuit doit être en gros »)
 )
 T['en'].update(
-    quizEyebrow='Free tool', quizCrumb='Which program?',
-    quizTitle='Which immigration program could fit you?',
+    quizEyebrow='Free quiz', quizCrumb='Quiz',
+    quizTitle='Your immigration quiz',
     quizLead='Answer a few short questions. We will go over your possible pathways together during a free 15-minute call.',
     quizNoscript='This tool needs JavaScript. Turn it on in your browser, or book a consultation.',
     quizCard='Which immigration program could fit you?', quizThumb='Which program?', quizThumbSub='Free tool',
