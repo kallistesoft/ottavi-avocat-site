@@ -564,24 +564,19 @@ return json_decode(<<<'QPDATA'
    },
    "options": [
     {
-     "v": 0,
-     "fr": "Aucun",
-     "en": "None"
-    },
-    {
-     "v": 1,
-     "fr": "Notions",
-     "en": "Basic"
-    },
-    {
-     "v": 2,
-     "fr": "Intermédiaire",
-     "en": "Intermediate"
+     "v": 4,
+     "fr": "Langue maternelle",
+     "en": "Native language"
     },
     {
      "v": 3,
      "fr": "Avancé",
      "en": "Advanced"
+    },
+    {
+     "v": 1,
+     "fr": "Débutant",
+     "en": "Beginner"
     }
    ]
   },
@@ -594,24 +589,19 @@ return json_decode(<<<'QPDATA'
    },
    "options": [
     {
-     "v": 0,
-     "fr": "Aucun",
-     "en": "None"
-    },
-    {
-     "v": 1,
-     "fr": "Notions",
-     "en": "Basic"
-    },
-    {
-     "v": 2,
-     "fr": "Intermédiaire",
-     "en": "Intermediate"
+     "v": 4,
+     "fr": "Langue maternelle",
+     "en": "Native language"
     },
     {
      "v": 3,
      "fr": "Avancé",
      "en": "Advanced"
+    },
+    {
+     "v": 1,
+     "fr": "Débutant",
+     "en": "Beginner"
     }
    ]
   },
@@ -852,106 +842,6 @@ return json_decode(<<<'QPDATA'
      "v": "47",
      "fr": "47 ans ou plus",
      "en": "47 or older"
-    }
-   ]
-  },
-  {
-   "id": "frNclc",
-   "type": "select",
-   "short": {
-    "fr": "NCLC français",
-    "en": "French NCLC"
-   },
-   "options": [
-    {
-     "v": "0",
-     "fr": "Moins de 4",
-     "en": "Below 4"
-    },
-    {
-     "v": "4",
-     "fr": "4",
-     "en": "4"
-    },
-    {
-     "v": "5",
-     "fr": "5",
-     "en": "5"
-    },
-    {
-     "v": "6",
-     "fr": "6",
-     "en": "6"
-    },
-    {
-     "v": "7",
-     "fr": "7",
-     "en": "7"
-    },
-    {
-     "v": "8",
-     "fr": "8",
-     "en": "8"
-    },
-    {
-     "v": "9",
-     "fr": "9",
-     "en": "9"
-    },
-    {
-     "v": "10",
-     "fr": "10 ou plus",
-     "en": "10 or higher"
-    }
-   ]
-  },
-  {
-   "id": "enClb",
-   "type": "select",
-   "short": {
-    "fr": "CLB anglais",
-    "en": "English CLB"
-   },
-   "options": [
-    {
-     "v": "0",
-     "fr": "Moins de 4",
-     "en": "Below 4"
-    },
-    {
-     "v": "4",
-     "fr": "4",
-     "en": "4"
-    },
-    {
-     "v": "5",
-     "fr": "5",
-     "en": "5"
-    },
-    {
-     "v": "6",
-     "fr": "6",
-     "en": "6"
-    },
-    {
-     "v": "7",
-     "fr": "7",
-     "en": "7"
-    },
-    {
-     "v": "8",
-     "fr": "8",
-     "en": "8"
-    },
-    {
-     "v": "9",
-     "fr": "9",
-     "en": "9"
-    },
-    {
-     "v": "10",
-     "fr": "10 ou plus",
-     "en": "10 or higher"
     }
    ]
   },
@@ -1199,29 +1089,19 @@ return json_decode(<<<'QPDATA'
    },
    "options": [
     {
-     "v": "0",
-     "fr": "Moins de 4 ou aucun",
-     "en": "Below 4 or none"
-    },
-    {
-     "v": "4",
-     "fr": "4",
-     "en": "4"
-    },
-    {
-     "v": "5",
-     "fr": "5 ou 6",
-     "en": "5 or 6"
+     "v": "9",
+     "fr": "Langue maternelle",
+     "en": "Native language"
     },
     {
      "v": "7",
-     "fr": "7 ou 8",
-     "en": "7 or 8"
+     "fr": "Avancé",
+     "en": "Advanced"
     },
     {
-     "v": "9",
-     "fr": "9 ou plus",
-     "en": "9 or higher"
+     "v": "0",
+     "fr": "Débutant",
+     "en": "Beginner"
     }
    ]
   },

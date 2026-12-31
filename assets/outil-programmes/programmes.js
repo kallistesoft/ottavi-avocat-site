@@ -179,10 +179,9 @@
   function notPR(p) { return !isPR(p); }
 
   var LEVELS = [
-    { v: 0, fr: 'Aucun', en: 'None' },
-    { v: 1, fr: 'Notions', en: 'Basic' },
-    { v: 2, fr: 'Intermédiaire', en: 'Intermediate' },
-    { v: 3, fr: 'Avancé', en: 'Advanced' }
+    { v: 4, fr: 'Langue maternelle', en: 'Native language' },
+    { v: 3, fr: 'Avancé', en: 'Advanced' },
+    { v: 1, fr: 'Débutant', en: 'Beginner' }
   ];
 
   var steps = [
@@ -285,8 +284,8 @@
     },
     {
       id: 'languages', title: { fr: 'Vos langues', en: 'Your languages' }, show: notPR,
-      intro: { fr: "Repères : notions ≈ NCLC/CLB 1 à 4 · intermédiaire ≈ NCLC/CLB 5 et 6 · avancé ≈ NCLC/CLB 7 et plus. Seuls les tests reconnus donnent un niveau officiel : TEF Canada ou TCF Canada pour le français ; IELTS General Training, CELPIP ou PTE Core pour l'anglais.",
-               en: 'As a guide: basic ≈ CLB/NCLC 1 to 4 · intermediate ≈ CLB/NCLC 5 and 6 · advanced ≈ CLB/NCLC 7 and up. Only approved tests give an official level: TEF Canada or TCF Canada for French; IELTS General Training, CELPIP or PTE Core for English.' },
+      intro: { fr: "Seuls les tests reconnus donnent un niveau officiel, même pour une langue maternelle : TEF Canada ou TCF Canada pour le français ; IELTS General Training, CELPIP ou PTE Core pour l'anglais.",
+               en: 'Only approved tests give an official level, even for a native language: TEF Canada or TCF Canada for French; IELTS General Training, CELPIP or PTE Core for English.' },
       questions: [
         { id: 'fr', type: 'levels', short: { fr: 'Français', en: 'French' }, label: { fr: 'Votre niveau de français', en: 'Your level of French' }, options: LEVELS },
         { id: 'en', type: 'levels', short: { fr: 'Anglais', en: 'English' }, label: { fr: "Votre niveau d'anglais", en: 'Your level of English' }, options: LEVELS },
@@ -315,12 +314,6 @@
       questions: [
         { id: 'ageExact', type: 'select', short: { fr: "Âge exact", en: "Exact age" }, label: { fr: "Quel est votre âge exact ?", en: "What is your exact age?" },
           options: [{ v: "17", fr: "17 ans ou moins", en: "17 or younger" }, { v: "18", fr: "18 ans", en: "18" }, { v: "19", fr: "19 ans", en: "19" }, { v: "20", fr: "20 ans", en: "20" }, { v: "21", fr: "21 ans", en: "21" }, { v: "22", fr: "22 ans", en: "22" }, { v: "23", fr: "23 ans", en: "23" }, { v: "24", fr: "24 ans", en: "24" }, { v: "25", fr: "25 ans", en: "25" }, { v: "26", fr: "26 ans", en: "26" }, { v: "27", fr: "27 ans", en: "27" }, { v: "28", fr: "28 ans", en: "28" }, { v: "29", fr: "29 ans", en: "29" }, { v: "30", fr: "30 ans", en: "30" }, { v: "31", fr: "31 ans", en: "31" }, { v: "32", fr: "32 ans", en: "32" }, { v: "33", fr: "33 ans", en: "33" }, { v: "34", fr: "34 ans", en: "34" }, { v: "35", fr: "35 ans", en: "35" }, { v: "36", fr: "36 ans", en: "36" }, { v: "37", fr: "37 ans", en: "37" }, { v: "38", fr: "38 ans", en: "38" }, { v: "39", fr: "39 ans", en: "39" }, { v: "40", fr: "40 ans", en: "40" }, { v: "41", fr: "41 ans", en: "41" }, { v: "42", fr: "42 ans", en: "42" }, { v: "43", fr: "43 ans", en: "43" }, { v: "44", fr: "44 ans", en: "44" }, { v: "45", fr: "45 ans", en: "45" }, { v: "46", fr: "46 ans", en: "46" }, { v: "47", fr: "47 ans ou plus", en: "47 or older" }] },
-        { id: 'frNclc', type: 'select', show: function (p) { return (p.fr || 0) >= 1; }, short: { fr: "NCLC français", en: "French NCLC" }, label: { fr: "Votre niveau NCLC en français", en: "Your French NCLC level" },
-          hint: { fr: "La plus basse de vos quatre notes (écouter, parler, lire, écrire). Une estimation suffit.", en: "Your lowest of the four scores (listening, speaking, reading, writing). An estimate is fine." },
-          options: [{ v: "0", fr: "Moins de 4", en: "Below 4" }, { v: "4", fr: "4", en: "4" }, { v: "5", fr: "5", en: "5" }, { v: "6", fr: "6", en: "6" }, { v: "7", fr: "7", en: "7" }, { v: "8", fr: "8", en: "8" }, { v: "9", fr: "9", en: "9" }, { v: "10", fr: "10 ou plus", en: "10 or higher" }] },
-        { id: 'enClb', type: 'select', show: function (p) { return (p.en || 0) >= 1; }, short: { fr: "CLB anglais", en: "English CLB" }, label: { fr: "Votre niveau CLB en anglais", en: "Your English CLB level" },
-          hint: { fr: "La plus basse de vos quatre notes (écouter, parler, lire, écrire). Une estimation suffit.", en: "Your lowest of the four scores (listening, speaking, reading, writing). An estimate is fine." },
-          options: [{ v: "0", fr: "Moins de 4", en: "Below 4" }, { v: "4", fr: "4", en: "4" }, { v: "5", fr: "5", en: "5" }, { v: "6", fr: "6", en: "6" }, { v: "7", fr: "7", en: "7" }, { v: "8", fr: "8", en: "8" }, { v: "9", fr: "9", en: "9" }, { v: "10", fr: "10 ou plus", en: "10 or higher" }] },
         { id: 'expCan', type: 'select', show: function (p) { return p.exp && p.exp !== 'none' && p.expWhere !== 'abroad'; }, short: { fr: "Travail au Canada", en: "Work in Canada" }, label: { fr: "Combien d'années de travail à temps plein au Canada ?", en: "How many years of full-time work in Canada?" },
           options: [{ v: "0", fr: "Moins d'un an", en: "Less than 1 year" }, { v: "1", fr: "1 an", en: "1 year" }, { v: "2", fr: "2 ans", en: "2 years" }, { v: "3", fr: "3 ans", en: "3 years" }, { v: "4", fr: "4 ans", en: "4 years" }, { v: "5", fr: "5 ans ou plus", en: "5 years or more" }] },
         { id: 'expFor', type: 'select', show: function (p) { return p.exp && p.exp !== 'none' && p.expWhere !== 'canada'; }, short: { fr: "Travail hors Canada", en: "Work abroad" }, label: { fr: "Combien d'années de travail à temps plein hors du Canada ?", en: "How many years of full-time work outside Canada?" },
@@ -338,7 +331,7 @@
         { id: 'spouseEdu', type: 'select', show: function (p) { return p.spouseComing === 'yes'; }, short: { fr: "Diplôme du conjoint", en: "Spouse's credential" }, label: { fr: "Diplôme le plus élevé de votre conjoint(e)", en: "Your spouse's highest credential" },
           options: [{ v: "secondary", fr: "Secondaire ou moins", en: "High school or less" }, { v: "trade", fr: "Formation professionnelle", en: "Vocational training" }, { v: "college", fr: "1 à 2 ans après le secondaire", en: "1 to 2 years post-secondary" }, { v: "bachelor", fr: "3 ans et plus", en: "3 years or more" }, { v: "master", fr: "Master ou maîtrise", en: "Master's" }, { v: "phd", fr: "Doctorat", en: "PhD" }] },
         { id: 'spouseLang', type: 'select', show: function (p) { return p.spouseComing === 'yes'; }, short: { fr: "Langue du conjoint", en: "Spouse's language" }, label: { fr: "Meilleur niveau de langue de votre conjoint(e) (français ou anglais)", en: "Your spouse's best language level (French or English)" },
-          options: [{ v: "0", fr: "Moins de 4 ou aucun", en: "Below 4 or none" }, { v: "4", fr: "4", en: "4" }, { v: "5", fr: "5 ou 6", en: "5 or 6" }, { v: "7", fr: "7 ou 8", en: "7 or 8" }, { v: "9", fr: "9 ou plus", en: "9 or higher" }] },
+          options: [{ v: "9", fr: "Langue maternelle", en: "Native language" }, { v: "7", fr: "Avancé", en: "Advanced" }, { v: "0", fr: "Débutant", en: "Beginner" }] },
         { id: 'spouseExp', type: 'select', show: function (p) { return p.spouseComing === 'yes'; }, short: { fr: "Travail du conjoint au Canada", en: "Spouse's Canadian work" }, label: { fr: "Années de travail au Canada de votre conjoint(e)", en: "Your spouse's years of work in Canada" },
           options: [{ v: "0", fr: "Moins d'un an", en: "Less than 1 year" }, { v: "1", fr: "1 an", en: "1 year" }, { v: "2", fr: "2 ans", en: "2 years" }, { v: "3", fr: "3 ans", en: "3 years" }, { v: "4", fr: "4 ans", en: "4 years" }, { v: "5", fr: "5 ans ou plus", en: "5 years or more" }] },
         { id: 'spouseStudy', type: 'radio', show: function (p) { return p.spouseComing === 'yes'; }, short: { fr: "Études du conjoint au Canada", en: "Spouse's Canadian study" }, label: { fr: "Votre conjoint(e) a-t-il (elle) étudié au moins 2 ans au Canada ?", en: "Has your spouse studied at least 2 years in Canada?" },
@@ -417,12 +410,12 @@
         if (isPR(p) || !adult(p) || p.province === 'qc' || !expAtLeast1(p) || p.expType === 'other') return null;
         var r = { score: 35, why: ['skilled'], notes: [] };
         r.score += p.exp === '3+' ? 15 : 10;
-        if (lang(p) === 3) { r.score += 15; r.why.push('langOK'); } else if (lang(p) === 2) r.notes.push('langUp'); else { r.score -= 15; r.notes.push('langUp'); }
+        if (lang(p) >= 3) { r.score += 15; r.why.push('langOK'); } else if (lang(p) === 2) r.notes.push('langUp'); else { r.score -= 15; r.notes.push('langUp'); }
         r.score += { secondary: -5, bachelor: 5, master: 8, phd: 8 }[p.edu] || 0;
         r.score += ageScore(p, 10, 6, 0, -12);
         if (p.age === '45+') r.notes.push('age45');
         r.score += goalScore(p, { pr: 10, work: 3, study: -5, family: -5, business: -10 });
-        if (p.fr === 3) r.notes.push('frBonus');
+        if (p.fr >= 3) r.notes.push('frBonus');
         if (has(p.ties, 'sibling')) r.notes.push('sibling');
         if (p.funds === 'lt10' && p.offer !== 'yes' && p.where === 'out') r.notes.push('funds');
         return r;
@@ -450,7 +443,7 @@
         if (isPR(p) || !adult(p) || p.province === 'qc') return null;
         var r = { score: 0, why: [], notes: [] };
         if (expInCanada(p) && expAtLeast1(p) && p.expType !== 'other') {
-          r.score = 50 + (lang(p) >= 2 ? 15 : 0) + (lang(p) === 3 ? 10 : 0);
+          r.score = 50 + (lang(p) >= 2 ? 15 : 0) + (lang(p) >= 3 ? 10 : 0);
           r.why.push('canExp');
         } else if (expInCanada(p) && p.exp === 'lt1' && p.expType !== 'other') {
           r.score = 22; r.why.push('canExpSoon');
@@ -458,7 +451,7 @@
           r.score = 18; r.why.push('studentLater');
         } else return null;
         r.score += goalScore(p, { pr: 15, work: 3 });
-        if (p.fr === 3) r.notes.push('frBonus');
+        if (p.fr >= 3) r.notes.push('frBonus');
         return r;
       }
     },
@@ -544,7 +537,7 @@
         var r = { score: p.province === 'qc' ? 40 : 15, why: [], notes: [] };
         if (p.province === 'qc' && p.where === 'in' && (p.status === 'student' || p.status === 'worker')) r.why.push('stay');
         else r.why.push(p.province === 'qc' ? 'choice' : 'open');
-        if (p.fr === 3) { r.score += 20; r.why.push('frOK'); } else if (p.fr === 2) { r.score += 8; r.notes.push('frUp'); } else { r.score -= 15; r.notes.push('frUp'); }
+        if (p.fr >= 3) { r.score += 20; r.why.push('frOK'); } else if (p.fr === 2) { r.score += 8; r.notes.push('frUp'); } else { r.score -= 15; r.notes.push('frUp'); }
         if (expAtLeast1(p)) r.score += 5;
         if (p.edu && p.edu !== 'secondary') r.score += 5;
         r.score += goalScore(p, { pr: 10, work: 3 });
@@ -571,7 +564,7 @@
       },
       match: function (p) {
         if (isPR(p) || !adult(p) || p.province === 'qc' || (p.fr || 0) < 2) return null;
-        var r = { score: 25 + (p.fr === 3 ? 10 : 5), why: ['fr'], notes: [] };
+        var r = { score: 25 + (p.fr >= 3 ? 10 : 5), why: ['fr'], notes: [] };
         if (p.offer === 'yes') { r.score += 25; r.why.push('offer'); } else r.notes.push('needOffer');
         r.score += goalScore(p, { work: 10, pr: 5 });
         if (p.goal === 'pr') r.notes.push('stepping');
@@ -829,7 +822,7 @@
     { id: 'test', when: function (p) { return notPR(p) && p.tests === 'no'; },
       fr: "Passer un test de langue reconnu (TEF Canada ou TCF Canada en français ; IELTS General Training, CELPIP ou PTE Core en anglais) : la plupart des programmes demandent des résultats de moins de 2 ans.",
       en: 'Take an approved language test (TEF Canada or TCF Canada for French; IELTS General Training, CELPIP or PTE Core for English): most programs require results less than 2 years old.' },
-    { id: 'frAsset', when: function (p) { return notPR(p) && p.fr === 3 && outsideQC(p); },
+    { id: 'frAsset', when: function (p) { return notPR(p) && p.fr >= 3 && outsideQC(p); },
       fr: "Faire valoir votre français : à NCLC 7 ou plus, il peut donner des points supplémentaires dans Entrée express et l'accès aux invitations ciblées sur la connaissance du français.",
       en: 'Make the most of your French: at NCLC 7 or higher, it can add Express Entry points and give access to invitation rounds for French-language proficiency.' },
     { id: 'fr7', when: function (p) { return notPR(p) && p.fr === 2; },
@@ -841,7 +834,7 @@
     { id: 'clb7', when: function (p) { return notPR(p) && lang(p) <= 2; },
       fr: 'Viser le niveau NCLC/CLB 7 dans au moins une langue officielle : c’est le minimum de plusieurs programmes fédéraux.',
       en: 'Aim for CLB/NCLC 7 in at least one official language: it is the minimum for several federal programs.' },
-    { id: 'english', when: function (p) { return notPR(p) && (p.en || 0) <= 1 && p.fr === 3 && outsideQC(p); },
+    { id: 'english', when: function (p) { return notPR(p) && (p.en || 0) <= 1 && p.fr >= 3 && outsideQC(p); },
       fr: "Travailler votre anglais : une seconde langue officielle peut ajouter des points dans Entrée express et facilite l'emploi hors du Québec.",
       en: 'Work on your English: a second official language can add Express Entry points and helps with jobs outside Québec.' },
     { id: 'diplomas', when: function (p) { return notPR(p) && p.where === 'out' && ['college', 'bachelor', 'master', 'phd'].indexOf(p.edu) !== -1; },
