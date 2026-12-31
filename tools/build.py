@@ -995,7 +995,7 @@ QUIZ_CSP = FORM_CSP.replace("connect-src 'none'", "connect-src 'self'")
 # Review page: same as the free tool (requests to the site itself: api/relecture.php), plus the page's own inline styles.
 RELECTURE_CSP = QUIZ_CSP.replace("style-src 'self'", "style-src 'self' 'unsafe-inline'")
 RELECTURE_ASSETS = ['assets/relecture/relecture.css', 'assets/relecture/relecture.js']
-FORMULE_ASSETS = ['assets/relecture/relecture.css', 'assets/accompagnement/demande.js']
+FORMULE_ASSETS = ['assets/relecture/relecture.css', 'assets/accompagnement/formules.css', 'assets/accompagnement/demande.js']
 
 
 def legal_page(page):
@@ -1471,10 +1471,10 @@ def accompagnement_page(lang):
     def plan(name, who, months, total, blocks, price, cad, half, shared=''):
         body = ''.join(f'<h4>{h}</h4>{ul(items)}' for h, items in blocks)
         note = f'<p class="fine">{shared}</p>' if shared else ''
-        return (f'<article class="role-card"><span class="tag">Durée : {months} mois</span><h3>{name}</h3><p>{who}</p>'
-                f'<p><strong>{total} h en individuel</strong> et un suivi chaque semaine</p>{body}{note}'
-                f'<p><strong style="font-size:1.8rem">{price} €</strong> <span class="fine">({cad} $)</span><br>Deux paiements de {half} €</p>'
-                f'<p><a class="btn btn-primary" href="#demande" data-formule="{name.lower()}">Cette formule m’intéresse</a></p></article>')
+        return (f'<article class="role-card"><span class="tag">Durée : {months} mois</span><h3>{name}</h3><p class="fo-who">{who}</p>'
+                f'<p class="fo-total"><strong>{total} h en individuel</strong><br>et un suivi chaque semaine</p>{body}{note}'
+                f'<p class="fo-price"><strong>{price} €</strong> <span class="fine">({cad} $)</span><br>Deux paiements de {half} €</p>'
+                f'<p class="fo-cta"><a class="btn btn-primary" href="#demande" data-formule="{name.lower()}">Cette formule m’intéresse</a></p></article>')
     tools = ('Vos outils inclus', ['Masterclass sur le système financier canadien', 'Modèles et supports pour votre recherche d’emploi'])
     solo = plan('Solo', 'Pour une personne seule qui veut trouver du travail et s’installer au Canada', 6, 8, [
         ('Immigration, avec l’avocate', ['1 h de stratégie migratoire et compte rendu écrit', '1 h de suivi']),
@@ -1487,7 +1487,7 @@ def accompagnement_page(lang):
     return f"""{page_head("Notre force : disponibles, en individuel", "Immigrer et travailler au Canada", "Une avocate pour votre stratégie d’immigration, un coach pour votre emploi et votre installation.")}
 <section class="section">
   <div class="wrap">
-    <div class="role-grid">{solo}{family}</div>
+    <div class="role-grid fo-grid">{solo}{family}</div>
     <p style="margin-top:24px">Le détail complet de chaque formule vous est remis avant tout engagement.</p>
     <p class="fine" style="margin-top:32px">Facturation en dollars canadiens, taxes en sus ; euros indicatifs. Dossier d’immigration (mandat à part), frais gouvernementaux et débours non compris. Aucun résultat garanti. Jean-François Poughon n’est ni avocat ni consultant en immigration ; le coaching n’est pas un service juridique : ni placement ni démarche auprès des employeurs.</p>
     <p><strong>Gratuit : l’application CanImmiKit</strong> : TCF et TEF Canada avec NCLC estimé, examen de citoyenneté, valeurs québécoises, tirages Entrée express et alertes, délais d’IRCC, suivi de dossier, budget par province, salaire nécessaire, preuve de fonds, code CNP, guides et nouvelles d’IRCC. <a href="{URL["fr"]["canimmikit"]}">Télécharger CanImmiKit</a></p>
