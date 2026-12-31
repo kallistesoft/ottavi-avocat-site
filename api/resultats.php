@@ -233,38 +233,7 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
     if ($withAnswers) {
         $t[] = 'Si le profil vous semble bon, répondez à ce courriel avec ce lien : ' . $data['calendly'];
         $t[] = '';
-        $t[] = 'PISTES À EXPLORER';
-        $t[] = '';
     }
-    $p = [];
-    $i = 0;
-    foreach ($withAnswers ? $pistes : [] as $x) {
-        $i++;
-        $prog = $x['prog'];
-        $summary = qp_tr($prog['summary'] ?? '', $lang);
-        $link = qp_tr($prog['link'], $lang);
-        $linkLabel = $prog['link'] == $data['generalLink'] ? $U['generalLink'] : $U['official'];
-
-        $t[] = $i . '. ' . qp_tr($prog['name'], $lang);
-        if ($summary !== '') $t[] = $summary;
-        $t[] = $linkLabel . $sep . $link;
-        $t[] = '';
-
-        $h = '<tr><td style="padding:0 0 16px">'
-            . '<p style="margin:0 0 6px;font-family:Georgia,\'Times New Roman\',serif;font-size:19px;line-height:1.3;color:' . $ink . '">'
-            . '<span style="display:inline-block;min-width:26px;color:' . $gold . ';font-weight:bold">' . $i . '.</span>' . qp_h(qp_tr($prog['name'], $lang)) . '</p>';
-        if ($summary !== '') $h .= '<p style="margin:0;font-size:15px;line-height:1.55;color:' . $ink2 . '">' . qp_h($summary) . '</p>';
-        $h .= '<p style="margin:6px 0 0;font-size:14.5px"><a href="' . qp_h($link) . '" style="color:' . $gold . ';text-decoration:underline">' . qp_h($linkLabel) . ' &rarr;</a></p>'
-            . '</td></tr>';
-        $p[] = $h;
-    }
-
-    // What this list is not, said plainly.
-    if ($withAnswers) {
-        $t[] = $U['gapNote'];
-        $t[] = '';
-    }
-    $gapHtml = '<p style="margin:0 0 22px;padding:12px 16px;border-left:3px solid #D9B979;background:#F4ECDD;font-size:14.5px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['gapNote']) . '</p>';
 
     $answersHtml = '';
     if ($withAnswers && $answerLines) {
@@ -300,9 +269,7 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         . '<p style="margin:0 0 12px;font-size:16px;line-height:1.55">' . qp_h($hello) . '</p>'
         . '<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:' . $ink2 . '">' . qp_h($U['emailIntro']) . '</p>'
         . ($withAnswers ? '<p style="margin:0 0 24px;font-size:15px;line-height:1.55;font-weight:bold;color:' . $ink . '">Si le profil vous semble bon, répondez à ce courriel avec ce lien :<br><a href="' . qp_h($data['calendly']) . '" style="color:' . $gold . '">' . qp_h($data['calendly']) . '</a></p>' : '')
-        . ($withAnswers ? '<h2 style="margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #D9B979;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:24px;color:' . $ink . '">Pistes à explorer</h2>'
-            . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . implode('', $p) . '</table>'
-            . $gapHtml . $answersHtml : '')
+        . $answersHtml
         . '<div style="margin:0 0 22px;padding:16px 18px;border-radius:10px;background:#F3EEE6;font-size:13.5px;line-height:1.55;color:' . $ink2 . '">'
         . '<p style="margin:0">' . qp_h($U['lawyer']) . '</p></div>'
         . '</td></tr>'
