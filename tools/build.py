@@ -319,6 +319,13 @@ def jef_link(label='Qui est le coach ? Découvrir Jean-François'):
     return f'<p class="jef-link"><a class="btn btn-outline btn-sm" href="{URL["fr"]["jeanfrancois"]}">{label}</a></p>'
 
 
+def jef_mini():
+    """Short introduction of Jean-François near the top of a page (owner, 2026-12-31)."""
+    return (f'<a class="jef-mini" href="{URL["fr"]["jeanfrancois"]}">'
+            '<img src="/assets/jean-francois-poughon.jpg" alt="Jean-François Poughon" width="64" height="64">'
+            '<span><strong>Jean-François Poughon</strong><span>Coach carrière et installation</span><em>Qui est-il ? Découvrir son parcours</em></span></a>')
+
+
 def parcours(lang):
     """The path the whole site leads with (owner, 2026-12-30): quiz, free 15-minute call, then a plan or à la carte."""
     t, u, fr = T[lang], URL[lang], lang == 'fr'
@@ -406,6 +413,7 @@ def home(lang):
       <nav class="hero-pills" aria-label="{t["heroPrimary"]}">
         <a class="pill pill-main" href="{u["quiz"]}">{"Commencer le questionnaire" if lang == "fr" else "Start the quiz"}</a>
       </nav>
+      {jef_mini() if lang == "fr" else ""}
     </div>
     <figure class="hero-photo">
       <img src="/assets/vanessa-poughon-toge.jpg" alt="{t["photoLabel"]}" width="800" height="1000" fetchpriority="high">
@@ -1308,6 +1316,7 @@ def coaching_page(lang):
     <div class="hero-text">
       <span class="eyebrow eb-in" style="--d:0ms">Coaching individuel · 1 h sur Teams</span>
       <h1 class="eb-in" style="--d:80ms">S'installer au Canada : <em>arrivez avec un plan précis</em></h1>
+      {jef_mini()}
       <p class="lead eb-in" style="--d:160ms">Choix de la province, démarches, logement, emploi, école et budget : une heure pour mettre vos idées dans l'ordre et savoir par quoi commencer.</p>
       <p class="lead eb-in" style="--d:220ms"><strong>150 $ CAD</strong> l'heure.</p>
       <div class="btn-row eb-in" style="--d:260ms">{btn}</div>
