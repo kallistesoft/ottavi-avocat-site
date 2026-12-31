@@ -325,7 +325,7 @@ def parcours(lang):
         return f'<div class="btn-row" style="justify-content:center"><a class="btn btn-primary btn-gold" href="{href}"{external}>{label}</a></div>'
     one = step('etape-1', 'choose-section', 'Étape 1' if fr else 'Step 1',
                'Faites le questionnaire' if fr else 'Take the quiz',
-               'Gratuit : voyez quels programmes pourraient correspondre à votre profil.' if fr else 'Free: see which programs could fit your profile.',
+               'Gratuit : quelques questions sur votre situation et votre projet.' if fr else 'Free: a few questions about your situation and your project.',
                button(u['quiz'], 'Commencer le questionnaire' if fr else 'Start the quiz'))
     two = step('etape-2', 'tint', 'Étape 2' if fr else 'Step 2',
                'Rencontre gratuite de 15 minutes' if fr else 'Free 15-minute call',
@@ -990,14 +990,14 @@ BODY.update({page: legal_page(page) for page in LEGAL_PAGES})
 
 
 GUIDE_TXT = {
-    'fr': dict(auditMore='Faire le questionnaire gratuit', eyebrow='Guide', cta='Pour voir quels programmes pourraient correspondre à votre profil, faites notre questionnaire gratuit.',
+    'fr': dict(auditMore='Faire le questionnaire gratuit', eyebrow='Guide', cta='Pour faire le point sur votre profil, faites notre questionnaire gratuit.',
                more='Autres guides', sources='Sources', note="Information générale, ne constitue pas un avis juridique. Les règles d'IRCC changent : vérifiez toujours la page officielle avant d'agir.",
                cards=[dict(icon='timer', name='Consultation Flash', tag='20 minutes', price='flashPrice', who="Vous avez une ou deux questions précises.",
                            items=["Un échange de 20 minutes avec Me Poughon", "Des réponses ciblées, sans détour", "Montant crédité sur un mandat"]),
                       dict(icon='compass', name='Consultation stratégique', tag='1 heure · pour décider', price='consultPrice', best=True, who="Vous voulez choisir la bonne stratégie pour votre projet.",
                            items=["Bilan approfondi de votre situation", "Les voies réalistes, et celles à écarter", "Risques et points de vigilance", "Présentation de l'accompagnement possible", "Montant crédité sur un mandat"])],
                after="Une consultation ne remplace pas une analyse approfondie de vos documents, réalisée dans le cadre d'un mandat. Aucune intelligence artificielle n'est utilisée : les consultations sont réalisées par Me Poughon."),
-    'en': dict(auditMore='Take the free quiz', eyebrow='Guide', cta='To see which programs could fit your profile, take our free quiz.',
+    'en': dict(auditMore='Take the free quiz', eyebrow='Guide', cta='To take stock of your profile, take our free quiz.',
                more='More guides', sources='Sources', note="General information, not legal advice. IRCC rules change: always check the official page before acting.",
                cards=[dict(icon='timer', name='Flash consultation', tag='20 minutes', price='flashPrice', who="You have one or two specific questions.",
                            items=["A 20-minute conversation with Me Poughon", "Focused answers, straight to the point", "Fee credited toward a mandate"]),

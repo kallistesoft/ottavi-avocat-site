@@ -231,11 +231,13 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
     $t[] = '';
     $t[] = $U['callReminder'] . ' ' . $data['calendly'];
     $t[] = '';
-    $t[] = strtoupper($U['resultsTitle']);
-    $t[] = '';
+    if ($withAnswers) {
+        $t[] = 'PISTES À EXPLORER';
+        $t[] = '';
+    }
     $p = [];
     $i = 0;
-    foreach ($pistes as $x) {
+    foreach ($withAnswers ? $pistes : [] as $x) {
         $i++;
         $prog = $x['prog'];
         $summary = qp_tr($prog['summary'] ?? '', $lang);
@@ -257,8 +259,10 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
     }
 
     // What this list is not, said plainly.
-    $t[] = $U['gapNote'];
-    $t[] = '';
+    if ($withAnswers) {
+        $t[] = $U['gapNote'];
+        $t[] = '';
+    }
     $gapHtml = '<p style="margin:0 0 22px;padding:12px 16px;border-left:3px solid #D9B979;background:#F4ECDD;font-size:14.5px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['gapNote']) . '</p>';
 
     $answersHtml = '';
@@ -278,7 +282,6 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
     $t[] = $U['nextLead'];
     $t[] = '- ' . $U['consultTitle'] . $sep . $U['consultText'] . ' ' . $cal;
     $t[] = '';
-    $t[] = $U['disclaimer'];
     $t[] = $U['lawyer'];
     $t[] = '';
     $t[] = $U['emailSignature'];
@@ -302,11 +305,11 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         . '<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:' . $ink2 . '">' . qp_h($U['emailIntro']) . '</p>'
         . '<p style="margin:0 0 12px;font-size:15px;line-height:1.55;font-weight:bold;color:' . $ink . '">' . qp_h($U['callReminder']) . '</p>'
         . '<p style="margin:0 0 24px;text-align:center"><a href="' . qp_h($data['calendly']) . '" style="display:inline-block;padding:13px 24px;border-radius:999px;background:#9B3F78;color:#FFFFFF;font-weight:bold;text-decoration:none">' . qp_h($U['consultCta']) . '</a></p>'
-        . '<h2 style="margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #D9B979;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:24px;color:' . $ink . '">' . qp_h($U['resultsTitle']) . '</h2>'
-        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . implode('', $p) . '</table>'
-        . $gapHtml . $answersHtml
+        . ($withAnswers ? '<h2 style="margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #D9B979;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:24px;color:' . $ink . '">Pistes à explorer</h2>'
+            . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . implode('', $p) . '</table>'
+            . $gapHtml . $answersHtml : '')
         . '<div style="margin:0 0 22px;padding:16px 18px;border-radius:10px;background:#F3EEE6;font-size:13.5px;line-height:1.55;color:' . $ink2 . '">'
-        . '<p style="margin:0 0 8px">' . qp_h($U['disclaimer']) . '</p><p style="margin:0">' . qp_h($U['lawyer']) . '</p></div>'
+        . '<p style="margin:0">' . qp_h($U['lawyer']) . '</p></div>'
         . '<h2 style="margin:8px 0 8px;font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:21px;color:' . $ink . '">' . qp_h($U['nextTitle']) . '</h2>'
         . '<p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:' . $ink2 . '">' . qp_h($U['nextLead']) . '</p>'
         . '<p style="margin:0 0 4px;font-size:15px;font-weight:bold;color:' . $ink . '">' . qp_h($U['consultTitle']) . '</p>'
