@@ -242,12 +242,6 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
     }
     $offersHtml .= '</p>';
     $t[] = '';
-    // The meeting link goes only in her copy: she sends it herself when the profile fits (owner, 2026-12-31).
-    if ($withAnswers) {
-        $t[] = 'Si le profil vous semble bon, répondez à ce courriel avec ce lien : ' . $data['calendly'];
-        $t[] = '';
-    }
-
     $answersHtml = '';
     if ($withAnswers && $answerLines) {
         $t[] = strtoupper($U['emailAnswers']);
@@ -281,7 +275,6 @@ function qp_build_email(array $data, string $lang, string $name, array $pistes, 
         . '<tr><td style="padding:28px 28px 8px">'
         . '<p style="margin:0 0 12px;font-size:16px;line-height:1.55">' . qp_h($hello) . '</p>'
         . '<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:' . $ink2 . '">' . qp_h($U['emailIntro']) . '</p>'
-        . ($withAnswers ? '<p style="margin:0 0 24px;font-size:15px;line-height:1.55;font-weight:bold;color:' . $ink . '">Si le profil vous semble bon, répondez à ce courriel avec ce lien :<br><a href="' . qp_h($data['calendly']) . '" style="color:' . $gold . '">' . qp_h($data['calendly']) . '</a></p>' : '')
         . $offersHtml
         . $answersHtml
         . '<div style="margin:0 0 22px;padding:16px 18px;border-radius:10px;background:#F3EEE6;font-size:13.5px;line-height:1.55;color:' . $ink2 . '">'
@@ -486,6 +479,17 @@ function qp_main(): void
         . 'Accepte les courriels d\'information (infolettre) : <strong>' . $yes . '</strong><br>'
         . 'Inscription systeme.io : <strong>' . qp_h($sioLabel) . '</strong></p>'
         . '<p style="margin:8px 0 0;font-size:13px;color:#6E6569">Ces renseignements ne sont pas conservés sur le site. Copie du courriel envoyé ci-dessous.</p></div>';
+    // A ready-written email to the visitor with the meeting link: she checks it and presses send.
+    $cal = $data['calendly'];
+    $subj = $lang === 'fr' ? 'Votre rencontre gratuite de 15 minutes' : 'Your free 15-minute call';
+    $body = $lang === 'fr'
+        ? "Bonjour $name,\r\n\r\nMerci pour votre questionnaire. Nous vous proposons une rencontre gratuite de 15 minutes. Vous pouvez choisir votre créneau ici :\r\n$cal\r\n\r\nÀ très vite,\r\nMe Poughon\r\nOttavi Law Firm"
+        : "Hello $name,\r\n\r\nThank you for filling in our quiz. We would be happy to offer you a free 15-minute call. You can pick a time here:\r\n$cal\r\n\r\nTalk soon,\r\nVanessa Poughon\r\nOttavi Law Firm";
+    $mailto = 'mailto:' . str_replace('%40', '@', rawurlencode($email)) . '?subject=' . rawurlencode($subj) . '&body=' . rawurlencode($body);
+    $top .= "Si le profil vous semble bon, envoyez-lui le lien de la rencontre :\n$mailto\n\n";
+    $topHtml .= '<div style="max-width:640px;margin:12px auto 0;text-align:center;font-family:Arial,Helvetica,sans-serif">'
+        . '<a href="' . qp_h($mailto) . '" style="display:block;padding:16px 20px;border-radius:999px;background:#9B3F78;color:#FFFFFF;font-weight:bold;font-size:16px;text-decoration:none">Envoyer le lien du RDV de 15 min</a>'
+        . '<p style="margin:8px 0 0;font-size:13px;color:#6E6569">Si le profil vous semble bon : un courriel prêt s\'ouvre, appuyez sur Envoyer.</p></div>';
     // Her copy only: the estimated 67-point grid and CRS score.
     require_once __DIR__ . '/points.php';
     $points = qp_points($answers);
