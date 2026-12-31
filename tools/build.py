@@ -16,11 +16,20 @@ import subprocess
 
 from legal import DRAFT_NOTE, LEGAL, UPDATED
 import guides as G
+import programmes as P
 from actus import ARTICLES, body_html, date_fr
 from content import (PORTAL, CANIMMIKIT_ANDROID, CANIMMIKIT_IOS, EBOOK_EMPLOI, ADDRESS, AUDIT, GIFT, CALENDLY, CALENDLY_FLASH, CV_FREE, EBOOK, EMAIL, FR_ONLY, GUIDE_IMMIGRER, HIDDEN_PAGES, INSTALL_GUIDE, INSTA, LEGAL_PAGES, COACHING_BOOKING, MASTERCLASS_ORDER, NEWSLETTER, OFFER_PAGES, PAGES,
                      PHONE, PHONE_TEL, SITE, T, TOOL_PAGES, URL)
 
 G.register(T, URL, OFFER_PAGES)
+# Programmes by project (owner's mockup, 2026-12-30), French only.
+for _key, (_url, _title, _desc) in P.PAGES.items():
+    OFFER_PAGES.append(_key)
+    FR_ONLY.append(_key)
+    URL['fr'][_key], URL['en'][_key] = _url, '/en/'
+    T['fr']['titles'][_key] = T['en']['titles'][_key] = _title
+    T['fr']['descs'][_key] = T['en']['descs'][_key] = _desc
+T['fr']['nav'].update(travailler='Travailler', dejaAuCanada='Déjà au Canada')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -82,7 +91,7 @@ def header(lang, page):
         f'        <a href="{u[k]}"' + (' aria-current="page"' if k == page else '') + f'>{t["nav"][k]}</a>'
         for k in nav_keys(lang)[1:])
     if lang == 'fr':  # preview 2026-12-28: menu by need; Guides PDF sits under Ressources, Contact in the footer
-        items = [('services', 'Immigrer'), ('coaching', "S'installer"), ('ressources', 'Ressources'),
+        items = [('travailler', 'Travailler'), ('dejaAuCanada', 'Déjà au Canada'), ('services', 'Services'), ('ressources', 'Ressources'),
                  ('actualites', t['nav']['actualites']), ('cabinet', t['nav']['cabinet'])]
         nav = '\n'.join(f'        <a href="{u[k]}"' + (' aria-current="page"' if k == page else '') + f'>{label}</a>'
                         for k, label in items)
@@ -452,7 +461,13 @@ def home(lang):
     about = page[page.index('<section class="section dark">'):page.index('<section class="section">\n  <div class="wrap ebook-promo">')]
     about = about.replace('<p>{}</p>'.format(t['bio'][0]), '<p>{}</p>\n      <p>Arrivée de France en 2020 avec son mari et leur enfant, Me Poughon connaît de l\'intérieur les questions que pose un tel projet. Quelle stratégie migratoire adopter ? Elle y répond en tant qu\'avocate. Dans quelle province s\'installer, par quelles premières démarches commencer ? Avec Jean-François, elle partage leur vécu et leurs astuces d\'installation.</p>'.format(t['bio'][0]))
     news = page[page.index('<section id="newsletter"'):]
-    return hero + home_doors(lang) + '\n\n' + about + news
+    # 2026-12-30 (owner's mockup): the home is organised by project; the settling-in section stays (masterclass on sale).
+    hero = hero.replace(f'<h1>{t["heroTitle"]}</h1>', '<h1>Immigrer et travailler au Canada, <em>un pas après l\'autre</em></h1>')
+    hero = hero.replace(f'<p class="lead">{t["tagline"]}</p>', '<p class="lead">Vous êtes francophone, vous avez un métier, et le Canada vous trotte dans la tête depuis longtemps. Seul, en couple ou avec les enfants, nous partons de là où vous en êtes et préparons la suite avec vous.</p>')
+    hero = hero.replace(f'<a class="pill pill-main" href="{CALENDLY}" rel="noopener">Consultation</a>', f'<a class="pill pill-main" href="{AUDIT}" rel="noopener">Faire le point sur mon projet</a>')
+    doors = home_doors(lang)
+    installer = doors[doors.index('<section class="section choose-section" id="installation">'):doors.index('<section class="section choose-section" id="gratuit">')]
+    return hero + P.home_projects() + '\n\n' + P.kit() + '\n\n' + installer + P.faq(P.FAQ_HOME) + '\n\n' + about + news
 
 
 def final_cta(lang):
@@ -1422,6 +1437,8 @@ def coaching_page(lang):
 
 
 BODY['coaching'] = coaching_page
+BODY['travailler'] = P.travailler
+BODY['dejaAuCanada'] = P.deja_au_canada
 
 
 def jeanfrancois_page(lang):
