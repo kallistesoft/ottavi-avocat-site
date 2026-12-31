@@ -1477,7 +1477,7 @@ def accompagnement_page(lang):
                 f'<p><strong>{total} h en individuel</strong> et un suivi chaque semaine</p>{body}{note}'
                 f'<p><strong style="font-size:1.8rem">{price} €</strong> <span class="fine">({cad} $)</span><br>Deux paiements de {half} €</p>'
                 f'<p><a class="btn btn-primary" href="#demande" data-formule="{name.lower()}">Cette formule m’intéresse</a></p></article>')
-    life = ('Vie pratique', ['2 h avec le coach : explication du système canadien','Démarches : NAS, assurance maladie, téléphone et internet','Argent : banque, cote de crédit, impôts, système financier canadien','Logement : chercher et louer','Voiture : permis de conduire, achat','Assurances : auto, habitation','Contacts utiles : courtiers immobiliers, hypothécaires et en assurance, recruteurs'])
+    life = ('Vie pratique', ['2 h d’explication du système canadien avec le coach :','Démarches : NAS, assurance maladie, téléphone et internet','Argent : banque, cote de crédit, impôts, système financier canadien','Logement : chercher et louer','Voiture : permis de conduire, achat','Assurances : auto, habitation','Contacts utiles : courtiers immobiliers, hypothécaires et en assurance, recruteurs'])
     solo = plan('Tremplin', 'Seul, vers un emploi', 6, 8, [
         ('Immigration, avec l’avocate', ['1 h de stratégie migratoire et compte rendu écrit', '1 h de suivi']),
         ('Coaching intégration au Canada : 4 h', ['2 simulations d’entrevue, dont une en anglais', 'Plan de recherche d’emploi écrit, avec des entreprises ciblées', 'Négociation du salaire et période d’essai',
