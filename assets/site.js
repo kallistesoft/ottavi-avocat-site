@@ -75,11 +75,11 @@
   }
 })();
 
-// CanImmiKit teaser: slides in after 15 s or half a page, once per visitor. Only a "seen" flag is kept in the browser.
+// Questionnaire teaser: slides in after 15 s or half a page, once per visitor. Only a "seen" flag is kept in the browser.
 (function () {
   var box = document.querySelector('.app-teaser');
   if (!box || window.self !== window.top) return;
-  var KEY = 'ottavi-app-teaser';
+  var KEY = 'ottavi-quiz-teaser';
   try { if (localStorage.getItem(KEY)) return; } catch (e) { /* storage blocked: show it, but only this page view */ }
   var remember = function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
   var shown = false;

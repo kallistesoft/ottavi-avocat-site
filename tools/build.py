@@ -171,23 +171,21 @@ def footer(lang, page=''):
 
 
 def quiz_teaser(lang, page):
-    """Discreet CanImmiKit box: slides in after a delay or half a page, once per visitor (assets/site.js). The free-tool box was retired (owner, 2026-12-20)."""
+    """Discreet questionnaire box: slides in after a delay or half a page, once per visitor (assets/site.js).
+    It replaced the CanImmiKit box (owner, 2026-12-31)."""
     if page in ('quiz', 'auditWorker', 'ebookEmploi', 'canimmikit', 'relecture', 'masterclass', 'coaching') or page in LEGAL_PAGES or page in HIDDEN_PAGES:
         return ''
     t = T[lang]
-    html_ = f'''
-<aside class="quiz-teaser app-teaser" hidden aria-label="{t["appTeaserLabel"]}">
+    return f'''
+<aside class="quiz-teaser app-teaser" hidden aria-label="{t["teaserLabel"]}">
   <div class="quiz-teaser-text">
-    <span class="free-badge on-dark">{t["appTeaserBadge"]}</span>
-    <strong>{t["appTeaserTitle"]}</strong>
-    <span>{t["appTeaserText"]}</span>
+    <span class="free-badge on-dark">{t["teaserLabel"]}</span>
+    <strong>{t["teaserTitle"]}</strong>
+    <span>{t["teaserText"]}</span>
   </div>
-  <a class="btn quiz-teaser-cta" href="{URL['fr']['canimmikit'] if lang == 'fr' else URL[lang]['ressources'] + '#appli'}">{t["appTeaserCta"]}</a>
+  <a class="btn quiz-teaser-cta" href="{URL[lang]["quiz"]}">{t["teaserCta"]}</a>
   <button type="button" class="quiz-teaser-close" aria-label="{t["teaserClose"]}">{ico("close", 18)}</button>
 </aside>'''
-    if page == 'ressources':   # the Resources page already holds the CanImmiKit section
-        return ''
-    return html_
 
 
 def page_head(eyebrow, title, lead='', badge=''):
