@@ -426,17 +426,17 @@ URL['fr']['quiz'] = '/quel-programme/'
 URL['en']['quiz'] = '/en/which-program/'
 T['fr']['titles']['quiz'] = "Questionnaire gratuit d'immigration au Canada"
 T['fr']['descs']['quiz'] = ("Questionnaire gratuit d'immigration au Canada (Entrée express, Mobilité francophone, PVT…), "
-                            "avec rencontre gratuite de 15 minutes selon votre profil.")
+                            "puis rencontre gratuite de 15 minutes à réserver par courriel.")
 T['en']['titles']['quiz'] = 'Free Canadian immigration quiz'
 T['en']['descs']['quiz'] = ('Free Canadian immigration quiz (Express Entry, Francophone Mobility, working holiday…), '
-                            'with a free 15-minute call depending on your profile.')
+                            'then a free 15-minute call to book by email.')
 T['fr'].update(
     quizEyebrow='Questionnaire gratuit', quizCrumb='Questionnaire',
     quizTitle="Votre questionnaire d'immigration",
-    quizLead="Répondez à quelques questions courtes. Si votre profil s’y prête, nous vous envoyons le lien pour une rencontre gratuite de 15 minutes.",
+    quizLead="Répondez à quelques questions courtes. Après vos réponses, nous vous envoyons un courriel pour réserver votre rencontre gratuite de 15 minutes.",
     quizNoscript="Cet outil a besoin de JavaScript. Activez-le dans votre navigateur, ou réservez une consultation.",
     quizCard="Quel programme d'immigration pour vous&nbsp;?", quizThumb='Quel programme ?', quizThumbSub='Questionnaire gratuit',
-    quizPoints=["Quelques questions courtes, environ 4 minutes", "Nous étudions vos réponses", "Rencontre gratuite de 15 minutes si votre profil s’y prête"],
+    quizPoints=["Quelques questions courtes, environ 4 minutes", "Nous étudions vos réponses", "Un courriel pour réserver votre rencontre gratuite de 15 minutes"],
     quizCta='Commencer le questionnaire',
     toolKind='Outil interactif', toolCtaSub='Gratuit · environ 4 minutes', toolMockBar='Quel programme ?', toolMockQ='Quel est votre projet ?', toolMockO1='Travailler au Canada', toolMockO2='Étudier au Canada', toolMockO3="S'installer en famille", toolMockRes='Rencontre de 15 minutes',
     freeBadge='100&nbsp;% gratuit',  # big badge on the tool page, its cards and the teaser (owner: « le gratuit doit être en gros »)
@@ -444,10 +444,10 @@ T['fr'].update(
 T['en'].update(
     quizEyebrow='Free quiz', quizCrumb='Quiz',
     quizTitle='Your immigration quiz',
-    quizLead='Answer a few short questions. If your profile is a good fit, we send you the link for a free 15-minute call.',
+    quizLead='Answer a few short questions. After your answers, we email you to book your free 15-minute call.',
     quizNoscript='This tool needs JavaScript. Turn it on in your browser, or book a consultation.',
     quizCard='Which immigration program could fit you?', quizThumb='Which program?', quizThumbSub='Free tool',
-    quizPoints=['A few short questions, about 4 minutes', 'We review your answers', 'A free 15-minute call if your profile is a good fit'],
+    quizPoints=['A few short questions, about 4 minutes', 'We review your answers', 'An email to book your free 15-minute call'],
     quizCta='Start the tool',
     toolKind='Interactive tool', toolCtaSub='Free · about 4 minutes', toolMockBar='Which program?', toolMockQ='What is your project?', toolMockO1='Work in Canada', toolMockO2='Study in Canada', toolMockO3='Settle with family', toolMockRes='15-minute call',
     freeBadge='100% free',

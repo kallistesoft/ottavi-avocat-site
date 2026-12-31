@@ -376,7 +376,7 @@ def parcours(lang):
                button(u['quiz'], 'Commencer le questionnaire' if fr else 'Start the quiz'))
     two = step('etape-2', 'tint', 'Étape 2' if fr else 'Step 2',
                'Rencontre gratuite de 15 minutes' if fr else 'Free 15-minute call',
-               'Après votre questionnaire, si votre profil s’y prête, nous vous envoyons le lien. Un premier point sur votre situation, sans conseil juridique.' if fr else 'After your quiz, if your profile is a good fit, we send you the link. A first look at your situation, no legal advice.',
+               'Après votre questionnaire, nous vous envoyons un courriel pour la réserver. Un premier point sur votre situation, sans conseil juridique.' if fr else 'After your quiz, we email you to book it. A first look at your situation, no legal advice.',
                '')
     carte = carte_cards(lang)
     card = offer_card
