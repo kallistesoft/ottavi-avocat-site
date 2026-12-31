@@ -9,7 +9,7 @@ return json_decode(<<<'QPDATA'
    "startPoints": [
     "9 étapes courtes, environ 4 minutes.",
     "Vous pouvez revenir en arrière à tout moment.",
-    "À la fin, votre prénom et votre courriel : nous étudions vos réponses et vous recontactons si votre profil s’y prête."
+    "À la fin, votre prénom et votre courriel : nous étudions vos réponses, puis nous vous envoyons un courriel pour réserver votre rencontre gratuite de 15 minutes."
    ],
    "privacy": "Vos réponses restent dans votre navigateur jusqu'à la dernière étape. Votre prénom, votre courriel et vos réponses servent à étudier votre profil et à vous recontacter ; ils ne sont pas conservés sur notre site.",
    "mailTitle": "Garder ou partager vos résultats",
@@ -33,7 +33,7 @@ return json_decode(<<<'QPDATA'
    "errorSummary": "Il manque une réponse : vérifiez les questions signalées.",
    "choose": "Choisissez…",
    "resultsTitle": "Merci, c'est noté",
-   "resultsLead": "Nous étudions vos réponses. Si votre profil s’y prête, nous vous envoyons le lien pour une rencontre gratuite de 15 minutes.",
+   "resultsLead": "Nous étudions vos réponses, puis nous vous envoyons un courriel pour réserver votre rencontre gratuite de 15 minutes.",
    "gapNote": "Cette liste est un premier repérage, sans analyse de votre dossier : elle ne dit pas si vous êtes admissible, quelles sont vos chances ni par où commencer. C'est le rôle d'une consultation.",
    "why": "Pourquoi cette piste",
    "conditions": "Conditions générales",
@@ -54,7 +54,7 @@ return json_decode(<<<'QPDATA'
    "print": "Imprimer / enregistrer en PDF",
    "announceResults": "Vos réponses sont enregistrées.",
    "sendTitle": "Dernière étape : vos coordonnées",
-   "sendLead": "Indiquez votre prénom et votre courriel. Nous étudions vos réponses et, si votre profil s’y prête, nous vous envoyons le lien pour une rencontre gratuite de 15 minutes.",
+   "sendLead": "Indiquez votre prénom et votre courriel. Nous étudions vos réponses, puis nous vous envoyons un courriel pour réserver votre rencontre gratuite de 15 minutes.",
    "sendName": "Prénom",
    "sendEmail": "Courriel",
    "sendConsentResults": "J’accepte d’être recontacté par courriel au sujet de mon questionnaire.",
@@ -75,7 +75,7 @@ return json_decode(<<<'QPDATA'
    "mailOr": "Ou depuis votre propre messagerie",
    "emailSubject": "Nous avons bien reçu votre questionnaire",
    "emailHello": "Bonjour {name},",
-   "emailIntro": "Merci d’avoir rempli le questionnaire d’Ottavi Law Firm. Nous étudions vos réponses. Si votre profil s’y prête, nous vous envoyons le lien pour une rencontre gratuite de 15 minutes.",
+   "emailIntro": "Merci d’avoir rempli le questionnaire d’Ottavi Law Firm. Nous étudions vos réponses, puis nous vous envoyons un courriel pour réserver votre rencontre gratuite de 15 minutes.",
    "callReminder": "Pensez à réserver votre rencontre gratuite de 15 minutes, du lundi au jeudi :",
    "emailAnswers": "Vos réponses",
    "emailFooter": "Vous recevez ce courriel parce que vous l'avez demandé sur ottavilawfirm.com. Vos réponses ne sont pas conservées sur notre site.",
@@ -86,7 +86,7 @@ return json_decode(<<<'QPDATA'
    "startPoints": [
     "9 short steps, about 4 minutes.",
     "You can go back at any time.",
-    "At the end, your first name and email: we review your answers and contact you if your profile is a good fit."
+    "At the end, your first name and email: we review your answers, then email you to book your free 15-minute call."
    ],
    "privacy": "Your answers stay in your browser until the last step. Your first name, your email address and your answers are used to review your profile and to contact you; they are not kept on our website.",
    "mailTitle": "Keep or share your results",
@@ -110,7 +110,7 @@ return json_decode(<<<'QPDATA'
    "errorSummary": "An answer is missing: check the questions marked.",
    "choose": "Choose…",
    "resultsTitle": "Thank you, we have it",
-   "resultsLead": "We are reviewing your answers. If your profile is a good fit, we will send you the link for a free 15-minute call.",
+   "resultsLead": "We are reviewing your answers. We will then email you to book your free 15-minute call.",
    "gapNote": "This list is a first screening, without any review of your file: it does not tell you whether you are eligible, what your chances are or where to start. That is what a consultation is for.",
    "why": "Why this pathway",
    "conditions": "General requirements",
@@ -131,7 +131,7 @@ return json_decode(<<<'QPDATA'
    "print": "Print / save as PDF",
    "announceResults": "Your answers are recorded.",
    "sendTitle": "Last step: your contact details",
-   "sendLead": "Enter your first name and email. We review your answers and, if your profile is a good fit, we send you the link for a free 15-minute call.",
+   "sendLead": "Enter your first name and email. We review your answers, then email you to book your free 15-minute call.",
    "sendName": "First name",
    "sendEmail": "Email",
    "sendConsentResults": "I agree to be contacted by email about my quiz.",
@@ -151,7 +151,7 @@ return json_decode(<<<'QPDATA'
    "mailOr": "Or from your own email",
    "emailSubject": "We have received your quiz",
    "emailHello": "Hello {name},",
-   "emailIntro": "Thank you for filling in the Ottavi Law Firm quiz. We are reviewing your answers. If your profile is a good fit, we will send you the link for a free 15-minute call.",
+   "emailIntro": "Thank you for filling in the Ottavi Law Firm quiz. We are reviewing your answers. We will then email you to book your free 15-minute call.",
    "callReminder": "Remember to book your free 15-minute call, Monday to Thursday:",
    "emailAnswers": "Your answers",
    "emailFooter": "You are receiving this email because you asked for it on ottavilawfirm.com. Your answers are not kept on our website.",
