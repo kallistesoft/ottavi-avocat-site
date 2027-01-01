@@ -1392,7 +1392,7 @@ def jeanfrancois_page(lang):
     boxes = [('Son métier', ['Tech lead en développement mobile et en intelligence artificielle', 'À la tête de sa propre compagnie', 'Passionné de stratégie financière']),
              ('Entrevues et recrutement', ['A fait passer des entrevues et fait du recrutement', 'Entrevues en français et en anglais', 'Coaching et mentorat', "Jury à l’ÉTS (École de technologie supérieure, Montréal)"]),
              ('Des femmes en tech', ['Mentorat de femmes pour les aider à accéder aux métiers de la technologie', 'Programme FORTES, une initiative de la BDC et de la Banque Nationale']),
-             ('Son réseau', ['Un réseau étendu de recruteurs au Canada', 'Courtiers hypothécaires et milieu bancaire', 'Planificateurs financiers', 'Assurance et immobilier'])]
+             ('Son réseau', ['Courtiers hypothécaires et milieu bancaire', 'Planificateurs financiers', 'Assurance et immobilier'])]
     cards = ''.join(f'<article class="role-card"><h3>{h}</h3><ul class="checks">' + ''.join(f'<li>{ico("check", 16)}{x}</li>' for x in items) + '</ul></article>' for h, items in boxes)
     return f"""{page_head("Coach carrière et intégration canadienne", "Jean-François Poughon", "Tech lead, chef d’entreprise et mentor, bilingue français et anglais.")}
 <section class="section">
