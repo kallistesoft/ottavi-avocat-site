@@ -1,0 +1,40 @@
+{
+ "slug": "entree-express-invitation-60-jours-presenter-demande",
+ "date": "2027-01-01",
+ "seoTitle": "Entrée express : 60 jours après l'invitation",
+ "title": "Invitation Entrée express : vous avez 60 jours pour présenter votre demande",
+ "description": "Vous avez reçu une invitation à présenter une demande (ITA) d'Entrée express ? Délai de 60 jours, documents à préparer, examen médical, profil de 12 mois : ce que dit IRCC.",
+ "body": [
+  "Vous venez de recevoir une invitation à présenter une demande de résidence permanente (ITA) dans Entrée express ? Voici ce que prévoit IRCC.",
+  {
+   "h": "Le délai"
+  },
+  "Votre invitation est valide pendant 60 jours seulement. Si vous ne soumettez pas votre demande à temps, l'invitation expire et votre candidature est retirée du bassin. Pour être choisi lors d'une prochaine ronde, vous devez alors soumettre un nouveau profil et être de nouveau accepté dans le bassin.",
+  {
+   "h": "Les documents demandés"
+  },
+  [
+   "copies des documents utilisés pour créer votre profil ;",
+   "certificats de police ;",
+   "preuve de fonds suffisants ;",
+   "certificat de naissance, si vous avez des enfants à charge ;",
+   "certificat de mariage, de divorce, de décès ou d'adoption, selon votre situation ;",
+   "traductions certifiées des documents rédigés dans une autre langue."
+  ],
+  {
+   "h": "L'examen médical"
+  },
+  "Il doit être fait après l'invitation, idéalement le plus près possible de la date de soumission. Les résultats doivent être valides au moment de la demande et à l'obtention de la résidence permanente. Les membres de votre famille doivent aussi le passer.",
+  {
+   "h": "Si vous n'êtes pas invité"
+  },
+  "Votre profil expire automatiquement si vous n'êtes pas invité dans les 12 mois suivant son envoi.",
+  "Les règles peuvent changer : vérifiez toujours les pages officielles avant d'agir."
+ ],
+ "sources": [
+  [
+   "IRCC : Présenter une demande de résidence permanente au titre d'Entrée express",
+   "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/presenter-demande-residence-permanente.html"
+  ]
+ ]
+}
